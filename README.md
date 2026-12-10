@@ -16,7 +16,7 @@ $ dita install https://github.com/aireilly/org.lwdita/releases/download/v7.1.0/o
 $ dita install https://github.com/aireilly/com.redhat.zensical/releases/download/0.8.2/com.redhat.zensical.zip
 ```
 
-Build the site from the root map. The home page template renders a card for each top-level navigation category and links it to the category's first published topic.
+Build the site from the root map. The home page template renders a card for each top-level navigation category and links it to the category's first published topic. Set card icons and descriptions in the `project.extra.category_cards` table in `zensical.toml`.
 
 ```bash
 $ bash scripts/build-site.sh

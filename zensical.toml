@@ -20,6 +20,33 @@ features = [
   "toc.follow",
 ]
 
+[[project.theme.palette]]
+media = "(prefers-color-scheme: light)"
+scheme = "default"
+toggle.icon = "lucide/moon"
+toggle.name = "Switch to dark mode"
+
+[[project.theme.palette]]
+media = "(prefers-color-scheme: dark)"
+scheme = "slate"
+toggle.icon = "lucide/sun"
+toggle.name = "Switch to light mode"
+
+[project.extra.category_cards]
+"What's New" = { icon = "lucide/sparkles", description = "See new features, fixes, and known issues in OpenShift AI 3.6." }
+"Discover" = { icon = "lucide/compass", description = "Explore what the platform does and learn its key terms." }
+"Get Started" = { icon = "lucide/rocket", description = "Try the fraud detection and hospital helpdesk examples." }
+"Install" = { icon = "lucide/download", description = "Install OpenShift AI in connected or disconnected environments." }
+"Configure" = { icon = "lucide/sliders-horizontal", description = "Set up storage, platform components, and model access." }
+"Administer" = { icon = "lucide/settings", description = "Manage platform operations, projects, and model registries." }
+"Develop" = { icon = "lucide/code-xml", description = "Prepare data, train models, and build AI applications." }
+"Deploy" = { icon = "lucide/boxes", description = "Deploy and serve models on OpenShift AI." }
+"Secure" = { icon = "lucide/shield-check", description = "Configure AI guardrails, certificates, and secure connections." }
+"Observe" = { icon = "lucide/activity", description = "Monitor model performance, workloads, and platform health." }
+"Optimize" = { icon = "lucide/gauge", description = "Scale model serving and tune inference performance." }
+"Reference" = { icon = "lucide/book-open", description = "Look up configuration options and application programming interfaces." }
+"Download PDF" = { icon = "lucide/file-down", description = "Find downloadable guides for offline reading." }
+
 [project.markdown_extensions]
 admonition = {}
 attr_list = {}
