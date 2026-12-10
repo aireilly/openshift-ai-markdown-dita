@@ -1,0 +1,106 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<!DOCTYPE task PUBLIC "-//OASIS//DTD DITA Task//EN" "task.dtd">
+<task id="explore-the-sdg-hub-examples">
+  <title>Explore the SDG Hub examples</title>
+  <shortdesc>To get started with SDG Hub, explore the provided examples.</shortdesc>
+  <taskbody>
+    <prereq>
+      <ul>
+        <li>Install the Synthetic Data Generation (SDG) Hub library as described in <xref href="set-up-your-working-environment.md#set-up-your-working-environment" format="markdown">Set up your working environment</xref>.</li>
+      </ul>
+    </prereq>
+    <steps>
+      <step>
+        <cmd>To access the SDG Hub examples, clone the <xref format="html" href="https://github.com/Red-Hat-AI-Innovation-Team/sdg_hub.git" scope="external">SDG Hub Git repository</xref>:
+</cmd>
+        <info>
+          <ul>
+            <li>To clone the <xref format="html" href="https://github.com/Red-Hat-AI-Innovation-Team/sdg_hub.git" scope="external">https://github.com/Red-Hat-AI-Innovation-Team/sdg_hub.git</xref> repository from JupyterLab, follow the steps in <xref href="clone-an-example-git-repository.md#clone-an-example-git-repository" format="markdown">Clone an example Git repository</xref>.</li>
+            <li>To create a local clone of the repository, run the following command:
+<codeblock outputclass="language-bash">git clone https://github.com/Red-Hat-AI-Innovation-Team/sdg_hub</codeblock></li>
+          </ul>
+        </info>
+      </step>
+      <step>
+        <cmd>Go to the <xref format="html" href="https://github.com/Red-Hat-AI-Innovation-Team/sdg_hub/tree/main/examples" scope="external"><codeph>examples</codeph></xref> directory to view the notebooks and YAML files for the use cases described in the following sections.
+</cmd>
+        <info>
+          <p>Each use case directory includes a <codeph>README.md</codeph> file that provides  details for each use case, such as instructions, performance notes, and configuration tips.</p>
+          <div>
+            <p>When you run the example notebooks, consider the following information:</p>
+            <ul>
+              <li><b>Data generation time and statistics:</b> The total time to generate data depends on both the maximum concurrency supported by your endpoint and the complexity of the running flow. Longer flows, such as the flows in the Knowledge Generation notebooks, take more time to complete because they produce a large number of summaries and Q&amp;A pairs, each of which undergoes verification within the pipeline.</li>
+              <li><b>LLM endpoint requirements:</b> For running flows in the Knowledge Generation notebooks, Red Hat recommends that you set the following values:
+<ul><li>Set <codeph>NUMBER_OF_SUMMARIES</codeph> to a minimum of 10.</li><li>To achieve reasonable data generation times and avoid timeouts, use an endpoint that supports a maximum concurrency of at least 50.</li><li>Extend LiteLLM’s request timeout by setting the environment variable <codeph>LITELLM_REQUEST_TIMEOUT</codeph>.</li></ul></li>
+            </ul>
+            <p>
+              <b>SDG Hub Knowledge Tuning example</b>
+            </p>
+            <p>The <xref format="html" href="https://github.com/Red-Hat-AI-Innovation-Team/sdg_hub/tree/main/examples/knowledge_tuning" scope="external">knowledge tuning pipeline example</xref> shows how to generate synthetic training data from enterprise documents, so that a fine-tuned model can accurately recall domain-specific content and facts in response to user queries.</p>
+            <p>Pre-trained language models typically encounter most facts only once or twice during training, leaving proprietary or domain-specific knowledge incomplete or absent. The knowledge tuning pipeline example addresses this problem by generating <codeph>n</codeph> augmentations per document, where <codeph>n</codeph> is a configurable parameter (<codeph>NUMBER_OF_SUMMARIES</codeph>), and converting each augmentation into synthetic question and answer (Q&amp;A) pairs. Increasing summary token count leads to superior memorization.</p>
+            <p>This pipeline example implements the following augmentation instances:</p>
+            <ul>
+              <li>Thematic Summaries for capturing high-level ideas.</li>
+              <li>Knowledge Relationships for identifying connections between segments.</li>
+              <li>Atomic Facts for isolating granular details.</li>
+            </ul>
+            <p>For each summary, the system generates three Q&amp;A pairs; it discards excess pairs during post-processing. This architecture is modular. You can integrate additional augmentation types by editing existing flows or by adding new ones.</p>
+            <p>The output is a high-quality JSONL data set that is ready for consumption through training. This example provides a complete walkthrough of data generation and preparation for training, from document parsing through data set combination.</p>
+            <p>For benchmark results, token scaling statistics, and custom domain evaluations, see the <xref format="html" href="https://github.com/Red-Hat-AI-Innovation-Team/sdg_hub/tree/main/examples/knowledge_tuning" scope="external">SDG Hub Knowledge Tuning example repo</xref>.</p>
+            <p>
+              <b>Multilingual knowledge tuning example</b>
+            </p>
+            <p>The knowledge generation pipeline also includes a <xref format="html" href="https://github.com/Red-Hat-AI-Innovation-Team/sdg_hub/blob/main/examples/knowledge_tuning/enhanced_summary_knowledge_tuning/docs/multilingual.md" scope="external">multilingual knowledge tuning example</xref> that supports creating training data in any language. The example includes pre-built flows for Spanish that are auto-discovered with zero configuration. For other languages, the library automatically translates flows on demand by using an LLM, with a verification pass to ensure accuracy.</p>
+            <p>To get started, set <codeph>SDG_LANG</codeph> (for example, <codeph>Spanish</codeph>) and <codeph>SDG_LANG_CODE</codeph> (for example, <codeph>es</codeph>) in your environment, then run the knowledge generation notebook as normal. The notebook checks for a pre-translated flow variant and uses it if available. If no pre-translated flow exists, the notebook translates all prompt templates, verifies them with a second LLM pass, and registers the new flow for immediate use with no extra code.</p>
+            <p>Performance benchmarks on the QuALITY benchmark (translated to Spanish) show that multilingual fine-tuning improves domain-specific accuracy while preserving general model capabilities. SFT on Spanish synthetic data improved benchmark accuracy from a 44.47% baseline to 68.88% in RAG settings, while retaining 84-90% of the baseline model’s behavior. For configuration details, benchmark tables, and coverage analysis, see the <xref format="html" href="https://github.com/Red-Hat-AI-Innovation-Team/sdg_hub/tree/main/examples/knowledge_tuning/enhanced_summary_knowledge_tuning/docs/multilingual.md" scope="external">multilingual documentation</xref>.</p>
+            <p>
+              <b>SDG Hub Text analysis example for structured insights</b>
+            </p>
+            <p>The <xref format="html" href="https://github.com/Red-Hat-AI-Innovation-Team/sdg_hub/tree/main/examples/text_analysis" scope="external">text analysis example</xref> shows how to generate data for teaching models, to extract meaningful insights from text in structured format. Create custom blocks and extend existing flows for new applications.</p>
+            <p>
+              <b>SDG Hub RAG Evaluation example</b>
+            </p>
+            <p>Reliable, repeatable evaluation is essential before you ship RAG or agentic updates to production. The <xref format="html" href="https://github.com/Red-Hat-AI-Innovation-Team/sdg_hub/tree/main/examples/rag_evaluation" scope="external">RAG Evaluation example</xref> provides a flow for generating data for evaluating RAG systems at scale. The input of the flow is user documents. The output data set is post-processed to work with the RAGAS framework. The flow creates Q&amp;A pairs with ground truth context for evaluating RAG systems. This flow simplifies data generation for RAG workflows.</p>
+            <p>
+              <b>SDG Hub Red Teaming and AI Safety example</b>
+            </p>
+            <p>The <xref format="html" href="https://github.com/Red-Hat-AI-Innovation-Team/sdg_hub/tree/main/examples/red_teaming" scope="external">Teaming &amp; AI Safety example</xref> shows how to generate adversarial prompts for testing model safety, guardrails, and robustness against harmful content. It uses a challenger LLM as teacher. This example demonstrates how to create custom safety testing datasets based on your organization’s policies and concerns. The workflow generates harmful prompts with explanations. You can integrate it with security testing tools, such as Garak for automated safety validation on Red Hat OpenShift AI.</p>
+            <p>
+              <b>SDG Hub Agentic examples</b>
+            </p>
+            <p>The <xref format="html" href="https://github.com/Red-Hat-AI-Innovation-Team/sdg_hub/tree/main/examples/agentic" scope="external">agentic examples</xref> demonstrate training data generation for custom MCP servers and agent tool-calling.</p>
+            <p>SDG Hub enables the creation of training data for AI agents and tool-calling applications through the following two complementary capabilities: generating tool-use training data from real tool interactions (MCP Server Distillation), and evaluating fine-tuned models through the same agent stack used for data generation (MCP Server Evaluation).</p>
+            <ul>
+              <li><xref format="html" href="https://github.com/Red-Hat-AI-Innovation-Team/sdg_hub/tree/main/examples/agentic/mcp_distillation_training" scope="external">MCP Server Distillation</xref> - SDG Hub can target any MCP server, and produce structured function-calling conversations ready for supervised fine-tuning. A frontier model actively explores the MCP server’s tools, calling every tool, discovering real data, mapping tool relationships and generating training examples grounded in what it found. The pipeline runs through 4 stages:
+<ul><li>Expert exploration</li><li>Question synthesis</li><li>Quality filtering</li><li>Expert trajectory generation</li></ul></li>
+              <li><xref format="html" href="https://github.com/Red-Hat-AI-Innovation-Team/sdg_hub/tree/main/examples/agentic/mcp_distillation_evaluation" scope="external">MCP Server Evaluation</xref> - After fine-tuning, to evaluate whether it worked, the evaluation pipeline uses a frontier model to generate gold-standard evaluation tasks at varying complexity levels on any custom MCP server that the input agent has access to.
+Use cases include training smaller models to use proprietary enterprise APIs and databases, reducing inference costs by replacing expensive frontier models with fine-tuned alternatives, generating expert-quality tool-calling demonstrations at scale, and building domain-specific AI agents for custom tool ecosystems.</li>
+            </ul>
+            <p>
+              <b>Agent Connector Framework</b>
+            </p>
+            <p>The Agent Connector Framework provides a standardized way to incorporate external tools, agents, APIs, and services into SDG pipelines. Instead of writing custom integration code for each tool, the connector framework offers a pluggable architecture that handles tool-specific communication while SDG Hub orchestrates execution at scale.</p>
+            <p>The Agent Connector Framework has the following capabilities:
+* Pluggable connector architecture for any external tool or service
+* Async orchestration with automated execution at scale
+* Production-ready error handling and retry logic
+* Extraction of results from tool interactions to generate rich, behavior-driven training data
+* Positioning of SDG Hub as a universal orchestration layer for multi-tool workflows, enabling AI engineers to build extensible data generation pipelines that incorporate proprietary tools and third-party services
+* Existing integrations, such as Langflow and Langgraph</p>
+          </div>
+          <p outputclass="title">
+            <b>Additional resources</b>
+          </p>
+          <ul>
+            <li>
+              <xref format="html" href="https://github.com/instructlab/sdg/tree/main/docs" scope="external">SDG community documentation</xref>
+            </li>
+            <li>
+              <xref format="html" href="https://github.com/instructlab/sdg" scope="external">SDG GitHub repository</xref>
+            </li>
+          </ul>
+        </info>
+      </step>
+    </steps>
+  </taskbody>
+</task>

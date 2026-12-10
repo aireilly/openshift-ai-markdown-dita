@@ -1,0 +1,39 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<!DOCTYPE task PUBLIC "-//OASIS//DTD DITA Task//EN" "task.dtd">
+<task id="deleting-a-connection-type">
+  <title>Delete a connection type</title>
+  <shortdesc>As an OpenShift AI administrator, you can delete a connection type that you or another administrator created.</shortdesc>
+  <taskbody>
+    <prereq>
+      <ul>
+        <li>You have logged in to OpenShift AI as a user with OpenShift AI administrator privileges.</li>
+        <li>The connection type must exist and must not be a pre-installed connection type (which you are unable to delete).</li>
+      </ul>
+    </prereq>
+    <context>
+      <p>Note that you cannot delete the connection types that are pre-installed with OpenShift AI. Instead, you have the option of disabling them so that they are not visible to your users, as described in <xref href="enabling-a-connection-type.md#enabling-a-connection-type" format="markdown">Enabling a connection type</xref>.</p>
+    </context>
+    <steps>
+      <step>
+        <cmd>From the OpenShift AI dashboard, click <b>Settings</b> → <b>Environment setup</b> → <b>Connection types</b>.</cmd>
+      </step>
+      <step>
+        <cmd>From the list of available connection types, find the connection type that you want to delete. </cmd>
+        <info>
+          <p>Optionally, you can select the Options menu <image href="../images/codeserver-menu-icon.png" placement="inline">
+              <alt>Options menu</alt></image> and then click <b>Preview</b> to see how the related connection form is displayed to your users.</p>
+        </info>
+      </step>
+      <step>
+        <cmd>Click the Options menu <image href="../images/codeserver-menu-icon.png" id="image_1" placement="inline">
+            <alt>Options menu</alt></image>, and then click <b>Delete</b>.</cmd>
+      </step>
+      <step>
+        <cmd>In the <b>Delete connection type?</b> form, type the name of the connection type that you want to delete and then click <b>Delete</b>.</cmd>
+      </step>
+    </steps>
+    <result>
+      <p>In the <b>Settings</b> → <b>Environment setup</b> → <b>Connection types</b> page, the connection type is no longer displayed in the list.</p>
+    </result>
+  </taskbody>
+</task>

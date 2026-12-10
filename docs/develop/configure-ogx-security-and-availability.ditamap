@@ -1,0 +1,11 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<!DOCTYPE map PUBLIC "-//OASIS//DTD DITA Map//EN" "map.dtd">
+<map id="configure-ogx-security-and-availability">
+  <title>Configure OGX security and availability</title>
+  <topicref chunk="to-content" href="configure-ogx-security-and-availability.md" locktitle="yes" navtitle="Configure OGX security and availability" format="markdown">
+    <topicref href="auth-on-ogx.md" locktitle="yes" navtitle="Configure OGX with OAuth authentication" toc="no" type="task" format="markdown"/>
+    <topicref href="ogx-core-access-control.dita" locktitle="yes" navtitle="Configure attribute-based access control (ABAC) on your OGX server" toc="no" type="task"/>
+    <topicref href="about-using-self-signed-certificates-with-ogx.md" locktitle="yes" navtitle="Self-signed certificates with OGX" toc="no" type="concept" format="markdown"/>
+    <topicref href="ogx-high-avail-and-auto.md" locktitle="yes" navtitle="Enable high availability and autoscaling for OGX" toc="no" type="task" format="markdown"/>
+  </topicref>
+</map>

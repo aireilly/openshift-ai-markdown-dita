@@ -1,0 +1,18 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<!DOCTYPE map PUBLIC "-//OASIS//DTD DITA Map//EN" "map.dtd">
+<map id="prerequisites-maas">
+  <title>Configure MaaS for deployment</title>
+  <topicmeta>
+    <shortdesc>Configure Models-as-a-Service for deployment on your OpenShift cluster.</shortdesc>
+  </topicmeta>
+  <topicref chunk="to-content" href="assembly-prerequisites-mass.md" locktitle="yes" navtitle="Configure MaaS for deployment" format="markdown">
+    <topicref href="maas-prerequisites.md" locktitle="yes" navtitle="Platform and Operator prerequisites for Models-as-a-Service" toc="no" type="reference" format="markdown">
+      <topicref href="maas-gateway-requirements.md" locktitle="yes" navtitle="Gateway requirements for Models-as-a-Service" toc="no" type="reference" format="markdown">
+      </topicref>
+      <topicref href="configure-tls-for-maas.md" locktitle="yes" navtitle="Configure TLS for Models-as-a-Service" toc="no" type="task" format="markdown">
+      </topicref>
+      <topicref href="configure-postgresql-secret-for-maas.md" locktitle="yes" navtitle="Configure the database secret for Models-as-a-Service" toc="no" type="task" format="markdown">
+      </topicref>
+    </topicref>
+  </topicref>
+</map>

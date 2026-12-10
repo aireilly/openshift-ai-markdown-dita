@@ -1,0 +1,21 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<!DOCTYPE map PUBLIC "-//OASIS//DTD DITA Map//EN" "map.dtd">
+<map id="discovering-evaluation-options-and-running-evaluations">
+  <title>Discover evaluation options and run evaluations</title>
+  <topicref chunk="to-content" href="header-discovering-evaluation-options-and-running-evaluations.md" locktitle="yes" navtitle="Discover evaluation options and run evaluations" format="markdown">
+    <topicref href="discovering-evaluation-options-and-running-evaluations.md" locktitle="yes" navtitle="Evaluation discovery and execution workflow" toc="no" type="concept" format="markdown">
+    </topicref>
+    <topicref href="evalhub-list-providers-and-benchmarks.md" locktitle="yes" navtitle="List EvalHub providers and benchmarks" toc="no" type="task" format="markdown">
+    </topicref>
+    <topicref href="evalhub-submit-an-evaluation-job.md" locktitle="yes" navtitle="Submit an evaluation job" toc="no" type="task" format="markdown">
+    </topicref>
+    <topicref href="evalhub-cancel-and-delete-jobs.md" locktitle="yes" navtitle="Cancel and delete jobs" toc="no" type="task" format="markdown">
+    </topicref>
+    <topicref href="evalhub-kueue-integration-overview.md" toc="no" type="concept" format="markdown">
+      <topicref href="evalhub-configure-kueue-for-evaluation-jobs.md" toc="no" type="task" format="markdown">
+      </topicref>
+      <topicref href="evalhub-kueue-specific-job-status-behavior.md" toc="no" type="concept" format="markdown">
+      </topicref>
+    </topicref>
+  </topicref>
+</map>

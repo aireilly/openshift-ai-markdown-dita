@@ -1,0 +1,17 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<!DOCTYPE map PUBLIC "-//OASIS//DTD DITA Map//EN" "map.dtd">
+<map id="configuring-feature-store-data-stores">
+  <title>Configure Feature Store data stores</title>
+  <topicref chunk="to-content" href="configuring-feature-store-data-stores.md" locktitle="yes" navtitle="Configure data stores" format="markdown">
+    <topicref href="configuring-an-offline-store.md" toc="no" type="task" format="markdown">
+    </topicref>
+    <topicref href="configuring-an-online-store.md" toc="no" type="task" format="markdown">
+    </topicref>
+    <topicref href="configuring-the-feature-registry.md" toc="no" type="task" format="markdown">
+    </topicref>
+    <topicref href="ref-example-pvc-configuration.md" toc="no" type="reference" format="markdown">
+    </topicref>
+    <topicref href="editing-an-existing-feature-store-instance.md" toc="no" type="task" format="markdown">
+    </topicref>
+  </topicref>
+</map>

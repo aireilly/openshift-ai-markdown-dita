@@ -1,0 +1,16 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<!DOCTYPE map PUBLIC "-//OASIS//DTD DITA Map//EN" "map.dtd">
+<map id="GUID-74db4dc7-5f97-4650-a1cf-c95be7f8781c">
+  <!-- Use a map to build the structure of your HTML output. -->
+  <title>Manage OpenShell environments</title>
+  <topicref href="spiffe-spire-workload-identity-for-openshell.md" type="concept" format="markdown">
+  </topicref>
+  <topicref href="prerequisites-for-spiffe-spire-integration.md" type="reference" format="markdown">
+  </topicref>
+  <topicref href="register-openshell-workload-identities-with-spire.md" type="task" format="markdown">
+  </topicref>
+  <topicref href="enable-spiffe-integration-in-openshell.md" type="task" format="markdown">
+  </topicref>
+  <topicref href="verify-spiffe-workload-identity-for-a-sandbox.md" type="task" format="markdown">
+  </topicref>
+</map>

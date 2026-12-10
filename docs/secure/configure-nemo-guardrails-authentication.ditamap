@@ -1,0 +1,11 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<!DOCTYPE map PUBLIC "-//OASIS//DTD DITA Map//EN" "map.dtd">
+<map id="configure-nemo-guardrails-authentication">
+  <title>Set up authentication for model endpoints</title>
+  <topicref href="configure-nemo-guardrails-authentication.md" locktitle="yes" navtitle="Set up authentication for model endpoints" format="markdown">
+    <topicref href="choosing-authentication-method.md" locktitle="yes" navtitle="Authentication methods" toc="no" type="concept" format="markdown"/>
+    <topicref href="setting-up-authentication-using-a-generic-token.md" locktitle="yes" navtitle="Set up authentication using a generic token" toc="no" type="task" format="markdown"/>
+    <topicref href="setting-up-authentication-using-a-service-account-token.md" locktitle="yes" navtitle="Set up authentication using a service account token" toc="no" type="task" format="markdown"/>
+    <topicref href="configuring-nemo-guardrails-with-api-key-secrets.md" locktitle="yes" navtitle="Configure NeMo Guardrails with API key secrets" toc="no" type="task" format="markdown"/>
+  </topicref>
+</map>

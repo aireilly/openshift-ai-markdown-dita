@@ -1,0 +1,9 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<!DOCTYPE map PUBLIC "-//OASIS//DTD DITA Map//EN" "map.dtd">
+<map id="creating-and-importing-jupyter-notebooks">
+  <title>Create and import Jupyter notebooks</title>
+  <topicref chunk="to-content" href="creating-and-importing-jupyter-notebooks.md" locktitle="yes" navtitle="Create and import Jupyter notebooks" format="markdown">
+    <topicref href="creating-a-jupyter-notebook.md" locktitle="yes" navtitle="Create a Jupyter notebook" toc="no" type="task" format="markdown"/>
+    <topicref href="uploading-an-existing-notebook-file-to-jupyterlab-from-local-storage.md" locktitle="yes" navtitle="Upload an existing notebook file to JupyterLab from local storage" toc="no" type="task" format="markdown"/>
+  </topicref>
+</map>

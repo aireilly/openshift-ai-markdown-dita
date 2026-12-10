@@ -1,0 +1,77 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<!DOCTYPE task PUBLIC "-//OASIS//DTD DITA Task//EN" "task.dtd">
+<task id="GUID-72b59777-0a69-4e16-a2e6-159bbb3458b5">
+  <title>Make Anthropic Messages API requests to a deployed llm-d model</title>
+  <shortdesc>Send an authenticated non-streaming or streaming Anthropic Messages API request to a model that you deployed with Distributed Inference with llm-d.</shortdesc>
+  <taskbody>
+    <prereq>
+      <ul id="ul_1">
+        <li>You have a Distributed Inference with llm-d deployment with a model, topology, and request mode that the <xref format="dita" href="supported-anthropic-messages-api-configurations-for-llmd.dita">Anthropic Messages API support matrix for llm-d</xref> lists as supported.</li>
+        <li>You have verified that the HTTPRoute explicitly exposes and forwards <codeph>/v1/messages</codeph> to the Distributed Inference with llm-d gateway.</li>
+        <li>You have the endpoint URL and a credential accepted by the configured gateway authentication policy. The example in this procedure uses a bearer token.</li>
+        <li>You have verified the model name used by the <codeph>LLMInferenceService</codeph> and inference pool.</li>
+      </ul>
+    </prereq>
+    <steps>
+      <step>
+        <cmd>Confirm the product and platform authentication path.</cmd>
+        <stepresult>
+          <p>On Red Hat OpenShift AI with Red Hat Connectivity Link, platform authentication is enabled by default for the <codeph>LLMInferenceService</codeph> and is controlled by the <codeph>security.opendatahub.io/enable-auth</codeph> annotation. Use a bearer token whose ServiceAccount has <codeph>get</codeph> permission on the <codeph>LLMInferenceService</codeph> resource. For the procedures, see <xref format="markdown" href="../secure/enabling-authentication-and-authorization-for-llm-inference-service.md">Enable authentication and authorization for an LLM inference service</xref> and <xref format="markdown" href="../secure/configure-llminferenceservice-authentication.md">Configure authentication for LLMInferenceService resources</xref>. Do not substitute a standalone vLLM API-key procedure for a Distributed Inference gateway procedure.</p>
+        </stepresult>
+      </step>
+      <step>
+        <cmd>Set the endpoint URL, model name, and bearer token.</cmd>
+        <stepresult>
+          <codeblock outputclass="language-bash">export LLMD_MESSAGES_URL="https://&lt;inference-endpoint&gt;/v1/messages"
+export MODEL_NAME="&lt;model-name&gt;"
+export TOKEN="&lt;bearer-token&gt;"</codeblock>
+          <p>Keep the token in a protected environment variable. Do not echo it or include it in logs or support bundles. If the selected gateway uses another credential mechanism, adapt the request according to that environment's documented policy.</p>
+          <p>For Red Hat OpenShift AI, obtain a ServiceAccount token with <codeph>oc create token &lt;service_account&gt; -n &lt;namespace&gt;</codeph>, or use the OpenShift user token returned by <codeph>oc whoami -t</codeph> after you authenticate to the cluster.</p>
+        </stepresult>
+      </step>
+      <step>
+        <cmd>Send a non-streaming Messages API request.</cmd>
+        <stepresult>
+          <codeblock outputclass="language-bash">curl --fail-with-body "$LLMD_MESSAGES_URL"   -H "Authorization: Bearer $TOKEN"   -H "Content-Type: application/json"   -d '{
+    "model": "'"$MODEL_NAME"'",
+    "max_tokens": 128,
+    "messages": [{
+      "role": "user",
+      "content": [{"type": "text", "text": "Reply with a short status message."}]
+    }],
+    "stream": false
+  }'</codeblock>
+          <p>Confirm that the response has HTTP status <codeph>200</codeph> and contains an Anthropic message response with content, a stop reason, and usage fields.</p>
+        </stepresult>
+      </step>
+      <step>
+        <cmd>Verify server-sent events (SSE) only when streaming is listed as supported for the selected deployment and model.</cmd>
+        <stepresult>
+          <codeblock outputclass="language-bash">curl --no-buffer "$LLMD_MESSAGES_URL"   -H "Authorization: Bearer $TOKEN"   -H "Content-Type: application/json"   -d '{
+    "model": "'"$MODEL_NAME"'",
+    "max_tokens": 128,
+    "messages": [{"role": "user", "content": [{"type": "text", "text": "Reply with a short status message."}]}],
+    "stream": true
+  }'</codeblock>
+          <p>Confirm that the client receives the Anthropic SSE events for your configuration and that the final message contains a stop reason and usage information. If streaming is not listed as supported for your deployment, use a non-streaming request instead.</p>
+        </stepresult>
+      </step>
+      <step>
+        <cmd>Test a second turn only after the first response is returned.</cmd>
+        <stepresult>
+          <codeblock outputclass="language-bash">curl --fail-with-body "$LLMD_MESSAGES_URL"   -H "Authorization: Bearer $TOKEN"   -H "Content-Type: application/json"   -d '{
+    "model": "'"$MODEL_NAME"'",
+    "max_tokens": 128,
+    "messages": [
+      {"role": "user", "content": [{"type": "text", "text": "Reply with a short status message."}]},
+      {"role": "assistant", "content": [{"type": "text", "text": "The deployment is ready."}]},
+      {"role": "user", "content": [{"type": "text", "text": "What should I check next?"}]}
+    ],
+    "stream": false
+  }'</codeblock>
+          <p>Replace the example assistant content with the assistant content returned by the first request. Use the second request to confirm that your deployment handles a stateless multi-turn request.</p>
+        </stepresult>
+      </step>
+    </steps>
+  </taskbody>
+</task>

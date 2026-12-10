@@ -1,0 +1,11 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<!DOCTYPE map PUBLIC "-//OASIS//DTD DITA Map//EN" "map.dtd">
+<map id="metrics-based-autoscaling-kserve">
+  <title>Metrics-based autoscaling</title>
+  <topicref chunk="to-content" href="metrics-based-autoscaling-kserve.md" locktitle="yes" navtitle="Metrics-based autoscaling" format="markdown">
+    <topicref href="autoscaling-configuration.md" locktitle="yes" navtitle="Autoscaling configuration" toc="no" type="concept" format="markdown"/>
+    <topicref href="configuring-metric-based-autoscaling.md" locktitle="yes" navtitle="Configure metrics-based autoscaling" toc="no" type="task" format="markdown">
+      <topicref href="guidelines-for-metrics-based-autoscaling.md" locktitle="yes" navtitle="Guidelines for metrics-based autoscaling" toc="no" type="concept" format="markdown"/>
+    </topicref>
+  </topicref>
+</map>

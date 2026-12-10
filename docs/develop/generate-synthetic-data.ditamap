@@ -1,0 +1,9 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<!DOCTYPE map PUBLIC "-//OASIS//DTD DITA Map//EN" "map.dtd">
+<map id="generate-synthetic-data">
+  <title>Generate synthetic data</title>
+  <topicref chunk="to-content" href="generate-synthetic-data.md" locktitle="yes" navtitle="Generate synthetic data" format="markdown">
+    <topicref href="explore-the-sdg-hub-examples.dita" locktitle="yes" navtitle="Explore the SDG Hub examples" toc="no" type="task"/>
+    <topicref href="performance-benchmarks-for-knowledge-tuning.md" locktitle="yes" navtitle="Performance benchmarks for knowledge tuning" toc="no" type="concept" format="markdown"/>
+  </topicref>
+</map>

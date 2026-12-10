@@ -1,0 +1,11 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<!DOCTYPE map PUBLIC "-//OASIS//DTD DITA Map//EN" "map.dtd">
+<map id="evaluate-model-catalog-options_evaluate-model-catalog-options">
+  <title>Evaluate models in the model catalog</title>
+  <topicref chunk="to-content" href="evaluate-model-catalog-options.md" locktitle="yes" navtitle="Evaluate models in the model catalog" format="markdown">
+    <topicref href="about-the-model-performance-view.md" locktitle="yes" navtitle="Model performance view" toc="no" type="concept" format="markdown"/>
+    <topicref href="../plan/viewing-performance-data-for-validated-models.md" locktitle="yes" navtitle="View performance data for validated models" toc="no" type="task" format="markdown"/>
+    <topicref href="about-tensor-type-model-variants.md" locktitle="yes" navtitle="Tensor types and model variants" toc="no" type="concept" format="markdown"/>
+    <topicref href="filtering-model-catalog-tensor-type.md" locktitle="yes" navtitle="Filter model catalog by tensor type" toc="no" type="task" format="markdown"/>
+  </topicref>
+</map>

@@ -1,0 +1,11 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<!DOCTYPE map PUBLIC "-//OASIS//DTD DITA Map//EN" "map.dtd">
+<map id="manage-playground-prompts">
+  <title>Manage playground prompts</title>
+  <topicref chunk="to-content" href="manage-playground-prompts.md" locktitle="yes" navtitle="Manage playground prompts" format="markdown">
+    <topicref href="prompt-management-overview.md" locktitle="yes" navtitle="Reusable system instructions" toc="no" type="concept" format="markdown"/>
+    <topicref href="saving-and-versioning-prompts.md" locktitle="yes" navtitle="Save system instructions as a reusable prompt" toc="no" type="task" format="markdown"/>
+    <topicref href="loading-a-saved-prompt.md" locktitle="yes" navtitle="Reuse a saved prompt in a playground session" toc="no" type="task" format="markdown"/>
+    <topicref href="using-template-variables-in-a-prompt.md" locktitle="yes" navtitle="Use template variables in a prompt" toc="no" type="task" format="markdown"/>
+  </topicref>
+</map>

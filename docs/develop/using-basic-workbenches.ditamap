@@ -1,0 +1,13 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<!DOCTYPE map PUBLIC "-//OASIS//DTD DITA Map//EN" "map.dtd">
+<map id="using-basic-workbenches">
+  <title>Use basic workbenches</title>
+  <topicref chunk="to-content" href="using-basic-workbenches.md" type="concept" format="markdown">
+    <topicref href="starting-a-basic-workbench.md" toc="no" type="task" format="markdown">
+    </topicref>
+    <topicref href="stopping-basic-workbenches-cli.md" locktitle="yes" navtitle="Stop a basic workbench by using the OpenShift CLI (oc)" toc="no" type="task" format="markdown">
+    </topicref>
+    <topicref href="stopping-basic-workbenches-console.md" locktitle="yes" navtitle="Stop a basic workbench by using the Red Hat OpenShift AI dashboard" toc="no" type="task" format="markdown">
+    </topicref>
+  </topicref>
+</map>

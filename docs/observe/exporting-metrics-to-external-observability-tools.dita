@@ -1,0 +1,87 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<!DOCTYPE task PUBLIC "-//OASIS//DTD DITA Task//EN" "task.dtd">
+<task id="exporting-metrics-to-external-observability-tools">
+  <title>Export metrics to external observability tools</title>
+  <shortdesc>You can export OpenShift AI operational metrics to an external observability platform, such as Grafana, Prometheus, or any OpenTelemetry-compatible backend.
+This allows you to visualize and monitor OpenShift AI metrics alongside data from other systems in your existing observability environment.</shortdesc>
+  <taskbody>
+    <prereq>
+      <ul>
+        <li>You have cluster administrator privileges for your OpenShift cluster.</li>
+        <li>The observability stack is enabled as described in <i>Enabling the observability stack</i>.</li>
+        <li>The external observability platform can receive metrics through a supported export protocol.</li>
+        <li>You know the URL of your external metrics receiver endpoint.</li>
+      </ul>
+    </prereq>
+    <context>
+      <p>Metrics export is configured in the <codeph>DataScienceClusterInitialization</codeph> (DSCI) custom resource by populating the <codeph>.spec.monitoring.metrics.exporters</codeph> field.
+When you define one or more exporters in this field, the OpenTelemetry Collector (OTC) deployed by OpenShift AI automatically updates its configuration to include each exporter in its metrics pipeline. If this field is empty or undefined, metrics are collected only by the in-cluster Prometheus instance that is deployed with OpenShift AI.</p>
+    </context>
+    <steps>
+      <step>
+        <cmd>Log in to the OpenShift web console as a cluster administrator.</cmd>
+      </step>
+      <step>
+        <cmd>Go to the <b>Installed Operators</b> page. The navigation path depends on your OpenShift version:
+</cmd>
+        <info>
+          <div>
+            <ul>
+              <li>On OpenShift 4.20 and later, click <b>Ecosystem</b> → <b>Installed Operators</b>.</li>
+              <li>On OpenShift 4.19, click <b>Operators</b> → <b>Installed Operators</b>.</li>
+            </ul>
+          </div>
+        </info>
+      </step>
+      <step>
+        <cmd>Select the <b>Red Hat OpenShift AI</b> Operator from the list.</cmd>
+      </step>
+      <step>
+        <cmd>Click the <b>DSCInitialization</b> tab.</cmd>
+      </step>
+      <step>
+        <cmd>Click the default DSCI instance, for example, <b>default-dsci</b>, to open its details page.</cmd>
+      </step>
+      <step>
+        <cmd>Click the <b>YAML</b> tab.</cmd>
+      </step>
+      <step>
+        <cmd>In the <codeph>spec.monitoring.metrics</codeph> section, add an <codeph>exporters</codeph> list that defines the external receiver configuration, as shown in the following example:
+</cmd>
+        <info>
+          <codeblock outputclass="language-yaml">spec:
+  monitoring:
+    metrics:
+      exporters:
+        - name: &lt;external_exporter_name&gt;
+          type: &lt;type&gt;
+          endpoint: https://example-otlp-receiver.example.com:4317</codeblock>
+          <ul>
+            <li><codeph>name</codeph>: A unique, descriptive name for the exporter configuration. Do not use reserved names such as <codeph>prometheus</codeph> or <codeph>otlp/tempo</codeph>.</li>
+            <li><codeph>type</codeph>: The protocol used for export, for example:
+<ul><li><codeph>otlp</codeph>: For OpenTelemetry-compatible backends by using gRPC or HTTP.</li><li><codeph>prometheusremotewrite</codeph>: For Prometheus-compatible systems that use the remote write protocol.</li></ul></li>
+            <li><codeph>endpoint</codeph>: The full URL of your external metrics receiver. For OTLP, endpoints typically use port <codeph>4317</codeph> (gRPC) or <codeph>4318</codeph> (HTTP). For Prometheus remote write, endpoints typically end with <codeph>/api/v1/write</codeph>. For example:
+<ul><li><codeph>otlp</codeph>: <codeph><xref format="html" href="https://example-otlp-receiver.example.com:4317" scope="external">https://example-otlp-receiver.example.com:4317</xref></codeph> (gRPC) or <codeph><xref format="html" href="https://example-otlp-receiver.example.com:4318" scope="external">https://example-otlp-receiver.example.com:4318</xref></codeph> (HTTP)</li><li><codeph>prometheusremotewrite</codeph>: <codeph><xref format="html" href="https://example-prometheus-remote.example.com/api/v1/write" scope="external">https://example-prometheus-remote.example.com/api/v1/write</xref></codeph></li></ul></li>
+          </ul>
+        </info>
+      </step>
+      <step>
+        <cmd>Click <b>Save</b>.
+</cmd>
+        <info>
+          <p>The OpenTelemetry Collector automatically reloads its configuration and begins forwarding metrics to the specified external endpoint.</p>
+        </info>
+      </step>
+    </steps>
+    <result>
+      <ol>
+        <li>Verify that the OpenTelemetry Collector pods restart and apply the new configuration:
+<codeblock outputclass="language-terminal">$ oc get pods -n redhat-ods-monitoring</codeblock><p>The <codeph>data-science-collector-collector-*</codeph> pods should restart and display a <b>Running</b> status.</p></li>
+        <li>In your external observability platform, verify that new metrics from OpenShift AI appear in the metrics list or dashboard.</li>
+      </ol>
+      <note type="note">
+        <p>If you remove the <codeph>.spec.monitoring.metrics.exporters</codeph> configuration from the DSCI, the OpenTelemetry Collector automatically reverts to collecting metrics only for the in-cluster Prometheus instance.</p>
+      </note>
+    </result>
+  </taskbody>
+</task>

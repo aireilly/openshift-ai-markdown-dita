@@ -1,0 +1,8 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<!DOCTYPE map PUBLIC "-//OASIS//DTD DITA Map//EN" "map.dtd">
+<map id="deploy-models-on-model-serving-platform_rhoai-user">
+  <title>Deploy models on the model serving platform</title>
+  <topicref chunk="to-content" href="deploy-models-on-model-serving-platform.md" locktitle="yes" navtitle="Deploy models on the model serving platform" format="markdown">
+    <topicref href="deploying-models-on-the-model-serving-platform.md" locktitle="yes" navtitle="Deploy models by using the wizard UI" toc="no" type="task" format="markdown"/>
+  </topicref>
+</map>

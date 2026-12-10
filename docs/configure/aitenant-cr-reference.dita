@@ -1,0 +1,356 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<!DOCTYPE reference PUBLIC "-//OASIS//DTD DITA Reference//EN" "reference.dtd">
+<reference id="aitenant-cr-reference">
+  <title>AITenant custom resource reference</title>
+  <shortdesc>The <codeph>AITenant</codeph> custom resource bootstraps an isolated MaaS tenant from the <codeph>ai-tenants</codeph> management namespace. You can use this reference to understand the <codeph>AITenant</codeph> spec fields, status fields, validation rules, and deletion behavior.</shortdesc>
+  <refbody>
+    <section>
+      <note type="important">
+        <p>MaaS multi-tenancy is a Technology Preview feature only. Technology Preview features are not supported with Red Hat production service level agreements (SLAs) and might not be functionally complete. Red Hat does not recommend using them in production. These features provide early access to upcoming product features, enabling customers to test functionality and provide feedback during the development process.</p>
+        <p>For more information about the support scope of Red Hat Technology Preview features, see <xref format="html" href="https://access.redhat.com/support/offerings/techpreview/" scope="external">Technology Preview Features Support Scope</xref>.</p>
+      </note>
+      <p> <b>API details:</b> </p>
+      <ul>
+        <li><b>API group</b>: <codeph>maas.opendatahub.io</codeph></li>
+        <li><b>API version</b>: <codeph>v1alpha1</codeph></li>
+        <li><b>Kind</b>: <codeph>AITenant</codeph></li>
+        <li><b>Short name</b>: <codeph>ait</codeph></li>
+        <li><b>Scope</b>: Namespaced</li>
+      </ul>
+      <p> <b>Spec fields:</b> </p>
+      <table>
+        <title>AITenantSpec fields</title>
+        <tgroup cols="4">
+          <colspec colname="col_1" colwidth="16.6666*"/>
+          <colspec colname="col_2" colwidth="16.6666*"/>
+          <colspec colname="col_3" colwidth="16.6666*"/>
+          <colspec colname="col_4" colwidth="50.0002*"/>
+          <thead>
+            <row>
+              <entry>Field</entry>
+              <entry>Type</entry>
+              <entry>Required</entry>
+              <entry>Description</entry>
+            </row>
+          </thead>
+          <tbody>
+            <row>
+              <entry>
+                <p> <codeph>spec.gateway</codeph> </p>
+              </entry>
+              <entry>
+                <p> <codeph>AITenantGatewayRef</codeph> </p>
+              </entry>
+              <entry>
+                <p>No</p>
+              </entry>
+              <entry>
+                <p>References the Gateway API Gateway for this tenant. If omitted, the Gateway name defaults to the <codeph>AITenant</codeph> name. The Gateway namespace is set by controller configuration, not by the <codeph>AITenant</codeph> spec.</p>
+              </entry>
+            </row>
+            <row>
+              <entry>
+                <p> <codeph>spec.gateway.name</codeph> </p>
+              </entry>
+              <entry>
+                <p> <codeph>string</codeph> </p>
+              </entry>
+              <entry>
+                <p>No</p>
+              </entry>
+              <entry>
+                <p>Name of the Gateway in the controller-configured Gateway namespace. Maximum 63 characters. Must be a valid DNS-1123 label.</p>
+              </entry>
+            </row>
+            <row>
+              <entry>
+                <p> <codeph>spec.oidc</codeph> </p>
+              </entry>
+              <entry>
+                <p> <codeph>TenantExternalOIDCConfig</codeph> </p>
+              </entry>
+              <entry>
+                <p>No</p>
+              </entry>
+              <entry>
+                <p>External OIDC identity provider settings for this tenant. When omitted, the tenant uses OpenShift <codeph>TokenReview</codeph> for authentication.</p>
+              </entry>
+            </row>
+            <row>
+              <entry>
+                <p> <codeph>spec.oidc.issuerUrl</codeph> </p>
+              </entry>
+              <entry>
+                <p> <codeph>string</codeph> </p>
+              </entry>
+              <entry>
+                <p>Yes, if <codeph>oidc</codeph> is set</p>
+              </entry>
+              <entry>
+                <p>OIDC issuer URL for the external identity provider.</p>
+              </entry>
+            </row>
+            <row>
+              <entry>
+                <p> <codeph>spec.oidc.clientId</codeph> </p>
+              </entry>
+              <entry>
+                <p> <codeph>string</codeph> </p>
+              </entry>
+              <entry>
+                <p>Yes, if <codeph>oidc</codeph> is set</p>
+              </entry>
+              <entry>
+                <p>OIDC client ID registered with the identity provider. Tokens must include an <codeph>azp</codeph> (authorized party) claim matching this value.</p>
+              </entry>
+            </row>
+            <row>
+              <entry>
+                <p> <codeph>spec.oidc.ttl</codeph> </p>
+              </entry>
+              <entry>
+                <p> <codeph>integer</codeph> </p>
+              </entry>
+              <entry>
+                <p>No</p>
+              </entry>
+              <entry>
+                <p>Cache time-to-live in seconds for OIDC token validation. Minimum: 30. Default: 300.</p>
+              </entry>
+            </row>
+            <row>
+              <entry>
+                <p> <codeph>spec.rbac</codeph> </p>
+              </entry>
+              <entry>
+                <p> <codeph>AITenantRBACConfig</codeph> </p>
+              </entry>
+              <entry>
+                <p>No</p>
+              </entry>
+              <entry>
+                <p>Deprecated. Accepted for schema compatibility but ignored by the controller. Create standard Kubernetes <codeph>RoleBindings</codeph> instead.</p>
+              </entry>
+            </row>
+          </tbody>
+        </tgroup>
+      </table>
+      <p> <b>Status fields:</b> </p>
+      <table>
+        <title>AITenantStatus fields</title>
+        <tgroup cols="3">
+          <colspec colname="col_1" colwidth="20*"/>
+          <colspec colname="col_2" colwidth="20*"/>
+          <colspec colname="col_3" colwidth="60*"/>
+          <thead>
+            <row>
+              <entry>Field</entry>
+              <entry>Type</entry>
+              <entry>Description</entry>
+            </row>
+          </thead>
+          <tbody>
+            <row>
+              <entry>
+                <p> <codeph>status.phase</codeph> </p>
+              </entry>
+              <entry>
+                <p> <codeph>string</codeph> </p>
+              </entry>
+              <entry>
+                <p>High-level lifecycle phase. Values: <codeph>Pending</codeph>, <codeph>Active</codeph>, <codeph>Failed</codeph>, <codeph>Terminating</codeph>.</p>
+              </entry>
+            </row>
+            <row>
+              <entry>
+                <p> <codeph>status.tenantNamespace</codeph> </p>
+              </entry>
+              <entry>
+                <p> <codeph>string</codeph> </p>
+              </entry>
+              <entry>
+                <p>Reconciled tenant namespace name.</p>
+              </entry>
+            </row>
+            <row>
+              <entry>
+                <p> <codeph>status.gatewayRef</codeph> </p>
+              </entry>
+              <entry>
+                <p> <codeph>TenantGatewayRef</codeph> </p>
+              </entry>
+              <entry>
+                <p>Resolved reference to the tenant Gateway, including the Gateway name and namespace.</p>
+              </entry>
+            </row>
+            <row>
+              <entry>
+                <p> <codeph>status.conditions</codeph> </p>
+              </entry>
+              <entry>
+                <p> <codeph>[]Condition</codeph> </p>
+              </entry>
+              <entry>
+                <p>Latest observations of tenant status. The <codeph>Ready</codeph> condition reports bootstrap state. During deletion, the <codeph>APIKeysRevoked</codeph> condition reports key cleanup. Reason <codeph>RevocationOperandsUnavailable</codeph> means revocation was skipped because its required operands could not be restored; reason <codeph>RevocationJobCompleted</codeph> means revocation ran to completion, so verify that a previously valid API key is rejected.</p>
+              </entry>
+            </row>
+          </tbody>
+        </tgroup>
+      </table>
+      <p> <b>Validation rules:</b> </p>
+      <p>The following validation rules are enforced by CRD-level validation and the admission webhook:</p>
+      <dl>
+        <dlentry>
+          <dt>Name constraints</dt>
+          <dd>The <codeph>AITenant</codeph> name must be a valid DNS-1123 label: lowercase alphanumeric characters and hyphens, starting and ending with an alphanumeric character. The maximum length is 41 characters. This limit exists because per-tenant resource names use the format <codeph>&lt;base_name&gt;-&lt;tenant_name&gt;</codeph>, and the combined name must fit within the Kubernetes 63-character resource name limit.</dd>
+        </dlentry>
+        <dlentry>
+          <dt>Namespace restriction</dt>
+          <dd><codeph>AITenant</codeph> resources must be created in the management namespace, which is <codeph>ai-tenants</codeph> by default. The admission webhook rejects creation in any other namespace.</dd>
+        </dlentry>
+        <dlentry>
+          <dt>Gateway uniqueness</dt>
+          <dd>Each <codeph>AITenant</codeph> must reference a unique Gateway. The admission webhook rejects creation if the specified Gateway is already claimed by another <codeph>AITenant</codeph>. This validation runs on both create and update operations.</dd>
+        </dlentry>
+      </dl>
+      <p> <b>Namespace derivation:</b> </p>
+      <p>The controller derives the tenant namespace from the <codeph>AITenant</codeph> name by using the pattern <codeph>ai-tenant-&lt;aitenant_name&gt;</codeph>. The default tenant <codeph>models-as-a-service</codeph> uses the namespace <codeph>models-as-a-service</codeph> for backward compatibility.</p>
+      <p> <b>Bootstrapped resources:</b> </p>
+      <p>When an <codeph>AITenant</codeph> reaches <codeph>Active</codeph> status, the controller has created the following resources:</p>
+      <table id="table_3">
+        <title>Resources bootstrapped by AITenant</title>
+        <tgroup cols="3">
+          <colspec colname="col_1" colwidth="25*"/>
+          <colspec colname="col_2" colwidth="25*"/>
+          <colspec colname="col_3" colwidth="50*"/>
+          <thead>
+            <row>
+              <entry>Resource</entry>
+              <entry>Location</entry>
+              <entry>Name</entry>
+            </row>
+          </thead>
+          <tbody>
+            <row>
+              <entry>
+                <p>Namespace</p>
+              </entry>
+              <entry>
+                <p>Cluster</p>
+              </entry>
+              <entry>
+                <p> <codeph>ai-tenant-&lt;tenant_name&gt;</codeph> </p>
+              </entry>
+            </row>
+            <row>
+              <entry>
+                <p><codeph>MaasTenantConfig</codeph> CR</p>
+              </entry>
+              <entry>
+                <p>Tenant namespace</p>
+              </entry>
+              <entry>
+                <p> <codeph>default-tenant</codeph> </p>
+              </entry>
+            </row>
+            <row>
+              <entry>
+                <p><codeph>maas-api</codeph> Deployment</p>
+              </entry>
+              <entry>
+                <p>Infrastructure namespace</p>
+              </entry>
+              <entry>
+                <p> <codeph>maas-api-&lt;tenant_name&gt;</codeph> </p>
+              </entry>
+            </row>
+            <row>
+              <entry>
+                <p>Gateway <codeph>AuthPolicy</codeph></p>
+              </entry>
+              <entry>
+                <p>Gateway namespace</p>
+              </entry>
+              <entry>
+                <p><codeph>&lt;gateway-name&gt;-maas-auth</codeph> for additional tenants; <codeph>maas-gateway-auth</codeph> for the default tenant.</p>
+              </entry>
+            </row>
+            <row>
+              <entry>
+                <p>Tenant-admin Role</p>
+              </entry>
+              <entry>
+                <p>Tenant namespace</p>
+              </entry>
+              <entry>
+                <p> <codeph>aitenant-&lt;tenant_name&gt;-tenant-admin</codeph> </p>
+              </entry>
+            </row>
+            <row>
+              <entry>
+                <p>Object-admin Role</p>
+              </entry>
+              <entry>
+                <p> <codeph>ai-tenants</codeph> </p>
+              </entry>
+              <entry>
+                <p> <codeph>aitenant-&lt;tenant_name&gt;-object-admin</codeph> </p>
+              </entry>
+            </row>
+          </tbody>
+        </tgroup>
+      </table>
+      <p> <b>Deletion behavior:</b> </p>
+      <p>Deleting an <codeph>AITenant</codeph> triggers the controller finalizer, which performs an ordered cleanup:</p>
+      <ol id="ol_1">
+        <li>Attempts to revoke active API keys through the tenant <codeph>maas-api</codeph> instance. If required cleanup operands are unavailable, revocation is skipped and the <codeph>APIKeysRevoked</codeph> condition records the reason.</li>
+        <li>Deletes the <codeph>MaasTenantConfig</codeph> CR and tenant-scoped MaaS resources.</li>
+        <li>Removes controller-created Roles and <codeph>RoleBindings</codeph>.</li>
+        <li>Removes tenant ownership metadata from the namespace.</li>
+        <li>Releases the gateway <codeph>AuthPolicy</codeph> and gateway claim resources.</li>
+        <li>Removes the finalizer.</li>
+      </ol>
+      <p>The tenant namespace is preserved to protect user data. User-created <codeph>RoleBindings</codeph> are not deleted. The <codeph>HTTPRoute</codeph> (internal API routing) is deleted automatically. The Gateway and OpenShift Route (external access) are not modified or deleted because they are external prerequisites.</p>
+      <p>If cleanup exceeds the configured deletion timeout after API-key invalidation has completed, the finalizer is forcibly removed. If API-key invalidation is stuck, deletion blocks indefinitely.</p>
+      <p><b>API-key invalidation during deletion</b></p>
+      <p>During <codeph>AITenant</codeph> deletion, the controller attempts to revoke the tenant's API keys. If the shared <codeph>Config</codeph> is missing or terminating, or the tenant's <codeph>MaasTenantConfig</codeph> is missing or terminating, the controller skips revocation because it cannot restore the required cleanup operands.</p>
+      <p>In this case, the controller records <codeph>status.conditions</codeph> with type <codeph>APIKeysRevoked</codeph>, status <codeph>True</codeph>, and reason <codeph>RevocationOperandsUnavailable</codeph>. This reason identifies skipped revocation; it does not confirm that the keys were invalidated. When revocation completes successfully, the condition reason is <codeph>RevocationJobCompleted</codeph>. Inspect the condition before you treat deletion as complete or recreate the tenant. Use the <xref href="delete-maas-tenant.md#delete-maas-tenant" format="markdown">Delete a MaaS tenant</xref> procedure to verify the result.</p>
+      <p> <b>MaasTenantConfig specification:</b> </p>
+      <p>The <codeph>MaasTenantConfig</codeph> is a namespace-scoped singleton that the controller creates in each tenant namespace, and it must reach <codeph>Ready</codeph> state before the <codeph>AITenant</codeph> is marked <codeph>Active</codeph>. For the resource fields, defaults, and status values, see <xref href="maas-tenant-config-reference.md#maas-tenant-config-reference" format="markdown">MaasTenantConfig custom resource reference</xref>.</p>
+      <p> <b>Examples:</b> </p>
+      <p outputclass="title"> <b>AITenant with external OIDC identity provider</b> </p>
+      <codeblock outputclass="language-yaml">apiVersion: maas.opendatahub.io/v1alpha1
+kind: AITenant
+metadata:
+  name: red-team
+  namespace: ai-tenants
+spec:
+  gateway:
+    name: red-team
+  oidc:
+    issuerUrl: "https://keycloak.example.com/realms/red-team"
+    clientId: red-team-maas
+    ttl: 300</codeblock>
+      <p outputclass="title"> <b>AITenant using OpenShift TokenReview authentication</b> </p>
+      <codeblock outputclass="language-yaml">apiVersion: maas.opendatahub.io/v1alpha1
+kind: AITenant
+metadata:
+  name: blue-team
+  namespace: ai-tenants
+spec:
+  gateway:
+    name: blue-team</codeblock>
+    </section>
+  </refbody>
+  <related-links>
+    <link href="provision-maas-tenant.md#provision-maas-tenant" format="markdown">
+      <linktext>Provision a MaaS tenant</linktext>
+    </link>
+    <link href="delete-maas-tenant.md#delete-maas-tenant" format="markdown">
+      <linktext>Delete a MaaS tenant</linktext>
+    </link>
+    <link href="maas-tenant-rbac-reference.md#maas-tenant-rbac-reference" format="markdown">
+      <linktext>MaaS tenant RBAC reference</linktext>
+    </link>
+  </related-links>
+</reference>

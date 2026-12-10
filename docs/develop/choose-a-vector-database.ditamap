@@ -1,0 +1,13 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<!DOCTYPE map PUBLIC "-//OASIS//DTD DITA Map//EN" "map.dtd">
+<map id="choose-a-vector-database">
+  <title>Select and deploy a vector database</title>
+  <topicref href="choose-a-vector-database.md" locktitle="yes" navtitle="Select and deploy a vector database" format="markdown">
+    <topicref href="overview-of-vector-databases.md" locktitle="yes" navtitle="Vector database overview" type="concept" format="markdown"/>
+    <topicref href="overview-of-pgvector-vector-databases.md" locktitle="yes" navtitle="pgvector vector database overview" type="concept" format="markdown"/>
+    <mapref format="ditamap" href="deploy-a-remote-milvus-vector-database.ditamap" type="map"/>
+    <mapref format="ditamap" href="using-postgresql-in-ogx.ditamap" type="map"/>
+    <mapref format="ditamap" href="using-qdrant-in-ogx.ditamap" type="map"/>
+    <mapref format="ditamap" href="configure-external-vector-stores-for-the-playground.ditamap" type="map"/>
+  </topicref>
+</map>

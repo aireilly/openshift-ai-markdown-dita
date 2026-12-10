@@ -1,0 +1,37 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<!DOCTYPE map PUBLIC "-//OASIS//DTD DITA Map//EN" "map.dtd">
+<map id="rhoai-3-scale-model-serving">
+  <title>Scale model serving for demand</title>
+  <topicref href="header-rhoai-3-scale-model-serving.md" locktitle="yes" navtitle="Scale model serving for demand" format="markdown">
+    <mapref format="ditamap" href="metrics-based-autoscaling-kserve.ditamap">
+    </mapref>
+    <topicref href="llmd-autoscaling-approaches.md" format="markdown">
+    </topicref>
+    <topicref href="llmd-ways-to-perform-autoscaling.md" format="markdown">
+    </topicref>
+    <topicref href="llmd-keda-prerequisites.md" format="markdown">
+    </topicref>
+    <topicref href="llmd-install-keda-operatorhub.md" format="markdown">
+    </topicref>
+    <topicref href="llmd-keda-installation-reference.md" format="markdown">
+    </topicref>
+    <topicref href="llmd-triggerauthentication-concepts.md" format="markdown">
+    </topicref>
+    <topicref href="llmd-triggerauthentication-resources.md" format="markdown">
+    </topicref>
+    <topicref href="llmd-configuring-static-allocation.md" format="markdown">
+    </topicref>
+    <topicref href="llmd-configure-keda-autoscaling.md" format="markdown">
+    </topicref>
+    <topicref href="llmd-keda-autoscaling-parameters.md" format="markdown">
+    </topicref>
+    <topicref href="llmd-scale-to-zero-with-flow-control.md" format="markdown">
+    </topicref>
+    <topicref href="llmd-configure-keda-autoscaling-disaggregated.md" format="markdown">
+    </topicref>
+    <topicref href="llmd-configure-scale-to-zero-disaggregated.md" format="markdown">
+    </topicref>
+    <mapref format="ditamap" href="rhoai-3-priority-queuing.ditamap" type="map">
+    </mapref>
+  </topicref>
+</map>

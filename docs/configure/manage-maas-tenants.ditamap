@@ -1,0 +1,13 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<!DOCTYPE map PUBLIC "-//OASIS//DTD DITA Map//EN" "map.dtd">
+<map id="manage-maas-tenants_maas-multi-tenancy">
+  <title>Manage MaaS tenants</title>
+  <topicmeta>
+    <shortdesc>Manage tenants for Models-as-a-Service.</shortdesc>
+  </topicmeta>
+  <topicref chunk="to-content" href="manage-maas-tenants.md" locktitle="yes" navtitle="Manage MaaS tenants" format="markdown">
+    <topicref href="verify-multi-tenant-maas-deployment.dita" locktitle="yes" navtitle="Verify a multitenant MaaS deployment" toc="no" type="task"/>
+    <topicref href="grant-maas-tenant-access.md" locktitle="yes" navtitle="Grant MaaS tenant access" toc="no" type="task" format="markdown"/>
+    <topicref href="delete-maas-tenant.md" locktitle="yes" navtitle="Delete a MaaS tenant" toc="no" type="task" format="markdown"/>
+  </topicref>
+</map>

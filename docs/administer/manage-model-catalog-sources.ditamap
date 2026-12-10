@@ -1,0 +1,11 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<!DOCTYPE map PUBLIC "-//OASIS//DTD DITA Map//EN" "map.dtd">
+<map id="manage-model-catalog-sources_manage-model-catalog-sources">
+  <title>Manage model catalog sources</title>
+  <topicref chunk="to-content" href="../develop/manage-model-catalog-sources.md" locktitle="yes" navtitle="Manage model catalog sources" format="markdown">
+    <topicref href="../develop/manage-model-catalog-sources-in-dashboard.md" locktitle="yes" navtitle="Manage and govern model catalog sources in the OpenShift AI dashboard" toc="no" type="concept" format="markdown"/>
+    <topicref href="../develop/add-model-catalog-source.dita" locktitle="yes" navtitle="Add a model catalog source" toc="no" type="task"/>
+    <topicref href="../develop/manage-model-catalog-source.md" locktitle="yes" navtitle="Manage a model catalog source" toc="no" type="task" format="markdown"/>
+    <topicref href="../develop/delete-model-catalog-source.md" locktitle="yes" navtitle="Delete a model catalog source" toc="no" type="task" format="markdown"/>
+  </topicref>
+</map>

@@ -1,0 +1,33 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<!DOCTYPE map PUBLIC "-//OASIS//DTD DITA Map//EN" "map.dtd">
+<map id="evaluate-ai-system-quality">
+  <title>Evaluate AI system quality</title>
+  <topicref href="header-rhoai-3-evaluate-ai-system-quality.md" locktitle="yes" navtitle="Evaluate AI system quality" type="concept" format="markdown">
+    <mapref format="ditamap" href="overview-of-evaluating-ai-systems.ditamap" type="map">
+    </mapref>
+    <mapref format="ditamap" href="setting-up-the-evaluation-platform.ditamap" type="map">
+    </mapref>
+    <mapref format="ditamap" href="discovering-evaluation-options-and-running-evaluations.ditamap" type="map">
+    </mapref>
+    <mapref format="ditamap" href="evalhub-use-the-dashboard-to-evaluate-your-system.ditamap" type="map">
+    </mapref>
+    <mapref format="ditamap" href="tracking-and-exporting-evaluation-jobs.ditamap" type="map">
+    </mapref>
+    <mapref format="ditamap" href="securing-the-evaluation-platform.ditamap" type="map">
+    </mapref>
+    <mapref format="ditamap" href="customizing-collections-and-providers-in-evalhub.ditamap" type="map">
+    </mapref>
+    <mapref format="ditamap" href="evalhub-mcp-server.ditamap" type="map">
+    </mapref>
+    <mapref format="ditamap" href="evalhub-evaluation-cards.ditamap" type="map">
+    </mapref>
+    <mapref format="ditamap" href="performing-automated-risk-assessments.ditamap" type="map">
+    </mapref>
+    <mapref format="ditamap" href="evalhub-reference.ditamap" type="map">
+    </mapref>
+    <mapref format="ditamap" href="evaluate-llms.ditamap" type="map">
+    </mapref>
+    <mapref format="ditamap" href="generate-evaluation-data-for-tool-calling.ditamap" type="map">
+    </mapref>
+  </topicref>
+</map>

@@ -1,0 +1,11 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<!DOCTYPE map PUBLIC "-//OASIS//DTD DITA Map//EN" "map.dtd">
+<map id="secure-model-endpoints-map">
+  <title>Secure model endpoints</title>
+  <topicref href="secure-model-endpoints.md" locktitle="yes" navtitle="Authentication and authorization controls for your model endpoints" toc="no" type="concept" format="markdown"/>
+  <topicref href="configure-llminferenceservice-authentication.md" locktitle="yes" navtitle="Configure authentication for LLMInferenceService resources" toc="no" type="task" format="markdown"/>
+  <topicref href="configuring-authentication-for-llmd.md" locktitle="yes" navtitle="Configure authentication for Distributed Inference with llm-d by using Red Hat Connectivity Link" toc="no" type="task" format="markdown"/>
+  <topicref href="enabling-authentication-and-authorization-for-llm-inference-service.md" locktitle="yes" navtitle="Enable authentication and authorization for an LLM inference service" toc="no" type="task" format="markdown">
+    <topicref href="making-authenticated-inference-requests-to-llmd.md" locktitle="yes" navtitle="Make authenticated inference requests to Distributed Inference with llm-d" toc="no" type="task" format="markdown"/>
+  </topicref>
+</map>

@@ -1,0 +1,12 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<!DOCTYPE map PUBLIC "-//OASIS//DTD DITA Map//EN" "map.dtd">
+<map id="scheduler-operations">
+  <title>Manage the inference scheduler</title>
+  <topicref chunk="to-content" href="scheduler-operations.md" locktitle="yes" navtitle="Manage the inference scheduler" format="markdown">
+    <topicref href="llmd-epp-metrics-reference.md" locktitle="yes" navtitle="EPP and inference scheduler metrics for llm-d" toc="no" type="reference" format="markdown"/>
+    <topicref href="upgrading-epp-scheduler-configuration-rhoai-3-5.md" locktitle="yes" navtitle="Manage EPP scheduler configuration during RHOAI 3.4 to 3.5 upgrades" toc="no" type="task" format="markdown">
+      <topicref href="verifying-epp-scheduler-configuration.dita" locktitle="yes" navtitle="Verify active EndpointPicker scheduler configuration" toc="no" type="task"/>
+    </topicref>
+    <topicref href="upgrading-epp-scheduler-configuration-rhoai-3-6.dita" locktitle="yes" navtitle="Manage EPP scheduler configuration when you upgrade to OpenShift AI 3.6" toc="no" type="task"/>
+  </topicref>
+</map>

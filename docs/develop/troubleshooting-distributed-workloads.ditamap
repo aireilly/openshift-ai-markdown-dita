@@ -1,0 +1,8 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<!DOCTYPE map PUBLIC "-//OASIS//DTD DITA Map//EN" "map.dtd">
+<map id="troubleshooting-distributed-workloads">
+  <title>Troubleshoot distributed workloads</title>
+  <topicref chunk="to-content" href="troubleshooting-distributed-workloads.md" locktitle="yes" navtitle="Troubleshoot distributed workloads" format="markdown">
+    <topicref href="troubleshooting-common-problems-with-distributed-workloads-for-users.md" locktitle="yes" navtitle="Troubleshooting distributed workloads for users" toc="no" type="reference" format="markdown"/>
+  </topicref>
+</map>

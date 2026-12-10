@@ -1,0 +1,17 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<!DOCTYPE map PUBLIC "-//OASIS//DTD DITA Map//EN" "map.dtd">
+<map id="configuring-audit-logging">
+  <title>Configure audit logging</title>
+
+  <topicref href="enable-audit-logging-llm-d.md" type="task" format="markdown">
+    <topicmeta>
+      <navtitle>Enable audit logging for distributed inference with llm-d</navtitle>
+    </topicmeta>
+  </topicref>
+
+  <topicref href="enable-audit-logging-model-serving.md" type="task" format="markdown">
+    <topicmeta>
+      <navtitle>Enable audit logging for model serving</navtitle>
+    </topicmeta>
+  </topicref>
+</map>

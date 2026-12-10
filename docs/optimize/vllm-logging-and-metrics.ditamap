@@ -1,0 +1,12 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<!DOCTYPE map PUBLIC "-//OASIS//DTD DITA Map//EN" "map.dtd">
+<map id="vllm-logging-and-metrics_vllm-logging-and-metrics">
+  <title>Configure vLLM logging and metrics</title>
+  <topicref chunk="to-content" href="vllm-logging-and-metrics.md" locktitle="yes" navtitle="Configure vLLM logging and metrics" format="markdown">
+    <topicref href="vllm-uvicorn-access-logs.md" locktitle="yes" navtitle="vLLM uvicorn access logs for distributed inference" toc="no" type="concept" format="markdown">
+      <topicref href="enable-vllm-uvicorn-access-logs.md" locktitle="yes" navtitle="Enable vLLM uvicorn access logs" toc="no" type="task" format="markdown"/>
+      <topicref href="configure-vllm-endpoint-log-filtering.md" locktitle="yes" navtitle="Configure targeted vLLM endpoint log filtering" toc="no" type="task" format="markdown"/>
+    </topicref>
+    <topicref href="vllm-metrics.md" locktitle="yes" navtitle="vLLM metrics" toc="no" type="reference" format="markdown"/>
+  </topicref>
+</map>

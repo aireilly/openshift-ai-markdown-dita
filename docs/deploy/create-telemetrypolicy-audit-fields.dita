@@ -1,0 +1,84 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<!DOCTYPE task PUBLIC "-//OASIS//DTD DITA Task//EN" "task.dtd">
+<task id="create-telemetrypolicy-for-audit-logging">
+  <title>Create a TelemetryPolicy for audit logging</title>
+  <titlealts>
+  </titlealts>
+  <shortdesc><?tcx-insert-start reviewer="kgolds@redhat.com" reviewid="2691557884-8759c65c-d91b-c3ee-01d0-cf78454352fa" time="17 Nov 2026 01:40 pm"?>Create a TelemetryPolicy that targets the inference gateway and defines the custom fields that appear in the Authorino audit records.<?tcx-insert-end ?></shortdesc>
+  <taskbody>
+    <prereq id="prerequisites">
+      <ul>
+        <li><?tcx-insert-start reviewer="kgolds@redhat.com" reviewid="2691557884-9c0bb39b-bc71-12dc-1ce8-60c15c5eaad0" time="17 Nov 2026 01:41 pm"?>Red Hat Connectivity Link (RHCL) Operator 1.5.0 or later is installed from the stable-1.5 channel.<?tcx-insert-end ?></li>
+        <li>You have configured the Authorino custom resource with <codeph>enableLoggingFields: true</codeph></li>
+        <li>You have cluster-admin access or permissions to create TelemetryPolicy resources</li>
+        <li>At least one <codeph>LLMInferenceService</codeph> workload is deployed via Gateway API</li>
+      </ul>
+    </prereq>
+    <context id="about-this-task">
+      <p><?tcx-delete content="T" reviewer="kgolds@redhat.com" reviewid="2691557884-255c163d-263a-e5cf-6bdf-740efe40b0c2" time="17 Nov 2026 01:42 pm"?><?tcx-insert-start reviewer="kgolds@redhat.com" reviewid="2691557884-20d734a5-135b-bc3a-544d-efae411eea0a" time="17 Nov 2026 01:42 pm"?>The TelemetryPolicy defines which custom fields appear in the Authorino audit records.<?tcx-insert-end ?> When you target the inference gateway resource (<codeph>openshift-ai-inference</codeph> in the <codeph>openshift-ingress</codeph> namespace), the policy applies to all <codeph>LLMInferenceService</codeph> instances exposed through that gateway.</p>
+      <p>Without a TelemetryPolicy that defines audit fields, <?tcx-delete content="t" reviewer="kgolds@redhat.com" reviewid="2691557884-a966e925-238e-2310-3dd6-b5b89218a4e4" time="17 Nov 2026 01:48 pm"?><?tcx-insert-start reviewer="kgolds@redhat.com" reviewid="2691557884-2d876139-14c5-b349-c994-4d01b0561130" time="17 Nov 2026 01:48 pm"?>the Authorino decision records <?tcx-insert-end ?>contain only the core authorization data: timestamp, request ID, authorization status, and response. The TelemetryPolicy adds custom fields for client identity, <?tcx-insert-start reviewer="kgolds@redhat.com" reviewid="2691557884-f084aca6-d64e-2844-f92c-435e2b3031bc" time="17 Nov 2026 01:49 pm"?>anonymous access, <?tcx-insert-end ?>HTTP method, and request path using well-known attribute expressions. The targetRef names the gateway this policy covers.</p>
+    </context>
+    <steps>
+      <step>
+        <cmd>Create a TelemetryPolicy YAML file that targets the inference gateway and defines audit logging fields:</cmd>
+        <info importance="high">
+          <p>Use only the fields documented on this page. Field values are recorded exactly as the request sent them. A field that reads the Authorization or Cookie header writes credentials into the Authorino log. RHCL 1.5.0 accepts such fields; RHCL 1.5.1 and later reject fields that read sensitive request headers. A field that reads a request header that some requests do not send causes those requests to fail with HTTP 500</p>
+        </info>
+        <stepxmp>
+          <codeblock outputclass="language-yaml"><?tcx-delete content="&amp;quot;" reviewer="kgolds@redhat.com" reviewid="2691557884-7b39fba3-0dd8-a822-76d9-932d5f4c9531" time="17 Nov 2026 01:53 pm"?>
+apiVersion: extensions.kuadrant.io/v1alpha1
+kind: TelemetryPolicy
+metadata:
+  name: inference-gateway-audit-logging
+  namespace: openshift-ingress
+spec:
+  targetRef:
+    group: gateway.networking.k8s.io
+    kind: Gateway
+    name: openshift-ai-inference
+  logging:
+    default:
+      fields:
+        client_identity: auth.identity.user.username
+        client_anonymous: auth.identity.anonymous
+        request_method: request.method
+        request_path: request.path</codeblock>
+        </stepxmp>
+        <info>
+          <p>The <codeph>targetRef</codeph> explicitly names the gateway resource that this policy covers. The <codeph>logging.default.fields</codeph> section defines the custom audit fields using well-known attribute expressions from the Kuadrant architecture.</p>
+          <p>The <codeph>client_identity</codeph> field records the authenticated username from <codeph>auth.identity.user.username</codeph>. The<codeph>client_anonymous</codeph> field is present, with the value <codeph>true</codeph>, only on requests that the AuthPolicy allowed anonymously. Authorino omits any field whose expression does not resolve for a request, and adds the custom. prefix to every field name in the record.</p>
+          <p>For more information about available attributes, see <xref format="html" href="https://github.com/Kuadrant/architecture/blob/main/rfcs/0002-well-known-attributes.md" scope="external">Kuadrant Well-known Attributes</xref>.</p>
+        </info>
+      </step>
+      <step>
+        <cmd>Apply the TelemetryPolicy to your cluster:</cmd>
+        <stepxmp>
+          <codeblock outputclass="language-bash">oc apply -f inference-gateway-audit-logging.yaml</codeblock>
+        </stepxmp>
+      </step>
+      <step>
+        <cmd>Verify that the TelemetryPolicy is Accepted and Enforced:</cmd>
+        <stepxmp>
+          <codeblock outputclass="language-bash">oc get telemetrypolicy inference-gateway-audit-logging -n openshift-ingress -o jsonpath='{.status.conditions[?(@.type=="Accepted")].status}'
+oc get telemetrypolicy inference-gateway-audit-logging -n openshift-ingress -o jsonpath='{.status.conditions[?(@.type=="Enforced")].status}'</codeblock>
+        </stepxmp>
+        <info>
+          <p>Both commands should show <codeph>True</codeph>. Custom fields appear in the logs only when the policy is both <codeph>Accepted</codeph> and <codeph>Enforced</codeph>. If a status is not <codeph>True</codeph>, check the policy's status conditions for error details:</p>
+          <codeblock outputclass="language-bash">oc get telemetrypolicy inference-gateway-audit-logging -n openshift-ingress -o yaml</codeblock>
+        </info>
+      </step>
+    </steps>
+    <result id="verification">
+      <p>Send a test request to an <codeph>LLMInferenceService</codeph> endpoint, then verify that the custom audit fields appear in the Authorino logs:</p>
+      <codeblock outputclass="language-bash">oc logs -n kuadrant-system -l authorino-resource=authorino | grep '"custom.client_identity"'</codeblock>
+      <p>The log output should contain JSON records with the custom fields you defined in the TelemetryPolicy. For example:</p>
+      <codeblock outputclass="language-json">{"level":"info","ts":"2026-10-09T15:59:34Z","logger":"authorino.service.auth","msg":"outgoing authorization response","request id":"866e65ec-5178-47c2-9912-28077ad4bf23","authorized":true,"response":"OK","custom.client_identity":"system:serviceaccount:demo:granite-client","custom.request_method":"POST","custom.request_path":"/demo/granite/v1/chat/completions"}</codeblock>
+      <p>Authorino adds the<codeph> custom.</codeph> prefix to the field names from the TelemetryPolicy, so <codeph>client_identity</codeph> appears as <codeph>custom.client_identity</codeph>.</p>
+    </result>
+    <postreq id="troubleshooting">
+      <p>If the custom fields do not appear in the logs, verify that the Authorino custom resource has <codeph>enableLoggingFields: true</codeph>, <codeph>logMode: production</codeph>, and <codeph>logLevel: info</codeph> configured. See <xref href="configure-authorino-audit-logging.dita#configure-authorino-to-enable-custom-audit-logging-fields"/> for Authorino configuration details.</p>
+      <p>If the TelemetryPolicy status is not both <codeph>Accepted</codeph> and <codeph>Enforced</codeph>, check for typos in the <codeph>targetRef</codeph> configuration or invalid attribute expressions in the <codeph>fields</codeph> definitions.</p>
+      <p>A field name that contains a period is rejected when you apply the policy, before any status is set.</p>
+    </postreq>
+  </taskbody>
+</task>

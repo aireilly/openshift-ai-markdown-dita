@@ -1,0 +1,75 @@
+---
+$schema: urn:oasis:names:tc:dita:xsd:reference.xsd
+---
+
+# Example Training Operator PyTorchJob resource for multi-node training {#ref-example-kfto-pytorchjob-resource-for-multi-node-training}
+
+This example shows how to create a Training Operator PyTorch training job that runs on multiple nodes with multiple GPUs.
+
+```bash
+apiVersion: kubeflow.org/v1
+kind: PyTorchJob
+metadata:
+  name: pytorch-multi-node-job
+  namespace: test-namespace
+spec:
+  pytorchReplicaSpecs:
+    Master:
+      replicas: 1
+      restartPolicy: OnFailure
+      template:
+        metadata:
+          labels:
+            app: pytorch-multi-node-job
+        spec:
+          containers:
+          - name: pytorch
+            image: registry.redhat.io/rhoai/odh-training-cuda128-torch28-py312-rhel9:v3.0
+            imagePullPolicy: IfNotPresent
+            command: ["torchrun", "/workspace/train.py"]
+            volumeMounts:
+              - name: training-script-volume
+                mountPath: /workspace
+            resources:
+              requests:
+                cpu: "4"
+                memory: "8Gi"
+                nvidia.com/gpu: "2"
+              limits:
+                cpu: "4"
+                memory: "8Gi"
+                nvidia.com/gpu: "2"
+          volumes:
+            - name: training-script-volume
+              configMap:
+                name: training-script-configmap
+    Worker:
+      replicas: 1
+      restartPolicy: OnFailure
+      template:
+        metadata:
+          labels:
+            app: pytorch-multi-node-job
+        spec:
+          containers:
+          - name: pytorch
+            image: registry.redhat.io/rhoai/odh-training-cuda128-torch28-py312-rhel9:v3.0
+            imagePullPolicy: IfNotPresent
+            command: ["torchrun", "/workspace/train.py"]
+            volumeMounts:
+              - name: training-script-volume
+                mountPath: /workspace
+            resources:
+              requests:
+                cpu: "4"
+                memory: "8Gi"
+                nvidia.com/gpu: "2"
+              limits:
+                cpu: "4"
+                memory: "8Gi"
+                nvidia.com/gpu: "2"
+          volumes:
+            - name: training-script-volume
+              configMap:
+                name: training-script-configmap
+```

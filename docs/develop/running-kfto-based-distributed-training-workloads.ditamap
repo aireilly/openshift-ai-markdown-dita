@@ -1,0 +1,12 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<!DOCTYPE map PUBLIC "-//OASIS//DTD DITA Map//EN" "map.dtd">
+<map id="running-kfto-based-distributed-training-workloads">
+  <title>Run Training Operator-based distributed training workloads</title>
+  <topicref href="running-kfto-based-distributed-training-workloads.md" locktitle="yes" navtitle="Run Training Operator-based distributed training workloads" format="markdown">
+    <mapref format="ditamap" href="using-the-kubeflow-training-operator-to-run-distributed-training-workloads.ditamap" type="map"/>
+    <mapref format="ditamap" href="using-the-kfto-sdk-to-run-distributed-training-workloads.ditamap" type="map"/>
+    <mapref format="ditamap" href="fine-tuning-a-model-by-using-kubeflow-training.ditamap" type="map"/>
+    <topicref href="creating-a-multi-node-pytorch-training-job-with-rdma.md" locktitle="yes" navtitle="Create a multi-node PyTorch training job with RDMA" type="task" format="markdown"/>
+    <topicref href="ref-example-kfto-pytorchjob-resource-configured-to-run-with-rdma.md" locktitle="yes" navtitle="Example Training Operator PyTorchJob resource configured to run with RDMA" type="reference" format="markdown"/>
+  </topicref>
+</map>

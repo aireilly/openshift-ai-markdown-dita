@@ -1,0 +1,179 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<!DOCTYPE task PUBLIC "-//OASIS//DTD DITA Task//EN" "task.dtd">
+<task id="ogx-core-access-control">
+  <title>Configure attribute-based access control (ABAC) on your OGX server</title>
+  <shortdesc>OGX supports OAuth 2.0/OIDC authentication with attribute-based access control (ABAC) for multi-tenant isolation. ABAC provides multi-tenant isolation by configuring access policies based on specific attributes, assigned to a user and the requested resource.  When enabled, users can only access resources they own based on the attributes, and system resources are readable by all authenticated users.</shortdesc>
+  <taskbody>
+    <prereq>
+      <ul>
+        <li>You have installed OpenShift 4.19 or later.</li>
+        <li>You have logged in to Red Hat OpenShift AI.</li>
+        <li>You have cluster administrator privileges for your OpenShift cluster.</li>
+        <li>You have access to an OAuth 2.0/OIDC identity provider, for example, a Keycloak provider.</li>
+      </ul>
+    </prereq>
+    <context>
+      <p>The following procedure describes how to enable attribute-based access control (ABAC) policies in your OGX distribution.</p>
+    </context>
+    <steps>
+      <step>
+        <cmd>The <codeph>AUTH_*</codeph> parameters also need to be set in the <codeph>OGXServer</codeph> custom resource. For example:
+</cmd>
+        <info>
+          <p outputclass="title">
+            <b>Example OGXServer CR</b>
+          </p>
+          <codeblock outputclass="language-yaml">spec:
+  replicas: 1
+  server:
+    containerSpec:
+      env:
+...
+      - name: AUTH_ISSUER
+        value: https://keycloak-redhat-ods-applications.apps.rosa.&lt;user-cluster&gt;.gm8d.p3.openshiftapps.com/realms/ogx-demo
+      - name: AUTH_JWKS_URI
+        value: http://keycloak:8080/realms/ogx-demo/protocol/openid-connect/certs</codeblock>
+          <p>The <codeph>server.auth</codeph> section of the <codeph>config.yaml</codeph> file includes the authentication environment variables, these specifications uses OAuth2 token validation:</p>
+          <codeblock outputclass="language-yaml">server:
+  auth:
+    provider_config:
+      type: ${env.AUTH_ISSUER:+oauth2_token}
+      audience: ${env.AUTH_AUDIENCE:=ogx}
+      issuer: ${env.AUTH_ISSUER:=}
+      jwks:
+        uri: ${env.AUTH_JWKS_URI:=}
+        key_recheck_period: ${env.AUTH_JWKS_RECHECK_PERIOD:=3600}
+      verify_tls: ${env.AUTH_VERIFY_TLS:=true}</codeblock>
+          <table>
+            <title>Environment variables reference</title>
+            <tgroup cols="3">
+              <colspec colname="col_1" colwidth="25*"/>
+              <colspec colname="col_2" colwidth="50*"/>
+              <colspec colname="col_3" colwidth="25*"/>
+              <thead>
+                <row>
+                  <entry>
+                    <b>Variable</b>
+                  </entry>
+                  <entry>
+                    <b>Description</b>
+                  </entry>
+                  <entry>
+                    <b>Default</b>
+                  </entry>
+                </row>
+              </thead>
+              <tbody>
+                <row>
+                  <entry>
+                    <p>
+                      <codeph>AUTH_ISSUER</codeph>
+                    </p>
+                  </entry>
+                  <entry>
+                    <p>OpenID connect (OIDC) issuer URL. If unset, authentication is disabled</p>
+                  </entry>
+                  <entry>
+                    <p>None</p>
+                  </entry>
+                </row>
+                <row>
+                  <entry>
+                    <p>
+                      <codeph>AUTH_AUDIENCE</codeph>
+                    </p>
+                  </entry>
+                  <entry>
+                    <p>Expected token audience</p>
+                  </entry>
+                  <entry>
+                    <p>
+                      <codeph>ogx</codeph>
+                    </p>
+                  </entry>
+                </row>
+                <row>
+                  <entry>
+                    <p>
+                      <codeph>AUTH_JWKS_URI</codeph>
+                    </p>
+                  </entry>
+                  <entry>
+                    <p>JSON Web key set (JWKS) endpoint for token validation</p>
+                  </entry>
+                  <entry>
+                    <p>None</p>
+                  </entry>
+                </row>
+                <row>
+                  <entry>
+                    <p>
+                      <codeph>AUTH_JWKS_RECHECK_PERIOD</codeph>
+                    </p>
+                  </entry>
+                  <entry>
+                    <p>How often, in seconds, to refresh JWKS keys</p>
+                  </entry>
+                  <entry>
+                    <p>
+                      <codeph>3600</codeph>
+                    </p>
+                  </entry>
+                </row>
+                <row>
+                  <entry>
+                    <p>
+                      <codeph>AUTH_VERIFY_TLS</codeph>
+                    </p>
+                  </entry>
+                  <entry>
+                    <p>Verify TLS when fetching JWKS</p>
+                  </entry>
+                  <entry>
+                    <p>
+                      <codeph>true</codeph>
+                    </p>
+                  </entry>
+                </row>
+              </tbody>
+            </tgroup>
+          </table>
+        </info>
+      </step>
+      <step>
+        <cmd>The client user must include a valid JWT bearer token in requests, for example:
+</cmd>
+        <info>
+          <codeblock outputclass="language-terminal">$ curl -H "Authorization: Bearer &lt;token&gt;" \
+  https://ogx.example.com/v1/models</codeblock>
+        </info>
+      </step>
+      <step>
+        <cmd>The OGX distribution ships with a default access policy:
+</cmd>
+        <info>
+          <codeblock outputclass="language-yaml">access_policy:
+  - permit:
+      actions: [read]
+    when: resource is unowned
+    description: "All users can read system resources"
+  - permit:
+      actions: [create]
+    description: "Authenticated users can create resources"
+  - permit:
+      actions: [read, update, delete]
+    when: user is owner
+    description: "Owners can manage their own resources"</codeblock>
+          <p>You can change these policies and create custom permissions for resource allocation.</p>
+          <p>The default policy describes the following behaviors for users:</p>
+          <ul>
+            <li><b>System resources are readable by all</b> - Resources without an owner. Models, shields, benchmarks registered in configuration are readable by any authenticated user.</li>
+            <li><b>Any authenticated user can create resources</b> - Users can create their own vector databases, files, datasets, conversations, etc.</li>
+            <li><b>Users can only manage their own resources</b> - Read, update, and delete operations on owned resources are restricted to the resource owner.</li>
+          </ul>
+          <p>This access policy applies to user-created resources including: Vector databases, Files, Datasets, Conversations, Responses, Agents. While system resources registered in the <codeph>config.yaml</codeph> file do not have an owner and are accessible by all user types.</p>
+        </info>
+      </step>
+    </steps>
+  </taskbody>
+</task>

@@ -1,0 +1,27 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<!DOCTYPE map PUBLIC "-//OASIS//DTD DITA Map//EN" "map.dtd">
+<map id="experiment-tracking-with-mlflow">
+  <title>Track machine learning experiments</title>
+  <topicref href="experiment-tracking-with-mlflow.md" locktitle="yes" navtitle="Track machine learning experiments with MLflow" format="markdown">
+    <topicref href="install-and-configure-mlflow.md" locktitle="yes" navtitle="Install and configure MLflow" toc="yes" type="concept" format="markdown">
+      <topicref href="installing-mlflow-platform-operator.md" locktitle="yes" navtitle="Deploy MLflow on your cluster" toc="no" type="task" format="markdown">
+      </topicref>
+      <topicref href="configuring-mlflow-custom-resources.md" locktitle="yes" navtitle="MLflow and MLflowConfig configuration parameters" toc="no" type="concept" format="markdown">
+      </topicref>
+      <topicref href="mlflow-cluster-roles.md" locktitle="yes" navtitle="Aggregate cluster roles" toc="no" type="reference" format="markdown">
+      </topicref>
+      <topicref href="configuring-mlflow-rbac.md" locktitle="yes" navtitle="RBAC model for MLflow API usage" toc="no" type="concept" format="markdown">
+      </topicref>
+    </topicref>
+    <mapref format="ditamap" href="using-the-mlflow-sdk.ditamap" type="map">
+    </mapref>
+    <mapref format="ditamap" href="mlflow-workbench-integration.ditamap" type="map">
+    </mapref>
+    <mapref format="ditamap" href="using-mlflow-in-workbenches.ditamap" type="map">
+    </mapref>
+    <mapref format="ditamap" href="track-and-compare-mlflow-experiments.ditamap" type="map">
+    </mapref>
+    <mapref format="ditamap" href="mlflow-trace-archival.ditamap" type="map">
+    </mapref>
+  </topicref>
+</map>

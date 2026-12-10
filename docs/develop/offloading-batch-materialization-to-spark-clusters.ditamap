@@ -1,0 +1,23 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<!DOCTYPE map PUBLIC "-//OASIS//DTD DITA Map//EN" "map.dtd">
+<map id="offloading-batch-materialization-to-spark-clusters">
+  <title>Offload batch materialization to Spark clusters</title>
+  <topicref chunk="to-content" href="offloading-batch-materialization-to-spark-clusters.md" type="concept" format="markdown">
+    <topicref href="sparkapplication-batch-engine-architecture.dita" toc="no" type="concept">
+    </topicref>
+    <topicref href="building-a-spark-driver-image-for-feature-store.md" toc="no" type="task" format="markdown">
+      <topicref href="spark-driver-image-components-reference.md" toc="no" type="reference" format="markdown">
+      </topicref>
+    </topicref>
+    <topicref href="configuring-the-sparkapplication-batch-engine.md" toc="no" type="task" format="markdown">
+      <topicref href="sparkapplication-batch-engine-configuration-reference.md" toc="no" type="reference" format="markdown">
+      </topicref>
+    </topicref>
+    <topicref href="materializing-features-with-the-sparkapplication-batch-engine.md" toc="no" type="task" format="markdown">
+    </topicref>
+    <topicref href="troubleshooting-sparkapplication-materialization.dita" toc="no" type="reference">
+      <topicref href="sparkapplication-cr-status-reference.dita" toc="no" type="reference">
+      </topicref>
+    </topicref>
+  </topicref>
+</map>

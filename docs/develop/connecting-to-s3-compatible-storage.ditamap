@@ -1,0 +1,13 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<!DOCTYPE map PUBLIC "-//OASIS//DTD DITA Map//EN" "map.dtd">
+<map id="connecting-to-s3-compatible-storage">
+  <title>Connect to S3-compatible storage</title>
+  <topicref chunk="to-content" href="connecting-to-s3-compatible-storage.md" locktitle="yes" navtitle="Connect to storage" format="markdown">
+    <topicref href="s3-prerequisites.md" locktitle="yes" navtitle="Prerequisites for S3-compatible object storage" toc="no" type="reference" format="markdown"/>
+    <topicref href="creating-an-s3-client.md" locktitle="yes" navtitle="Create an S3 client" toc="no" type="task" format="markdown"/>
+    <topicref href="../configure/overview-of-object-storage-endpoints.md" locktitle="yes" navtitle="Object storage endpoints" toc="no" type="concept" format="markdown">
+    </topicref>
+    <topicref href="accessing-s3-compatible-object-storage-with-self-signed-certificates.md" locktitle="yes" navtitle="Secure access to S3-compatible object storage" toc="no" type="task" format="markdown">
+    </topicref>
+  </topicref>
+</map>

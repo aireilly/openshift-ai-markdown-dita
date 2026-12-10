@@ -1,0 +1,23 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<!DOCTYPE map PUBLIC "-//OASIS//DTD DITA Map//EN" "map.dtd">
+<map id="set-up-your-model-serving-platform">
+  <title>Set up your model serving platform</title>
+  <topicref href="set-up-your-model-serving-platform.md" locktitle="yes" navtitle="Set up your model serving platform" format="markdown">
+    <mapref format="ditamap" href="model-serving-platforms-jobmap.ditamap" type="map">
+    </mapref>
+    <mapref format="ditamap" href="supported-model-serving-runtimes-jobmap.ditamap" type="map">
+    </mapref>
+    <mapref format="ditamap" href="configuring-model-servers-jobmap.ditamap" type="map">
+    </mapref>
+    <mapref format="ditamap" href="manage-limited-support-runtimes-jobmap.ditamap" type="map">
+    </mapref>
+    <mapref format="ditamap" href="enable-unsupported-serving-runtimes-jobmap.ditamap" type="map">
+    </mapref>
+    <mapref format="ditamap" href="gateway-discovery-for-llmd-jobmap.ditamap" type="map">
+    </mapref>
+    <topicref href="llm-deployment-topology-patterns.md" type="concept" format="markdown">
+    </topicref>
+    <mapref format="ditamap" href="llmd-overview-jobmap.ditamap" type="map">
+    </mapref>
+  </topicref>
+</map>

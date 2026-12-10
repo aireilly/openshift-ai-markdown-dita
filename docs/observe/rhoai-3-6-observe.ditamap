@@ -1,0 +1,63 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<!DOCTYPE map PUBLIC "-//OASIS//DTD DITA Map//EN" "map.dtd">
+<map id="rhoai-3-6-observe">
+  <title>Observe</title>
+  <topichead navtitle="Observe">
+    <topicref chunk="to-content" href="observe-and-audit-the-platform.md" type="concept" format="markdown">
+      <topicref href="configuring-the-operator-logger.md" toc="no" type="task" format="markdown">
+      </topicref>
+      <topicref href="viewing-audit-logs.md" toc="no" type="task" format="markdown">
+      </topicref>
+    </topicref>
+    <mapref format="ditamap" href="configuring-trustyai-map.ditamap" type="map">
+    </mapref>
+    <topicref href="monitor-model-performance-and-fairness.md" type="concept" format="markdown">
+      <mapref format="ditamap" href="setting-up-trustyai-for-your-project-map.ditamap" type="map">
+      </mapref>
+      <mapref format="ditamap" href="monitoring-model-bias-map.ditamap" type="map">
+      </mapref>
+      <mapref format="ditamap" href="monitoring-data-drift-map.ditamap" type="map">
+      </mapref>
+    </topicref>
+    <mapref format="ditamap" href="Monitor-model-deployment-scheduling.ditamap">
+    </mapref>
+    <topicref href="monitor-model-serving-health.md" type="concept" format="markdown">
+      <topicref href="model-serving-monitoring-tools.md" type="concept" format="markdown">
+      </topicref>
+      <topicref href="deploying-a-grafana-metrics-dashboard.md" type="task" format="markdown">
+        <topicref href="deploying-vllm-gpu-metrics-dashboard-grafana.md" type="task" format="markdown">
+        </topicref>
+        <mapref format="ditamap" href="ref-grafana-metrics.ditamap" type="map">
+        </mapref>
+      </topicref>
+      <mapref format="ditamap" href="configuring-inference-services-map.ditamap" type="map">
+      </mapref>
+      <mapref format="ditamap" href="deploying-models-across-multiple-gpu-nodes-map.ditamap" type="map">
+      </mapref>
+      <mapref format="ditamap" href="managing-nvidia-nim-models-observe-map.ditamap" type="map">
+      </mapref>
+      <mapref format="ditamap" href="enabling-llmd-observability-map.ditamap" type="map">
+      </mapref>
+      <mapref format="ditamap" href="customizing-llmd-observability-dashboards-map.ditamap" type="map">
+      </mapref>
+      <mapref format="ditamap" href="monitoring-llmd-capacity-and-batch-workloads-map.ditamap" type="map">
+      </mapref>
+      <mapref format="ditamap" href="distributed-tracing-llmd-map.ditamap" type="map">
+      </mapref>
+      <mapref format="ditamap" href="collecting-and-reviewing-llmd-diagnostics-map.ditamap" type="map">
+      </mapref>
+    </topicref>
+    <topicref href="manage-platform-observability.md" type="concept" format="markdown">
+      <mapref format="ditamap" href="enabling-the-observability-stack-and-metrics-map.ditamap" type="map">
+      </mapref>
+      <mapref format="ditamap" href="observability-dashboards-map.ditamap" type="map">
+      </mapref>
+      <mapref format="ditamap" href="extending-platform-observability-map.ditamap" type="map">
+      </mapref>
+    </topicref>
+    <mapref format="ditamap" href="../develop/monitoring-distributed-workloads.ditamap" type="map">
+    </mapref>
+    <mapref format="ditamap" href="managing-collection-of-usage-data-map.ditamap" type="map">
+    </mapref>
+  </topichead>
+</map>

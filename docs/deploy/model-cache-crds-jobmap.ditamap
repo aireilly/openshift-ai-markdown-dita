@@ -1,0 +1,8 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<!DOCTYPE map PUBLIC "-//OASIS//DTD DITA Map//EN" "map.dtd">
+<map id="model-cache-crds_rhoai-user">
+  <title>Model cache custom resource definitions</title>
+  <topicref chunk="to-content" href="model-cache-crds.md" locktitle="yes" navtitle="Model cache custom resource definitions" format="markdown">
+    <topicref href="model-cache-crd-reference.md" locktitle="yes" navtitle="Model cache custom resource definitions" toc="no" type="reference" format="markdown"/>
+  </topicref>
+</map>

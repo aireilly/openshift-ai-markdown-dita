@@ -1,0 +1,166 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<!DOCTYPE reference PUBLIC "-//OASIS//DTD DITA Reference//EN" "reference.dtd">
+<reference id="scheduler-plugins">
+  <title>Available plugins for your inference workload</title>
+  <shortdesc>Scheduler plugins implement specific routing logic that determines how the EndpointPicker (EPP) distributes requests across model replicas. You can configure these plugins in the <codeph>EndpointPickerConfig</codeph> to customize request routing behavior.</shortdesc>
+  <refbody>
+    <section>
+      <p>For every request, data producer plugins collect routing data, filter plugins narrow the candidate endpoints, scorer plugins rank the remaining endpoints, and a picker plugin selects one endpoint. When a profile contains more than one scorer, the scheduler combines their weighted scores.</p>
+    </section>
+    <section>
+      <p otherprops="draft">The disaggregated default also declares the <codeph>always-disagg-pd-decider</codeph> and <codeph>disagg-profile-handler</codeph> plugins, which send every request through the <codeph>prefill</codeph> profile and then the <codeph>decode</codeph> profile.</p>
+      <dl>
+        <dlentry>
+          <dt>approx-prefix-cache-producer</dt>
+          <dd>
+            <p>A data producer plugin that estimates which replicas hold a cached prefix of each prompt. It hashes the prompt tokens into fixed-size blocks and looks up which replicas recently served requests with matching blocks, then attaches the match data to each candidate replica for <codeph>prefix-cache-affinity-filter</codeph> and <codeph>prefix-cache-scorer</codeph>.</p>
+          </dd>
+        </dlentry>
+        <dlentry>
+          <dt>inflight-load-producer</dt>
+          <dd>
+            <p>A data producer plugin that tracks the requests and prompt tokens that each replica is processing. Tokens that a replica already holds in its prefix cache are not counted, so the token count reflects the remaining compute work. <codeph>token-load-scorer</codeph>, <codeph>active-request-scorer</codeph>, and <codeph>prefix-cache-affinity-filter</codeph> read this data.</p>
+          </dd>
+        </dlentry>
+        <dlentry>
+          <dt>prefix-cache-affinity-filter</dt>
+          <dd>
+            <p>A filter plugin that narrows the candidates to replicas with a prefix cache hit for the prompt, so that requests with shared prompt prefixes reuse cached KV blocks instead of repeating the prefill. When those replicas become overloaded, the filter opens all replicas again to avoid overloading a single replica. When no replica has a cache hit, the filter keeps all candidates.</p>
+          </dd>
+        </dlentry>
+        <dlentry>
+          <dt>token-load-scorer</dt>
+          <dd>
+            <p>Scores replicas by the number of tokens they are processing. Replicas with fewer in-flight tokens score higher, which spreads requests by the size of the work rather than by the number of requests.</p>
+          </dd>
+        </dlentry>
+        <dlentry>
+          <dt>Optional scorer plugins</dt>
+          <dd>The following plugins are available for custom configurations. The <codeph>queue-scorer</codeph>, <codeph>kv-cache-utilization-scorer</codeph>, <codeph>prefix-cache-scorer</codeph>, and <codeph>no-hit-lru-scorer</codeph> plugins formed the OpenShift AI 3.5 default configuration, with weights 2:2:3:2.</dd>
+        </dlentry>
+        <dlentry>
+          <dt>queue-scorer</dt>
+          <dd>
+            <div>
+              <p>Scores replicas based on queue depth. Replicas with shorter queues score higher, helping to distribute requests evenly across available replicas and prevent overloading individual instances.</p>
+              <ul>
+                <li><b>Weight in the OpenShift AI 3.5 default:</b> 2</li>
+                <li><b>Use cases:</b> Load balancing, preventing queue buildup on individual replicas</li>
+              </ul>
+            </div>
+          </dd>
+        </dlentry>
+        <dlentry>
+          <dt>kv-cache-utilization-scorer</dt>
+          <dd>
+            <div>
+              <p>Scores replicas based on KV cache utilization. Replicas with lower KV cache utilization (more available cache capacity) score higher, ensuring requests are routed to replicas that have space for new KV cache entries. This scorer helps maximize GPU memory efficiency across the inference pool and prevents cache eviction.</p>
+              <ul>
+                <li><b>Weight in the OpenShift AI 3.5 default:</b> 2</li>
+                <li><b>Use cases:</b> Optimizing KV cache usage, preventing memory exhaustion</li>
+              </ul>
+            </div>
+          </dd>
+        </dlentry>
+        <dlentry>
+          <dt>prefix-cache-scorer</dt>
+          <dd>
+            <div>
+              <p>Optimizes request routing for improved prefix cache hit rates by using hash-based cache hit detection. Routes requests with similar prompt prefixes to the same model replica, increasing the likelihood that the replica can reuse previously computed results for common prompt prefixes.</p>
+              <ul>
+                <li><b>Weight in the OpenShift AI 3.5 default:</b> 3</li>
+                <li><b>Use cases:</b> Maximizing prefix cache reuse for workloads with common prompt patterns</li>
+              </ul>
+            </div>
+          </dd>
+        </dlentry>
+        <dlentry>
+          <dt>no-hit-lru-scorer</dt>
+          <dd>
+            <div>
+              <p>Provides a Least Recently Used (LRU) tiebreaker for cache miss scenarios. When prefix cache scorers do not identify a clear cache hit, this scorer routes requests to the least recently used replica, distributing new prompt patterns across available capacity.</p>
+              <ul>
+                <li><b>Weight in the OpenShift AI 3.5 default:</b> 2</li>
+                <li><b>Use cases:</b> Balanced distribution of cache misses, preventing replica starvation</li>
+              </ul>
+            </div>
+          </dd>
+        </dlentry>
+        <dlentry>
+          <dt>token-producer</dt>
+          <dd>
+            <div>
+              <p>A data producer plugin that sends each request prompt to a tokenizer and passes the resulting tokens to <codeph>precise-prefix-cache-producer</codeph>. When a scheduler configuration declares this plugin, the controller deploys a tokenizer for the LLM inference service and sets the plugin connection parameters, so you can declare the plugin without parameters.</p>
+              <ul>
+                <li><b>Plugin type:</b> Data producer</li>
+                <li> <b>Required by:</b> <codeph>precise-prefix-cache-producer</codeph> </li>
+              </ul>
+            </div>
+          </dd>
+        </dlentry>
+        <dlentry>
+          <dt>precise-prefix-cache-producer</dt>
+          <dd>
+            <div>
+              <p>A data producer plugin that matches request tokens against the KV cache blocks on each replica and produces token-level prefix match data. To score replicas by this data, set the <codeph>prefixMatchInfoProducerName</codeph> parameter of <codeph>prefix-cache-scorer</codeph> to <codeph>precise-prefix-cache-producer</codeph>. Precise matching improves accuracy compared with the default hash-based matching of <codeph>prefix-cache-scorer</codeph>.</p>
+              <ul>
+                <li><b>Plugin type:</b> Data producer</li>
+                <li><b>Requires:</b> <codeph>token-producer</codeph></li>
+                <li><b>Use cases:</b> Workloads where maximum prefix cache hit accuracy is required</li>
+              </ul>
+              <p>The following example declares the precise prefix matching plugins. Only <codeph>prefix-cache-scorer</codeph> takes a weight in the scheduling profile:</p>
+              <codeblock outputclass="language-yaml">plugins:
+  - type: token-producer
+  - type: precise-prefix-cache-producer
+  - type: prefix-cache-scorer
+    parameters:
+      prefixMatchInfoProducerName: precise-prefix-cache-producer
+schedulingProfiles:
+  - name: default
+    plugins:
+      - pluginRef: prefix-cache-scorer
+        weight: 3</codeblock>
+              <note type="note">
+                <p>The <codeph>precise-prefix-cache-scorer</codeph> plugin is deprecated. When the standalone tokenizer is enabled, the controller can replace it with the <codeph>token-producer</codeph>, <codeph>precise-prefix-cache-producer</codeph>, and <codeph>prefix-cache-scorer</codeph> plugins and record a DeprecatedPlugin warning event. Configure those plugins directly.</p></note>
+              <draft-comment author="INFERENG-11430" otherprops="draft">Source: kserve f4d1724 scheduler.go (DEPRECATION event, withDecomposePrecisePrefixCacheScorer, withInjectTokenProducerConfig) and tokenizer.go (isTokenizerEnabled). The automatic replacement runs only when the scheduler version annotation is 0.9.0 or later. Confirm disconnected compatibility: the standalone tokenizer loads the model from /mnt/models/base rather than downloading it, so the 3.5 "requires internet access" statement was dropped.</draft-comment>
+            </div>
+          </dd>
+        </dlentry>
+        <dlentry>
+          <dt>active-request-scorer</dt>
+          <dd>
+            <div>
+              <p>Scores replicas based on the number of active requests. Replicas with fewer active requests score higher. The disaggregated prefill/decode default uses this scorer in its <codeph>decode</codeph> profile.</p>
+              <ul>
+                <li><b>Default configuration:</b> Included in the <codeph>decode</codeph> profile of the disaggregated default, with no weight set. Not included in the standard default.</li>
+                <li><b>Use cases:</b> Disaggregated prefill/decode deployments, minimizing decode-phase latency</li>
+              </ul>
+            </div>
+          </dd>
+        </dlentry>
+        <dlentry>
+          <dt>weighted-random-picker</dt>
+          <dd>
+            <div>
+              <p>Selects endpoints with probability proportional to their score. This favors higher-scored endpoints while distributing requests across replicas.</p><ul>
+                <li><b>Plugin type:</b> Picker</li>
+                </ul>
+            </div>
+          </dd>
+        </dlentry>
+        <dlentry>
+          <dt>Optimizing request routing for your workload</dt>
+          <dd>The default configuration balances cache reuse against load. <codeph>prefix-cache-affinity-filter</codeph> keeps requests on replicas that can reuse a cached prompt prefix, and <codeph>token-load-scorer</codeph> spreads requests across those replicas by in-flight tokens. Because the filter opens all replicas again when the cache-holding replicas become overloaded, the default avoids sending a burst of similar prompts to a single replica.</dd>
+        </dlentry>
+        <dlentry>
+          <dt> <b>Weighted scorers from OpenShift AI 3.5</b> </dt>
+          <dd>If you prefer the OpenShift AI 3.5 behavior, configure <codeph>queue-scorer</codeph>, <codeph>kv-cache-utilization-scorer</codeph>, <codeph>prefix-cache-scorer</codeph>, and <codeph>no-hit-lru-scorer</codeph> with weights 2:2:3:2 as an inline configuration. The greater <codeph>prefix-cache-scorer</codeph> weight prioritizes cache reuse over even load distribution, and <codeph>no-hit-lru-scorer</codeph> spreads cache misses across replicas.</dd>
+        </dlentry>
+        <dlentry>
+          <dt> <b>Active-request-scorer for decode</b> </dt>
+          <dd>In disaggregated prefill/decode deployments, the decode phase uses active-request-scorer. Active request count is a better signal than queue depth for ongoing generation workloads because it reflects the actual concurrency load during the decode phase.</dd>
+        </dlentry>
+      </dl>
+    </section>
+  </refbody>
+</reference>

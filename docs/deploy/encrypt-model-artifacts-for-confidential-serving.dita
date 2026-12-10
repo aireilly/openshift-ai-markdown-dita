@@ -1,0 +1,141 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<!DOCTYPE task PUBLIC "-//OASIS//DTD DITA Task//EN" "task.dtd">
+<task id="proc_encrypt_model_artifacts">
+  <title>Encrypt model artifacts for confidential serving</title>
+  <shortdesc>Encrypt model files using JWE Compact Serialization format before uploading them to object storage for confidential model serving.</shortdesc>
+  <taskbody>
+    <prereq>
+      <ul>
+        <li>Your model artifacts are available as local files.</li>
+        <li>You have Python 3.8 or later installed with the <codeph>jose</codeph> library, or another JWE encryption tool.</li>
+        <li>You have generated a 256-bit symmetric encryption key.</li>
+      </ul>
+    </prereq>
+    <context>
+      <p>Confidential model serving requires model artifacts to be encrypted using JWE (JSON Web Encryption) Compact Serialization format with AES-GCM content encryption. The KServe storage initializer decrypts these files inside the confidential guest after retrieving the decryption key from the Key Broker Service.</p>
+    </context>
+    <steps>
+      <step>
+        <cmd>Generate a 256-bit symmetric encryption key.</cmd>
+        <stepxmp>
+          <codeblock>python3 -c "import secrets; print(secrets.token_hex(32))" &gt; model-key.hex</codeblock>
+        </stepxmp>
+        <stepresult>The key is saved to <codeph>model-key.hex</codeph> as a 64-character hexadecimal string.</stepresult>
+      </step>
+      <step>
+        <cmd>Install the Python jose library if not already installed.</cmd>
+        <stepxmp>
+          <codeblock>pip install python-jose[cryptography]</codeblock>
+        </stepxmp>
+      </step>
+      <step>
+        <cmd>Create a Python script to encrypt your model files.</cmd>
+        <stepxmp>
+          <codeblock>cat &gt; encrypt_model.py &lt;&lt;'EOF'
+import sys
+import json
+import base64
+from pathlib import Path
+from jose import jwe
+
+def encrypt_file(input_path, output_path, key_hex):
+    # Convert hex key to bytes
+    key_bytes = bytes.fromhex(key_hex)
+
+    # Read the model file
+    with open(input_path, 'rb') as f:
+        plaintext = f.read()
+
+    # Create JWK for the symmetric key (k must be base64url-encoded)
+    key_b64 = base64.urlsafe_b64encode(key_bytes).decode('utf-8').rstrip('=')
+    jwk = {
+        "kty": "oct",
+        "k": key_b64,
+        "alg": "A256GCM",
+        "use": "enc"
+    }
+
+    # Encrypt using JWE Compact Serialization with A256GCM
+    encrypted = jwe.encrypt(plaintext, json.dumps(jwk),
+                           algorithm='dir',
+                           encryption='A256GCM')
+
+    # Write encrypted file
+    with open(output_path, 'wb') as f:
+        f.write(encrypted.encode('utf-8'))
+
+    print(f"Encrypted: {input_path} -&gt; {output_path}")
+
+if __name__ == "__main__":
+    if len(sys.argv) != 4:
+        print("Usage: python encrypt_model.py &lt;input_file&gt; &lt;output_file&gt; &lt;key_hex&gt;")
+        sys.exit(1)
+
+    encrypt_file(sys.argv[1], sys.argv[2], sys.argv[3])
+EOF</codeblock>
+        </stepxmp>
+      </step>
+      <step>
+        <cmd>Encrypt your model files.</cmd>
+        <stepxmp>
+          <codeblock>KEY=$(cat model-key.hex)
+python3 encrypt_model.py model.bin model.bin.jwe "$KEY"
+python3 encrypt_model.py config.json config.json.jwe "$KEY"</codeblock>
+          <p>Encrypt all model artifacts that need to be protected. Encrypted files conventionally use the <codeph>.jwe</codeph> extension.</p>
+        </stepxmp>
+      </step>
+      <step>
+        <cmd>Upload the encrypted model files to your object storage.</cmd>
+        <stepxmp>
+          <codeblock>aws s3 cp model.bin.jwe s3://<varname>my-bucket</varname>/<varname>encrypted-model</varname>/
+aws s3 cp config.json.jwe s3://<varname>my-bucket</varname>/<varname>encrypted-model</varname>/</codeblock>
+          <p>Or use your storage provider's upload tool (MinIO mc, gsutil, etc.).</p>
+        </stepxmp>
+      </step>
+      <step>
+        <cmd>Register the encryption key with Trustee.</cmd>
+        <info>
+          <p>Trustee accepts two key formats:</p>
+          <ul>
+            <li><b>Raw key bytes:</b> The raw 32-byte symmetric key (recommended for simplicity)</li>
+            <li><b>Full JWK JSON:</b> A complete JSON Web Key structure with the key value and metadata</li>
+          </ul>
+          <p>This procedure uses raw key bytes. The KServe storage initializer wraps the raw key in a JWK structure when performing decryption.</p>
+        </info>
+        <stepxmp>
+          <codeblock># Convert hex key to raw bytes for Trustee
+python3 -c "import sys; sys.stdout.buffer.write(bytes.fromhex('$(cat model-key.hex)'))" &gt; model-key.bin
+
+# Create Kubernetes secret
+oc create secret generic model-key \
+  --from-file=key=model-key.bin \
+  -n trustee-operator-system
+
+# Get KbsConfig name
+KBSCONFIG=$(oc get kbsconfig -n trustee-operator-system -o name | head -1)
+
+# Register the secret
+oc patch "$KBSCONFIG" -n trustee-operator-system \
+  --type=json \
+  -p='[{"op":"add","path":"/spec/kbsSecretResources/-","value":"model-key"}]'
+
+# Restart Trustee to load the new secret
+oc delete pod -l app=kbs -n trustee-operator-system</codeblock>
+        </stepxmp>
+      </step>
+    </steps>
+    <result>
+      <p>Your model artifacts are now encrypted and ready for confidential serving. The storage URI in your InferenceService or LLMInferenceService should point to the location of the encrypted files, and the <codeph>confidential.resourceId</codeph> should reference <codeph>kbs:///default/model-key/key</codeph>.</p>
+    </result>
+    <postreq>
+      <p><b>Important:</b> Store the encryption key securely. If you lose the key or delete it from Trustee, you will not be able to decrypt the model artifacts.</p>
+      <p><b>Alternative tools:</b> You can also use command-line tools like <codeph>jose</codeph>, <codeph>step</codeph>, or other JWE-compatible encryption tools. The key requirements are:</p>
+      <ul>
+        <li>JWE Compact Serialization format</li>
+        <li>Content encryption: <codeph>A256GCM</codeph> (or <codeph>A128GCM</codeph>, <codeph>A192GCM</codeph>)</li>
+        <li>Key wrapping: <codeph>dir</codeph> (direct key agreement) or AES key wrap (<codeph>A128KW</codeph>, <codeph>A192KW</codeph>, <codeph>A256KW</codeph>)</li>
+        <li>Symmetric (<codeph>oct</codeph>) JWK</li>
+      </ul>
+    </postreq>
+  </taskbody>
+</task>

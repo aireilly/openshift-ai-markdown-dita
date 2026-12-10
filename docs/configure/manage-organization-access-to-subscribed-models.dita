@@ -1,0 +1,67 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<!DOCTYPE concept PUBLIC "-//OASIS//DTD DITA Concept//EN" "concept.dtd">
+<concept id="manage-organization-access-to-subscribed-models">
+  <title>Manage organization access to subscribed models</title>
+  <shortdesc>Govern which people in your organization can use subscribed models, review
+    organization usage across every site that serves it, and resolve access problems within your
+    boundary.</shortdesc>
+  <conbody>
+    <note id="ai-grid-tech-preview" type="important">
+      <p>Cross-cluster model access is available as a Technology Preview feature in Red Hat
+        OpenShift AI 3.6 only. Technology Preview features are not supported with Red Hat
+        production service level agreements (SLAs) and might not be functionally complete. Red Hat
+        does not recommend using them in production. These features provide early access to
+        upcoming product features, enabling customers to test functionality and provide feedback
+        during the development process.</p>
+      <p>For more information about the support scope of Red Hat Technology Preview features, see
+        <i>Technology Preview Features Support Scope</i> in <i>Related information</i>.</p>
+    </note>
+    <p>Your provider operates an AI grid: a set of OpenShift AI clusters that share one
+      model-access control plane. The models your organization subscribes to can be served from
+      any site in that grid. You do not choose the site, you do not configure routing, and you do
+      not need to know which site served a request. You govern who in your organization may call
+      the model, and you review what your organization consumed.</p>
+    <p>As an organization administrator, you control access by keeping group membership correct in
+      your organization's identity provider or broker. Your provider owns the subscriptions, the
+      per-model token limits, and the model services behind them. The grid makes a model
+      reachable across sites; Models-as-a-Service (MaaS) decides who may call it; your identity
+      provider decides who is in the group. All three have to agree before a request succeeds.</p>
+    <p>Your work spans three areas of the MaaS Portal: <uicontrol>Model Access</uicontrol> to
+      confirm what your organization is entitled to, <uicontrol>API keys</uicontrol> to review or
+      revoke user keys, and the <uicontrol>Observability dashboard</uicontrol> to review usage.
+      None of these pages lets you change a subscription or its limits.</p>
+    <p>For how the grid, subscriptions, group membership, and API keys combine to grant access,
+      and for the role each party plays, see <i>Organization access and responsibilities</i> in
+      <i>Related information</i>. For the limits of what you can see and change, see
+      <i>Organization access boundaries and limits</i> in <i>Related information</i>.</p>
+  </conbody>
+  <related-links>
+    <link href="organization-access-and-responsibilities.md" format="markdown">
+      <linktext>Organization access and responsibilities</linktext>
+    </link>
+    <link href="look-up-ai-grid-organization-access-boundaries-and-limits.md" format="markdown">
+      <linktext>Organization access boundaries and limits</linktext>
+    </link>
+    <link format="html" href="https://access.redhat.com/support/offerings/techpreview/" scope="external">
+      <linktext>Technology Preview Features Support Scope</linktext>
+    </link>
+  </related-links>
+</concept><!-- Rewrite notes
+
+     POSITIONING. This is the map header concept and the only place in this guide that states the
+     Technology Preview scope. Two paragraphs added: what an AI grid is from the organization
+     admin's seat, and why the admin never picks a cluster. The old second paragraph is kept
+     because it is accurate and it draws the boundary with the provider; it now follows the grid
+     paragraph so that the reader learns the environment before the division of labor.
+
+     The old note read "AI Grid is a Technology Preview feature only." That is the defect logged
+     in ../05-open-decisions.md item 1: the grid is not a feature, the casing is wrong, and the
+     claim is unscopeable. Replaced with one capability-noun sentence and left here only.
+
+     "None of these pages lets you change a subscription or its limits" is kept. It is the
+     sentence that saves the reader a support case, and it is now the only place it appears
+     before the boundaries topic expands it.
+
+     Cross-reference text updated from "Look up organization access boundaries and limits" to the
+     current title, "Organization access boundaries and limits".
+-->

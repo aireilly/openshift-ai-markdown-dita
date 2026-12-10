@@ -1,0 +1,12 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<!DOCTYPE map PUBLIC "-//OASIS//DTD DITA Map//EN" "map.dtd">
+<map id="nemo-guardrails-performance-monitoring_nemo-guardrails-performance-monitoring">
+  <title>Monitor NeMo Guardrails performance</title>
+  <topicref chunk="to-content" href="nemo-guardrails-performance-monitoring.md" locktitle="yes" navtitle="Monitor NeMo Guardrails performance" format="markdown">
+    <topicref href="monitor-nemo-guardrails-performance.md" locktitle="yes" navtitle="Monitor NeMo Guardrails performance" toc="no" type="concept" format="markdown">
+      <topicref href="configuring-observability-for-nemo-guardrails-with-opentelemetry.md" locktitle="yes" navtitle="Configure observability for NeMo Guardrails with OpenTelemetry" toc="no" type="task" format="markdown"/>
+      <topicref href="understanding-opentelemetry-trace-spans.md" locktitle="yes" navtitle="OpenTelemetry trace spans" toc="no" type="reference" format="markdown"/>
+      <topicref href="opentelemetry-performance-considerations.md" locktitle="yes" navtitle="OpenTelemetry performance considerations" toc="no" type="reference" format="markdown"/>
+    </topicref>
+  </topicref>
+</map>

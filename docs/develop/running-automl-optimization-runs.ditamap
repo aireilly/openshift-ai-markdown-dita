@@ -1,0 +1,11 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<!DOCTYPE map PUBLIC "-//OASIS//DTD DITA Map//EN" "map.dtd">
+<map id="running-automl-optimization-runs">
+  <title>Run AutoML optimizations</title>
+  <topicref chunk="to-content" href="running-automl-optimization-runs.md" locktitle="yes" navtitle="AutoML optimizations" format="markdown">
+    <topicref href="prepare-automl-project.md" locktitle="yes" navtitle="Prepare a project for AutoML" toc="no" type="task" format="markdown"/>
+    <topicref href="prepare-automl-training-data.md" locktitle="yes" navtitle="Prepare training data for AutoML" toc="no" type="task" format="markdown"/>
+    <topicref href="creating-automl-optimization-run.md" locktitle="yes" navtitle="Create an AutoML optimization run" toc="no" type="task" format="markdown"/>
+    <topicref href="configure-automl-test-data-in-ai-pipelines.dita" locktitle="yes" navtitle="Configure separate test data for AutoML" toc="no" type="task"/>
+  </topicref>
+</map>

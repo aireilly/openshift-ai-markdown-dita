@@ -1,0 +1,8 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<!DOCTYPE map PUBLIC "-//OASIS//DTD DITA Map//EN" "map.dtd">
+<map id="configure-model-catalog-sources_configure-model-catalog-sources">
+  <title>Configure model catalog sources in OpenShift</title>
+  <topicref chunk="to-content" href="../develop/configure-model-catalog-sources.md" locktitle="yes" navtitle="Configure model catalog sources in OpenShift" format="markdown">
+    <topicref href="../develop/configuring-model-catalog-sources-in-openshift.md" locktitle="yes" navtitle="Configure model catalog sources in OpenShift" toc="no" type="task" format="markdown"/>
+  </topicref>
+</map>

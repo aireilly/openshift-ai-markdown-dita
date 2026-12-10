@@ -1,0 +1,112 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<!DOCTYPE task PUBLIC "-//OASIS//DTD DITA Task//EN" "task.dtd">
+<task id="t-hhd-deploying-a-model-from-the-catalog">
+  <title>Deploy a model from the model catalog</title>
+  <shortdesc>Now that you have a project, deploy a model into it.</shortdesc>
+  <taskbody>
+    <prereq>
+      <ul>
+        <li>The model catalog includes the model that you want to deploy: <b>Llama-3.2-3B-Instruct-quantized.w8a8</b> or <b>Qwen2.5-1.5B-Instruct-quantized.w8a8</b>.
+          <p>If the catalog does not include the model, an OpenShift AI administrator must add it. In the navigation menu, select <menucascade><uicontrol>Settings</uicontrol><uicontrol>Model resources and operations</uicontrol><uicontrol>Model catalog settings</uicontrol></menucascade>, and then add a new source with the organization <b>RedHatAI</b>. The new source can take a long time to load, because it syncs a large number of models.</p>
+          <image href="../images/t-hhd-model-catalog-settings.png" placement="break">
+            <alt>Model catalog settings showing RedHatAI organization</alt>
+          </image>
+          <p>If you do not see <b>Settings</b> in the navigation menu, you are not an OpenShift AI administrator. Ask your cluster administrator to add the model, or choose a similar model that is already available.</p></li>
+      </ul>
+    </prereq>
+    <steps>
+      <step>
+        <cmd>Navigate to <menucascade><uicontrol>AI hub</uicontrol><uicontrol>Models</uicontrol></menucascade> in the left sidebar.</cmd>
+      </step>
+      <step>
+        <cmd>You can deploy with or without an accelerator, for example, a GPU. Search for the following model in the search field and click the tile that appears.</cmd>
+        <info>
+          <p><b>With accelerator:</b></p>
+          <codeblock outputclass="language-text">Llama-3.2-3B-Instruct-quantized.w8a8</codeblock>
+          <p><b>Without accelerator:</b></p>
+          <codeblock outputclass="language-text">Qwen2.5-1.5B-Instruct-quantized.w8a8</codeblock>
+          <image href="../images/t-hhd-model-tile.png" placement="break">
+            <alt>Model Tile for Llama 3.2 3B Instruct</alt>
+          </image>
+          <p>This tutorial uses a small quantized model so it is compatible with more hardware options.</p>
+          <p>After you click the tile, you can see the <b>Model Card</b> for the model. This contains information such as how it's built, what license it has, and how to use it.</p>
+        </info>
+      </step>
+      <step>
+        <cmd>Click the <b>Deploy model</b> button to start the deployment process for your model, and then complete the deployment wizard.</cmd>
+      </step>
+      <step>
+        <cmd>In <b>Preconfigured deployment</b> make sure that you have your project selected <image href="../images/t-hhd-preconfigured-deplyment-form.png" placement="break">
+            <alt>Preconfigured deployment Form</alt></image></cmd>
+      </step>
+      <step>
+        <cmd>In <b>Model details</b>, make sure the Model type is Generative AI model. <image href="../images/t-hhd-model-details-form.png" placement="break">
+            <alt>Model Details Form</alt></image></cmd>
+      </step>
+      <step>
+        <cmd>In <b>Model deployment</b> you have two options, either with or without an accelerator. For a smoother experience in this tutorial, deploy with an accelerator if one is available.</cmd>
+        <info>
+          <p><b>With Accelerator:</b></p>
+          <ol>
+            <li>Set the <b>Deployment method</b> to be <b>Inference service</b>.</li>
+            <li>In the <b>Hardware profile</b>, select a profile that you can use to deploy on an accelerator, such as a GPU.</li>
+            <li>Click <b>Customize resource request and limits</b>. Set the accelerator request and limit to 1, and set CPU to at least 2 cores and memory to at least 8 GiB.</li>
+            <li>Under <b>Serving runtime template</b>, make sure the runtime is <b>vLLM NVIDIA GPU ServingRuntime for KServe</b> for Nvidia GPUs, or the related runtime for other accelerators. <image href="../images/t-hhd-model-deployment-form.png" placement="break">
+                <alt>Model Deployment Form</alt></image></li>
+          </ol>
+          <p><b>Without Accelerator:</b></p>
+          <note>
+            <p>Without an accelerator, model performance depends on your CPU type and on the resources that you give the model. If the responses are too slow to use, choose a smaller model, such as <b>Qwen2.5-1.5B-Instruct-quantized.w8a8</b>. Small models might not be viable for later sections of this tutorial, such as <xref href="t-hhd-trying-rag-in-the-playground.md#t-hhd-trying-rag-in-the-playground" format="markdown">Try RAG in the playground</xref> and <xref href="t-hhd-tools-and-agents.md#t-hhd-tools-and-agents" format="markdown">Tools and agents</xref>.</p>
+          </note>
+          <ol>
+            <li>Set the <b>Deployment method</b> to be <b>LLM inference service</b>.</li>
+            <li>Click <b>Customize resource request and limits</b> and set CPU to at least 10 cores and memory to at least 16 GiB.</li>
+            <li>Under <b>Serving runtime template</b>, make sure <b>vLLM CPU (x86) ServingRuntime for KServe</b> is selected. <image href="../images/t-hhd-model-deployment-form-cpu.png" placement="break">
+                <alt>Model Deployment Form CPU</alt></image></li>
+          </ol>
+        </info>
+      </step>
+      <step>
+        <cmd>In <b>Advanced settings</b>:</cmd>
+        <substeps>
+          <substep>
+            <cmd><b>Gen AI studio</b> should be checkmarked so the model shows up as an AI asset.</cmd>
+          </substep>
+          <substep>
+            <cmd>In <b>Additional runtime arguments</b> enter the following arguments. Here it depends on which model you deployed.</cmd>
+            <info>
+              <p>For <b>Llama-3.2-3B-Instruct-quantized.w8a8</b>:</p>
+              <codeblock outputclass="language-text">--enable-auto-tool-choice
+--tool-call-parser=llama3_json</codeblock>
+              <p>For <b>Qwen2.5-1.5B-Instruct-quantized.w8a8</b>:</p>
+              <codeblock outputclass="language-text">--enable-auto-tool-choice
+--tool-call-parser=hermes</codeblock>
+            </info>
+          </substep>
+          <substep>
+            <cmd>Finally, if you are using a CPU deployment, select <b>Add custom runtime environment variables</b> under Configuration parameters, click <b>Add variable</b>, and enter <codeph>VLLM_CPU_KVCACHE_SPACE</codeph> in the name field and <codeph>8</codeph> in the value field.</cmd>
+            <info>
+              <image href="../images/t-hhd-advanced-settings-form.png" placement="break">
+                <alt>Advanced Settings Form</alt>
+              </image>
+            </info>
+          </substep>
+        </substeps>
+      </step>
+      <step>
+        <cmd>Review all the information, and then click <b>Deploy model</b>. <image href="../images/t-hhd-review-form.png" placement="break">
+            <alt>Review Form</alt></image></cmd>
+      </step>
+    </steps>
+    <result>
+      <p>After you deploy the model, the <b>Model deployments</b> page opens. After a few minutes, the model deploys and its status shows as <b>Ready</b> in the <b>Status</b> column.</p>
+      <p>During this process the model will download to disk, load into active memory (RAM or vRAM), and start running based on the runtime, which is vLLM in this case. Once it's running, it's served in a similar fashion to a webserver, and ready to receive requests to reply to.</p>
+      <image href="../images/t-hhd-model-ready.png" placement="break">
+        <alt>Model is Ready</alt>
+      </image>
+    </result>
+    <postreq>
+      <p><xref href="t-hhd-chatting-in-the-playground.md#t-hhd-chatting-in-the-playground" format="markdown">Chat with your model in the playground</xref></p>
+    </postreq>
+  </taskbody>
+</task>

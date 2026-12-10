@@ -1,0 +1,9 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<!DOCTYPE map PUBLIC "-//OASIS//DTD DITA Map//EN" "map.dtd">
+<map id="migrate-from-llama-stack-to-ogx">
+  <title>Migrate from Llama Stack to OGX</title>
+  <topicref chunk="to-content" href="migrate-from-llama-stack-to-ogx.md" locktitle="yes" navtitle="Migrate from Llama Stack to OGX" format="markdown">
+    <topicref href="llama-stack-to-ogx-migration.md" locktitle="yes" navtitle="Llama Stack to OGX migration" toc="no" type="reference" format="markdown"/>
+    <topicref href="migrate-procedure-lls-to-ogx.md" locktitle="yes" navtitle="Migrate from Llama Stack to OGX" toc="no" type="task" format="markdown"/>
+  </topicref>
+</map>

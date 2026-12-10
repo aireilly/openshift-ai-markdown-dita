@@ -1,0 +1,180 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<!DOCTYPE task PUBLIC "-//OASIS//DTD DITA Task//EN" "task.dtd">
+<task id="configure-automl-test-data-in-ai-pipelines">
+  <title>Create an AutoML run with separate test data</title>
+  <shortdesc>Create a run through AI Pipelines to evaluate AutoML models with a separate test CSV. Choose this workflow instead of the AutoML wizard when you want to supply the test data.</shortdesc>
+  <taskbody>
+    <prereq>
+      <ul>
+        <li>Your project has a pipeline server with the GA AutoML tabular or time series pipeline available.</li>
+        <li>You have <xref href="prepare-automl-training-data.md#prepare-automl-training-data" format="markdown">prepared the training CSV</xref> for your prediction task.</li>
+        <li>Your training and test CSV files are accessible using the same S3 endpoint and credentials in the training-data connection.</li>
+        <li>You know the Kubernetes secret name for that connection and the bucket names and object keys for both files.</li>
+        <li>For tabular tasks, the test CSV contains the target column and every feature column used in training.</li>
+        <li>For time series tasks, the test CSV contains the timestamp, target, series ID when used, and required known covariates. It shares at least one series ID with the training data, and each evaluated series has more rows than the prediction length. If the training data has an automatically generated ID, the test CSV uses the same single-series configuration.</li>
+      </ul>
+    </prereq>
+    <steps>
+      <step>
+        <cmd>In the dashboard, click <b>Develop &amp; train</b> → <b>Pipelines</b> → <b>Runs</b>, select your project, and click <b>Create run</b>.</cmd>
+      </step>
+      <step>
+        <cmd>From the <b>Experiment</b> list, select an experiment or click <b>Create new experiment</b> and complete the dialog. See <xref format="html" href="https://docs.redhat.com/en/documentation/red_hat_openshift_ai_self-managed/3.6/html/working_with_ai_pipelines/managing-pipeline-runs_ai-pipelines#executing-a-pipeline-run_ai-pipelines" scope="external">Execute a pipeline run</xref>.</cmd>
+      </step>
+      <step>
+        <cmd>Enter the run name and select the GA version of the appropriate pipeline:
+</cmd>
+        <info>
+          <ul>
+            <li><codeph>autogluon-tabular-training-pipeline</codeph> for classification or regression.</li>
+            <li><codeph>autogluon-timeseries-training-pipeline</codeph> for time series forecasting.</li>
+          </ul>
+        </info>
+      </step>
+      <step>
+        <cmd>Under <b>Parameters</b>, supply the training input values:
+</cmd>
+        <info>
+          <table>
+            <tgroup cols="2">
+              <colspec colname="col_1" colwidth="33.3333*"/>
+              <colspec colname="col_2" colwidth="66.6667*"/>
+              <thead>
+                <row>
+                  <entry>Parameter</entry>
+                  <entry>Value</entry>
+                </row>
+              </thead>
+              <tbody>
+                <row>
+                  <entry>
+                    <p>
+                      <codeph>train_data_secret_name</codeph>
+                    </p>
+                  </entry>
+                  <entry>
+                    <p>The name of the project secret containing the training-data S3 credentials.</p>
+                  </entry>
+                </row>
+                <row>
+                  <entry>
+                    <p>
+                      <codeph>train_data_bucket_name</codeph>
+                    </p>
+                  </entry>
+                  <entry>
+                    <p>The bucket containing the training CSV.</p>
+                  </entry>
+                </row>
+                <row>
+                  <entry>
+                    <p>
+                      <codeph>train_data_file_key</codeph>
+                    </p>
+                  </entry>
+                  <entry>
+                    <p>The complete S3 object key of the training CSV.</p>
+                  </entry>
+                </row>
+              </tbody>
+            </tgroup>
+          </table>
+        </info>
+      </step>
+      <step>
+        <cmd>Supply both separate-test-data parameters:
+</cmd>
+        <info>
+          <table>
+            <tgroup cols="2">
+              <colspec colname="col_1" colwidth="33.3333*"/>
+              <colspec colname="col_2" colwidth="66.6667*"/>
+              <thead>
+                <row>
+                  <entry>Parameter</entry>
+                  <entry>Value</entry>
+                </row>
+              </thead>
+              <tbody>
+                <row>
+                  <entry>
+                    <p>
+                      <codeph>test_data_bucket_name</codeph>
+                    </p>
+                  </entry>
+                  <entry>
+                    <p>The bucket containing the test CSV.</p>
+                  </entry>
+                </row>
+                <row>
+                  <entry>
+                    <p>
+                      <codeph>test_data_file_key</codeph>
+                    </p>
+                  </entry>
+                  <entry>
+                    <p>The complete S3 object key of the test CSV.</p>
+                  </entry>
+                </row>
+              </tbody>
+            </tgroup>
+          </table>
+          <p>Provide both values together. The pipeline uses the training-data connection to access the test bucket; there is no separate test-data secret parameter.</p>
+        </info>
+      </step>
+      <step>
+        <cmd>Configure the task-specific parameters:
+</cmd>
+        <info>
+          <ul>
+            <li>For tabular tasks, set <codeph>label_column</codeph> to the target column and <codeph>task_type</codeph> to <codeph>binary</codeph>, <codeph>multiclass</codeph>, or <codeph>regression</codeph>.</li>
+            <li>For time series tasks, set <codeph>target</codeph>, <codeph>timestamp_column</codeph>, <codeph>id_column</codeph>, and <codeph>prediction_length</codeph>. Set <codeph>known_covariates_names</codeph> when applicable. For a single series with only timestamp and target columns, leave <codeph>id_column</codeph> empty.</li>
+          </ul>
+        </info>
+      </step>
+      <step>
+        <cmd>Set <codeph>preset</codeph>, <codeph>top_n</codeph>, and <codeph>eval_metric</codeph> as needed. For <codeph>preset</codeph>, use <codeph>speed</codeph>, <codeph>balanced</codeph>, or <codeph>quality</codeph>. For <codeph>eval_metric</codeph>, keep the default unless you need a different optimization metric: an empty value selects the task default for tabular tasks, and <codeph>mean_absolute_scaled_error</codeph> is the default for time series.
+</cmd>
+        <info>
+          <p>The test-data loading budget is 50 MiB for <codeph>speed</codeph>, 100 MiB for <codeph>balanced</codeph>, 1 GiB for tabular <codeph>quality</codeph>, and 10 GiB for time-series <codeph>quality</codeph>. The tabular loader keeps leading rows within the budget; the time series loader retains the latest rows per series. Prepare representative test data within the relevant budget rather than assuming that every row of a larger file is evaluated.</p>
+        </info>
+      </step>
+      <step>
+        <cmd>Review the configuration and click <b>Create run</b>.</cmd>
+      </step>
+      <step>
+        <cmd>Monitor the run in AI Pipelines. After completion, inspect the run’s evaluation results and model leaderboard; the AutoML page also lists runs created from the managed AutoML pipelines.</cmd>
+      </step>
+      <step>
+        <cmd>Open the data-loading step’s <b>Logs</b> tab and find the completed <codeph>split_and_export</codeph> entry. Check <codeph>user_test_source</codeph> for the test-data location, <codeph>test_rows</codeph> for the loaded row count, and <codeph>truncated</codeph> for whether test data was truncated. See <xref format="html" href="https://docs.redhat.com/en/documentation/red_hat_openshift_ai_self-managed/3.6/html/working_with_ai_pipelines/working-with-pipeline-logs_ai-pipelines#viewing-pipeline-step-logs_ai-pipelines" scope="external">View pipeline step logs</xref>.</cmd>
+      </step>
+    </steps>
+    <result>
+      <ul>
+        <li>The run’s parameters show the intended test bucket and object key.</li>
+        <li>The data-loading step succeeds and the results contain model evaluation scores.</li>
+        <li>The data-loading log records the intended test-data source and a row count that you can use to interpret the evaluation scores.</li>
+      </ul>
+    </result>
+    <tasktroubleshooting>
+      <ul>
+        <li>If the test file cannot be read, check the data-loading step’s logs for the source location and cause. If the file has moved, update <codeph>test_data_bucket_name</codeph> and <codeph>test_data_file_key</codeph>. If access is denied, verify that the training-data connection can read that location; the pipeline uses its endpoint and credentials for both files.</li>
+        <li>If required columns are missing, match their names to the training configuration. Include the target and training feature columns for tabular tasks, or the timestamp, target, series ID when used, and known covariates for time series tasks.</li>
+        <li>If the test data is empty or has no usable target values, supply a CSV with data rows and observed target values. For tabular tasks, rows with missing target values are removed during data cleaning.</li>
+        <li>If time series validation fails, use series IDs that occur in the training data and provide more rows per series than <codeph>prediction_length</codeph>.</li>
+      </ul>
+    </tasktroubleshooting>
+    <postreq>
+      <ul>
+        <li>
+          <xref href="evaluating-automl-results.md#evaluating-automl-results" format="markdown">Evaluate AutoML results</xref>
+        </li>
+      </ul>
+    </postreq>
+  </taskbody>
+  <related-links>
+    <link href="automl-configuration-parameters.md#automl-configuration-parameters" format="markdown">
+      <linktext>AutoML run presets and limits</linktext>
+    </link>
+  </related-links>
+</task>

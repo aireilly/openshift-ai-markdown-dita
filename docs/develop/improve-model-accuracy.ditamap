@@ -1,0 +1,9 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<!DOCTYPE map PUBLIC "-//OASIS//DTD DITA Map//EN" "map.dtd">
+<map id="improve-model-accuracy">
+  <title>Improve model accuracy with inference-time scaling</title>
+  <topicref chunk="to-content" href="improve-model-accuracy.md" locktitle="yes" navtitle="Improve model accuracy" format="markdown">
+    <topicref href="generate-complete-responses.md" locktitle="yes" navtitle="Generate complete responses" toc="no" type="task" format="markdown"/>
+    <topicref href="step-by-step-reasoning.md" locktitle="yes" navtitle="Step-by-step reasoning" toc="no" type="concept" format="markdown"/>
+  </topicref>
+</map>

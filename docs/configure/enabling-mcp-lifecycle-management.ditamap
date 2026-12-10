@@ -1,0 +1,11 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<!DOCTYPE map PUBLIC "-//OASIS//DTD DITA Map//EN" "map.dtd">
+<map id="enabling-mcp-lifecycle-management">
+  <title>Enable MCP server lifecycle management</title>
+  <topicref chunk="to-content" href="enabling-mcp-lifecycle-management.md" locktitle="yes" navtitle="Enable MCP server lifecycle management" format="markdown">
+    <topicref href="mcp-lifecycle-operator-overview.md" locktitle="yes" navtitle="MCP Lifecycle Operator" toc="no" type="concept" format="markdown"/>
+    <topicref href="mcp-lifecycle-operator-tech-preview-limitations.md" locktitle="yes" navtitle="MCP Lifecycle Operator Technology Preview limitations" toc="no" type="reference" format="markdown"/>
+    <topicref href="enabling-the-mcp-lifecycle-operator.md" locktitle="yes" navtitle="Enable the MCP Lifecycle Operator" toc="no" type="task" format="markdown"/>
+    <topicref href="disabling-the-mcp-lifecycle-operator.md" locktitle="yes" navtitle="Disable the MCP Lifecycle Operator" toc="no" type="task" format="markdown"/>
+  </topicref>
+</map>

@@ -1,0 +1,10 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<!DOCTYPE map PUBLIC "-//OASIS//DTD DITA Map//EN" "map.dtd">
+<map id="model-serving-platform_rhoai-admin">
+  <title>Model serving platforms</title>
+  <topicref chunk="to-content" href="model-serving-platforms.md" locktitle="yes" navtitle="Model serving platforms" format="markdown">
+    <topicref href="about-model-serving.md" locktitle="yes" navtitle="Model serving fundamentals" toc="no" type="concept" format="markdown"/>
+    <topicref href="model-serving-runtimes.md" locktitle="yes" navtitle="Model-serving runtimes" toc="no" type="concept" format="markdown"/>
+    <topicref href="enabling-distributed-inference.dita" locktitle="yes" navtitle="Enable Distributed Inference with llm-d" toc="no" type="task"/>
+  </topicref>
+</map>

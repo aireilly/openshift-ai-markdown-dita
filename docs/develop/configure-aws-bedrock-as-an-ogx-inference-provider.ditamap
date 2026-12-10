@@ -1,0 +1,8 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<!DOCTYPE map PUBLIC "-//OASIS//DTD DITA Map//EN" "map.dtd">
+<map id="configure-aws-bedrock-as-an-ogx-inference-provider">
+  <title>Configure AWS Bedrock as an OGX inference provider</title>
+  <topicref chunk="to-content" href="configure-aws-bedrock-as-an-ogx-inference-provider.md" locktitle="yes" navtitle="Configure AWS Bedrock as an OGX inference provider" format="markdown">
+    <topicref href="ogx-aws-bedrock-deployment.md" locktitle="yes" navtitle="Configure AWS Bedrock as an OGX inference provider" toc="no" type="task" format="markdown"/>
+  </topicref>
+</map>

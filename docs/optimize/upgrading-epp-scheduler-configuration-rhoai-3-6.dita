@@ -1,0 +1,143 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<!DOCTYPE task PUBLIC "-//OASIS//DTD DITA Task//EN" "task.dtd">
+<task id="upgrading-epp-scheduler-configuration-rhoai-3-6">
+  <title>Manage EPP scheduler configuration when you upgrade to OpenShift AI 3.6</title>
+  <shortdesc>When you upgrade from OpenShift AI 3.5 to 3.6, existing LLM inference services keep the EndpointPicker (EPP) scheduler configuration that they already run. Decide for each service whether to keep that configuration or adopt the OpenShift AI 3.6 default, and confirm which configuration is active.</shortdesc>
+  <taskbody>
+    <prereq>
+      <ul>
+        <li>You are upgrading from OpenShift AI 3.5 to 3.6, or you have already upgraded.</li>
+        <li>You have cluster administrator privileges or namespace administrator privileges for the namespaces where LLM inference services are deployed.</li>
+        <li>You have existing <codeph>LLMInferenceService</codeph> resources that were deployed in OpenShift AI 3.5.</li>
+      </ul>
+    </prereq>
+    <context>
+      <p>During and after the upgrade, the scheduler configuration of each existing service behaves as follows:</p>
+      <ul>
+        <li><b>LLMInferenceService resources with custom scheduler configuration</b>: These services keep their inline or ConfigMap-based configuration. The upgrade does not change custom configurations.</li>
+        <li><b>LLMInferenceService resources with no custom scheduler configuration</b>: These services keep the default configuration that the controller generated when their scheduler was created. The controller carries the existing configuration of the scheduler deployment forward, and each service stays pinned to the scheduler configuration resources of the release in which it was first deployed.</li>
+      </ul>
+      <p>LLM inference services that you create after the upgrade use the OpenShift AI 3.6 default configuration. The 3.6 default replaces the four weighted scorers of the 3.5 default, <codeph>queue-scorer</codeph>, <codeph>kv-cache-utilization-scorer</codeph>, <codeph>prefix-cache-scorer</codeph>, and <codeph>no-hit-lru-scorer</codeph>, with the <codeph>prefix-cache-affinity-filter</codeph> and <codeph>token-load-scorer</codeph> plugins. Existing services keep the 3.5 default until you change their configuration.</p>
+      <draft-comment author="INFERENG-11430">Q-4: The second bullet is based on kserve preserveSchedulerConfig() (priority 3, existing --config-text on the scheduler deployment) and WellKnownConfigResolver (status.annotations pins), plus arch-query overlays 0011 and 0022. It contradicts the 3.5 topic, which said services auto-adopt the new default. Confirm with KServe llmisvc engineering before publishing. 3.6 GA: The 3.6 default is the eppconfig-default preset, per the writer's GA decision on 2026-10-21. At the GA candidate f4d1724 the controller still falls back to the 3.5 scorers because config-llm-scheduler.yaml declares llm-d-router 0.10.0; confirm that kserve#6258 (0.11.0) lands in rhoai-3.6. Both upgrade mechanisms are unchanged at f4d1724.</draft-comment>
+    </context>
+    <steps>
+      <step>
+        <cmd>Before upgrading, identify which LLM inference services have custom scheduler configuration: </cmd>
+        <info>
+          <codeblock outputclass="language-terminal">$ oc get llmisvc -A -o json | jq -r '.items[] | select(.spec.router.scheduler.config != null) | .metadata.name'</codeblock>
+          <p>This command lists all LLM inference services with custom scheduler configuration. Services that are not listed run the default configuration that was generated for them.</p>
+        </info>
+      </step>
+      <step>
+        <cmd>Upgrade OpenShift AI from 3.5 to 3.6 following the standard upgrade procedure.</cmd>
+      </step>
+      <step>
+        <cmd>After the upgrade completes, verify which scheduler configuration is active for your services by following the procedure in <xref href="verifying-epp-scheduler-configuration.dita#verifying-epp-scheduler-configuration">Verify active EPP scheduler configuration</xref>.</cmd>
+      </step>
+      <step>
+        <cmd><b>Optional:</b> To adopt the OpenShift AI 3.6 default configuration for an existing service, set it as an inline configuration: </cmd>
+        <substeps>
+          <substep>
+            <cmd>Add the OpenShift AI 3.6 default scheduler configuration for a standard deployment to the service specification: </cmd>
+            <info>
+              <codeblock outputclass="language-yaml">apiVersion: serving.kserve.io/v1alpha2
+kind: LLMInferenceService
+metadata:
+  name: &lt;service_name&gt;
+  namespace: &lt;namespace&gt;
+spec:
+  # ...
+  router:
+    scheduler:
+      config:
+        inline:
+          apiVersion: llm-d.ai/v1alpha1
+          kind: EndpointPickerConfig
+          plugins:
+            - type: approx-prefix-cache-producer
+            - type: inflight-load-producer
+            - type: prefix-cache-affinity-filter
+            - type: token-load-scorer
+          schedulingProfiles:
+            - name: default
+              plugins:
+                - pluginRef: prefix-cache-affinity-filter
+                - pluginRef: token-load-scorer</codeblock>
+              <p>For a disaggregated prefill/decode service, use the disaggregated default configuration from <xref href="understanding-scheduler-configuration.dita#understanding-scheduler-configuration">Scheduler configuration for LLM inference services</xref> instead. If the service defines LoRA adapters, also add <codeph>lora-affinity-scorer</codeph> to <codeph>plugins</codeph> and to every profile with a weight of 4.</p>
+            </info>
+          </substep>
+          <substep>
+            <cmd>Apply the configuration: </cmd>
+            <info>
+              <codeblock outputclass="language-terminal">$ oc apply -f &lt;llm_service_yaml&gt;</codeblock>
+              <p>An inline configuration takes precedence over the configuration that the scheduler deployment already runs, so the EPP restarts with the 3.6 default. The service keeps this configuration in later upgrades until you change it.</p>
+            </info>
+          </substep>
+        </substeps>
+        <info>
+          <draft-comment author="INFERENG-11430">Q-4: Based on kserve preserveSchedulerConfig() at f4d1724, where an explicit inline config always wins (priority 1). The 3.5 method of removing spec.router.scheduler.config and restarting the EPP pod does not apply a new default in 3.6. If engineering supports a way to return a service to tracking the release default, for example recreating the service, document it here. Confirm the EPP restart behavior on a 3.6 cluster.</draft-comment>
+        </info>
+      </step>
+      <step>
+        <cmd><b>Optional:</b> To keep the OpenShift AI 3.5 default configuration for a service regardless of later default changes, set it as an inline configuration: </cmd>
+        <substeps>
+          <substep>
+            <cmd>Create a YAML file with the OpenShift AI 3.5 default scheduler configuration for a standard deployment: </cmd>
+            <info>
+              <codeblock outputclass="language-yaml">apiVersion: serving.kserve.io/v1alpha2
+kind: LLMInferenceService
+metadata:
+  name: &lt;service_name&gt;
+  namespace: &lt;namespace&gt;
+spec:
+  # ...
+  model:
+    uri: hf://&lt;model_uri&gt;
+    name: &lt;model_name&gt;
+  # ...
+  router:
+    scheduler:
+      config:
+        inline:
+          apiVersion: llm-d.ai/v1alpha1
+          kind: EndpointPickerConfig
+          plugins:
+            - type: single-profile-handler
+            - type: queue-scorer
+            - type: kv-cache-utilization-scorer
+            - type: prefix-cache-scorer
+            - type: no-hit-lru-scorer
+            - type: max-score-picker
+          schedulingProfiles:
+          - name: default
+            plugins:
+            - pluginRef: queue-scorer
+              weight: 2
+            - pluginRef: kv-cache-utilization-scorer
+              weight: 2
+            - pluginRef: prefix-cache-scorer
+              weight: 3
+            - pluginRef: no-hit-lru-scorer
+              weight: 2
+            - pluginRef: max-score-picker</codeblock>
+              <p>If the service defines LoRA adapters, also add <codeph>lora-affinity-scorer</codeph> to <codeph>plugins</codeph> and to the <codeph>default</codeph> profile with a weight of 4, because an inline configuration replaces the default entirely.</p>
+            </info>
+          </substep>
+          <substep>
+            <cmd>Apply the configuration: </cmd>
+            <info>
+              <codeblock outputclass="language-terminal">$ oc apply -f &lt;llm_service_yaml&gt;</codeblock>
+            </info>
+          </substep>
+        </substeps>
+      </step>
+    </steps>
+    <result>
+      <ul>
+        <li>Each service runs the scheduler configuration that you chose for OpenShift AI 3.6. Confirm it by following the procedure in <xref href="verifying-epp-scheduler-configuration.dita#verifying-epp-scheduler-configuration">Verify active EPP scheduler configuration</xref>.</li>
+        <li>Monitor inference service performance metrics to confirm the scheduler configuration is behaving as expected.</li>
+      </ul>
+      <draft-comment author="INFERENG-11430">Replace the 3.5 upgrade topic with this one in the 3.6 map.</draft-comment>
+    </result>
+  </taskbody>
+</task>

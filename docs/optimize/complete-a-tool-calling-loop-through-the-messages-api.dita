@@ -1,0 +1,52 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<!DOCTYPE task PUBLIC "-//OASIS//DTD DITA Task//EN" "task.dtd">
+<task id="GUID-44df5ad4-9b0f-4a1e-a0a8-a8c5a56ce568">
+  <title>Complete a tool-calling loop</title>
+  <shortdesc>Return the results of functions that a model requests, so that the model can use the results to continue the conversation.</shortdesc>
+  <taskbody>
+    <prereq>
+      <ul id="ul_1">
+        <li>You have configured tool calling for your Distributed Inference with llm-d deployment. For instructions, see <xref format="dita" href="configuring-tool-calling-for-llmd.dita">Configure tool calling for Distributed Inference with llm-d deployments</xref>.</li>
+        <li>Your request includes <codeph>tools</codeph> definitions in the format that your API requires.</li>
+      </ul>
+    </prereq>
+    <context>
+      <p>When a model decides to call a tool, the response identifies the requested function and its input instead of returning a final answer. Your application executes the function and returns the result to the model in a follow-up request. The model then uses the result to continue the conversation. Repeat this exchange until the model returns a response with no tool calls.</p>
+      <p>The Distributed Inference with llm-d serving stack preserves tool call requests and tool result messages in transit, for both the Chat Completions API and the Messages API. The message format differs between the two APIs.</p>
+    </context>
+    <steps>
+      <step>
+        <cmd>Send a request that includes your <codeph>tools</codeph> definitions.</cmd>
+      </step>
+      <step>
+        <cmd>Inspect the response for a tool call.</cmd>
+        <info>
+          <p>For the Chat Completions API, a tool call appears in the <codeph>choices[].message.tool_calls</codeph> array, with <codeph>function.name</codeph> identifying the function and <codeph>function.arguments</codeph> containing the JSON input. For the Messages API, a tool call appears in a <codeph>tool_use</codeph> content block.</p>
+          <p>If the response contains no tool call, the model chose not to call a tool and the loop is complete.</p>
+        </info>
+      </step>
+      <step>
+        <cmd>Execute each function requested in the response in your application, and return a matching result for each tool call.</cmd>
+      </step>
+      <step>
+        <cmd>Send a follow-up request that includes the function result.</cmd>
+        <info>
+          <p>For the Chat Completions API, include the assistant message that contains the <codeph>tool_calls</codeph> array in the conversation history, followed by a message with <codeph>role</codeph> set to <codeph>tool</codeph>, the matching <codeph>tool_call_id</codeph>, and the function result in the <codeph>content</codeph> field.</p>
+          <p>For the Messages API, include the previous assistant response in the conversation history, followed by a user message that contains a <codeph>tool_result</codeph> content block. Set <codeph>tool_use_id</codeph> to the <codeph>id</codeph> of the corresponding <codeph>tool_use</codeph> content block, and include the function result in the <codeph>content</codeph> field.</p>
+        </info>
+      </step>
+      <step>
+        <cmd>Repeat steps 2–4 until the response no longer contains a tool call.</cmd>
+      </step>
+    </steps>
+    <result>
+      <p>The model receives the results of the functions that it requested and generates a final response that uses them.</p>
+    </result>
+  </taskbody>
+  <related-links>
+    <link format="dita" href="supported-tool-calling-parameters-for-llmd.dita">
+    </link>
+    <link format="dita" href="tool-calling-through-llmd.dita">
+    </link>
+  </related-links>
+</task>

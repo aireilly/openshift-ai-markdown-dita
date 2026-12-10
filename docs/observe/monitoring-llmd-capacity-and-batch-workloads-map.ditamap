@@ -1,0 +1,12 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<!DOCTYPE map PUBLIC "-//OASIS//DTD DITA Map//EN" "map.dtd">
+<map id="monitoring-llmd-capacity-and-batch-workloads_monitoring-llmd-capacity-and-batch-workloads-map">
+  <title>Monitor inference scheduling and batch workloads</title>
+  <topicref chunk="to-content" href="monitoring-llmd-capacity-and-batch-workloads.md" format="markdown">
+    <topicref href="monitor-llmd-capacity-and-batch-workloads.md" toc="no" type="concept" format="markdown">
+      <topicref href="llmd-epp-metrics-reference.md" toc="no" type="reference" format="markdown"/>
+      <topicref href="llmd-monitoring-batch-inference.md" toc="no" type="task" format="markdown"/>
+      <topicref href="llmd-capacity-planning-for-pd-metrics.md" toc="no" type="concept" format="markdown"/>
+    </topicref>
+  </topicref>
+</map>

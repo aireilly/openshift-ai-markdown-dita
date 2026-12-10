@@ -1,0 +1,15 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<!DOCTYPE map PUBLIC "-//OASIS//DTD DITA Map//EN" "map.dtd">
+<map id="jupyterlab-pipeline-editor">
+  <title>Design JupyterLab pipelines with a visual editor</title>
+  <topicref chunk="to-content" href="jupyterlab-pipeline-editor.md" locktitle="yes" navtitle="Design JupyterLab pipelines with a visual editor" format="markdown">
+    <topicref href="overview-of-pipelines-in-jupyterlab.md" toc="no" type="concept" format="markdown">
+    </topicref>
+    <topicref href="accessing-the-pipeline-editor.md" toc="no" type="task" format="markdown">
+    </topicref>
+    <mapref format="ditamap" href="managing-jupyterlab-runtime-configurations.ditamap" type="map">
+    </mapref>
+    <mapref format="ditamap" href="running-and-exporting-jupyterlab-pipelines.ditamap" type="map">
+    </mapref>
+  </topicref>
+</map>

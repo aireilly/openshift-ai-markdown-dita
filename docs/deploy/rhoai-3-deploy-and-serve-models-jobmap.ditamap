@@ -1,0 +1,15 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<!DOCTYPE map PUBLIC "-//OASIS//DTD DITA Map//EN" "map.dtd">
+<map id="deploy-and-serve-models">
+  <title>Deploy and serve models</title>
+  <topicref href="rhoai-3-deploy-and-serve-models.md" locktitle="yes" navtitle="Deploy and serve models" format="markdown">
+    <mapref format="ditamap" href="set-up-your-model-serving-platform-jobmap.ditamap" type="map">
+    </mapref>
+    <mapref format="ditamap" href="store-and-cache-models-jobmap.ditamap" type="map">
+    </mapref>
+    <mapref format="ditamap" href="deploy-your-models-jobmap.ditamap" type="map">
+    </mapref>
+    <mapref format="ditamap" href="making-inference-requests-jobmap.ditamap" type="map">
+    </mapref>
+  </topicref>
+</map>

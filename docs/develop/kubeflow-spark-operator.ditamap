@@ -1,0 +1,11 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<!DOCTYPE map PUBLIC "-//OASIS//DTD DITA Map//EN" "map.dtd">
+<map id="kubeflow-spark-operator">
+  <title>Process data with the Kubeflow Spark Operator</title>
+  <topicref href="kubeflow-spark-operator.md" locktitle="yes" navtitle="Process data with the Kubeflow Spark Operator" format="markdown">
+    <topicref href="overview-kubeflow-operator.md" locktitle="yes" navtitle="Kubeflow Spark Operator architecture and capabilities" type="concept" format="markdown"/>
+    <topicref href="activate-the-ks-operator.md" locktitle="yes" navtitle="Activate the Kubeflow Spark Operator" type="task" format="markdown"/>
+    <topicref href="using-the-ks-operator.md" locktitle="yes" navtitle="Use the Kubeflow Spark Operator" type="task" format="markdown"/>
+    <topicref href="creating-kubeflow-spark-namespace.md" locktitle="yes" navtitle="Use the Spark Operator in a custom namespace" type="task" format="markdown"/>
+  </topicref>
+</map>

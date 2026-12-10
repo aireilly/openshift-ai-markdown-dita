@@ -1,0 +1,14 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<!DOCTYPE map PUBLIC "-//OASIS//DTD DITA Map//EN" "map.dtd">
+<map id="gateway-discovery-for-llmd_gateway-discovery">
+  <title>Configure Gateway API for Distributed Inference with llm-d</title>
+  <topicref chunk="to-content" href="gateway-discovery-for-llmd.md" locktitle="yes" navtitle="Configure Gateway API for Distributed Inference with llm-d" format="markdown">
+    <topicref href="gateway-discovery-for-llmd-overview.md" locktitle="yes" navtitle="Gateway discovery for Distributed Inference with llm-d" toc="no" type="concept" format="markdown"/>
+    <topicref href="enable-gateway-discovery-in-dashboard.md" locktitle="yes" navtitle="Show the Gateway field in the model deployment wizard" toc="no" type="task" format="markdown"/>
+    <topicref href="select-gateway-from-model-deployment-ui.md" locktitle="yes" navtitle="Select gateways from the model deployment wizard" toc="no" type="task" format="markdown"/>
+    <topicref href="edit-gateway-selections-for-an-llminferenceservice.md" locktitle="yes" navtitle="Edit gateway selections for an LLMInferenceService" toc="no" type="task" format="markdown"/>
+    <topicref href="select-gateway-yaml.md" locktitle="yes" navtitle="Select gateways by using YAML" toc="no" type="task" format="markdown"/>
+    <topicref href="llmd-configuring-gateway-for-llmd-on-openshift.md" locktitle="yes" navtitle="Configure the inference gateway on OpenShift Container Platform" toc="no" type="task" format="markdown"/>
+    <topicref href="llmd-create-secure-inference-gateway-manually.md" locktitle="yes" navtitle="Create a secure inference gateway manually on OpenShift Container Platform" toc="no" type="task" format="markdown"/>
+  </topicref>
+</map>

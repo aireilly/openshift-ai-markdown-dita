@@ -1,0 +1,17 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<!DOCTYPE map PUBLIC "-//OASIS//DTD DITA Map//EN" "map.dtd">
+<map id="configure-playground-requirements-and-assets">
+  <title>Configure playground requirements and assets</title>
+  <topicref chunk="to-content" href="configure-playground-requirements-and-assets.md" locktitle="yes" navtitle="Configure playground requirements and assets" format="markdown">
+    <topicref href="model-and-runtime-requirements-for-the-playground.md" locktitle="yes" navtitle="Model and runtime requirements for the playground" toc="no" type="concept" format="markdown">
+    </topicref>
+    <topicref href="about-the-ai-assets-endpoints-page.md" locktitle="yes" navtitle="AI assets endpoints page" toc="no" type="concept" format="markdown">
+      <topicref href="understanding-mcp-server-sources-in-the-playground.md" locktitle="yes" navtitle="MCP server sources in the gen AI playground" toc="no" type="concept" format="markdown">
+      </topicref>
+      <topicref href="mcp-server-metadata-fields-reference.md" locktitle="yes" navtitle="MCP server status and details" toc="no" type="reference" format="markdown">
+      </topicref>
+    </topicref>
+    <topicref href="configuring-mcp-servers.md" locktitle="yes" navtitle="Configure Model Context Protocol (MCP) servers" toc="no" type="task" format="markdown">
+    </topicref>
+  </topicref>
+</map>

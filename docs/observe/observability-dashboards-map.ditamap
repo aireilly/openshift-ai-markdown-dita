@@ -1,0 +1,13 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<!DOCTYPE map PUBLIC "-//OASIS//DTD DITA Map//EN" "map.dtd">
+<map id="observability-dashboards_observability-dashboards-map">
+  <title>Observe platform and model metrics</title>
+  <topicref chunk="to-content" href="observability-dashboards.md" format="markdown">
+    <topicref href="observability-dashboards-overview.md" toc="no" type="concept" format="markdown"/>
+    <topicref href="enable-observability-dashboards.md" toc="no" type="task" format="markdown"/>
+    <topicref href="cluster-dashboard-metrics.md" toc="no" type="reference" format="markdown"/>
+    <topicref href="models-dashboard-metrics.md" toc="no" type="reference" format="markdown"/>
+    <topicref href="view-model-performance-metrics.md" toc="no" type="task" format="markdown"/>
+    <topicref href="accessing-metrics-beyond-built-in-dashboards.md" toc="no" type="concept" format="markdown"/>
+  </topicref>
+</map>

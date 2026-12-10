@@ -1,0 +1,9 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<!DOCTYPE map PUBLIC "-//OASIS//DTD DITA Map//EN" "map.dtd">
+<map id="GUID-0a2e106c-0100-4acc-8df7-65e422a8502b">
+  <title>What's New</title>
+  <topichead navtitle="What's New">
+    <mapref format="ditamap" href="3-6-release-notes.ditamap">
+    </mapref>
+  </topichead>
+</map>

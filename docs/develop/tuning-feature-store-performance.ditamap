@@ -1,0 +1,11 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<!DOCTYPE map PUBLIC "-//OASIS//DTD DITA Map//EN" "map.dtd">
+<map id="tuning-feature-store-performance">
+  <title>Tune Feature Store performance</title>
+  <topicref chunk="to-content" href="tuning-feature-store-performance.md" locktitle="yes" navtitle="Tune performance" format="markdown">
+    <topicref href="online-store-selection-and-tuning-for-feature-store.md" locktitle="yes" navtitle="Online store selection and tuning for Feature Store" toc="no" type="reference" format="markdown"/>
+    <topicref href="worker-and-connection-configuration-for-feature-store.md" locktitle="yes" navtitle="Worker and connection configuration for Feature Store" toc="no" type="reference" format="markdown"/>
+    <topicref href="registry-cache-configuration-in-feature-store.md" locktitle="yes" navtitle="Registry cache configuration in Feature Store" toc="no" type="concept" format="markdown"/>
+    <topicref href="feature-store-monitoring-reference.md" locktitle="yes" navtitle="Feature Store monitoring reference" toc="no" type="reference" format="markdown"/>
+  </topicref>
+</map>

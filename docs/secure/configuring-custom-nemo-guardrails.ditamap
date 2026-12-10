@@ -1,0 +1,12 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<!DOCTYPE map PUBLIC "-//OASIS//DTD DITA Map//EN" "map.dtd">
+<map id="configuring-custom-nemo-guardrails_configuring-custom-nemo-guardrails">
+  <title>Implement custom validation logic</title>
+  <topicref chunk="to-content" href="configuring-custom-nemo-guardrails.md" locktitle="yes" navtitle="Implement custom validation logic" format="markdown">
+    <topicref href="implement-custom-validation-logic.md" locktitle="yes" navtitle="Implement custom validation logic" toc="no" type="concept" format="markdown">
+      <topicref href="adding-custom-rails-with-python-actions.md" locktitle="yes" navtitle="Add custom rails with Python actions" toc="no" type="task" format="markdown"/>
+      <topicref href="adding-llm-self-check-guardrails.md" locktitle="yes" navtitle="Add LLM self-check guardrails" toc="no" type="task" format="markdown"/>
+      <topicref href="industry-specific-self-check-guardrail-examples.md" locktitle="yes" navtitle="Customize prompts for industry compliance" toc="no" type="reference" format="markdown"/>
+    </topicref>
+  </topicref>
+</map>

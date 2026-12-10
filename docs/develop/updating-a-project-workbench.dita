@@ -1,0 +1,76 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<!DOCTYPE task PUBLIC "-//OASIS//DTD DITA Task//EN" "task.dtd">
+<task id="updating-a-project-workbench">
+  <title>Update a project workbench</title>
+  <shortdesc>If your data science work requires you to change your workbench image, container size, or identifying information, you can update the properties of your project’s workbench. If you require extra power for use with large datasets, you can assign accelerators to your workbench to optimize performance.</shortdesc>
+  <taskbody>
+    <prereq>
+      <ul>
+        <li>You have logged in to Red Hat OpenShift AI.</li>
+        <li>You have created a project that has a workbench.</li>
+      </ul>
+    </prereq>
+    <steps>
+      <step>
+        <cmd>From the OpenShift AI dashboard, click <b>Projects</b>.
+</cmd>
+        <info>
+          <p>The <b>Projects</b> page opens.</p>
+        </info>
+      </step>
+      <step>
+        <cmd>Click the name of the project whose workbench you want to update.
+</cmd>
+        <info>
+          <p>A project details page opens.</p>
+        </info>
+      </step>
+      <step>
+        <cmd>Click the <b>Workbenches</b> tab.</cmd>
+      </step>
+      <step>
+        <cmd>Click the action menu (<b>⋮</b>) beside the workbench that you want to update and then click <b>Edit workbench</b>.
+</cmd>
+        <info>
+          <p>The <b>Edit workbench</b> page opens.</p>
+        </info>
+      </step>
+      <step>
+        <cmd>Update any of the workbench properties.
+</cmd>
+        <info>
+          <p>If the workbench includes existing secret references, the <b>Environment variables</b> section displays them as expandable entries.
+Each entry shows the secret name and a badge indicating the number of selected keys.</p>
+          <p>You can make the following changes to existing secret references:</p>
+          <div>
+            <ul>
+              <li>To view or modify which keys are injected, expand a secret entry and select or clear individual key checkboxes.</li>
+              <li>To add a new existing secret reference, select <b>Existing secret</b> from the <b>Variable type</b> list and choose secrets from the dropdown.</li>
+              <li>To remove an existing secret reference, click the remove icon beside the secret entry.</li>
+            </ul>
+          </div>
+          <p>If a referenced secret was deleted from the namespace after it was attached to the workbench, the form displays a danger alert: "Secret "&lt;secret_name&gt;" was not found. This workbench cannot start until the missing secret is restored or removed."
+Click <b>Remove this reference</b> to remove the broken reference.</p>
+          <p>If a secret was modified externally and one or more previously selected key names no longer exist, the form does not display those keys.
+Clear any keys that are no longer valid and save the workbench.</p>
+          <note type="important">
+            <p>When you save updates through the dashboard, the workbench container <codeph>envFrom[]</codeph> array is unconditionally cleared and rebuilt with only the secret and config map references managed by the dashboard.
+Whole <codeph>envFrom[]</codeph> blocks that were manually added to the Notebook custom resource, such as operator-injected or webhook-injected references, are removed.
+Individual <codeph>env[]</codeph> entries not managed by the dashboard, such as manually-added <codeph>secretKeyRef</codeph> or <codeph>configMapKeyRef</codeph> entries, are preserved.
+Webhook-injected environment variables are re-injected by the operator after the update.</p>
+          </note>
+          <p>For detailed information about error states and resolution steps, see <xref href="#troubleshooting-existing-secret-references-in-workbenches"/>.</p>
+        </info>
+      </step>
+      <step>
+        <cmd>Click <b>Update workbench</b>.</cmd>
+      </step>
+    </steps>
+    <result>
+      <ul>
+        <li>The workbench that you updated is displayed on the <b>Workbenches</b> tab for the project.</li>
+        <li>To confirm your environment variable changes are saved, click the action menu (<b>⋮</b>) beside the workbench and select <b>Edit workbench</b>.</li>
+      </ul>
+    </result>
+  </taskbody>
+</task>

@@ -1,0 +1,17 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<!DOCTYPE map PUBLIC "-//OASIS//DTD DITA Map//EN" "map.dtd">
+<map id="rhoai-3-6-discover">
+  <title>Discover</title>
+  <topichead navtitle="Discover">
+    <topicref chunk="to-content" href="rhoai-3-discover-openshift-ai.md" locktitle="yes" navtitle="Introduction to OpenShift AI" format="markdown">
+      <topicref href="product-features-intro.md" locktitle="yes" navtitle="Product features" toc="no" type="reference" format="markdown">
+      </topicref>
+      <topicref href="discover-openshift-ai-next-steps.dita" toc="no" type="concept">
+      </topicref>
+    </topicref>
+    <topicref chunk="to-content" href="rhoai-3-glossary.md" locktitle="yes" navtitle="Glossary of common terms" format="markdown">
+      <topicref href="glossary-of-common-terms.md" locktitle="yes" navtitle="Glossary of common terms" toc="no" type="reference" format="markdown">
+      </topicref>
+    </topicref>
+  </topichead>
+</map>

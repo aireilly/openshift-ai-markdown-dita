@@ -1,0 +1,33 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<!DOCTYPE map PUBLIC "-//OASIS//DTD DITA Map//EN" "map.dtd">
+<map id="deploying-models-topology-selector_topology-selector">
+  <title>Deploy models using the topology selector</title>
+  <topicref chunk="to-content" href="assembly-deploying-models-topology-selector.md" type="concept" format="markdown">
+    <topicref href="generative-model-serving-consolidation.md" toc="no" type="concept" format="markdown">
+    </topicref>
+    <topicref href="llm-deployment-topology-patterns.md" toc="no" type="concept" format="markdown">
+    </topicref>
+    <topicref href="llmd-configuration-labels-and-topology-mapping.md" toc="no" type="reference" format="markdown">
+    </topicref>
+    <topicref href="llm-d-topology-hardware-requirements.md" toc="no" type="reference" format="markdown">
+    </topicref>
+    <topicref href="router-configs-and-supported-topologies.md" toc="no" type="concept" format="markdown">
+    </topicref>
+    <topicref href="selecting-llm-deployment-topology.md" toc="no" type="task" format="markdown">
+    </topicref>
+    <topicref href="deploying-llm-topology-selector.md" toc="no" type="task" format="markdown">
+    </topicref>
+    <topicref href="configuring-advanced-routing.md" toc="no" type="task" format="markdown">
+    </topicref>
+    <topicref href="managing-topology-configs.md" toc="no" type="task" format="markdown">
+    </topicref>
+    <topicref href="managing-existing-topology-configs.md" toc="no" type="task" format="markdown">
+    </topicref>
+    <topicref href="managing-router-configs.md" toc="no" type="task" format="markdown">
+    </topicref>
+    <topicref href="editing-router-configs.md" toc="no" type="task" format="markdown">
+    </topicref>
+    <topicref href="troubleshoot-topology-configs.md" toc="no" type="reference" format="markdown">
+    </topicref>
+  </topicref>
+</map>

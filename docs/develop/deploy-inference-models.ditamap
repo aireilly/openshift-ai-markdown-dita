@@ -1,0 +1,12 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<!DOCTYPE map PUBLIC "-//OASIS//DTD DITA Map//EN" "map.dtd">
+<map id="GUID-a10a39e3-62eb-49a4-ae94-c84ed7a4865e">
+  <!-- Use a map to build the structure of your HTML output. -->
+  <title>Deploy inference models</title>
+  <topicref href="deploy-inference-models.md" type="concept" format="markdown">
+    <mapref format="ditamap" href="deploy-and-test-a-llama-model.ditamap" type="map">
+    </mapref>
+    <mapref format="ditamap" href="configure-aws-bedrock-as-an-ogx-inference-provider.ditamap" type="map">
+    </mapref>
+  </topicref>
+</map>

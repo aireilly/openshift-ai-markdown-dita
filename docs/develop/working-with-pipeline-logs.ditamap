@@ -1,0 +1,15 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<!DOCTYPE map PUBLIC "-//OASIS//DTD DITA Map//EN" "map.dtd">
+<map id="working-with-pipeline-logs">
+  <title>Troubleshoot pipeline execution issues</title>
+  <topicref chunk="to-content" href="troubleshoot-pipeline-execution-issues.md" type="concept" format="markdown">
+    <topicref href="troubleshooting-dspa-component-errors.md" locktitle="yes" navtitle="AI pipeline troubleshooting" toc="no" type="reference" format="markdown">
+    </topicref>
+    <topicref href="about-pipeline-logs.md" toc="no" type="concept" format="markdown">
+      <topicref href="viewing-pipeline-step-logs.md" toc="no" type="task" format="markdown">
+      </topicref>
+      <topicref href="downloading-pipeline-step-logs.md" toc="no" type="task" format="markdown">
+      </topicref>
+    </topicref>
+  </topicref>
+</map>

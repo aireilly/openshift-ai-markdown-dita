@@ -1,0 +1,10 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<!DOCTYPE map PUBLIC "-//OASIS//DTD DITA Map//EN" "map.dtd">
+<map id="optimize-model-performance_optimize-model-performance">
+  <title>Optimize and tune deployed models</title>
+  <topicref chunk="to-content" href="optimize-model-performance.md" locktitle="yes" navtitle="Optimize and tune deployed models" format="markdown">
+    <topicref href="model-performance-optimization.md" locktitle="yes" navtitle="Model performance optimization" toc="no" type="concept" format="markdown"/>
+    <topicref href="determining-gpu-requirements-for-llm-powered-applications.md" locktitle="yes" navtitle="GPU requirements for LLM-powered applications" toc="no" type="concept" format="markdown"/>
+    <topicref href="performance-considerations-for-doc-apps.md" locktitle="yes" navtitle="Performance considerations for RAG and summarization" toc="no" type="concept" format="markdown"/>
+  </topicref>
+</map>

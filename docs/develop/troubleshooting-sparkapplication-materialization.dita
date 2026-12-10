@@ -1,0 +1,178 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<!DOCTYPE reference PUBLIC "-//OASIS//DTD DITA Reference//EN" "reference.dtd">
+<reference id="troubleshooting-sparkapplication-materialization">
+  <title>Troubleshooting SparkApplication materialization</title>
+  <shortdesc>You can diagnose and resolve common failures that occur during SparkApplication batch materialization for Feature Store.
+Use the symptom-cause-resolution table and diagnostic commands to identify and fix issues with <codeph>SparkApplication</codeph> CRs, driver pods, and executor pods.</shortdesc>
+  <refbody>
+    <section>
+      <p id="_common_failures" outputclass="title sect1">
+        <b>Common failures</b>
+      </p>
+      <table>
+        <title>SparkApplication materialization failures</title>
+        <tgroup cols="3">
+          <colspec colname="col_1" colwidth="25*"/>
+          <colspec colname="col_2" colwidth="25*"/>
+          <colspec colname="col_3" colwidth="50*"/>
+          <thead>
+            <row>
+              <entry>Symptom</entry>
+              <entry>Cause</entry>
+              <entry>Resolution</entry>
+            </row>
+          </thead>
+          <tbody>
+            <row>
+              <entry>
+                <p>Driver or executor pod is terminated with <codeph>OOMKilled</codeph> status</p>
+              </entry>
+              <entry>
+                <p>The driver or executor pod exceeded its memory allocation</p>
+              </entry>
+              <entry>
+                <p>Increase the <codeph>driver_memory</codeph> or <codeph>executor_memory</codeph> values in the batch-engine <codeph>ConfigMap</codeph>. For large feature views, also increase <codeph>executor_instances</codeph> to distribute the workload across more pods.</p>
+              </entry>
+            </row>
+            <row>
+              <entry>
+                <p>Driver pod shows <codeph>ImagePullBackOff</codeph> or <codeph>ErrImagePull</codeph> status</p>
+              </entry>
+              <entry>
+                <p>The Spark driver image is not found in the registry or the cluster lacks credentials to pull the image</p>
+              </entry>
+              <entry>
+                <p>Verify that the <codeph>image</codeph> value in the batch-engine <codeph>ConfigMap</codeph> is correct and that the image was pushed successfully. For more information, see <xref href="#building-a-spark-driver-image-for-feature-store">Build a custom Spark driver image for Feature Store</xref>. If the image is in a private registry, add the registry credentials as an image pull secret and set the <codeph>image_pull_secrets</codeph> field in the <codeph>ConfigMap</codeph>.</p>
+              </entry>
+            </row>
+            <row>
+              <entry>
+                <p>Materialization fails with <codeph>Forbidden</codeph> errors when creating <codeph>SparkApplication</codeph> CRs</p>
+              </entry>
+              <entry>
+                <p>The Feast server <codeph>ServiceAccount</codeph> lacks permissions to create <codeph>SparkApplication</codeph> resources in the target namespace</p>
+              </entry>
+              <entry>
+                <p>Verify that the <codeph>feast-<i>&lt;featurestore_name&gt;</i>-batch-engine</codeph><codeph>Role</codeph> and <codeph>RoleBinding</codeph> exist in the target namespace. If they are missing, check that the Feast Operator has reconciled the <codeph>FeatureStore</codeph> CR successfully.</p>
+              </entry>
+            </row>
+            <row>
+              <entry>
+                <p>Materialization fails with <codeph>Forbidden</codeph> errors when creating executor pods</p>
+              </entry>
+              <entry>
+                <p>The <codeph>SparkApplication</codeph> driver <codeph>ServiceAccount</codeph> lacks permissions to manage pods</p>
+              </entry>
+              <entry>
+                <p>Verify that the <codeph>feast-<i>&lt;featurestore_name&gt;</i>-batch-driver</codeph><codeph>ServiceAccount</codeph>, <codeph>Role</codeph>, and <codeph>RoleBinding</codeph> exist in the target namespace. Check that the Feast Operator <codeph>ClusterRole</codeph> includes the required <codeph>sparkapplications</codeph>, <codeph>configmaps</codeph>, and <codeph>pods/log</codeph> permissions.</p>
+              </entry>
+            </row>
+            <row>
+              <entry>
+                <p>Driver or executor pods are stuck in <codeph>Pending</codeph> status</p>
+              </entry>
+              <entry>
+                <p>The cluster has insufficient node resources or a Kueue queue is not admitting the workload</p>
+              </entry>
+              <entry>
+                <p>Check node capacity with <codeph>oc describe nodes</codeph> and verify that the driver and executor resource requests do not exceed available resources. If you use Kueue, check the queue admission status.</p>
+              </entry>
+            </row>
+            <row>
+              <entry>
+                <p><codeph>SparkApplication</codeph> remains in <codeph>NEW</codeph> state</p>
+              </entry>
+              <entry>
+                <p>The Kubeflow Spark Operator is not watching the target namespace, or there is a namespace mismatch between the <codeph>ConfigMap</codeph> and the CR</p>
+              </entry>
+              <entry>
+                <p>Verify that the Spark Operator is installed and running. Verify that the <codeph>namespace</codeph> value in the batch-engine <codeph>ConfigMap</codeph> matches the namespace where the Spark Operator is configured to watch.</p>
+              </entry>
+            </row>
+            <row>
+              <entry>
+                <p>Feast server rejects the configuration with a file-based store validation error</p>
+              </entry>
+              <entry>
+                <p>The online store, offline store, or registry is configured with a file-based type such as SQLite, DuckDB, or file registry</p>
+              </entry>
+              <entry>
+                <p>Change the store or registry configuration to use a network-accessible type. File-based online stores (<codeph>sqlite</codeph>, <codeph>faiss</codeph>), offline stores (<codeph>dask</codeph>, <codeph>file</codeph>, <codeph>duckdb</codeph>), and file registries are rejected. Use network-accessible stores such as Redis, PostgreSQL, or Milvus (online); Spark, Snowflake, BigQuery, or Redshift (offline); and SQL or Snowflake (registry).</p>
+              </entry>
+            </row>
+            <row>
+              <entry>
+                <p>Driver pod cannot connect to the online store or registry</p>
+              </entry>
+              <entry>
+                <p>Network policies block traffic between the <codeph>SparkApplication</codeph> namespace and the store services, or the connection string is wrong</p>
+              </entry>
+              <entry>
+                <p>Verify that network policies allow traffic from the <codeph>SparkApplication</codeph> namespace to the online store and registry services. Verify the connection strings and service endpoints in the Feature Store configuration.</p>
+              </entry>
+            </row>
+            <row>
+              <entry>
+                <p><codeph>SparkApplication</codeph> times out without completing</p>
+              </entry>
+              <entry>
+                <p>Materialization takes longer than the configured <codeph>job_timeout_seconds</codeph>, or the driver pod is waiting for executor resources</p>
+              </entry>
+              <entry>
+                <p>Increase the <codeph>job_timeout_seconds</codeph> value. Check driver pod logs for progress information. Verify that executor pods are scheduled and running.</p>
+              </entry>
+            </row>
+          </tbody>
+        </tgroup>
+      </table>
+      <p id="_diagnostic_commands" outputclass="title sect1">
+        <b>Diagnostic commands</b>
+      </p>
+      <p>Use the following commands to diagnose <codeph>SparkApplication</codeph> materialization failures.</p>
+      <dl>
+        <dlentry>
+          <dt>View all <codeph>SparkApplication</codeph> CRs in the namespace</dt>
+          <dd>
+            <codeblock outputclass="language-terminal">$ oc get sparkapplication -n <i>&lt;spark_namespace&gt;</i></codeblock>
+            <p>Look for a CR named <codeph>feast-sa-<i>&lt;job_id&gt;</i></codeph>.
+A successful job reaches <codeph>COMPLETED</codeph>.
+If the CR remains in <codeph>NEW</codeph> or <codeph>SUBMITTED</codeph>, the Spark Operator might not be watching the namespace or the driver image might not be pulling.
+A <codeph>FAILED</codeph> state usually means the driver or executors exited with an error; continue with <codeph>oc describe</codeph> and driver logs.</p>
+          </dd>
+        </dlentry>
+        <dlentry>
+          <dt>View detailed information about a <codeph>SparkApplication</codeph> CR</dt>
+          <dd>
+            <codeblock outputclass="language-terminal">$ oc describe sparkapplication <i>&lt;sparkapplication_name&gt;</i> -n <i>&lt;spark_namespace&gt;</i></codeblock>
+            <p>In the Events and status sections, look for image pull failures, scheduling issues such as insufficient CPU or memory, or RBAC denials when the driver <codeph>ServiceAccount</codeph> cannot create pods or <codeph>ConfigMap</codeph> resources.</p>
+          </dd>
+        </dlentry>
+        <dlentry>
+          <dt>View driver pod logs</dt>
+          <dd>
+            <codeblock outputclass="language-terminal">$ oc logs <i>&lt;driver_pod_name&gt;</i> -n <i>&lt;spark_namespace&gt;</i></codeblock>
+            <p>The <codeph>SparkApplication</codeph> CR name is <codeph>feast-sa-<i>&lt;job_id&gt;</i></codeph>, where <codeph><i>&lt;job_id&gt;</i></codeph> is an 8-character hex string generated by Feast.
+The Spark Operator names the driver pod <codeph>feast-sa-<i>&lt;job_id&gt;</i>-driver</codeph>.
+Example: CR <codeph>feast-sa-a08fc1ae</codeph> and driver pod <codeph>feast-sa-a08fc1ae-driver</codeph>.</p>
+            <p>In the logs, look for Feast materialization progress, Spark executor startup messages, and connection errors to the online store or registry.
+Stack traces that mention authentication, DNS, or refused connections usually indicate store endpoint or network policy problems.</p>
+          </dd>
+        </dlentry>
+        <dlentry>
+          <dt>View events in the namespace to identify scheduling failures</dt>
+          <dd>
+            <codeblock outputclass="language-terminal">$ oc get events -n <i>&lt;spark_namespace&gt;</i> --sort-by='.lastTimestamp'</codeblock>
+            <p>Look for <codeph>FailedScheduling</codeph>, <codeph>FailedMount</codeph>, <codeph>ErrImagePull</codeph>, or <codeph>ImagePullBackOff</codeph> events on the driver or executor pods.</p>
+          </dd>
+        </dlentry>
+        <dlentry>
+          <dt>View Feast online server logs for engine-level errors</dt>
+          <dd>
+            <codeblock outputclass="language-terminal">$ oc logs deploy/feast-<i>&lt;featurestore_name&gt;</i>-online -n <i>&lt;feast_namespace&gt;</i></codeblock>
+            <p>Look for errors when the server creates the <codeph>SparkApplication</codeph> CR or related <codeph>ConfigMap</codeph>, including validation failures for file-based stores and permission errors against the Kubernetes API.</p>
+          </dd>
+        </dlentry>
+      </dl>
+    </section>
+  </refbody>
+</reference>

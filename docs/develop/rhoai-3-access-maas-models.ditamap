@@ -1,0 +1,36 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<!DOCTYPE map PUBLIC "-//OASIS//DTD DITA Map//EN" "map.dtd">
+<map id="access-maas-models">
+  <title>Access models through governed endpoints</title>
+  <topicref href="access-models-with-maas.md" locktitle="yes" navtitle="Access models through governed endpoints" type="concept" format="markdown">
+    <topicref chunk="to-content" href="find-maas-models.md" locktitle="yes" navtitle="Discover models and find endpoints" type="task" format="markdown">
+      <topicref href="understanding-the-maas-dashboard-interface.md" locktitle="yes" navtitle="Discover models in the dashboard" toc="no" type="task" format="markdown"/>
+      <topicref href="discover-maas-models-in-portal.md" locktitle="yes" navtitle="Discover models in the MaaS Portal" toc="no" type="task" format="markdown"/>
+    </topicref>
+    <topicref chunk="to-content" href="maas-subscription-access-level.md" locktitle="yes" navtitle="Understand your subscriptions and limits" type="concept" format="markdown">
+      <topicref href="viewing-your-maas-subscriptions.md" locktitle="yes" navtitle="View your subscriptions and limits" toc="no" type="task" format="markdown">
+        <topicref href="view-your-maas-subscriptions.md" locktitle="yes" navtitle="View subscriptions in the dashboard" toc="no" type="task" format="markdown"/>
+        <topicref href="view-maas-subscription-limits.md" locktitle="yes" navtitle="View subscription limits for a model" toc="no" type="task" format="markdown"/>
+        <topicref href="view-subscriptions-in-portal.md" locktitle="yes" navtitle="View subscriptions in the MaaS Portal" toc="no" type="task" format="markdown"/>
+      </topicref>
+    </topicref>
+    <topicref chunk="to-content" href="manage-your-maas-api-keys.md" locktitle="yes" navtitle="Manage your API keys" type="concept" format="markdown">
+      <topicref href="create-user-api-key.md" locktitle="yes" navtitle="Create an API key" toc="no" type="task" format="markdown">
+        <topicref href="create-maas-api-key.md" locktitle="yes" navtitle="Create an API key in the dashboard" toc="no" type="task" format="markdown"/>
+        <topicref href="generate-temporary-api-key.md" locktitle="yes" navtitle="Generate a temporary API key in the dashboard" toc="no" type="task" format="markdown"/>
+        <topicref href="create-maas-api-key-in-portal.md" locktitle="yes" navtitle="Create an API key in the MaaS Portal" toc="no" type="task" format="markdown"/>
+      </topicref>
+      <topicref href="revoke-maas-api-key.md" locktitle="yes" navtitle="Revoke an API key" toc="no" type="task" format="markdown">
+        <topicref href="revoke-maas-api-key-in-dashboard.md" locktitle="yes" navtitle="Revoke an API key in the dashboard" toc="no" type="task" format="markdown"/>
+        <topicref href="revoke-maas-api-key-in-portal.md" locktitle="yes" navtitle="Revoke an API key in the MaaS Portal" toc="no" type="task" format="markdown"/>
+      </topicref>
+      <topicref href="view-user-api-keys.md" locktitle="yes" navtitle="View your API keys" toc="no" type="task" format="markdown"/>
+    </topicref>
+    <topicref href="make-api-calls-to-maas-models.md" locktitle="yes" navtitle="Make API calls to models" type="task" format="markdown"/>
+    <topicref href="test-maas-models-in-playground.md" locktitle="yes" navtitle="Test models in the playground" type="task" format="markdown"/>
+    <topicref format="markdown" href="test-maas-models-in-notebook.md" locktitle="yes" navtitle="Test models in a Jupyter notebook" scope="local" type="task">
+    </topicref>
+    <topicref href="review-your-maas-usage.md" locktitle="yes" navtitle="Review your model usage" type="task" format="markdown"/>
+    <topicref href="maas-user-access-troubleshooting.md" locktitle="yes" navtitle="Models-as-a-Service user access troubleshooting" type="reference" format="markdown"/>
+  </topicref>
+</map>

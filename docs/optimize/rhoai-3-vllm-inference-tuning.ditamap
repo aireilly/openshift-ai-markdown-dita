@@ -1,0 +1,9 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<!DOCTYPE map PUBLIC "-//OASIS//DTD DITA Map//EN" "map.dtd">
+<map id="rhoai-3-vllm-inference-tuning">
+  <title>Tune vLLM inference performance</title>
+  <topicref href="rhoai-3-vllm-inference-tuning.md" locktitle="yes" navtitle="Tune vLLM inference performance" format="markdown">
+    <mapref format="ditamap" href="vllm-configuration.ditamap" type="map"/>
+    <mapref format="ditamap" href="vllm-logging-and-metrics.ditamap" type="map"/>
+  </topicref>
+</map>

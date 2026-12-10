@@ -1,0 +1,69 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<!DOCTYPE task PUBLIC "-//OASIS//DTD DITA Task//EN" "task.dtd">
+<task id="view-kueue-scheduling-status">
+  <title>View model deployment scheduling status</title>
+  <shortdesc>Review scheduling status and resource details to determine whether to wait for resources, investigate quota, or contact an administrator.</shortdesc>
+  <taskbody>
+    <prereq>
+      <ul>
+        <li>You deployed an <codeph>InferenceService</codeph> or single-node <codeph>LLMInferenceService</codeph> model.</li>
+        <li>Kueue is enabled in the Data Science Cluster (DSC) configuration.</li>
+        <li>The project namespace has the label <codeph>kueue.openshift.io/managed: "true"</codeph>.</li>
+      </ul>
+    </prereq>
+    <steps>
+      <step>
+        <cmd>Open the Model Deployments Overview page.</cmd>
+      </step>
+      <step>
+        <cmd>Locate the model deployment that you want to inspect.</cmd>
+      </step>
+      <step>
+        <cmd>Review the scheduling state displayed in the <uicontrol>Status</uicontrol> column.</cmd>
+        <info>
+          <p>For a Kueue-managed deployment, the Status column shows one of the following pre-admission states: Queued, Quota Pending, Admission check, Preempted, Blocked on preemption, Evicted, Requeued, Inadmissible, or Failed.
+          <uicontrol>Queued</uicontrol> appears when the Workload CR exists but has no conditions yet.
+          <uicontrol>Quota Pending</uicontrol> is a distinct state that appears when quota is available but admission has not yet been granted.
+          After Kueue admits the workload, the Status column returns to the normal model-serving status.</p>
+          <p>For deployments with multiple replicas, the Status column shows the most restrictive non-admitted state across all pods.
+          If any pod is in a non-admitted state, that state is displayed even if other pods have been admitted.</p>
+        </info>
+      </step>
+      <step>
+        <cmd>Hover over the Kueue status badge to view resource details.</cmd>
+        <info>
+          <p>A tooltip appears showing the requested and admitted values for the following resources from the Workload CR:</p>
+          <ul>
+            <li>CPU (requested and admitted)</li>
+            <li>Memory (requested and admitted)</li>
+            <li>GPU (requested and admitted)</li>
+          </ul>
+          <p>If the Workload CR data is unavailable, the tooltip does not appear.</p>
+        </info>
+      </step>
+      <step>
+        <cmd>Check the queue position information if it is displayed in the status details.</cmd>
+        <info>
+          <p>When the dashboard can retrieve queue position from the Kueue Visibility API, the following fields are displayed:</p>
+          <ul>
+            <li><uicontrol>Position in local queue</uicontrol> — the position of the workload within its assigned LocalQueue.</li>
+            <li><uicontrol>Position in cluster queue</uicontrol> — the position of the workload within the ClusterQueue.</li>
+          </ul>
+          <p>Queue position is not displayed if RBAC access to the LocalQueue subresource is denied (403).
+          The page continues to display other scheduling information when queue position is unavailable.</p>
+        </info>
+      </step>
+      <step>
+        <cmd>Use the scheduling details to determine the appropriate next action.</cmd>
+        <info>
+          <p>For guidance on what each scheduling state means and what action to take, see <xref href="kueue-workload-resource-details.md" format="markdown"/>.</p>
+        </info>
+      </step>
+    </steps>
+    <result>
+      <p>The deployment status and available Kueue scheduling details are displayed.
+      After admission, the Status column displays the normal model-serving status.
+      If Kueue information cannot be retrieved, the page continues to display the model serving status without an error message.</p>
+    </result>
+  </taskbody>
+</task>

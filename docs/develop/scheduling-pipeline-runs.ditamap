@@ -1,0 +1,17 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<!DOCTYPE map PUBLIC "-//OASIS//DTD DITA Map//EN" "map.dtd">
+<map id="scheduling-pipeline-runs">
+  <title>Schedule pipeline runs</title>
+  <topicref chunk="to-content" href="scheduling-pipeline-runs.md" locktitle="yes" navtitle="Schedule pipeline runs" format="markdown">
+    <topicref href="viewing-scheduled-pipeline-runs.md" toc="no" type="task" format="markdown">
+    </topicref>
+    <topicref href="scheduling-a-pipeline-run.dita" toc="no" type="task">
+    </topicref>
+    <topicref href="scheduling-a-pipeline-run-using-a-cron-job.md" toc="no" type="concept" format="markdown">
+    </topicref>
+    <topicref href="duplicating-a-scheduled-pipeline-run.dita" toc="no" type="task">
+    </topicref>
+    <topicref href="deleting-a-scheduled-pipeline-run.md" toc="no" type="task" format="markdown">
+    </topicref>
+  </topicref>
+</map>

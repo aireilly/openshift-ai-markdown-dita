@@ -1,0 +1,9 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<!DOCTYPE map PUBLIC "-//OASIS//DTD DITA Map//EN" "map.dtd">
+<map id="allocate-resources">
+  <title>Allocate resources to projects and users</title>
+  <topicref chunk="to-content" href="allocate-resources.md" locktitle="yes" navtitle="Allocate resources to projects and users" format="markdown">
+    <topicref href="creating-project-scoped-resources.md" locktitle="yes" navtitle="Create project-scoped resources" toc="no" type="task" format="markdown"/>
+    <topicref href="allocating-additional-resources-to-users.md" locktitle="yes" navtitle="Allocate additional resources to OpenShift AI users" toc="no" type="concept" format="markdown"/>
+  </topicref>
+</map>

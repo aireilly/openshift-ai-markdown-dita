@@ -1,0 +1,89 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<!DOCTYPE task PUBLIC "-//OASIS//DTD DITA Task//EN" "task.dtd">
+<task id="configuring-scheduler-inline">
+  <title>Configure scheduler inline in LLMInferenceService</title>
+  <shortdesc>You can configure scheduler settings directly within your <codeph>LLMInferenceService</codeph> resource specification by using inline configuration.
+This approach embeds the scheduler configuration in the same YAML file as your service definition, making it suitable for service-specific settings.</shortdesc>
+  <taskbody>
+    <prereq>
+      <ul>
+        <li>You have cluster administrator privileges or namespace administrator privileges for the namespace where you want to deploy the LLM inference service.</li>
+        <li>You have installed OpenShift AI and configured model serving.</li>
+        <li>You have a model that you want to deploy as an LLM inference service, or you have an existing <codeph>LLMInferenceService</codeph> resource that you want to update.</li>
+      </ul>
+    </prereq>
+    <steps>
+      <step>
+        <cmd>Create a YAML file for your <codeph>LLMInferenceService</codeph> resource or edit an existing service definition for editing.</cmd>
+      </step>
+      <step>
+        <cmd>Add the <codeph>router.scheduler.config.inline</codeph> section to the service specification:
+</cmd>
+        <info>
+          <codeblock outputclass="language-yaml">apiVersion: serving.kserve.io/v1alpha2
+kind: LLMInferenceService
+metadata:
+  name: &lt;llm_service_with_scheduler&gt;
+  namespace: &lt;your_namespace&gt;
+spec:
+  model:
+    uri: hf://&lt;your_model_uri&gt;
+    name: &lt;your_model_name&gt;
+  router:
+    scheduler:
+      config:
+        inline:
+          apiVersion: llm-d.ai/v1
+          kind: EndpointPickerConfig
+          plugins:
+            - type: single-profile-handler
+            - type: queue-scorer
+            - type: kv-cache-utilization-scorer
+            - type: prefix-cache-scorer
+            - type: no-hit-lru-scorer
+            - type: max-score-picker
+          schedulingProfiles:
+          - name: default
+            plugins:
+            - pluginRef: queue-scorer
+              weight: 2
+            - pluginRef: kv-cache-utilization-scorer
+              weight: 2
+            - pluginRef: prefix-cache-scorer
+              weight: 3
+            - pluginRef: no-hit-lru-scorer
+              weight: 2
+            - pluginRef: max-score-picker</codeblock>
+          <p>where:</p>
+          <ul>
+            <li otherprops="draft"><codeph>router.scheduler.config.inline.plugins.type</codeph>: This example configures weighted scorers: the <codeph>single-profile-handler</codeph> plugin, the <codeph>queue-scorer</codeph>, <codeph>kv-cache-utilization-scorer</codeph>, <codeph>prefix-cache-scorer</codeph>, and <codeph>no-hit-lru-scorer</codeph> plugins with weights 2:2:3:2, and the <codeph>max-score-picker</codeph> plugin. This configuration was the default in OpenShift AI 3.5. Change the plugins and weights to suit your workload.</li>
+          </ul>
+          <note otherprops="draft" type="important">
+            <p>An inline configuration replaces the default scheduler configuration entirely. If your service defines LoRA adapters in <codeph>spec.model.lora.adapters</codeph> and you want LoRA-aware routing, add the <codeph>lora-affinity-scorer</codeph> plugin to your configuration, because the controller adds it only to the default configuration.</p>
+          </note>
+        </info>
+      </step>
+      <step>
+        <cmd>Apply the configuration to your cluster:
+</cmd>
+        <info>
+          <codeblock outputclass="language-terminal">$ oc apply -f llm-service.yaml</codeblock>
+        </info>
+      </step>
+      <step>
+        <cmd>Verify that the LLM inference service is running with the custom scheduler configuration:
+</cmd>
+        <info>
+          <codeblock outputclass="language-terminal">$ oc get llminferenceservice &lt;llm_service_with_scheduler&gt; -n &lt;your_namespace&gt;</codeblock>
+          <p>The output shows the service status. Wait until the service reaches the <codeph>Ready</codeph> state.</p>
+        </info>
+      </step>
+    </steps>
+    <result>
+      <ul>
+        <li>Send test requests to your LLM inference service to verify that it is handling requests correctly with the configured scheduler settings.</li>
+        <li otherprops="draft">To confirm the plugins that the EPP loaded, follow the procedure in <xref href="verifying-epp-scheduler-configuration.dita#verifying-epp-scheduler-configuration">Verify active EPP scheduler configuration</xref>.</li>
+      </ul>
+    </result>
+  </taskbody>
+</task>

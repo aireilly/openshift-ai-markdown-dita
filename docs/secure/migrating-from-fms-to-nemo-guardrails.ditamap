@@ -1,0 +1,10 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<!DOCTYPE map PUBLIC "-//OASIS//DTD DITA Map//EN" "map.dtd">
+<map id="migrating-from-fms-to-nemo-guardrails_migrating-from-fms-to-nemo-guardrails">
+  <title>Migrate from FMS Guardrails to NeMo Guardrails</title>
+  <topicref chunk="to-content" href="migrating-from-fms-to-nemo-guardrails.md" locktitle="yes" navtitle="Migrate from FMS Guardrails to NeMo Guardrails" format="markdown">
+    <topicref href="migrating-from-fms-to-nemo-guardrails-overview.md" locktitle="yes" navtitle="Architectural differences between FMS and NeMo Guardrails" toc="no" type="concept" format="markdown"/>
+    <topicref href="migrate-from-fms-to-nemo-guardrails.dita" locktitle="yes" navtitle="Migrate from FMS Guardrails to NeMo Guardrails" toc="no" type="task"/>
+    <topicref href="fms-to-nemo-guardrails-capability-gaps.md" locktitle="yes" navtitle="FMS Guardrails to NeMo Guardrails capability gaps" toc="no" type="reference" format="markdown"/>
+  </topicref>
+</map>

@@ -1,0 +1,77 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<!DOCTYPE task PUBLIC "-//OASIS//DTD DITA Task//EN" "task.dtd">
+<task id="using-api-ogx-user">
+  <title>Use APIs as a tenant user</title>
+  <shortdesc>You can access and use various APIs configured by a platform or tenant admin.</shortdesc>
+  <taskbody>
+    <steps>
+      <step>
+        <cmd>Obtain your credentials from the tenant admin. Your tenant admin will provide you with:
+</cmd>
+        <info>
+          <ul>
+            <li>An OGX endpoint URL, for example:
+<codeblock outputclass="language-terminal">https://ogx.apps.cluster.example.com/v1</codeblock></li>
+            <li>An API Key or token. You can obtain the keys in various ways:
+<ol><li>An environment variable: The <codeph>OGX_API_KEY</codeph> is already set by the platform admin when you open the notebook.</li><li>Keycloak login: You login to keycloak and the OGX SDK is responsible for refreshing.</li><li>API key: Tenant admin generates and provides you with the key that you use in your configuration.</li></ol></li>
+          </ul>
+        </info>
+      </step>
+      <step>
+        <cmd>You can now access the APIs in the namespaces
+</cmd>
+        <info>
+          <p outputclass="title">
+            <b>Example using the APIs</b>
+          </p>
+          <codeblock outputclass="language-terminal">OGX_URL="https://ogx.apps.cluster.example.com"
+TOKEN="&lt;your-api-key-from-admin&gt;"
+
+# List models
+curl -s -H "Authorization: Bearer $TOKEN" "$OGX_URL/v1/models" | python3 -m json.tool
+
+# Create a response
+curl -s -H "Authorization: Bearer $TOKEN" -H "Content-Type: application/json" \
+  "$OGX_URL/v1/responses" \
+  -d '{"model":"vllm-inference/llama-3-2-3b","input":"Summarize quantum computing","store":true}' \
+  | python3 -m json.tool
+
+# List your responses
+curl -s -H "Authorization: Bearer $TOKEN" "$OGX_URL/v1/responses" | python3 -m json.tool
+
+# Upload a file (owned by you)
+curl -s -H "Authorization: Bearer $TOKEN" \
+  -F "file=@dataset.jsonl" -F "purpose=assistants" \
+  "$OGX_URL/v1/files" | python3 -m json.tool
+
+# Create a vector store (owned by you)
+curl -s -H "Authorization: Bearer $TOKEN" -H "Content-Type: application/json" \
+  "$OGX_URL/v1/vector_stores" \
+  -d '{"name":"my-knowledge-base"}' | python3 -m json.tool</codeblock>
+          <p outputclass="title">
+            <b>Example using the Python SDK</b>
+          </p>
+          <codeblock outputclass="language-python">import os
+from openai import OpenAI
+
+# Token and URL are provided by your platform admin
+# (typically pre-set as environment variables in your notebook/workspace)
+client = OpenAI(
+    base_url=os.environ.get("OGX_URL", "https://ogx.apps.cluster.example.com/v1"),
+    api_key=os.environ["OGX_API_KEY"],
+)
+
+# Create a stored response — automatically owned by your identity
+response = client.responses.create(
+    model="vllm-inference/llama-3-2-3b",
+    input="Explain transformers",
+    store=True,
+)
+
+# List responses — only returns yours, other teams' responses are invisible
+my_responses = client.responses.list()</codeblock>
+        </info>
+      </step>
+    </steps>
+  </taskbody>
+</task>

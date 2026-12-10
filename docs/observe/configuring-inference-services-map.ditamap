@@ -1,0 +1,12 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<!DOCTYPE map PUBLIC "-//OASIS//DTD DITA Map//EN" "map.dtd">
+<map id="configuring-inference-services_configuring-inference-services-map">
+  <title>Configure inference services</title>
+  <topicref chunk="to-content" href="configuring-inference-services.md" locktitle="yes" navtitle="Configure inference services" format="markdown">
+    <topicref href="configure-inference-services-for-workload-requirements.md" toc="no" type="concept" format="markdown">
+      <topicref href="setting-timeout-for-kserve.md" toc="no" type="task" format="markdown"/>
+      <topicref href="configuring-an-inference-service-for-kueue.md" toc="no" type="task" format="markdown"/>
+      <topicref href="configuring-an-inference-service-for-spyre.md" toc="no" type="task" format="markdown"/>
+    </topicref>
+  </topicref>
+</map>

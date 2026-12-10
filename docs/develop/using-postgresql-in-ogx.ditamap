@@ -1,0 +1,10 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<!DOCTYPE map PUBLIC "-//OASIS//DTD DITA Map//EN" "map.dtd">
+<map id="using-postgresql-in-ogx">
+  <title>Configure PostgreSQL for OGX</title>
+  <topicref chunk="to-content" href="using-postgresql-in-ogx.md" locktitle="yes" navtitle="Configure PostgreSQL for OGX" format="markdown">
+    <topicref href="understanding-ogx-metadata-storage.md" locktitle="yes" navtitle="OGX metadata storage" toc="no" type="concept" format="markdown"/>
+    <topicref href="deploying-a-postgresql-instance-with-pgvector.md" locktitle="yes" navtitle="Deploy a PostgreSQL instance with pgvector" toc="no" type="task" format="markdown"/>
+    <topicref href="configuring-the-pgvector-remote-provider-in-ogx.md" locktitle="yes" navtitle="Configure the pgvector remote provider in OGX" toc="no" type="task" format="markdown"/>
+  </topicref>
+</map>

@@ -1,0 +1,13 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<!DOCTYPE map PUBLIC "-//OASIS//DTD DITA Map//EN" "map.dtd">
+<map id="enabling-llmd-observability_enabling-llmd-observability-map">
+  <title>Enable Distributed Inference with llm-d observability</title>
+  <topicref chunk="to-content" href="enabling-llmd-observability.md" format="markdown">
+    <topicref href="monitor-llmd-inference-deployments.md" toc="no" type="concept" format="markdown">
+      <topicref href="llmd-metrics-overview.md" toc="no" type="concept" format="markdown"/>
+      <topicref href="llmd-enabling-metrics-collection.dita" toc="no" type="task"/>
+      <topicref href="llmd-observability-dashboards-overview.md" toc="no" type="concept" format="markdown"/>
+      <topicref href="llmd-access-observability-dashboards.md" toc="no" type="task" format="markdown"/>
+    </topicref>
+  </topicref>
+</map>

@@ -1,0 +1,17 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<!DOCTYPE map PUBLIC "-//OASIS//DTD DITA Map//EN" "map.dtd">
+<map id="setting-up-trustyai-for-your-project-map">
+  <title>Set up TrustyAI for your data science project</title>
+  <topicref chunk="to-content" href="setting-up-trustyai-for-your-project.md" format="markdown">
+    <topicref href="prepare-trustyai-for-a-project.md" toc="no" type="concept" format="markdown">
+      <topicref href="authenticating-trustyai-service.md" toc="no" type="task" format="markdown">
+      </topicref>
+      <topicref href="uploading-training-data-to-trustyai.md" toc="no" type="task" format="markdown">
+      </topicref>
+      <topicref href="sending-training-data-to-trustyai.md" toc="no" type="task" format="markdown">
+      </topicref>
+      <topicref href="labeling-data-fields.md" toc="no" type="task" format="markdown">
+      </topicref>
+    </topicref>
+  </topicref>
+</map>

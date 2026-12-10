@@ -1,0 +1,31 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<!DOCTYPE map PUBLIC "-//OASIS//DTD DITA Map//EN" "map.dtd">
+<map id="managing-access-to-data-science-projects">
+  <title>Manage access to projects</title>
+  <topicref chunk="to-content" href="../develop/managing-access-to-data-science-projects.md" locktitle="yes" navtitle="Manage access to projects" format="markdown">
+    <topicref href="../develop/enable-role-management-in-dashboard.md" locktitle="yes" navtitle="Enable or disable custom role management in the dashboard" type="task" format="markdown">
+    </topicref>
+    <topicref href="../develop/viewing-project-roles-in-dashboard.dita" locktitle="yes" navtitle="View and filter project roles in the dashboard" type="task">
+    </topicref>
+    <topicref href="../develop/creating-a-custom-workbench-role.md" locktitle="yes" navtitle="Create a custom workbench role" type="task" format="markdown">
+    </topicref>
+    <topicref href="../develop/creating-a-custom-role-in-dashboard.md" locktitle="yes" navtitle="Create a custom role in the dashboard" toc="no" type="task" format="markdown">
+    </topicref>
+    <topicref href="../develop/creating-a-custom-role-from-template.md" locktitle="yes" navtitle="Create a custom role from a built-in template" toc="no" type="task" format="markdown">
+    </topicref>
+    <topicref href="../develop/editing-and-duplicating-custom-roles.md" locktitle="yes" navtitle="Edit or duplicate a custom role" type="task" format="markdown">
+    </topicref>
+    <topicref href="../develop/granting-access-to-a-project.md" locktitle="yes" navtitle="Grant access to a project" type="task" format="markdown">
+    </topicref>
+    <topicref href="../develop/updating-access-to-a-project.md" locktitle="yes" navtitle="Update access to a project" toc="no" type="task" format="markdown">
+    </topicref>
+    <topicref href="../develop/removing-access-to-a-project.md" locktitle="yes" navtitle="Remove access to a project" toc="no" type="task" format="markdown">
+    </topicref>
+    <topicref href="../develop/assigning-custom-roles-to-project-users.md" locktitle="yes" navtitle="Assign custom roles to project users" type="task" format="markdown">
+    </topicref>
+    <topicref href="../develop/role-template-permissions-reference.md" locktitle="yes" navtitle="Built-in role template permissions" toc="no" type="reference" format="markdown">
+    </topicref>
+    <topicref href="../develop/custom-workbench-roles-reference.md" locktitle="yes" navtitle="Custom workbench roles reference" type="reference" format="markdown">
+    </topicref>
+  </topicref>
+</map>

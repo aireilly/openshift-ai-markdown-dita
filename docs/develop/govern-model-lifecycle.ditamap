@@ -1,0 +1,12 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<!DOCTYPE map PUBLIC "-//OASIS//DTD DITA Map//EN" "map.dtd">
+<map id="govern-model-lifecycle_govern-model-lifecycle">
+  <title>Govern the model lifecycle</title>
+  <topicref chunk="to-content" href="govern-model-lifecycle.md" locktitle="yes" navtitle="Govern the model lifecycle" format="markdown">
+    <topicref href="govern-audit-and-validate-models-for-production.md" locktitle="yes" navtitle="Govern, audit, and validate models for production" toc="no" type="concept" format="markdown"/>
+    <topicref href="publish-trained-models-for-team-discovery.md" locktitle="yes" navtitle="Publish trained models for team discovery" toc="no" type="concept" format="markdown"/>
+    <topicref href="track-iterations-and-analyze-model-performance-over-time.md" locktitle="yes" navtitle="Track iterations and analyze model performance over time" toc="no" type="concept" format="markdown"/>
+    <topicref href="promote-cross-project-model-reuse-and-collaboration.md" locktitle="yes" navtitle="Promote cross-project model reuse and collaboration" toc="no" type="concept" format="markdown"/>
+    <topicref href="streamline-production-model-deployment.md" locktitle="yes" navtitle="Streamline production model deployment" toc="no" type="concept" format="markdown"/>
+  </topicref>
+</map>

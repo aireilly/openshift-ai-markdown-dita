@@ -1,0 +1,10 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<!DOCTYPE map PUBLIC "-//OASIS//DTD DITA Map//EN" "map.dtd">
+<map id="log-in-and-create-a-project">
+  <title>Log in and create a project</title>
+  <topicref chunk="to-content" href="log-in-and-create-a-project.md" locktitle="yes" navtitle="Log in and create a project" format="markdown">
+    <topicref href="logging-in.md" locktitle="yes" navtitle="Log in to OpenShift AI" toc="no" type="task" format="markdown"/>
+    <topicref href="viewing-installed-components.md" locktitle="yes" navtitle="View installed OpenShift AI components" toc="no" type="task" format="markdown"/>
+    <topicref href="creating-a-project.md" locktitle="yes" navtitle="Create a project" toc="no" type="task" format="markdown"/>
+  </topicref>
+</map>

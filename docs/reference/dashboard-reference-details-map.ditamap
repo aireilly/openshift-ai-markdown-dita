@@ -1,0 +1,8 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<!DOCTYPE map PUBLIC "-//OASIS//DTD DITA Map//EN" "map.dtd">
+<map id="dashboard-reference-details-map">
+  <title>Dashboard configuration options</title>
+  <topicref chunk="to-content" href="dashboard-reference-details.md" format="markdown">
+    <topicref href="ref-dashboard-configuration-options.md" toc="no" type="reference" format="markdown"/>
+  </topicref>
+</map>

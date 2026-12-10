@@ -1,0 +1,29 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<!DOCTYPE map PUBLIC "-//OASIS//DTD DITA Map//EN" "map.dtd">
+<map id="build-ai-applications">
+  <title>Build AI applications</title>
+  <topicref href="build-ai-applications.md" locktitle="yes" navtitle="Build AI applications" type="concept" format="markdown">
+    <mapref format="ditamap" href="automate-genai-application-lifecycle-operations.ditamap" type="map">
+    </mapref>
+    <mapref format="ditamap" href="provision-ogx-for-deploying-agentic-applications.ditamap" type="map">
+    </mapref>
+    <mapref format="ditamap" href="deploy-inference-models.ditamap" type="map">
+    </mapref>
+    <mapref format="ditamap" href="choose-a-vector-database.ditamap" type="map">
+    </mapref>
+    <mapref format="ditamap" href="build-and-optimize-rag-applications.ditamap" type="map">
+    </mapref>
+    <mapref format="ditamap" href="rhoai-3-use-the-gen-ai-playground.ditamap" type="map">
+    </mapref>
+    <mapref format="ditamap" href="answer-questions-with-autorag.ditamap" type="map">
+    </mapref>
+    <mapref format="ditamap" href="configure-autorag-connections.ditamap" type="map">
+    </mapref>
+    <topicref href="configure-agentic-workflows.md" locktitle="yes" navtitle="Configure agentic workflows" type="concept" format="markdown">
+      <mapref format="ditamap" href="deploying-and-managing-mcp-servers.ditamap" type="map">
+      </mapref>
+    </topicref>
+    <mapref format="ditamap" href="running-agents-with-openshell.ditamap" type="map">
+    </mapref>
+  </topicref>
+</map>

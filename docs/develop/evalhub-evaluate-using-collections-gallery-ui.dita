@@ -1,0 +1,72 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<!DOCTYPE task PUBLIC "-//OASIS//DTD DITA Task//EN" "task.dtd">
+<task id="GUID-f77cdce3-e405-4af0-8998-86d28e49e0af">
+  <title>Evaluate your model using the EvalHub Collections Gallery UI</title>
+  <shortdesc>Evaluate models using a pre-filtered collection to suit your testing needs. Customize it or create your own collections, set per-benchmark thresholds and relative weights, and supply your own test data.</shortdesc>
+  <taskbody>
+    <prereq>
+      <ul id="ul_1">
+        <li>You have logged in to Red Hat OpenShift AI.</li>
+        <li>You have enabled the TrustyAI component.</li>
+        <li>The OpenShift AI dashboard includes the MLflow plugin.</li>
+        <li>You have models in your namespace that you can call and test in the Evaluations UI</li>
+        <li>You configured MLflow experiment tracking for EvalHub. Evaluation results must be logged to MLflow.</li>
+        <li>You have role-based permissions to get, list, create, update, and delete EvalHub resources, and to create and get MLflow experiments.</li>
+        <li>You enabled the Evaluations page in the OpenShift AI dashboard. If it is not visible, set <codeph>disableLMEval</codeph> to false in the <codeph>OdhDashboardConfig</codeph> custom resource (CR).</li>
+        <li>Your project is registered as an EvalHub namespace.</li>
+        <li>You have test data. Test data can be provided from one of S3-compatible object storage, a persistent volume claim (PVC), git repository, or Hugging Face.</li>
+      </ul>
+    </prereq>
+    <steps>
+      <step>
+        <cmd>In the OpenShift AI dashboard, click <b>Develop &amp; train</b> → <b>Evaluations</b>.  The landing page has three tabs: <b>Gallery</b>, <b>Benchmark collections</b>, and <b>Runs</b>.</cmd>
+        <substeps id="substeps_1">
+          <substep>
+            <cmd><b>Gallery:</b> This tab contains the collections created and curated by Red Hat. They have been pre-tested and configured to be used either immediately, without the need to update their settings, or may need to be customized in order to run. Example collections in this gallery include: <i>Fairness and Bias</i>, <i>Instruction and Output Reliability</i>, and <i>Coding.</i> Click on a collections tile to see more details about the benchmarks.</cmd>
+          </substep>
+          <substep>
+            <cmd><b>Benchmark collections:</b> This tab contains the five most recent collections you’ve created or copied into your project. When you run an evaluation, a copy is made in your namespace which you can see in this section.</cmd>
+          </substep>
+          <substep>
+            <cmd><b>Runs:</b> Here you can see your evaluation runs and their results.</cmd>
+          </substep>
+        </substeps>
+      </step>
+      <step>
+        <cmd>Click <b>Gallery</b>. The Red Hat collections appear as tiles. Each tile has a button that says either <b>Customize</b> or <b>Run</b> with a dropdown option to select <b>Customize</b>. The <b>Run</b> option is used to test a model immediately without needing to customize any elements. The <b>Customize</b> option has dependencies that you need to set before you can run it.</cmd>
+      </step>
+      <step>
+        <cmd><b>Run or customize an evaluation:</b></cmd>
+        <steptroubleshooting>
+          <ol id="ol_3">
+            <li><b>Run an evaluation:</b>
+              <ol id="ul_4">
+                <li>Click <b>Run</b> to execute the collection on a specific model.</li>
+                <li>Enter a unique name for the evaluation job. By default, the name is the evaluation timestamp. This name identifies the job in the evaluations list and in MLflow experiments.</li>
+                <li>In the <b>Model</b> field, select your model from the dropdown options that appear, then click <b>Start evaluation run.</b>
+                  <p>
+                    <note>The Run option is only available in collections that have no further dependencies. It can run immediately without needing to provide further details. Collections that have a Run button can still be customized, by clicking on the arrow in the button to display the Customize option</note>
+                  </p>
+                </li>
+              </ol>
+            </li>
+            <li><b>Customize an evaluation:</b> Customize your model when there are pre-requisites you need to provide in order to execute a test and get a result. These dependencies are listed under the tile description, next to the ‘i’ symbol in a blue circle. Click the tile to see a panel with further details and requirements. <b>Example:</b> The <i>Knowledge and Reasoning</i> tile contains a note that says it ‘requires a judge model’ input, in addition to the model you are evaluating.
+              <ol id="ul_5">
+                <li>Click <b>Customize</b> to open a form called <b>Copy collection</b>. You can customize benchmarks, thresholds, and metrics before adding this collection to your dashboard. </li>
+                <li>Click <b>Next</b>. You can now select up to twenty benchmarks to include in your collection.</li>
+                <li>Click <b>Next</b>.The Benchmarks form appears, where you can set the primary metric, the number of samples, random seed, threshold, and weight used to calculate the result for each benchmark. Required elements have an asterisk in the input field. You can also optionally specify your own test data source from either S3-compatible object storage, a persistent volume claim (PVC), git repository, or Hugging Face.</li>
+                <li>
+                  <p>Click <b>Save and run</b> or <b>Add to my collections</b>.</p>
+                  <note type="note">
+                    <p>After the first run, you can no longer edit a collection you’ve customized. You need to click the More Options buttons and select Duplicate to create a collection you can edit further.</p>
+                  </note>
+                </li>
+                <li> View the results in the Runs tab when the evaluation completes.</li>
+              </ol>
+            </li>
+          </ol>
+        </steptroubleshooting>
+      </step>
+    </steps>
+  </taskbody>
+</task>

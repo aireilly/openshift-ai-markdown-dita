@@ -1,0 +1,42 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<!DOCTYPE task PUBLIC "-//OASIS//DTD DITA Task//EN" "task.dtd">
+<task id="deleting-a-pipeline-version">
+  <title>Delete a pipeline version</title>
+  <shortdesc>You can delete specific versions of a pipeline when you no longer require them. Deleting a default pipeline version automatically changes the default pipeline version to the next most recent version. If no pipeline versions exist, the pipeline persists without a default version.</shortdesc>
+  <taskbody>
+    <prereq>
+      <ul>
+        <li>You have logged in to Red Hat OpenShift AI.</li>
+        <li>You have previously created a project that is available and contains a pipeline server.</li>
+        <li>You have imported a pipeline to an active pipeline server.</li>
+      </ul>
+    </prereq>
+    <steps>
+      <step>
+        <cmd>From the OpenShift AI dashboard, click <b>Develop &amp; train</b> → <b>Pipelines</b> → <b>Pipeline definitions</b>.
+</cmd>
+        <info>
+          <p>The <b>Pipeline definitions</b> page opens.</p>
+        </info>
+      </step>
+      <step>
+        <cmd>Delete the pipeline versions that you no longer require:
+</cmd>
+        <info>
+          <ul>
+            <li>To delete a single pipeline version:
+<ol><li>From the <b>Project</b> list, select the project that contains a version of a pipeline that you want to delete.</li><li>On the row containing the pipeline, click <b>Expand</b> (<image href="../images/rhoai-expand-icon.png" placement="inline"><alt>rhoai expand icon</alt></image>).</li><li>Click the action menu (<b>⋮</b>) beside the version that you want to delete, and then click <b>Delete pipeline version</b>.
+<p>The <b>Delete pipeline version</b> dialog opens.</p></li><li>Enter the name of the pipeline version in the text field to confirm that you intend to delete it.</li><li>Click <b>Delete</b>.</li></ol></li>
+            <li>To delete multiple pipeline versions:
+<ol><li>On the row containing each pipeline version that you want to delete, select the checkbox.</li><li>Click the action menu (⋮) next to the <b>Import pipeline</b> drop-down list, and then select <b>Delete</b> from the list.</li></ol></li>
+          </ul>
+        </info>
+      </step>
+    </steps>
+    <result>
+      <ul>
+        <li>The pipeline version that you deleted is no longer displayed on the <b>Pipeline definitions</b> page or on the <b>Pipelines</b> tab for the project.</li>
+      </ul>
+    </result>
+  </taskbody>
+</task>

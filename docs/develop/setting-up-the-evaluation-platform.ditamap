@@ -1,0 +1,19 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<!DOCTYPE map PUBLIC "-//OASIS//DTD DITA Map//EN" "map.dtd">
+<map id="setting-up-the-evaluation-platform">
+  <title>Set up and enable the evaluation platform</title>
+  <topicref chunk="to-content" href="header-setting-up-the-evaluation-platform.md" locktitle="yes" navtitle="Set up and enable the evaluation platform" format="markdown">
+    <topicref href="setting-up-the-evaluation-platform.md" locktitle="yes" navtitle="Evaluation platform setup steps and requirements" toc="no" type="concept" format="markdown">
+    </topicref>
+    <topicref href="evalhub-local-mode-overview.md" toc="no" type="concept" format="markdown">
+    </topicref>
+    <topicref href="evalhub-run-evaluations-in-local-mode.dita" toc="no" type="task">
+    </topicref>
+    <topicref href="evalhub-deploy-with-the-trustyai-operator.md" locktitle="yes" navtitle="Deploy EvalHub with the TrustyAI Operator" toc="no" type="task" format="markdown">
+    </topicref>
+    <topicref href="evalhub-install-the-evalhub-sdk-and-cli.md" locktitle="yes" navtitle="Install the EvalHub SDK and CLI" toc="no" type="task" format="markdown">
+    </topicref>
+    <topicref href="evalhub-additional-resources.md" locktitle="yes" navtitle="Additional resources" toc="no" type="reference" format="markdown">
+    </topicref>
+  </topicref>
+</map>

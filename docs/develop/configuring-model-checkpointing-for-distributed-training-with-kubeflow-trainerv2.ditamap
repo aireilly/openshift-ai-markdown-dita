@@ -1,0 +1,12 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<!DOCTYPE map PUBLIC "-//OASIS//DTD DITA Map//EN" "map.dtd">
+<map id="configuring-model-checkpointing-for-distributed-training-with-kubeflow-trainerv2">
+  <title>Configure model checkpointing for distributed training with Kubeflow Trainer V2</title>
+  <topicref chunk="to-content" href="configuring-model-checkpointing-for-distributed-training-with-kubeflow-trainerv2.md" locktitle="yes" navtitle="Configure model checkpointing for distributed training with Kubeflow Trainer V2" format="markdown">
+    <topicref href="configuring-checkpointing-with-pvc.md" locktitle="yes" navtitle="Configure checkpointing with a PersistentVolumeClaim" toc="no" type="task" format="markdown"/>
+    <topicref href="configuring-checkpointing-with-s3.md" locktitle="yes" navtitle="Configure checkpointing with S3-compatible object storage" toc="no" type="task" format="markdown"/>
+    <topicref href="s3-checkpointing-workflow.md" locktitle="yes" navtitle="S3 checkpointing workflow" toc="no" type="concept" format="markdown"/>
+    <topicref href="pvc-and-s3-checkpoint-storage-comparison.md" locktitle="yes" navtitle="PVC and S3 checkpoint storage comparison" toc="no" type="reference" format="markdown"/>
+    <topicref href="known-limitations.md" locktitle="yes" navtitle="Known limitations" toc="no" type="reference" format="markdown"/>
+  </topicref>
+</map>

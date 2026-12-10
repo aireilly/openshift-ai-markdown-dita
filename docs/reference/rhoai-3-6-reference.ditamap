@@ -1,0 +1,23 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<!DOCTYPE map PUBLIC "-//OASIS//DTD DITA Map//EN" "map.dtd">
+<map id="rhoai-3-6-reference">
+  <title>Reference</title>
+  <topichead navtitle="Reference">
+    <topicref chunk="to-content" href="find-configuration-and-api-details.md" type="concept" format="markdown">
+      <mapref format="ditamap" href="platform-reference-details-map.ditamap" type="map">
+      </mapref>
+      <mapref format="ditamap" href="feature-store-reference-details-map.ditamap" type="map">
+      </mapref>
+      <mapref format="ditamap" href="dashboard-reference-details-map.ditamap" type="map">
+      </mapref>
+      <mapref format="ditamap" href="evalhub-reference-details-map.ditamap" type="map">
+      </mapref>
+      <mapref format="ditamap" href="kueue-resource-configuration-reference-map.ditamap" type="map">
+      </mapref>
+      <topicref href="using-connections-api.md" type="concept" format="markdown">
+      </topicref>
+      <mapref format="ditamap" href="risk-assessment-reference-map.ditamap" type="map">
+      </mapref>
+    </topicref>
+  </topichead>
+</map>

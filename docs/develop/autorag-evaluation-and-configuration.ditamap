@@ -1,0 +1,10 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<!DOCTYPE map PUBLIC "-//OASIS//DTD DITA Map//EN" "map.dtd">
+<map id="autorag-evaluation-and-configuration">
+  <title>Evaluate and configure AutoRAG</title>
+  <topicref chunk="to-content" href="autorag-evaluation-and-configuration.md" locktitle="yes" navtitle="Evaluate and configure AutoRAG" format="markdown">
+    <topicref href="evaluating-autorag-results.md" locktitle="yes" navtitle="Evaluate AutoRAG results" toc="no" type="task" format="markdown"/>
+    <topicref href="autorag-evaluation-metrics.md" locktitle="yes" navtitle="AutoRAG evaluation metrics" toc="no" type="reference" format="markdown"/>
+    <topicref href="autorag-configuration-parameters.dita" locktitle="yes" navtitle="AutoRAG configuration parameters" toc="no" type="reference"/>
+  </topicref>
+</map>

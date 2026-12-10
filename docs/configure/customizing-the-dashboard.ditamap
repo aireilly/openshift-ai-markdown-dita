@@ -1,0 +1,9 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<!DOCTYPE map PUBLIC "-//OASIS//DTD DITA Map//EN" "map.dtd">
+<map id="customizing-the-dashboard">
+  <title>Customize the dashboard configuration</title>
+  <topicref chunk="to-content" href="customizing-the-dashboard.md" locktitle="yes" navtitle="Customize the dashboard configuration" format="markdown">
+    <topicref href="editing-the-dashboard-configuration.md" locktitle="yes" navtitle="Edit the dashboard configuration" toc="no" type="task" format="markdown"/>
+    <topicref href="configuring-global-prompt-registry-namespaces.md" locktitle="yes" navtitle="Configure global prompt registry namespaces" toc="no" type="task" format="markdown"/>
+  </topicref>
+</map>

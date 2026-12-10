@@ -1,0 +1,12 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<!DOCTYPE map PUBLIC "-//OASIS//DTD DITA Map//EN" "map.dtd">
+<map id="managing-applications-that-show-in-the-dashboard">
+  <title>Manage applications that show in the OpenShift AI dashboard</title>
+  <topicref chunk="to-content" href="managing-applications-that-show-in-the-dashboard.md" locktitle="yes" navtitle="Manage applications that show in the OpenShift AI dashboard" format="markdown">
+    <topicref href="adding-an-application-to-the-dashboard.md" locktitle="yes" navtitle="Add an application to the dashboard" toc="no" type="task" format="markdown"/>
+    <topicref href="preventing-users-from-adding-applications-to-the-dashboard.md" locktitle="yes" navtitle="Prevent users from adding applications to the dashboard" toc="no" type="task" format="markdown"/>
+    <topicref href="disabling-applications-connected.md" locktitle="yes" navtitle="Disable applications connected to OpenShift AI" toc="no" type="task" format="markdown"/>
+    <topicref href="showing-hiding-information-about-available-applications.md" locktitle="yes" navtitle="Show or hide information about available applications" toc="no" type="task" format="markdown"/>
+    <topicref href="hiding-the-default-basic-workbench-application.md" locktitle="yes" navtitle="Hide the default basic workbench application" toc="no" type="task" format="markdown"/>
+  </topicref>
+</map>

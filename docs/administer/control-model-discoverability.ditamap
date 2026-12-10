@@ -1,0 +1,8 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<!DOCTYPE map PUBLIC "-//OASIS//DTD DITA Map//EN" "map.dtd">
+<map id="control-model-discoverability_control-model-discoverability">
+  <title>Control model discoverability</title>
+  <topicref chunk="to-content" href="../develop/control-model-discoverability.md" locktitle="yes" navtitle="Control model discoverability" format="markdown">
+    <topicref href="../develop/control-model-discoverability-and-organization-visibility.md" locktitle="yes" navtitle="Control model discoverability and organization visibility" toc="no" type="concept" format="markdown"/>
+  </topicref>
+</map>

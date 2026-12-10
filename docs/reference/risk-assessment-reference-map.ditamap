@@ -1,0 +1,9 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<!DOCTYPE map PUBLIC "-//OASIS//DTD DITA Map//EN" "map.dtd">
+<map id="risk-assessment-reference-map">
+  <title>Risk assessment reference</title>
+  <topicref chunk="to-content" href="risk-assessment-reference.md" format="markdown">
+    <topicref href="understanding-risk-assessment-results.md" toc="no" type="reference" format="markdown"/>
+    <topicref href="risk-assessment-configuration-reference.md" toc="no" type="reference" format="markdown"/>
+  </topicref>
+</map>

@@ -1,0 +1,58 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<!DOCTYPE map PUBLIC "-//OASIS//DTD DITA Map//EN" "map.dtd">
+<map id="configure-and-manage-maas">
+  <title>Control model access within a cluster with MaaS</title>
+  <topicmeta>
+    <shortdesc>Control access to models deployed within an OpenShift AI cluster by using Models-as-a-Service (MaaS) subscriptions, groups, and per-model token limits.</shortdesc>
+  </topicmeta>
+  <topicref href="header-rhoai-3-configure-and-manage-maas.md" locktitle="yes" navtitle="Control model access within a cluster with MaaS" format="markdown">
+    <topicref format="markdown" href="choose-how-to-govern-model-access.md" locktitle="yes" navtitle="When to control access within a cluster">
+    </topicref>
+    <topicref chunk="to-content" href="models-as-a-service-custom-resources.md" type="concept" format="markdown">
+      <topicref href="view-and-manage-maas-custom-resources-.md" toc="no" type="task" format="markdown">
+      </topicref>
+    </topicref>
+    <mapref format="ditamap" href="assembly-prerequisites-mass.ditamap" type="map">
+    </mapref>
+    <mapref format="ditamap" href="assembly-enable-mass.ditamap" type="map">
+    </mapref>
+    <topicref href="verify-maas-installation.md" locktitle="yes" navtitle="Verify Models-as-a-Service deployment" type="task" format="markdown">
+    </topicref>
+    <topicref href="deploy-models-using-dashboard-wizard.md" type="task" format="markdown">
+    </topicref>
+    <mapref format="ditamap" href="make-a-model-available-through-maas_3-6.ditamap">
+    </mapref>
+    <mapref format="ditamap" href="managing-maas-subscriptions-dashboard.ditamap" type="map">
+    </mapref>
+    <mapref format="ditamap" href="managing-maas-authorization-policies.ditamap" type="map">
+    </mapref>
+    <mapref format="ditamap" href="managing-maas-cli-api.ditamap" type="map">
+    </mapref>
+    <mapref format="ditamap" href="manage-maas-resources-using-yaml.ditamap" type="map">
+    </mapref>
+    <mapref format="ditamap" href="managing-admin-api-keys.ditamap" type="map">
+    </mapref>
+    <mapref format="ditamap" href="../administer/bulk-revoke-and-audit-maas-api-keys.ditamap" type="map">
+    </mapref>
+    <mapref format="ditamap" href="maas-api-reference.ditamap" type="map">
+    </mapref>
+    <mapref format="ditamap" href="maas-usage-reference.ditamap" type="map">
+    </mapref>
+    <mapref format="ditamap" href="maas-observability.ditamap" type="map">
+    </mapref>
+    <mapref format="ditamap" href="configuring-maas-external-oidc.ditamap" type="map">
+    </mapref>
+    <mapref format="ditamap" href="configure-routing-to-external-models.ditamap" type="map">
+    </mapref>
+    <mapref format="ditamap" href="set-up-maas-multi-tenancy.ditamap" type="map">
+    </mapref>
+    <mapref format="ditamap" href="manage-maas-tenants.ditamap" type="map">
+    </mapref>
+    <mapref format="ditamap" href="maas-multi-tenancy-reference.ditamap" type="map">
+    </mapref>
+    <mapref format="ditamap" href="maas-external-model-reference.ditamap" type="map">
+    </mapref>
+    <mapref format="ditamap" href="maas-administration-troubleshooting.ditamap" type="map">
+    </mapref>
+  </topicref>
+</map>

@@ -1,0 +1,15 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<!DOCTYPE map PUBLIC "-//OASIS//DTD DITA Map//EN" "map.dtd">
+<map id="rhoai-3-6-administer">
+  <title>Administer</title>
+  <topichead navtitle="Administer">
+    <mapref format="ditamap" href="rhoai-3-administer-manage-platform-operations-jobmap.ditamap" type="map">
+    </mapref>
+    <mapref format="ditamap" href="manage-model-registries-and-model-catalog-sources.ditamap" type="map">
+    </mapref>
+    <mapref format="ditamap" href="managing-access-to-data-science-projects.ditamap" type="map">
+    </mapref>
+    <mapref format="ditamap" href="manage-openshell-environments.ditamap" type="map">
+    </mapref>
+  </topichead>
+</map>

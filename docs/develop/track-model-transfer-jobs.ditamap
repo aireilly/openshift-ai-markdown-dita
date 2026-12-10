@@ -1,0 +1,10 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<!DOCTYPE map PUBLIC "-//OASIS//DTD DITA Map//EN" "map.dtd">
+<map id="track-model-transfer-jobs_track-model-transfer-jobs">
+  <title>Track model transfer jobs</title>
+  <topicref chunk="to-content" href="track-model-transfer-jobs.md" locktitle="yes" navtitle="Track model transfer jobs" format="markdown">
+    <topicref href="monitoring-model-transfer-jobs.md" locktitle="yes" navtitle="Monitor model transfer jobs" toc="no" type="task" format="markdown"/>
+    <topicref href="retrying-failed-model-transfer-job.md" locktitle="yes" navtitle="Retry a failed model transfer job" toc="no" type="task" format="markdown"/>
+    <topicref href="deleting-model-transfer-job.md" locktitle="yes" navtitle="Delete a model transfer job" toc="no" type="task" format="markdown"/>
+  </topicref>
+</map>

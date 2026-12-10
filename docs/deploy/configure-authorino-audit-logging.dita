@@ -1,0 +1,89 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<!DOCTYPE task PUBLIC "-//OASIS//DTD DITA Task//EN" "task.dtd">
+<task id="configure-authorino-to-enable-custom-audit-logging-fields">
+  <title>Configure Authorino to enable custom audit logging fields</title>
+  <titlealts>
+  </titlealts>
+  <shortdesc>Configure the Authorino custom resource to include custom audit logging fields from the gateway-scoped TelemetryPolicy.</shortdesc>
+  <taskbody>
+    <prereq id="prerequisites">
+      <ul>
+        <li>Red Hat Connectivity Link (RHCL) Operator 1.5.0 or later is installed from the <codeph>stable-1.5</codeph> channel. The <codeph>enableLoggingFields</codeph> and <codeph>loggingFieldsMaxValueBytes</codeph> fields do not exist on 1.4.x, which the default stable channel installs.</li>
+        <li>You have cluster-admin access.</li>
+        <li>At least one <codeph>LLMInferenceService</codeph> workload is deployed via Gateway API</li>
+      </ul>
+    </prereq>
+    <context id="about-this-task">
+      <p>This task is the first of the two steps that enable audit logging for llm-d. The second is Create a TelemetryPolicy for audit logging. See Enable audit logging for distributed inference with llm-d.</p>
+      <p>The Authorino custom resource controls whether Authorino enriches its decision logs with custom fields defined in the TelemetryPolicy. By default, custom logging fields are disabled. When you enable them, Authorino includes the fields defined in the TelemetryPolicy, for example client identity and request method, in each decision record.</p>
+      <p>Custom fields appear in the audit records only after you define audit logging fields in a TelemetryPolicy. A TelemetryPolicy covers whatever its <codeph>targetRef</codeph> names: a policy that targets the inference Gateway covers every <codeph>LLMInferenceService</codeph> instance exposed through it.</p>
+    </context>
+    <steps>
+      <step>
+        <cmd>Find the Authorino custom resource that RHCL manages in the RHCL installation namespace:</cmd>
+        <stepxmp>
+          <codeblock outputclass="language-bash">oc get authorino -n kuadrant-system</codeblock>
+        </stepxmp>
+        <info>
+          <p>The output shows the Authorino instance name, typically <codeph>authorino</codeph>. The default RHCL installation namespace is <codeph>kuadrant-system</codeph>.</p>
+        </info>
+      </step>
+      <step>
+        <cmd>Edit the Authorino custom resource:</cmd>
+        <stepxmp>
+          <codeblock outputclass="language-bash">oc edit authorino authorino -n kuadrant-system</codeblock>
+        </stepxmp>
+      </step>
+      <step>
+        <cmd>Add the logging configuration to the <codeph>spec</codeph> section:</cmd>
+        <stepxmp>
+          <codeblock outputclass="language-yaml">spec:
+  logLevel: info
+  logMode: production
+  enableLoggingFields: true</codeblock>
+        </stepxmp>
+        <info>
+          <p>Set <codeph>enableLoggingFields: true</codeph>; this is the one field that has to be set. Also set <codeph>logLevel: info</codeph> and <codeph>logMode: production</codeph> so the decision records are written as JSON at a level that is emitted. These are the Authorino defaults, but an existing CR may override them.</p>
+        </info>
+      </step>
+      <step>
+        <cmd>Optionally, set <codeph>loggingFieldsMaxValueBytes</codeph> to control the maximum size of each custom field value:</cmd>
+        <stepxmp>
+          <codeblock outputclass="language-yaml">spec:
+  logLevel: info
+  logMode: production
+  enableLoggingFields: true
+  loggingFieldsMaxValueBytes: 1024</codeblock>
+        </stepxmp>
+        <substeps>
+          <substep>
+            <cmd><codeph>1024</codeph> (default) — sufficient for most client identity strings</cmd>
+          </substep>
+          <substep>
+            <cmd><codeph>2048</codeph> or <codeph>4096</codeph> — use for long LDAP DNs or JWT claims</cmd>
+          </substep>
+          <substep>
+            <cmd><codeph>0</codeph> — disables truncation entirely. Truncated values end with <codeph>...(truncated)</codeph></cmd>
+          </substep>
+        </substeps>
+      </step>
+      <step>
+        <cmd>Save and apply the updated Authorino custom resource.</cmd>
+        <info>
+          <p>The Authorino operator rolls the Authorino deployment with the default rolling update, so the new pod starts before the old one is removed. The operator does not set a readiness probe, so the new pod can count as Ready a moment before Authorino is listening, and because the gateway's authorization failure mode is deny, requests may be rejected briefly while the Authorino pod restarts. Set <codeph>spec.replicas: 2</codeph> first to avoid this. This restarts the single Authorino instance that serves every Kuadrant AuthPolicy on the cluster, not only the inference gateway.</p>
+        </info>
+      </step>
+    </steps>
+    <result id="verification">
+      <p>Verify the deployment arguments contain <codeph>--log-level=info</codeph>, <codeph>--log-mode=production</codeph>, and <codeph>--enable-logging-fields</codeph>:</p>
+      <codeblock outputclass="language-bash">oc get deploy authorino -n kuadrant-system -o jsonpath='{.spec.template.spec.containers[0].args}'</codeblock>
+      <p>If you set <codeph>loggingFieldsMaxValueBytes</codeph>, <codeph>--logging-fields-max-value-bytes=&lt;value&gt;</codeph> also appears. After defining audit logging fields in a TelemetryPolicy, see <i>Create a TelemetryPolicy for audit logging</i>, send a test request to an <codeph>LLMInferenceService</codeph> endpoint exposed through the inference gateway and verify that custom fields appear in the audit record:</p>
+      <codeblock outputclass="language-bash">oc logs -n kuadrant-system -l authorino-resource=authorino | grep '"custom.client_identity"'</codeblock>
+      <p>In Authorino's own output the key is <codeph>custom.client_identity</codeph> with a dot. To list every decision record, use <codeph>grep '"outgoing authorization response"'</codeph>.</p>
+    </result>
+    <postreq id="troubleshooting">
+      <p>If audit records are present but do not contain custom fields, the TelemetryPolicy is missing, or its status is not both <codeph>Accepted</codeph> and <codeph>Enforced</codeph>. Unauthenticated and denied records carry only the fields that resolve for that request, so check an authorized record before concluding the fields are missing.</p>
+      <p>If no audit records appear at the <codeph>info</codeph> level, <codeph>logLevel</codeph> is set to <codeph>warn</codeph> or <codeph>error</codeph>. Decision records are written at the <codeph>info</codeph> level and also appear with <codeph>logLevel: debug</codeph>, alongside much more output.</p>
+    </postreq>
+  </taskbody>
+</task>

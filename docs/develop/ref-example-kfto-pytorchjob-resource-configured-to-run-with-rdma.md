@@ -1,0 +1,70 @@
+---
+$schema: urn:oasis:names:tc:dita:xsd:reference.xsd
+---
+
+# Example Training Operator PyTorchJob resource configured to run with RDMA {#ref-example-kfto-pytorchjob-resource-configured-to-run-with-rdma}
+
+This example shows how to create a Training Operator PyTorch training job that is configured to run with Remote Direct Memory Access \(RDMA\).
+
+```
+apiVersion: kubeflow.org/v1
+kind: PyTorchJob
+metadata:
+  name: job
+spec:
+  pytorchReplicaSpecs:
+    Master:
+      replicas: 1
+      restartPolicy: OnFailure
+      template:
+        metadata:
+          annotations:
+            k8s.v1.cni.cncf.io/networks: "example-net"
+        spec:
+          containers:
+          - command:
+            - /bin/bash
+            - -c
+            - "your container command"
+            env:
+            - name: NCCL_SOCKET_IFNAME
+              value: "net1"
+            - name: NCCL_IB_HCA
+              value: "mlx5_1"
+            image: registry.redhat.io/rhoai/odh-training-cuda128-torch28-py312-rhel9:v3.0
+            name: pytorch
+            resources:
+              limits:
+                nvidia.com/gpu: "1"
+                rdma/rdma_shared_device_eth: "1"
+              requests:
+                nvidia.com/gpu: "1"
+                rdma/rdma_shared_device_eth: "1"
+    Worker:
+      replicas: 3
+      restartPolicy: OnFailure
+      template:
+        metadata:
+          annotations:
+            k8s.v1.cni.cncf.io/networks: "example-net"
+        spec:
+          containers:
+          - command:
+            - /bin/bash
+            - -c
+            - "your container command"
+            env:
+            - name: NCCL_SOCKET_IFNAME
+              value: "net1"
+            - name: NCCL_IB_HCA
+              value: "mlx5_1"
+            image: registry.redhat.io/rhoai/odh-training-cuda128-torch28-py312-rhel9:v3.0
+            name: pytorch
+            resources:
+              limits:
+                nvidia.com/gpu: "1"
+                rdma/rdma_shared_device_eth: "1"
+              requests:
+                nvidia.com/gpu: "1"
+                rdma/rdma_shared_device_eth: "1"
+```

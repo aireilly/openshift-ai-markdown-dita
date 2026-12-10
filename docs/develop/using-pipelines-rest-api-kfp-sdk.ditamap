@@ -1,0 +1,21 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<!DOCTYPE map PUBLIC "-//OASIS//DTD DITA Map//EN" "map.dtd">
+<map id="using-pipelines-rest-api-kfp-sdk">
+  <title>Programmatically manage AI pipelines, experiments, and runs</title>
+  <topicref chunk="to-content" href="using-pipelines-rest-api-kfp-sdk.md" type="concept" format="markdown">
+    <topicref href="pipelines-sdk-overview.md" toc="no" type="concept" format="markdown">
+    </topicref>
+    <topicref href="installing-kfp-sdk.md" toc="no" type="task" format="markdown">
+    </topicref>
+    <topicref href="working-with-pipelines-sdk.md" toc="no" type="reference" format="markdown">
+    </topicref>
+    <topicref href="working-with-pipeline-versions-sdk.md" toc="no" type="reference" format="markdown">
+    </topicref>
+    <topicref href="working-with-experiments-sdk.md" toc="no" type="reference" format="markdown">
+    </topicref>
+    <topicref href="working-with-runs-sdk.md" toc="no" type="reference" format="markdown">
+    </topicref>
+    <topicref href="pipelines-sdk-examples.md" toc="no" type="reference" format="markdown">
+    </topicref>
+  </topicref>
+</map>

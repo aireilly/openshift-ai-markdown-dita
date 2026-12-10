@@ -1,0 +1,148 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<!DOCTYPE task PUBLIC "-//OASIS//DTD DITA Task//EN" "task.dtd">
+<task id="managing-queues-outside-the-operator">
+  <title>Manage ClusterQueues and LocalQueues outside the Operator</title>
+  <shortdesc>You can manage <codeph>ClusterQueue</codeph> and <codeph>LocalQueue</codeph> resources outside the OpenShift AI Operator to enforce strict quota control in multitenant GPU environments. </shortdesc>
+  <taskbody>
+    <prereq>
+      <ul>
+        <li>You have cluster administrator privileges for your OpenShift cluster.</li>
+        <li>You are using OpenShift 4.19 or later.</li>
+        <li>You have installed and configured the <b>cert-manager Operator for Red Hat OpenShift</b> for your cluster.</li>
+        <li>You have installed the Red Hat build of Kueue Operator on your cluster, as described in the <xref format="html" href="https://docs.redhat.com/en/documentation/openshift_container_platform/latest/html/ai_workloads/red-hat-build-of-kueue" scope="external">Red Hat build of Kueue documentation</xref>.</li>
+        <li>You have activated the Kueue integration by setting <codeph>kueue.managementState</codeph> to <codeph>Unmanaged</codeph> in the <codeph>DataScienceCluster</codeph> resource, as described in <xref href="configuring-workload-management-with-kueue.md#configuring-workload-management-with-kueue" format="markdown">Configure workload management with Kueue</xref>.</li>
+        <li>The <codeph>autoCreateQueues</codeph> field is set to <codeph>false</codeph> or is omitted in the <codeph>DataScienceCluster</codeph> resource. This is the default behavior.</li>
+        <li>You have installed the OpenShift CLI (<codeph>oc</codeph>) as described in the appropriate documentation for your cluster:
+          <ul>
+            <li><xref format="html" href="https://docs.redhat.com/en/documentation/openshift_container_platform/4.20/html/cli_tools/openshift-cli-oc#installing-openshift-cli" scope="external">Installing the OpenShift CLI</xref> for OpenShift Container Platform</li>
+            <li><xref format="html" href="https://docs.redhat.com/en/documentation/red_hat_openshift_service_on_aws/4/html/cli_tools/openshift-cli-oc#installing-openshift-cli" scope="external">Installing the OpenShift CLI</xref> for Red Hat OpenShift Service on AWS</li>
+          </ul>
+        </li>
+        <li>The <codeph>jq</codeph> command-line JSON processor is installed on your workstation. This tool is used in the verification steps.</li>
+      </ul>
+    </prereq>
+    <context id="context_1">When <codeph>autoCreateQueues</codeph> is set to <codeph>false</codeph> in the <codeph>DataScienceCluster</codeph> resource, the Operator does not create queue resources, and you manage all queue resources by using GitOps tools, <codeph>kubectl</codeph>, or the Red Hat build of Kueue Operator directly.</context>
+    <steps>
+      <step>
+        <cmd>In a terminal window, log in to the OpenShift CLI (<codeph>oc</codeph>) as shown in the following example: </cmd>
+        <info>
+          <codeblock outputclass="language-terminal">$ oc login <i>&lt;openshift_cluster_url&gt;</i> -u <i>&lt;admin_username&gt;</i> -p <i>&lt;password&gt;</i></codeblock>
+        </info>
+      </step>
+      <step>
+        <cmd>Verify that <codeph>autoCreateQueues</codeph> is set to <codeph>false</codeph> or is not present in the <codeph>DataScienceCluster</codeph> resource: </cmd>
+        <info>
+          <codeblock outputclass="language-terminal">$ oc get datasciencecluster default-dsc -o jsonpath='{.spec.components.kueue}' | jq .</codeblock>
+          <p>The <codeph>autoCreateQueues</codeph> field is either absent or set to <codeph>false</codeph>. If the field is set to <codeph>true</codeph>, the Operator manages queue resources automatically and you do not need to create them manually.</p>
+        </info>
+      </step>
+      <step>
+        <cmd>Create a <codeph>ClusterQueue</codeph> resource with quota definitions. The following example creates a cluster queue with CPU, memory, and GPU quotas: </cmd>
+        <info>
+          <codeblock outputclass="language-yaml">apiVersion: kueue.x-k8s.io/v1beta1
+kind: ClusterQueue
+metadata:
+  name: &lt;cluster_queue_name&gt;
+spec:
+  namespaceSelector: {}
+  resourceGroups:
+  - coveredResources: ["cpu", "memory", "nvidia.com/gpu"]
+    flavors:
+    - name: "&lt;resource_flavor_name&gt;"
+      resources:
+      - name: "cpu"
+        nominalQuota: 9
+      - name: "memory"
+        nominalQuota: 36Gi
+      - name: "nvidia.com/gpu"
+        nominalQuota: 5</codeblock>
+          <p>where:</p>
+          <dl>
+            <dlentry>
+              <dt> <codeph>&lt;cluster_queue_name&gt;</codeph> </dt>
+              <dd>Specifies the name of the cluster queue, for example <codeph>team-gpu-cluster-queue</codeph>.</dd>
+            </dlentry>
+            <dlentry>
+              <dt> <codeph>namespaceSelector: {}</codeph> </dt>
+              <dd>Specifies that all namespaces can submit workloads to this cluster queue. In multitenant environments, replace this with a label selector to restrict access to specific namespaces.</dd>
+            </dlentry>
+            <dlentry>
+              <dt> <codeph>&lt;resource_flavor_name&gt;</codeph> </dt>
+              <dd>Specifies the name of a <codeph>ResourceFlavor</codeph> you have already created. For <codeph>ResourceFlavor</codeph> configuration, see <xref format="html" href="https://docs.redhat.com/en/documentation/openshift_container_platform/4.20/html/ai_workloads/red-hat-build-of-kueue#configuring-resourceflavors_configuring-quotas" scope="external">Configuring a resource flavor</xref>.</dd>
+            </dlentry>
+            <dlentry>
+              <dt> <codeph>nominalQuota</codeph> </dt>
+              <dd>
+                <p>Specifies the maximum amount of each resource that the cluster queue can allocate.</p>
+                <p>Replace the example quota values with values appropriate for your cluster. If you use AMD GPUs, replace <codeph>nvidia.com/gpu</codeph> with <codeph>amd.com/gpu</codeph> in the example code.</p>
+                <p>Apply the configuration:</p>
+                <codeblock outputclass="language-terminal">$ oc apply -f cluster_queue.yaml</codeblock>
+              </dd>
+            </dlentry>
+          </dl>
+        </info>
+      </step>
+      <step>
+        <cmd>Create a <codeph>LocalQueue</codeph> resource in each project namespace that points to the cluster queue. The following example creates a local queue in a project namespace: </cmd>
+        <info>
+          <codeblock outputclass="language-yaml">apiVersion: kueue.x-k8s.io/v1beta1
+kind: LocalQueue
+metadata:
+  name: &lt;local_queue_name&gt;
+  namespace: &lt;project_namespace&gt;
+spec:
+  clusterQueue: &lt;cluster_queue_name&gt;</codeblock>
+          <p>where:</p>
+          <dl>
+            <dlentry>
+              <dt> <codeph>&lt;local_queue_name&gt;</codeph> </dt>
+              <dd>Specifies the name of the local queue, for example <codeph>team-gpu-local-queue</codeph>.</dd>
+            </dlentry>
+            <dlentry>
+              <dt> <codeph>&lt;project_namespace&gt;</codeph> </dt>
+              <dd>Specifies the namespace of the project that uses this queue.</dd>
+            </dlentry>
+            <dlentry>
+              <dt> <codeph>&lt;cluster_queue_name&gt;</codeph> </dt>
+              <dd>
+                <p>Specifies the name of the cluster queue you created in the previous step.</p>
+                <p>Apply the configuration:</p>
+                <codeblock outputclass="language-terminal">$ oc apply -f local_queue.yaml</codeblock>
+                <p>Repeat this step for each project namespace that requires workload scheduling.</p>
+              </dd>
+            </dlentry>
+          </dl>
+        </info>
+      </step>
+      <step>
+        <cmd>Enable Kueue management for each project namespace by applying the <codeph>kueue.openshift.io/managed=true</codeph> label: </cmd>
+        <info>
+          <codeblock outputclass="language-terminal">$ oc label namespace &lt;project_namespace&gt; kueue.openshift.io/managed=true --overwrite</codeblock>
+        </info>
+      </step>
+    </steps>
+    <result>
+      <ol>
+        <li>Verify that the <codeph>ClusterQueue</codeph> resource was created and is active:
+          <codeblock outputclass="language-terminal">$ oc get clusterqueues</codeblock>
+        </li>
+        <li>Verify that the <codeph>LocalQueue</codeph> resource exists in the target namespace:
+          <codeblock outputclass="language-terminal">$ oc get localqueues -n &lt;project_namespace&gt;</codeblock>
+        </li>
+        <li>Verify that the local queue is ready to admit workloads:
+          <codeblock outputclass="language-terminal">$ oc get localqueues -n &lt;project_namespace&gt; -o jsonpath='{.items[0].status.conditions}' | jq .</codeblock>
+        </li>
+      </ol>
+      <note type="note">
+        <p>When <codeph>autoCreateQueues</codeph> is <codeph>false</codeph>, the Operator does not create, modify, or reconcile any queue resources. Previously created queue resources remain on the cluster. Resources you create outside the Operator are not affected.</p>
+      </note>
+    </result>
+    <postreq>
+      <ul>
+        <li> <xref href="enabling-kueue-in-the-dashboard.md#enabling-kueue-in-the-dashboard" format="markdown">Enable Kueue in the dashboard</xref> </li>
+        <li> <xref format="html" href="https://docs.redhat.com/en/documentation/red_hat_openshift_ai_self-managed/3.5/html/working_with_accelerators/working-with-hardware-profiles_accelerators" scope="external">Working with hardware profiles</xref> </li>
+        <li> <xref format="html" href="https://docs.redhat.com/en/documentation/openshift_container_platform/latest/html/ai_workloads/red-hat-build-of-kueue" scope="external">Red Hat build of Kueue documentation</xref> </li>
+      </ul>
+    </postreq>
+  </taskbody>
+</task>

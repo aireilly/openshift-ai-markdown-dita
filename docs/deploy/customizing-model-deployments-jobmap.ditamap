@@ -1,0 +1,11 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<!DOCTYPE map PUBLIC "-//OASIS//DTD DITA Map//EN" "map.dtd">
+<map id="customizing-model-deployments_rhoai-admin">
+  <title>Customize model deployments</title>
+  <topicref chunk="to-content" href="customizing-model-deployments.md" locktitle="yes" navtitle="Customize model deployments" format="markdown">
+    <topicref href="customizable-model-serving-runtime-parameters.md" locktitle="yes" navtitle="Customizable model serving runtime parameters" toc="no" type="reference" format="markdown"/>
+    <topicref href="customizing-parameters-serving-runtime.md" locktitle="yes" navtitle="Customize the parameters of a deployed model-serving runtime" toc="no" type="task" format="markdown"/>
+    <topicref href="customizing-the-vllm-runtime.md" locktitle="yes" navtitle="Customize the vLLM model-serving runtime" toc="no" type="task" format="markdown"/>
+    <topicref href="setting-a-default-cluster-wide-deployment-strategy.md" locktitle="yes" navtitle="Set a default cluster-wide deployment strategy" toc="no" type="task" format="markdown"/>
+  </topicref>
+</map>

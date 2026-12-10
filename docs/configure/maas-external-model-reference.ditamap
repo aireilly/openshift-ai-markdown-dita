@@ -1,0 +1,12 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<!DOCTYPE map PUBLIC "-//OASIS//DTD DITA Map//EN" "map.dtd">
+<map id="maas-external-model-reference_maas-external-models">
+  <title>External model API passthrough reference</title>
+  <topicmeta>
+    <shortdesc>Reference external model API passthrough for Models-as-a-Service.</shortdesc>
+  </topicmeta>
+  <topicref chunk="to-content" href="maas-external-model-reference.md" locktitle="yes" navtitle="External model API passthrough reference" format="markdown">
+    <topicref href="multi-provider-passthrough-formats-reference.md" locktitle="yes" navtitle="Supported API formats and passthrough behavior for external models" toc="no" type="reference" format="markdown"/>
+    <topicref href="use-single-url-passthrough-with-ai-tools.md" locktitle="yes" navtitle="Use single-URL passthrough with AI coding tools" toc="no" type="task" format="markdown"/>
+  </topicref>
+</map>

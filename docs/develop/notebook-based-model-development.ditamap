@@ -1,0 +1,12 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<!DOCTYPE map PUBLIC "-//OASIS//DTD DITA Map//EN" "map.dtd">
+<map id="GUID-4a93be90-2f0f-4a46-b111-8d31b83d62fc">
+  <!-- Use a map to build the structure of your HTML output. -->
+  <title>Notebook-based model development</title>
+  <topicref chunk="to-content" href="develop-in-notebooks.md" locktitle="yes" navtitle="Notebook-based model development" type="concept" format="markdown">
+    <mapref format="ditamap" href="creating-and-importing-jupyter-notebooks.ditamap" type="map">
+    </mapref>
+    <mapref format="ditamap" href="creating-code-server-workbenches.ditamap" type="map">
+    </mapref>
+  </topicref>
+</map>

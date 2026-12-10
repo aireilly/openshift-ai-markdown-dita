@@ -1,0 +1,10 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<!DOCTYPE map PUBLIC "-//OASIS//DTD DITA Map//EN" "map.dtd">
+<map id="register-models_register-models">
+  <title>Register models</title>
+  <topicref chunk="to-content" href="register-models.md" locktitle="yes" navtitle="Register models" format="markdown">
+    <topicref href="registering-a-model.md" locktitle="yes" navtitle="Register a model from the dashboard" toc="no" type="task" format="markdown"/>
+    <topicref href="registering-a-model-version.md" locktitle="yes" navtitle="Register a model version" toc="no" type="task" format="markdown"/>
+    <topicref href="registering-model-as-oci-image.dita" locktitle="yes" navtitle="Register and store a model as an OCI image" toc="no" type="task"/>
+  </topicref>
+</map>

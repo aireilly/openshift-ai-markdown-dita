@@ -1,0 +1,15 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<!DOCTYPE map PUBLIC "-//OASIS//DTD DITA Map//EN" "map.dtd">
+<map id="running-and-exporting-jupyterlab-pipelines">
+  <title>Run and export pipelines in JupyterLab</title>
+  <topicref chunk="to-content" href="running-and-exporting-jupyterlab-pipelines.md" locktitle="yes" navtitle="Run and export pipelines in JupyterLab" format="markdown">
+    <topicref href="running-a-pipeline-in-jupyterlab.md" toc="no" type="task" format="markdown">
+    </topicref>
+    <topicref href="exporting-a-pipeline-in-jupyterlab.md" toc="no" type="task" format="markdown">
+    </topicref>
+    <topicref href="disabling-node-caching-in-elyra.md" toc="no" type="task" format="markdown">
+    </topicref>
+    <topicref href="test-export-and-deploy-jupyterlab-pipelines.md" toc="no" type="concept" format="markdown">
+    </topicref>
+  </topicref>
+</map>

@@ -1,0 +1,95 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<!DOCTYPE task PUBLIC "-//OASIS//DTD DITA Task//EN" "task.dtd">
+<task id="uploading-model-files-to-pvc">
+  <title>Upload model files to a Persistent Volume Claim</title>
+  <shortdesc>When deploying a model, you can serve it from a preexisting Persistent Volume Claim (PVC) where your model files are stored. You can upload your local model files to a PVC in the IDE that you access from a running workbench.</shortdesc>
+  <taskbody>
+    <prereq>
+      <ul>
+        <li>You have access to the OpenShift AI dashboard.</li>
+        <li>You have access to a project that has a running workbench.</li>
+        <li>You have created a persistent volume claim (PVC) with a context type of <b>Model storage</b>.</li>
+        <li>The workbench is attached to the persistent volume (PVC).
+<ul><li>For instructions on attaching a PVC, see <xref href="../develop/creating-a-project-workbench.dita">Create a workbench</xref>.</li></ul></li>
+        <li>You have the model files saved on your local machine.</li>
+      </ul>
+    </prereq>
+    <steps>
+      <step>
+        <cmd>From the OpenShift AI dashboard, click the open icon (<image href="../images/open.png" placement="inline"><alt>The open icon</alt></image>) to open your IDE in a new window.</cmd>
+      </step>
+      <step>
+        <cmd>In your IDE, navigate to the <b>File Browser</b> pane on the left-hand side.
+</cmd>
+        <substeps>
+          <substep>
+            <cmd>In JupyterLab, this is usually labeled <b>Files</b>.</cmd>
+          </substep>
+          <substep>
+            <cmd>In code-server, this is usually the <b>Explorer</b> view.</cmd>
+          </substep>
+        </substeps>
+      </step>
+      <step>
+        <cmd>In the file browser, navigate to the <codeph>/opt/app-root/src/</codeph> folder. This folder represents the root of your attached PVC.
+</cmd>
+        <info>
+          <note type="note">Any files or folders that you create or upload to this folder persist in the PVC.</note>
+        </info>
+      </step>
+      <step>
+        <cmd>Optional: Create a new folder to organize your models:
+</cmd>
+        <substeps>
+          <substep>
+            <cmd>In the file browser, right-click within the <codeph>/opt/app-root/src/</codeph> folder in the file browser and select <b>New Folder</b>.</cmd>
+          </substep>
+          <substep>
+            <cmd>Name the folder (for example, <codeph>models</codeph>).</cmd>
+          </substep>
+          <substep>
+            <cmd>Double-click the new <codeph>models</codeph> folder to enter it.</cmd>
+          </substep>
+        </substeps>
+      </step>
+      <step>
+        <cmd>Upload your model files to the current folder (<codeph>/opt/app-root/src/</codeph> or <codeph>/opt/app-root/src/models/</codeph>):
+</cmd>
+        <info>
+          <ul>
+            <li>
+              <b>Using JupyterLab:</b>
+              <ol>
+                <li>Click the <b>Upload Files</b> icon (<image href="../images/jupyter-upload-file.png" placement="inline"><alt>Upload files icon</alt></image>) in the file browser toolbar above the folder listing.</li>
+                <li>In the file selection dialog, navigate to and select the model files from your local computer. Click <b>Open</b>.</li>
+                <li>Wait for the upload progress bars next to the filenames to complete.</li>
+              </ol>
+            </li>
+            <li>
+              <b>Using code-server:</b>
+              <ol>
+                <li>Drag the model files directly from your local file explorer and drop them into the file browser pane in the target folder within code-server.</li>
+              </ol>
+            </li>
+          </ul>
+        </info>
+      </step>
+      <step>
+        <cmd>Wait for the upload process to complete.</cmd>
+      </step>
+    </steps>
+    <result>
+      <ul>
+        <li>Confirm that your files appear in the file browser at the path where you uploaded them.</li>
+      </ul>
+    </result>
+    <postreq>
+      <p>When you follow the procedure to deploy a model, you can access the model files from the specified path within your PVC:</p>
+      <ol>
+        <li>In the <b>Deploy model</b> dialog, select <b>Existing cluster storage</b> under the <b>Source model location</b> section.</li>
+        <li>From the <b>Cluster storage</b> list, select the PVC associated with your workbench.</li>
+        <li>In the <b>Model path</b> field, enter the path to your model or the folder containing your model.</li>
+      </ol>
+    </postreq>
+  </taskbody>
+</task>

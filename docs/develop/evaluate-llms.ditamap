@@ -1,0 +1,13 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<!DOCTYPE map PUBLIC "-//OASIS//DTD DITA Map//EN" "map.dtd">
+<map id="evaluate-llms">
+  <title>Evaluate LLMs with LM-Eval</title>
+  <topicref chunk="to-content" href="evaluate-llms.md" locktitle="yes" navtitle="Evaluate LLMs with LM-Eval" format="markdown">
+    <topicref href="evaluating-llms-with-lm-eval.md" locktitle="yes" navtitle="Language Model Evaluation as a Service" toc="no" type="concept" format="markdown"/>
+    <topicref href="setting-up-lmeval.md" locktitle="yes" navtitle="LM-Eval configuration and settings" toc="no" type="reference" format="markdown"/>
+    <topicref href="enabling-online-access-and-remote-code-execution-lmeval-jobs-using-the-cli.md" locktitle="yes" navtitle="Enable external resource access for LMEval jobs using the CLI" toc="no" type="task" format="markdown"/>
+    <topicref href="updating-lmeval-job-configuration-using-the-web-console.md" locktitle="yes" navtitle="Update LMEval job configuration using the web console" toc="no" type="task" format="markdown"/>
+    <mapref format="ditamap" href="create-and-run-lmeval-jobs.ditamap" toc="no" type="map"/>
+    <mapref format="ditamap" href="lmeval-scenarios.ditamap" toc="no" type="map"/>
+  </topicref>
+</map>

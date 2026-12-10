@@ -1,0 +1,179 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<!DOCTYPE task PUBLIC "-//OASIS//DTD DITA Task//EN" "task.dtd">
+<task id="extract-hidden-states-and-train-in-one-offline-job">
+  <title>Extract hidden states and train in one offline job</title>
+  <shortdesc>Run a single OFFLINE TrainJob that extracts hidden states through an external vLLM service and then trains the draft model in Red Hat OpenShift AI.</shortdesc>
+  <taskbody>
+    <prereq>
+      <ul>
+        <li>You confirmed the prerequisites in <xref href="draft-model-training-prerequisites.md" format="markdown"/>.</li>
+        <li>A vLLM service configured for hidden-state extraction runs in the same project and mounts the same PVC as the job.</li>
+        <li>The <codeph>speculator-model-opt-cuda</codeph> ClusterTrainingRuntime is available.</li>
+        <li>The <codeph>OFFLINE</codeph> notebook is open and connected to the cluster, as described in <xref href="open-the-draft-model-training-notebook.md" format="markdown"/>.</li>
+      </ul>
+    </prereq>
+    <context>
+      <p><codeph>OFFLINE</codeph> combines the work of <codeph>DATA_ONLY</codeph> and <codeph>TRAIN_ONLY</codeph> in one TrainJob.
+      It prepares your dataset, collects hidden states from the verifier model through an external vLLM service, and then trains the draft model from the saved inputs.
+      Training starts automatically after extraction finishes, and you do not submit a second job.</p>
+      <p>The job and the external vLLM service mount the same PVC.
+      vLLM writes request-named hidden-state files, and the extraction stage indexes them for training.
+      After extraction finishes, training reads the processed dataset and indexed files without sending further extraction requests to vLLM.
+      The SDK does not start a vLLM sidecar or manage the external service.</p>
+      <note type="note">
+        <p>For a template for starting the external service, see the <xref keyref="ai-examples-external-vllm">AI Examples external vLLM guide</xref>.
+        That template is an example and is not an officially supported deployment procedure.
+        Use the same project, shared PVC, verifier model, and extraction layer IDs for the service and the TrainJob.</p>
+      </note>
+      <p>For extraction directories, layer IDs, and vLLM parallelism options, see the <xref keyref="speculators-vllm-extraction">Speculators vLLM extraction configuration reference</xref>.</p>
+    </context>
+    <steps>
+      <step>
+        <cmd>Open the <xref keyref="ai-examples-offline-notebook">OFFLINE example notebook</xref> and run its setup and cluster-connection cells.</cmd>
+        <info>
+          <p>The example uses the Qwen3-0.6B verifier model and the built-in <codeph>magpie</codeph> dataset.</p>
+        </info>
+      </step>
+      <step>
+        <cmd>Set the model, service, and storage values in the configuration cell.</cmd>
+        <info>
+          <ul>
+            <li><codeph>PVC_NAME</codeph> and <codeph>NOTEBOOK_SHARED_PATH</codeph>: your shared PVC and its workbench mount path.</li>
+            <li><codeph>VERIFIER_MODEL_PVC_URI</codeph>: the PVC URI of the downloaded verifier model, such as <codeph>pvc://shared/models/Qwen3-0.6B</codeph>.</li>
+            <li><codeph>VLLM_ENDPOINT</codeph>: your running service's URL, including <codeph>/v1</codeph>.
+            Replace the example's service and project names with your own.</li>
+            <li><codeph>TARGET_LAYER_IDS</codeph>: the four layer IDs that you configured for extraction in vLLM.
+            The example uses <codeph>[2, 14, 25, 28]</codeph> for Qwen3-0.6B.</li>
+            <li><codeph>RUN_NAME</codeph>: a unique run name, such as <codeph>"run-02"</codeph>.
+            A later cell uses it to name the TrainJob and its output directory.</li>
+          </ul>
+          <p>Run the cell that derives the job name and output directory after you change <codeph>RUN_NAME</codeph>, so that both values are updated before submission.</p>
+        </info>
+      </step>
+      <step>
+        <cmd>Confirm the trainer configuration.</cmd>
+        <info>
+          <p>The configuration cell starts with <codeph>offline_trainer = SpeculativeDecodingTrainer(...)</codeph>.
+          Confirm these arguments inside the existing call:</p>
+          <ul>
+            <li><codeph>mode=SpeculatorMode.OFFLINE</codeph> and <codeph>speculator_type=SpeculatorType.EAGLE3</codeph>.</li>
+            <li><codeph>verifier_model=VERIFIER_MODEL_PVC_URI</codeph> and <codeph>vllm_endpoint=VLLM_ENDPOINT</codeph>.</li>
+            <li><codeph>output_dir=OFFLINE_OUTPUT</codeph>: where the job saves prepared data and checkpoints.</li>
+            <li><codeph>hidden_states_path=f"{OFFLINE_OUTPUT}/hidden_states"</codeph>: the shared directory where vLLM writes hidden-state files.
+            Configure the external service to write to this same location on the PVC.</li>
+            <li><codeph>training_resources=TRAINING_RESOURCES</codeph>.</li>
+            <li>In the nested <codeph>config=SpeculatorConfig(...)</codeph> call, set <codeph>target_layer_ids=TARGET_LAYER_IDS</codeph> and keep the other options as needed.</li>
+          </ul>
+          <p>Leave <codeph>data_path</codeph> unset: the job prepares the dataset in <codeph>output_dir</codeph> and trains from it.
+          Do not set <codeph>vllm_resources</codeph>; the external service's resources are configured separately.</p>
+        </info>
+      </step>
+      <step>
+        <cmd>Select the dataset and responses.</cmd>
+        <info>
+          <p>Set <codeph>dataset_name</codeph> to <codeph>magpie</codeph>, <codeph>ultrachat</codeph>, or <codeph>gsm8k</codeph>, or to a supported custom JSON or JSONL dataset's PVC URI.
+          The notebook sets <codeph>regenerate_responses=True</codeph> to generate new responses with the verifier model before preprocessing.
+          Set it to <codeph>False</codeph> to use existing responses; custom datasets require <codeph>False</codeph>.
+          For details, see <xref href="select-a-training-dataset.md" format="markdown"/>.</p>
+        </info>
+      </step>
+      <step>
+        <cmd>Set the training workload and check the output path.</cmd>
+        <info>
+          <p>For a first run, the example uses <codeph>max_samples=500</codeph>, <codeph>total_seq_len=2048</codeph>, <codeph>epochs=3</codeph>, and <codeph>lr=1e-4</codeph>.
+          Its <codeph>TRAINING_RESOURCES</codeph> requests one GPU, one CPU core, and <codeph>32Gi</codeph> of system memory.
+          Adjust the resources for your model and available cluster capacity, and check PVC capacity before increasing the sample count or length.</p>
+          <p>With <codeph>PVC_NAME="shared"</codeph> and <codeph>RUN_NAME="run-01"</codeph>, the notebook sets:</p>
+          <codeblock outputclass="language-python">OFFLINE_JOB = "eagle3-offline-run-01"
+OFFLINE_OUTPUT = "pvc://shared/speculator/run-01-offline"</codeblock>
+          <p>The job saves the processed dataset and checkpoints directly in <codeph>OFFLINE_OUTPUT</codeph>, with indexed hidden states in its <filepath>hidden_states/</filepath> subfolder.</p>
+          <p>The notebook enables <codeph>config.resume_from_checkpoint=True</codeph>.
+          For a fresh experiment, use a new run name and output directory and set this option to <codeph>False</codeph>.
+          To resume an interrupted run, retain its paths and follow <xref href="resume-an-interrupted-draft-model-training-job.md" format="markdown"/>.
+          For a gated verifier model, pass an authorized token through <codeph>env={"HF_TOKEN": HF_TOKEN}</codeph>.</p>
+        </info>
+      </step>
+      <step>
+        <cmd>Submit the job with the <codeph>speculator-model-opt-cuda</codeph> runtime.</cmd>
+        <info>
+          <codeblock outputclass="language-python">trainer_client.train(
+    options=[Name(name=OFFLINE_JOB)],
+    trainer=offline_trainer,
+    runtime="speculator-model-opt-cuda",
+)</codeblock>
+        </info>
+      </step>
+      <step>
+        <cmd>Monitor both stages in the TrainJob logs.</cmd>
+        <info>
+          <p>While the job is <uicontrol>Running</uicontrol>, confirm that the logs show the configured vLLM endpoint and extraction progress.
+          After <codeph>Data extraction complete. Hidden states saved to</codeph> appears, confirm that training epochs and validation follow in the same job.</p>
+          <p>Review any skipped-sample messages.
+          Missing hidden-state files reduce the samples available for training.</p>
+        </info>
+      </step>
+      <step>
+        <cmd>Verify the data and the trained checkpoints.</cmd>
+        <info>
+          <p>Confirm that the job completed and find the <codeph>Updated checkpoint_best</codeph> message.</p>
+          <codeblock outputclass="language-terminal">&lt;OFFLINE_OUTPUT&gt;/
+├── data-*.arrow
+├── dataset_info.json
+├── state.json
+├── token_freq.pt
+├── hidden_states/
+│   ├── hs_0.safetensors
+│   └── ...
+├── d2t.npy
+├── t2d.npy
+├── 0/
+├── 1/
+├── 2/
+└── checkpoint_best -&gt; &lt;best-epoch&gt;/</codeblock>
+          <p>Open <filepath>checkpoint_best</filepath> and confirm that <filepath>config.json</filepath> and <filepath>model.safetensors</filepath> are present.
+          If response regeneration was enabled, also expect <filepath>regenerated_responses.jsonl</filepath> in the output directory.
+          For the shared verification steps, see <xref href="verify-trained-draft-model-checkpoints.md" format="markdown"/>; for the file meanings, see <xref href="draft-model-training-output-artifacts.md" format="markdown"/>.</p>
+        </info>
+        <stepresult>
+          <p>The job completes with prepared data, indexed hidden states, vocabulary files, and draft-model checkpoints in one output directory.</p>
+        </stepresult>
+      </step>
+    </steps>
+    <result>
+      <p>One <codeph>OFFLINE</codeph> job produced the processed dataset, hidden states, and a trained draft model checkpoint on the shared PVC.</p>
+    </result>
+    <postreq>
+      <p>To try different training settings with these saved inputs, use <codeph>TRAIN_ONLY</codeph> as described in <xref href="train-a-draft-model-from-saved-hidden-states.md" format="markdown"/>.
+      To measure the trained draft model, see <xref href="evaluate-a-trained-draft-model.md" format="markdown"/>.</p>
+    </postreq>
+  </taskbody>
+  <related-links>
+    <link href="shared-storage-and-pvc-paths.md" format="markdown">
+      <linktext>Shared storage and PVC paths for draft model training</linktext>
+    </link>
+    <link href="select-a-training-dataset.md" format="markdown">
+      <linktext>Select a training dataset and responses</linktext>
+    </link>
+    <link href="draft-model-training-output-artifacts.md" format="markdown">
+      <linktext>Draft model training output artifacts</linktext>
+    </link>
+    <link href="verify-trained-draft-model-checkpoints.md" format="markdown">
+      <linktext>Verify trained draft model checkpoints</linktext>
+    </link>
+    <link href="resume-an-interrupted-draft-model-training-job.md" format="markdown">
+      <linktext>Resume an interrupted draft model training job</linktext>
+    </link>
+    <link href="evaluate-a-trained-draft-model.md" format="markdown">
+      <linktext>Evaluate a trained draft model</linktext>
+    </link>
+    <link keyref="speculators-offline-training">
+      <linktext>Speculators offline training guide</linktext>
+    </link>
+    <link keyref="ai-examples-external-vllm">
+      <linktext>AI Examples external vLLM guide</linktext>
+    </link>
+    <link keyref="speculators-vllm-extraction">
+      <linktext>Speculators vLLM extraction configuration reference</linktext>
+    </link>
+  </related-links>
+</task>

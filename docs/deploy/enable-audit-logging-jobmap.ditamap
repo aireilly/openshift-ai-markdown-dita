@@ -1,0 +1,15 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<!DOCTYPE map PUBLIC "-//OASIS//DTD DITA Map//EN" "map.dtd">
+<map id="enable-audit-logging-for-ai-model-access">
+  <title>Enable audit logging</title>
+
+  <topicref href="audit-logging-overview.md" locktitle="yes" navtitle="Audit logging for AI model access" type="concept" format="markdown">
+    <mapref href="audit-logging-llm-d-assembly.ditamap"/>
+    <mapref href="audit-logging-model-serving-assembly.ditamap"/>
+    <topicref href="view-audit-logs-cli.dita" type="task">
+      <topicmeta>
+        <navtitle>Viewing audit logs from the CLI</navtitle>
+      </topicmeta>
+    </topicref>
+  </topicref>
+</map>

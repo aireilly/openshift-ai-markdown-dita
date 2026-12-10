@@ -1,0 +1,41 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<!DOCTYPE map PUBLIC "-//OASIS//DTD DITA Map//EN" "map.dtd">
+<map id="deploy-your-models">
+  <title>Deploy models</title>
+  <topicref href="deploy-your-models.md" locktitle="yes" navtitle="Deploy models" format="markdown">
+    <mapref format="ditamap" href="deploy-models-on-model-serving-platform-jobmap.ditamap" type="map">
+    </mapref>
+    <mapref format="ditamap" href="model-serving-runtime-selection-jobmap.ditamap" type="map">
+    </mapref>
+    <mapref format="ditamap" href="deploy-models-alternative-methods-jobmap.ditamap" type="map">
+    </mapref>
+    <mapref format="ditamap" href="monitor-deployed-models-jobmap.ditamap" type="map">
+    </mapref>
+    <mapref format="ditamap" href="deploy-models-on-nvidia-nim-platform-jobmap.ditamap" type="map">
+    </mapref>
+    <mapref format="ditamap" href="assembly-deploying-models-topology-selector.ditamap" type="map">
+    </mapref>
+    <topicref chunk="to-content" href="deploying-models-using-distributed-inference.md" locktitle="yes" navtitle="Deploy models by using Distributed Inference with llm-d" type="concept" format="markdown">
+      <topicref href="enabling-distributed-inference.dita" toc="no" type="task">
+      </topicref>
+    </topicref>
+    <mapref format="ditamap" href="deploy-multimodal-models.ditamap">
+    </mapref>
+    <mapref format="ditamap" href="confidential-model-serving.ditamap">
+    </mapref>
+    <topicref href="llmisvc-hardware-config-concept.md" type="concept" format="markdown">
+    </topicref>
+    <topicref href="task-deploy-model-llmd-accelerator.md" type="task" format="markdown">
+    </topicref>
+    <topicref href="task-deploy-model-llmd-ibm-spyre.md" type="task" format="markdown">
+    </topicref>
+    <mapref format="ditamap" href="assembly-llmd-deployment-patterns.ditamap" type="map">
+    </mapref>
+    <mapref format="ditamap" href="enable-audit-logging-jobmap.ditamap" type="map">
+    </mapref>
+    <mapref format="ditamap" href="controlled-deployment.ditamap" type="map">
+    </mapref>
+    <mapref format="ditamap" href="customizing-model-deployments-jobmap.ditamap" type="map">
+    </mapref>
+  </topicref>
+</map>

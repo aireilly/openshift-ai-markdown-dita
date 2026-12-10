@@ -1,0 +1,15 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<!DOCTYPE map PUBLIC "-//OASIS//DTD DITA Map//EN" "map.dtd">
+<map id="evalhub-reference-details-map">
+  <title>EvalHub API, configuration, and roles reference</title>
+  <topicref chunk="to-content" href="evalhub-reference-details.md" format="markdown">
+    <topicref href="evalhub-api-configuration-and-roles.md" toc="no" type="concept" format="markdown">
+    </topicref>
+    <topicref href="evalhub-api-endpoints.md" toc="no" type="reference" format="markdown">
+    </topicref>
+    <topicref href="evalhub-configuration-reference.md" toc="no" type="reference" format="markdown">
+    </topicref>
+    <topicref href="evalhub-roles-reference.md" toc="no" type="reference" format="markdown">
+    </topicref>
+  </topicref>
+</map>

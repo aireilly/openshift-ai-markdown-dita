@@ -1,0 +1,125 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<!DOCTYPE task PUBLIC "-//OASIS//DTD DITA Task//EN" "task.dtd">
+<task id="GUID-76da21fb-cc38-4961-951b-42ace8aa2e2f">
+  <title>Revoke API keys by username</title>
+  <shortdesc>Revoke all Models-as-a-Service API keys for a specific user across all their subscriptions. This operation is typically performed during user offboarding or when a user's access needs to be immediately terminated.</shortdesc>
+  <taskbody>
+    <prereq>
+      <ul id="ul_1">
+        <li>You have administrator privileges.</li>
+        <li>You have a valid authentication token.</li>
+        <li>You know the username whose API keys you want to revoke.</li>
+      </ul>
+    </prereq>
+    <context>
+      <p>Username-scoped bulk revocation invalidates all active API keys associated with a specific user. After revocation, the user cannot use any of their existing API keys to access model inference endpoints. This operation respects tenant scoping and requires administrator authorization for cross-user revocation.</p>
+    </context>
+    <steps>
+      <step>
+        <cmd>Retrieve the MaaS gateway hostname.</cmd>
+        <info>
+          <codeblock>$ oc get gateway maas-default-gateway -n openshift-ingress -o jsonpath='{.spec.listeners[0].hostname}{"\n"}'</codeblock>
+        </info>
+        <stepresult>
+          <p>The command returns the MaaS gateway hostname, which you will use in subsequent API requests.</p>
+        </stepresult>
+      </step>
+      <step>
+        <cmd>Retrieve your authentication token.</cmd>
+        <info>
+          <codeblock>$ oc whoami -t</codeblock>
+        </info>
+        <stepresult>
+          <p>The command returns your OpenShift authentication token.</p>
+        </stepresult>
+      </step>
+      <step>
+        <cmd>Optional: Search for API keys by username to confirm the target user has active keys.</cmd>
+        <info>
+          <codeblock>$ curl -sS \
+  -X POST https://<varname>&lt;gateway-hostname&gt;</varname>/maas-api/v1/api-keys/search \
+  -H "Authorization: Bearer <varname>&lt;token&gt;</varname>" \
+  -H "Content-Type: application/json" \
+  -d '{
+    "filters": {"username": "<varname>&lt;target-username&gt;</varname>", "status": ["active"]}
+  }'</codeblock>
+          <p>where:</p>
+          <ul id="ul_2">
+            <li><codeph><varname>&lt;gateway-hostname&gt;</varname></codeph> specifies the MaaS gateway hostname from step 1.</li>
+            <li><codeph><varname>&lt;token&gt;</varname></codeph> specifies your authentication token from step 2.</li>
+            <li><codeph><varname>&lt;target-username&gt;</varname></codeph> specifies the username to search for.</li>
+          </ul>
+        </info>
+        <stepresult>
+          <p>The command returns active API keys for the specified user.</p>
+        </stepresult>
+      </step>
+      <step>
+        <cmd>Preview the impact using dry-run mode.</cmd>
+        <info>
+          <codeblock>$ curl -sS \
+  -X POST https://<varname>&lt;gateway-hostname&gt;</varname>/maas-api/v1/api-keys/bulk-revoke \
+  -H "Authorization: Bearer <varname>&lt;token&gt;</varname>" \
+  -H "Content-Type: application/json" \
+  -d '{
+    "username": "<varname>&lt;target-username&gt;</varname>",
+    "dryRun": true
+  }'</codeblock>
+          <p>where:</p>
+          <ul id="ul_3">
+            <li><codeph><varname>&lt;gateway-hostname&gt;</varname></codeph> specifies the MaaS gateway hostname from step 1.</li>
+            <li><codeph><varname>&lt;token&gt;</varname></codeph> specifies your authentication token from step 2.</li>
+            <li><codeph><varname>&lt;target-username&gt;</varname></codeph> specifies the username of the user whose API keys should be revoked.</li>
+          </ul>
+        </info>
+        <stepresult>
+          <p>The response includes the count of keys that would be revoked and a message confirming this is a dry run, allowing you to assess the impact before execution.</p>
+          <codeblock>{"revokedCount":3,"message":"Dry run: 3 active key(s) would be revoked for user XYZ","dryRun":true}</codeblock>
+        </stepresult>
+      </step>
+      <step>
+        <cmd>Review the revoked count to ensure the operation targets the correct user.</cmd>
+      </step>
+      <step>
+        <cmd>Execute the bulk revocation operation.</cmd>
+        <info>
+          <codeblock>$ curl -sS \
+  -X POST https://<varname>&lt;gateway-hostname&gt;</varname>/maas-api/v1/api-keys/bulk-revoke \
+  -H "Authorization: Bearer <varname>&lt;token&gt;</varname>" \
+  -H "Content-Type: application/json" \
+  -d '{
+    "username": "<varname>&lt;target-username&gt;</varname>"
+  }'</codeblock>
+          <p>where:</p>
+          <ul id="ul_4">
+            <li><codeph><varname>&lt;gateway-hostname&gt;</varname></codeph> specifies the MaaS gateway hostname from step 1.</li>
+            <li><codeph><varname>&lt;token&gt;</varname></codeph> specifies your authentication token from step 2.</li>
+            <li><codeph><varname>&lt;target-username&gt;</varname></codeph> specifies the username of the user whose API keys should be revoked.</li>
+          </ul>
+        </info>
+        <stepresult>
+          <p>The API returns the count of revoked keys. A structured audit log entry is created with the actor, scope, target username, and tenant information.</p>
+          <codeblock>{"revokedCount":3,"message":"Successfully revoked 3 active API key(s) for user XYZ"}</codeblock>
+        </stepresult>
+      </step>
+    </steps>
+    <result>
+      <p>All active API keys for the specified user are revoked and can no longer be used for model inference. Subsequent inference requests using revoked keys are rejected with a 401 or 403 error before reaching the model endpoint.</p>
+    </result>
+    <postreq>
+      <ul id="ul_5">
+        <li>Search for all active keys for the user to validate that no keys remain active.
+          <codeblock>$ curl -sS \
+    -X POST https://&lt;gateway-hostname&gt;/maas-api/v1/api-keys/search \
+    -H "Authorization: Bearer &lt;token&gt;" \
+    -H "Content-Type: application/json" \
+    -d '{
+      "filters": {"username": "&lt;target-username&gt;", "status": ["active"]}
+    }' | jq '.data | length'</codeblock>
+          <p>The command returns 0 if all keys were successfully revoked.</p>
+        </li>
+        <li>Verify that inference requests using the revoked keys are denied.</li>
+      </ul>
+    </postreq>
+  </taskbody>
+</task>

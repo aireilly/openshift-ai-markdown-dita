@@ -1,0 +1,11 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<!DOCTYPE map PUBLIC "-//OASIS//DTD DITA Map//EN" "map.dtd">
+<map id="customizing-component-deployment-resources_resource-mgmt">
+  <title>Customize component deployment resources</title>
+  <topicref chunk="to-content" href="customizing-component-deployment-resources.md" locktitle="yes" navtitle="Customize component deployment resources" format="markdown">
+    <topicref href="overview-of-component-resource-customization.md" locktitle="yes" navtitle="Component deployment resource customization" toc="no" type="concept" format="markdown"/>
+    <topicref href="customizing-component-resources.md" locktitle="yes" navtitle="Customize component resources" toc="no" type="task" format="markdown"/>
+    <topicref href="disabling-component-resource-customization.md" locktitle="yes" navtitle="Disable component resource customization" toc="no" type="task" format="markdown"/>
+    <topicref href="reenabling-component-resource-customization.dita" locktitle="yes" navtitle="Re-enable component resource customization" toc="no" type="task"/>
+  </topicref>
+</map>

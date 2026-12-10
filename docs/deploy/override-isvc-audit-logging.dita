@@ -1,0 +1,66 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<!DOCTYPE task PUBLIC "-//OASIS//DTD DITA Task//EN" "task.dtd">
+<task id="overriding-audit-logging-for-an-inferenceservice">
+  <title>Override audit logging for an individual InferenceService</title>
+  <titlealts>
+  </titlealts>
+  <shortdesc>Override the platform audit logging default for an individual <codeph>InferenceService</codeph> with an audit logging profile annotation.</shortdesc>
+  <taskbody>
+    <prereq id="prerequisites">
+      <ul>
+        <li>You have audit logging configured at the platform level; see <i>Configure audit logging for model serving</i></li>
+        <li>You have namespace-admin or higher access to edit the <codeph>InferenceService</codeph></li>
+        <li>Your <codeph>InferenceService</codeph> is deployed in <codeph>Standard</codeph> mode with authentication enabled via OpenShift Route</li>
+      </ul>
+    </prereq>
+    <context id="about-this-task">
+      <p>The <codeph>DataScienceCluster</codeph>(DSC) kserve component setting is the platform default for all <codeph>InferenceService</codeph> workloads. An audit logging profile annotation on an individual <codeph>InferenceService</codeph> overrides that default, so that you can disable audit logging for high-throughput, latency-sensitive endpoints, or enable it for compliance-required endpoints when the platform default is disabled.</p>
+    </context>
+    <steps>
+      <step>
+        <cmd>Add the audit logging profile annotation to the <codeph>InferenceService</codeph> metadata:</cmd>
+        <stepxmp>
+          <codeblock outputclass="language-yaml">apiVersion: serving.kserve.io/v1beta1
+kind: InferenceService
+metadata:
+  name: granite-classifier
+  annotations:
+    serving.kserve.io/audit-log-profile: "metadata"</codeblock>
+        </stepxmp>
+        <info>
+          <p>Use <codeph>"metadata"</codeph> to enable audit logging for this workload, or <codeph>"none"</codeph> to disable it. The profile is captured when the <codeph>InferenceService</codeph> is created; later changes to the DSC platform default do not affect existing workloads.</p>
+        </info>
+      </step>
+      <step>
+        <cmd>Apply the updated <codeph>InferenceService</codeph> manifest:</cmd>
+        <stepxmp>
+          <codeblock outputclass="language-bash">oc apply -f granite-classifier.yaml</codeblock>
+        </stepxmp>
+      </step>
+      <step>
+        <cmd>Verify that the KServe controller applied the override to the <codeph>odh-kube-rbac-proxy</codeph> sidecar:</cmd>
+        <stepxmp>
+          <codeblock outputclass="language-bash">oc get deploy granite-classifier-predictor -o jsonpath='{.spec.template.spec.containers[?(@.name=="odh-kube-rbac-proxy")].args}'</codeblock>
+        </stepxmp>
+        <info>
+          <p>The output contains <codeph>--audit-log-profile=metadata</codeph> when audit logging is enabled for the workload, or <codeph>--audit-log-profile=none</codeph> when it is disabled.</p>
+        </info>
+      </step>
+      <step>
+        <cmd>Send a test request to the <codeph>InferenceService</codeph> endpoint and confirm the override behavior:</cmd>
+        <stepxmp>
+          <codeblock outputclass="language-bash">oc logs &lt;inferenceservice-pod&gt; -c odh-kube-rbac-proxy --tail=20</codeblock>
+        </stepxmp>
+        <info>
+          <p>With the <codeph>metadata</codeph> profile, authenticated requests produce OCSF API Activity records in the sidecar logs. With the <codeph>none</codeph> profile, no audit records are emitted.</p>
+        </info>
+      </step>
+    </steps>
+    <result id="verification">
+      <p>The audit logging setting of the individual <codeph>InferenceService</codeph> overrides the platform default.</p>
+    </result>
+    <postreq id="troubleshooting">
+      <p>If audit logging settings are changed for a particular <codeph>InferenceService</codeph> once it is running, those changes  only take effect if you manually restart the <codeph>InferenceService</codeph> or if authentication is disabled and then re-enabled on the <codeph>InferenceService</codeph>.</p>
+    </postreq>
+  </taskbody>
+</task>

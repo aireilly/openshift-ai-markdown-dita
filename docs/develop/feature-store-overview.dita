@@ -1,0 +1,72 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<!DOCTYPE concept PUBLIC "-//OASIS//DTD DITA Concept//EN" "concept.dtd">
+<concept id="GUID-c15466cb-67a2-4b2b-a28c-9ab3bfbb118f">
+  <title>Feature Store overview</title>
+  <shortdesc>Feature Store is a Red Hat OpenShift AI component that provides a centralized repository that stores, manages, and serves machine learning features for both training and inference purposes.</shortdesc>
+  <conbody>
+    <p>Feature Store provides a framework for storing, managing, and serving features to machine learning models by using your existing infrastructure and data stores. It facilitates the retrieval of feature data from different data sources to generate and manage features by providing unified feature management capabilities.</p>
+    <p>The following figure shows where Feature Store fits in the ML workflow. In an ML workflow, features are inputs to ML models. The ML workflow starts with many types of relevant data, such as transactional data, customer references, and product data. The data comes from a variety of databases and data sources. From this data, ML engineers use Feature Store to curate features. The features are input to models and the models can then use the data from the features to make predictions.</p>
+    <fig>
+      <title>Feature Store in the ML workflow</title>
+      <image href="../images/557_OpenShiftAI_feature_store_workflow_0525.png" id="image_1">
+        <alt>Feature Store fits between the data and features in the ML workflow</alt>
+      </image>
+    </fig>
+    <p>Feature Store is a machine learning data system that provides the following capabilities:</p>
+    <ul>
+      <li>Runs data pipelines that transform raw data into feature values</li>
+      <li>Stores and manages feature data</li>
+      <li>Serves feature data consistently for training and inference purposes</li>
+      <li>Manages features consistently across offline and online environments</li>
+      <li>Powers one model or thousands simultaneously with fresh, reusable features, on demand</li>
+    </ul>
+    <p>Feature Store is a centralized hub for storing, processing, and accessing commonly-used features that enables users in your ML organization to collaborate. When you register a feature in a Feature Store, it becomes available for immediate reuse by other models across your organization. The Feature Store registry reduces duplication of data engineering efforts and allows new ML projects to bootstrap with a library of curated, production-ready features.</p>
+    <p>Feature Store provides consistency in model training and inference, promotes collaboration and usability across multiple projects, monitors lineage and versioning of models for data drifts, leaks, and training skews, and seamlessly integrates with other MLOps tools. Feature Store remotely manages data stored in other systems, such as BigQuery, Snowflake, DynamoDB, and Redis, to make features consistently available at training / serving time.</p>
+    <p>Feature Store performs the following tasks:</p>
+    <ul>
+      <li>Stores features in offline and online stores</li>
+      <li>Registers features in the registry for sharing</li>
+      <li>Serves features to ML models</li>
+    </ul>
+    <p>ML platform teams use Feature Store to store and serve features consistently for offline training, such as batch-scoring, and online real-time model inference.</p>
+    <p>Feature Store consists of the following key components:</p>
+    <dl>
+      <dlentry>
+        <dt>Registry</dt>
+        <dd>A central catalog of all feature definitions and their related metadata. It allows ML engineers and data scientists to search, discover, and collaborate on new features. The registry exposes methods to apply, list, retrieve, and delete features.</dd>
+      </dlentry>
+      <dlentry>
+        <dt>Offline Store</dt>
+        <dd>The data store that contains historical data for scale-out batch scoring or model training. The offline store persists batch data that has been ingested into Feature Store. This data is used for producing training datasets. Examples of offline stores include Dask, Snowflake, BigQuery, Redshift, and DuckDB.</dd>
+      </dlentry>
+      <dlentry>
+        <dt>Online Store</dt>
+        <dd>The data store that is used for low-latency feature retrieval. The online store is used for real-time inference. Examples of online stores include Redis, GCP Datastore, and DynamoDB.</dd>
+      </dlentry>
+      <dlentry>
+        <dt>Server</dt>
+        <dd>
+          <p>A feature server that serves pre-computed features online. There are three Feature Store servers:</p>
+          <ul>
+            <li><b>The online feature server</b> - A Python feature server that is an HTTP endpoint that serves features with JSON I/O. You can write and read features from the online store using any programming language that can make HTTP requests.</li>
+            <li><b>The offline feature server</b> - An Apache Arrow Flight Server that uses the gRPC communication protocol to exchange data. This server wraps calls to existing offline store implementations and exposes interfaces as Arrow Flight endpoints.</li>
+            <li><b>The registry server</b> - A server that uses the gRPC communication protocol to exchange data. You can communicate with the server using any programming language that can make gRPC requests.</li>
+          </ul>
+        </dd>
+      </dlentry>
+    </dl>
+    <p>Feature Store provides the following software capabilities:</p>
+    <ul>
+      <li>A Python SDK for programmatically defining features and data sources</li>
+      <li>A Python SDK for reading and writing features to offline and online data stores</li>
+      <li>An optional feature server for reading and writing features (useful for non-python languages) by using APIs</li>
+      <li>A web-based UI for viewing and exploring information about features defined in the project</li>
+      <li>A command line interface (CLI) for viewing and updating feature information</li>
+    </ul>
+  </conbody>
+  <related-links>
+    <link format="html" href="https://feast.dev/" scope="external">
+      <linktext>Feast open source project</linktext>
+    </link>
+  </related-links>
+</concept>

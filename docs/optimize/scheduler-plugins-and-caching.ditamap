@@ -1,0 +1,10 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<!DOCTYPE map PUBLIC "-//OASIS//DTD DITA Map//EN" "map.dtd">
+<map id="scheduler-plugins-and-caching_scheduler-plugins-and-caching">
+  <title>Review scheduler plugins and configure prefix caching</title>
+  <topicref chunk="to-content" href="scheduler-plugins-and-caching.md" locktitle="yes" navtitle="Review scheduler plugins and configure prefix caching" format="markdown">
+    <topicref href="enabling-precise-prefix-caching.md" locktitle="yes" navtitle="Improve cache hit accuracy with token-level prefix matching" toc="no" type="task" format="markdown"/>
+    <topicref href="scheduler-plugins.dita" locktitle="yes" navtitle="Available plugins for your inference workload" toc="no" type="reference"/>
+    <topicref href="troubleshoot-multimodal-cache-routing.md" locktitle="yes" navtitle="Troubleshoot multimodal prefix cache routing" toc="no" type="reference" format="markdown"/>
+  </topicref>
+</map>

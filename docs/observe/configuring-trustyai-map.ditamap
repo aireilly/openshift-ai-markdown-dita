@@ -1,0 +1,19 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<!DOCTYPE map PUBLIC "-//OASIS//DTD DITA Map//EN" "map.dtd">
+<map id="configuring-trustyai-map">
+  <title>Prepare cluster infrastructure for model monitoring</title>
+  <topicref chunk="to-content" href="configuring-trustyai.md" format="markdown">
+    <topicref href="configure-trustyai-for-model-monitoring.md" toc="no" type="concept" format="markdown">
+      <topicref href="configuring-monitoring-for-the-model-serving-platform.md" toc="no" type="task" format="markdown">
+      </topicref>
+      <topicref href="enabling-trustyai-component.md" toc="no" type="task" format="markdown">
+      </topicref>
+      <topicref href="configuring-trustyai-with-a-database.md" toc="no" type="task" format="markdown">
+      </topicref>
+      <mapref format="ditamap" href="installing-trustyai-service-map.ditamap" toc="no" type="map">
+      </mapref>
+      <topicref href="enabling-trustyai-kserve-integration.md" toc="no" type="task" format="markdown">
+      </topicref>
+    </topicref>
+  </topicref>
+</map>

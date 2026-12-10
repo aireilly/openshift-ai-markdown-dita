@@ -1,0 +1,10 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<!DOCTYPE map PUBLIC "-//OASIS//DTD DITA Map//EN" "map.dtd">
+<map id="fine-tuning-a-model-by-using-kubeflow-training">
+  <title>Fine-tune a model with the Training Operator</title>
+  <topicref chunk="to-content" href="fine-tuning-a-model-by-using-kubeflow-training.md" locktitle="yes" navtitle="Fine-tune a model with the Training Operator" format="markdown">
+    <topicref href="configuring-the-fine-tuning-job.md" locktitle="yes" navtitle="Configure the fine-tuning job" toc="no" type="task" format="markdown"/>
+    <topicref href="running-the-fine-tuning-job.md" locktitle="yes" navtitle="Run the fine-tuning job" toc="no" type="task" format="markdown"/>
+    <topicref href="deleting-the-fine-tuning-job.md" locktitle="yes" navtitle="Delete the fine-tuning job" toc="no" type="task" format="markdown"/>
+  </topicref>
+</map>

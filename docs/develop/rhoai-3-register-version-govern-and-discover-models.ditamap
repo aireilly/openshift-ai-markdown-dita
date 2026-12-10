@@ -1,0 +1,27 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<!DOCTYPE map PUBLIC "-//OASIS//DTD DITA Map//EN" "map.dtd">
+<map id="register-version-govern-and-discover-models">
+  <title>Register, version, govern, and discover models</title>
+  <topicref href="header-rhoai-3-register-version-govern-and-discover-models.md" locktitle="yes" navtitle="Register, version, govern, and discover models" type="concept" format="markdown">
+    <topicref href="viewing-models-in-the-catalog.dita" locktitle="yes" navtitle="Discover models in the model catalog" toc="no" type="task">
+    </topicref>
+    <mapref format="ditamap" href="evaluate-model-catalog-options.ditamap" type="map">
+    </mapref>
+    <mapref format="ditamap" href="assess-model-safety-and-deployment-readiness.ditamap" type="map">
+    </mapref>
+    <mapref format="ditamap" href="register-and-deploy-catalog-models.ditamap" type="map">
+    </mapref>
+    <mapref format="ditamap" href="govern-model-lifecycle.ditamap" type="map">
+    </mapref>
+    <mapref format="ditamap" href="register-models.ditamap" type="map">
+    </mapref>
+    <mapref format="ditamap" href="track-model-transfer-jobs.ditamap" type="map">
+    </mapref>
+    <mapref format="ditamap" href="view-and-update-model-registry-assets.ditamap" type="map">
+    </mapref>
+    <mapref format="ditamap" href="deploy-model-versions.ditamap" type="map">
+    </mapref>
+    <mapref format="ditamap" href="archive-and-restore-models.ditamap" type="map">
+    </mapref>
+  </topicref>
+</map>

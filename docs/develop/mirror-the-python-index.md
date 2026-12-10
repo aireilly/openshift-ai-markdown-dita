@@ -1,0 +1,20 @@
+---
+$schema: urn:oasis:names:tc:dita:xsd:concept.xsd
+---
+
+# Mirror the Python index for your disconnected environment {#mirror-the-python-index}
+
+If you are using a disconnected environment, use the following code example to access the Red Hat Python index content and copy it locally. You can then upload the packages into your own internal hosting service:
+
+```bash
+#!/bin/bash -x
+
+URL=https://packages.redhat.com/api/pypi/public-rhai/rhoai/3.4/cuda12.9-ubi9/simple/
+ wget \
+     --verbose \                 # Show detailed progress
+     --mirror \                  # Mirror the directory structure
+     --continue \                # Resume partial downloads
+     --no-host-directories \     # Don't create host-named directories
+     --cut-dirs=4 \              # Remove first 4 path segments
+     $URL
+```

@@ -1,0 +1,10 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<!DOCTYPE map PUBLIC "-//OASIS//DTD DITA Map//EN" "map.dtd">
+<map id="monitoring-distributed-workloads">
+  <title>Monitor distributed workloads</title>
+  <topicref chunk="to-content" href="monitoring-distributed-workloads.md" locktitle="yes" navtitle="Monitor distributed workloads" format="markdown">
+    <topicref href="viewing-project-metrics-for-distributed-workloads.md" locktitle="yes" navtitle="View project metrics for distributed workloads" toc="no" type="task" format="markdown"/>
+    <topicref href="viewing-the-status-of-distributed-workloads.md" locktitle="yes" navtitle="View the status of distributed workloads" toc="no" type="task" format="markdown"/>
+    <topicref href="viewing-kueue-alerts-for-distributed-workloads.md" locktitle="yes" navtitle="View Kueue alerts for distributed workloads" toc="no" type="task" format="markdown"/>
+  </topicref>
+</map>

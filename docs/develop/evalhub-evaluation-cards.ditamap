@@ -1,0 +1,11 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<!DOCTYPE map PUBLIC "-//OASIS//DTD DITA Map//EN" "map.dtd">
+<map id="evalhub-evaluation-cards">
+  <title>Generate and use evaluation cards</title>
+  <topicref href="evalhub-evaluation-cards.md" locktitle="yes" navtitle="Generate and use evaluation cards" format="markdown">
+    <topicref href="evalhub-evalcard-overview.md" locktitle="yes" navtitle="Evaluation cards overview" type="concept" format="markdown"/>
+    <topicref href="evalhub-configure-evalcard-generation.md" locktitle="yes" navtitle="Configure evaluation card generation" type="task" format="markdown"/>
+    <topicref href="evalhub-retrieve-evalcards.md" locktitle="yes" navtitle="Retrieve and interpret evaluation cards" type="task" format="markdown"/>
+    <topicref href="evalhub-evalcard-schema-reference.md" locktitle="yes" navtitle="Evaluation card schema reference" type="reference" format="markdown"/>
+  </topicref>
+</map>

@@ -1,0 +1,21 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<!DOCTYPE map PUBLIC "-//OASIS//DTD DITA Map//EN" "map.dtd">
+<map id="configuring-pipeline-servers">
+  <title>Configure a pipeline server for workload execution</title>
+  <topicref chunk="to-content" href="configuring-pipeline-servers.md" locktitle="yes" navtitle="Configure a pipeline server for workload execution" format="markdown">
+    <topicref href="configuring-a-pipeline-server.dita" toc="no" type="task">
+    </topicref>
+    <topicref href="configuring-a-pipeline-server-with-an-external-amazon-rds-db.md" toc="no" type="task" format="markdown">
+    </topicref>
+    <topicref href="authenticating-kfp-sdk-with-pipeline-server.md" toc="no" type="task" format="markdown">
+    </topicref>
+    <topicref href="viewing-the-details-of-a-pipeline-server.md" toc="no" type="task" format="markdown">
+    </topicref>
+    <topicref href="deleting-a-pipeline-server.md" toc="no" type="task" format="markdown">
+    </topicref>
+    <topicref href="compiling-the-pipeline-yaml-with-kfp-sdk.md" toc="no" type="task" format="markdown">
+    </topicref>
+    <topicref href="compiling-kubernetes-native-manifests-with-kfp-sdk.md" toc="no" type="task" format="markdown">
+    </topicref>
+  </topicref>
+</map>

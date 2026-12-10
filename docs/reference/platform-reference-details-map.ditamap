@@ -1,0 +1,9 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<!DOCTYPE map PUBLIC "-//OASIS//DTD DITA Map//EN" "map.dtd">
+<map id="platform-reference-details-map">
+  <title>Platform reference details</title>
+  <topicref chunk="to-content" href="platform-reference-details.md" format="markdown">
+    <topicref href="platform-administration-references.md" toc="no" type="concept" format="markdown"/>
+    <topicref href="overview-of-object-storage-endpoints.md" toc="no" type="concept" format="markdown"/>
+  </topicref>
+</map>

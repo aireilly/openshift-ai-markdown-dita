@@ -1,0 +1,12 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<!DOCTYPE map PUBLIC "-//OASIS//DTD DITA Map//EN" "map.dtd">
+<map id="configure-platform-storage-resources-and-dashboard">
+  <title>Configure platform storage, resources, and dashboard</title>
+  <topicref href="header-rhoai-3-configure-platform-storage-resources-and-dashboard.md" locktitle="yes" navtitle="Configure platform storage, resources, and dashboard" type="concept" format="markdown">
+    <mapref format="ditamap" href="managing-storage-classes.ditamap" type="map"/>
+    <mapref format="ditamap" href="managing-cluster-pvc-size.ditamap" type="map"/>
+    <mapref format="ditamap" href="managing-connection-types.ditamap" type="map"/>
+    <mapref format="ditamap" href="customizing-the-dashboard.ditamap" type="map"/>
+    <mapref format="ditamap" href="dashboard-configuration-reference.ditamap" type="map"/>
+  </topicref>
+</map>

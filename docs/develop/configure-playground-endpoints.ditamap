@@ -1,0 +1,8 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<!DOCTYPE map PUBLIC "-//OASIS//DTD DITA Map//EN" "map.dtd">
+<map id="configure-playground-endpoints">
+  <title>Configure custom playground endpoints</title>
+  <topicref chunk="to-content" href="configure-playground-endpoints.md" locktitle="yes" navtitle="Configure custom playground endpoints" format="markdown">
+    <topicref href="create-and-use-custom-endpoints-in-the-playground.md" locktitle="yes" navtitle="Create and use custom endpoints in the playground" toc="no" type="task" format="markdown"/>
+  </topicref>
+</map>

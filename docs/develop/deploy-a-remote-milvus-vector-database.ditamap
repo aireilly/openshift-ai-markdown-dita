@@ -1,0 +1,9 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<!DOCTYPE map PUBLIC "-//OASIS//DTD DITA Map//EN" "map.dtd">
+<map id="deploy-a-remote-milvus-vector-database">
+  <title>Deploy a remote Milvus vector database</title>
+  <topicref chunk="to-content" href="deploy-a-remote-milvus-vector-database.md" locktitle="yes" navtitle="Deploy a remote Milvus vector database" format="markdown">
+    <topicref href="overview-of-milvus-vector-databases.md" locktitle="yes" navtitle="Milvus vector database overview" toc="no" type="concept" format="markdown"/>
+    <topicref href="deploying-a-remote-milvus-vector-database.md" locktitle="yes" navtitle="Deploy a remote Milvus vector database" toc="no" type="task" format="markdown"/>
+  </topicref>
+</map>

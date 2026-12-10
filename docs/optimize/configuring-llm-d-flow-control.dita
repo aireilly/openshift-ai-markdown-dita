@@ -1,0 +1,220 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<!DOCTYPE task PUBLIC "-//OASIS//DTD DITA Task//EN" "task.dtd">
+<task id="configuring-llm-d-flow-control">
+  <title>Configure flow control for Distributed Inference with llm-d</title>
+  <shortdesc>You can enable flow control in Distributed Inference with llm-d and create <codeph>InferenceObjective</codeph> resources to implement priority-based queuing for multitenant workloads. This procedure configures the flow control layer, defines priority tiers, and validates that priority queuing is working correctly.</shortdesc>
+  <taskbody>
+    <prereq>
+      <ul>
+        <li>Distributed Inference with llm-d is deployed with Inference Gateway and Endpoint Picker (EPP).</li>
+        <li>For OpenShift, you have enabled authentication and authorization for your LLM Inference Service. To do this, follow the steps for <xref href="../secure/enabling-authentication-and-authorization-for-llm-inference-service.md#enabling-authentication-and-authorization-for-llm-inference-service" format="markdown">Enabling authentication and authorization for an LLM inference service</xref></li>
+        <li>For llm-d on xKS:
+          <ul>
+            <li>You have configured authentication for your LLM Inference Service by using Red Hat Connectivity Link (RHCL).</li>
+            <li>Your inference clients or authentication layer sets the <codeph>x-gateway-inference-fairness-id</codeph> and <codeph>x-gateway-inference-objective</codeph> headers on requests. These headers are not automatically injected on xKS.</li>
+          </ul>
+        </li>
+        <li>You have cluster administrator access.</li>
+      </ul>
+    </prereq>
+    <steps>
+      <step>
+        <cmd>Configure the Endpoint Picker to enable flow control and configure saturation detection. The <codeph>EndpointPickerConfig</codeph> is embedded within the <codeph>LLMInferenceService</codeph> custom resource under <codeph>spec.router.scheduler</codeph>. Edit your <codeph>LLMInferenceService</codeph> resource: </cmd>
+        <info>
+          <codeblock outputclass="language-terminal">$ oc edit llminferenceservice &lt;llm-service-name&gt; -n &lt;namespace&gt;</codeblock>
+        </info>
+      </step>
+      <step>
+        <cmd>In the <codeph>spec.router.scheduler.config.inline</codeph> section, add the <codeph>flowControl</codeph> feature gate and configure the saturation detector. The following YAML shows the content to add under <codeph>spec.router.scheduler.config.inline</codeph> in your <codeph>LLMInferenceService</codeph> resource. For advanced settings including global capacity limits, priority bands, and usage limit policies, see step 6. </cmd>
+        <info>
+          <codeblock outputclass="language-yaml">apiVersion: llm-d.ai/v1alpha1
+kind: EndpointPickerConfig
+featureGates:
+  - "flowControl"
+flowControl:
+  saturationDetector:
+    pluginRef: utilization-detector
+plugins:
+  - name: utilization-detector
+    type: utilization-detector
+    parameters:
+      queueDepthThreshold: 5
+      kvCacheUtilThreshold: 0.8
+      metricsStalenessThreshold: 200ms</codeblock>
+          <p>where:</p>
+          <ul>
+            <li><codeph>flowControl.saturationDetector.pluginRef</codeph>: Specifies the name of the saturation detector plugin to use. If omitted, defaults to <codeph>utilization-detector</codeph>. You can also use <codeph>concurrency-detector</codeph> for concurrency-based saturation detection.</li>
+            <li><codeph>plugins[].parameters.queueDepthThreshold</codeph>: Specifies the queue depth threshold on model servers.
+              <p>A value of 5 (default) balances latency and throughput. Set to 1 for maximum fairness, which forces all queuing into EPP priority-aware queues. Set to 1-2x max batch size for maximum throughput, which allows model servers to form fuller batches. To decide your model server’s batch size for tuning <codeph>queueDepthThreshold</codeph>, check the vLLM deployment’s <codeph>--max-batch-total-tokens</codeph> parameter or refer to your <codeph>LLMInferenceService</codeph> configuration. If unsure, start with the default value of 5 and adjust based on observed latency and throughput metrics.</p>
+            </li>
+            <li><codeph>plugins[].parameters.kvCacheUtilThreshold</codeph> - Specifies the KV cache utilization threshold from 0.0 to 1.0. Default is 0.8.</li>
+            <li><codeph>plugins[].parameters.metricsStalenessThreshold</codeph> - Specifies how long metrics can be stale before being considered invalid. Default is 200ms.
+              <p>As an alternative to the utilization-based saturation detector, you can use the concurrency-based saturation detector. The concurrency detector supports three modes: request-based, token-based, and hybrid.</p>
+              <p outputclass="title"><b>Request mode</b></p>
+              <codeblock outputclass="language-yaml">plugins:
+  - name: concurrency-detector
+    type: concurrency-detector
+    parameters:
+      concurrencyMode: "requests"
+      maxConcurrency: 100
+      headroom: 0.2
+flowControl:
+  saturationDetector:
+    pluginRef: concurrency-detector</codeblock>
+              <p outputclass="title"><b>Token mode</b></p>
+              <codeblock outputclass="language-yaml">plugins:
+  - name: concurrency-detector
+    type: concurrency-detector
+    parameters:
+      concurrencyMode: "tokens"
+      maxTokenConcurrency: 500000
+      headroom: 0.2
+  - name: inflight-load-producer
+    type: inflight-load-producer
+    parameters:
+      addEstimatedOutputTokens: true
+flowControl:
+  saturationDetector:
+    pluginRef: concurrency-detector</codeblock>
+              <p outputclass="title"><b>Hybrid mode</b></p>
+              <codeblock outputclass="language-yaml">plugins:
+  - name: concurrency-detector
+    type: concurrency-detector
+    parameters:
+      concurrencyMode: "hybrid"
+      maxConcurrency: 100
+      maxTokenConcurrency: 500000
+flowControl:
+  saturationDetector:
+    pluginRef: concurrency-detector</codeblock>
+              <p>Hybrid mode uses the more constraining of request and token ratios per endpoint.</p>
+            </li>
+          </ul>
+        </info>
+      </step>
+      <step>
+        <cmd>Save and exit the editor.</cmd>
+      </step>
+      <step>
+        <cmd>Create an <codeph>InferenceObjective</codeph> resource to define a priority tier: </cmd>
+        <info>
+          <codeblock outputclass="language-yaml">apiVersion: llm-d.ai/v1alpha2
+kind: InferenceObjective
+metadata:
+  name: &lt;objective-name&gt;
+  namespace: &lt;namespace&gt;
+spec:
+  priority: &lt;priority-value&gt;
+  poolRef:
+    group: llm-d.ai
+    kind: InferencePool
+    name: &lt;inference-pool-name&gt;</codeblock>
+          <p>where:</p>
+          <ul>
+            <li><codeph>metadata.name</codeph> - Specifies the <codeph>InferenceObjective</codeph> name.</li>
+            <li><codeph>metadata.namespace</codeph> - Specifies the namespace where the <codeph>InferencePool</codeph> is deployed.</li>
+            <li><codeph>priority</codeph> - Specifies the priority value. Higher integer values represent higher priority. Negative values designate lower-priority requests that are queued and dispatched last. Requests can be rejected when:
+              <ul>
+                <li>The priority band’s capacity is exhausted (HTTP 429)</li>
+                <li>They time out (HTTP 503)</li>
+                <li>The client disconnects abruptly (HTTP 503)</li>
+              </ul>
+            </li>
+            <li><codeph>poolRef.group</codeph> - Specifies the API group for the pool reference. Use <codeph>llm-d.ai</codeph>.</li>
+            <li><codeph>poolRef.name</codeph> - Specifies the name of the <codeph>InferencePool</codeph> resource this objective applies to.</li>
+          </ul>
+        </info>
+      </step>
+      <step>
+        <cmd>Apply the <codeph>InferenceObjective</codeph> resource: </cmd>
+        <info>
+          <codeblock outputclass="language-terminal">$ oc apply -f &lt;inference-objective-file&gt;.yaml</codeblock>
+        </info>
+      </step>
+      <step>
+        <cmd>Optional: Configure advanced flow control settings for priority bands. </cmd>
+        <info>
+          <p>After creating <codeph>InferenceObjective</codeph> resources, you can customize flow control behavior by configuring priority band capacity, request timeouts, fairness policies, and usage limit policies. Edit your <codeph>LLMInferenceService</codeph> resource and update the <codeph>spec.router.scheduler.config.inline</codeph> section with the following configuration:</p>
+          <codeblock outputclass="language-yaml">apiVersion: llm-d.ai/v1alpha1
+kind: EndpointPickerConfig
+featureGates:
+  - "flowControl"
+flowControl:
+  maxBytes: 1073741824
+  maxRequests: 5000
+  defaultRequestTTL: 1m
+  usageLimitPolicyPluginRef: my-holdback-policy
+  saturationDetector:
+    pluginRef: utilization-detector
+  priorityBands:
+  - priority: 100
+    maxBytes: 536870912
+    orderingPolicyRef: fcfs-ordering-policy
+    fairnessPolicyRef: round-robin-fairness-policy
+  - priority: 0
+    orderingPolicyRef: fcfs-ordering-policy
+    fairnessPolicyRef: round-robin-fairness-policy
+  - priority: -1
+    maxRequests: 1000
+    orderingPolicyRef: fcfs-ordering-policy
+    fairnessPolicyRef: global-strict-fairness-policy
+plugins:
+  - name: utilization-detector
+    type: utilization-detector
+    parameters:
+      queueDepthThreshold: 5
+      kvCacheUtilThreshold: 0.8
+      metricsStalenessThreshold: 200ms
+  - name: my-holdback-policy
+    type: priority-holdback-policy
+    parameters:
+      domain: rank
+      shape: linear
+      minCeiling: 0.3
+      maxCeiling: 1.0</codeblock>
+          <p>where:</p>
+          <ul>
+            <li><codeph>flowControl.maxBytes</codeph> - Specifies an optional global queue capacity in bytes aggregated across all priority bands. When this limit is exceeded, new requests receive HTTP 429 errors. If set to 0 or omitted, only per-band limits apply.</li>
+            <li><codeph>flowControl.maxRequests</codeph> - Specifies an optional global queue capacity by request count aggregated across all priority bands. When this limit is exceeded, new requests receive HTTP 429 errors. If set to 0 or omitted, only per-band limits apply.</li>
+            <li><codeph>flowControl.defaultRequestTTL</codeph> - Specifies the request timeout. Requests waiting longer than this duration receive HTTP 503 errors. Default is 1 minute.</li>
+            <li><codeph>flowControl.usageLimitPolicyPluginRef</codeph> - Specifies a usage limit policy plugin that applies globally across all priority bands. Use <codeph>priority-holdback-policy</codeph> to gate lower-priority bands at lower saturation thresholds.</li>
+            <li><codeph>priorityBands[].priority</codeph> - Specifies the priority value for this band. Must match the priority values defined in your <codeph>InferenceObjective</codeph> resources.</li>
+            <li><codeph>priorityBands[].maxBytes</codeph> - Specifies per-band capacity in bytes. Controls load shedding for individual priority tiers.</li>
+            <li><codeph>priorityBands[].maxRequests</codeph> - Specifies per-band capacity by request count. Use for lower-priority bands to limit how many low-priority requests can queue.</li>
+            <li><codeph>priorityBands[].orderingPolicyRef</codeph> - Specifies the ordering policy. Default is <codeph>fcfs-ordering-policy</codeph> (first-come, first-served). Other supported policies are <codeph>edf-ordering-policy</codeph> (earliest deadline first, orders by absolute deadline) and <codeph>slo-deadline-ordering-policy</codeph> (orders by SLO-derived deadline).</li>
+            <li><codeph>priorityBands[].fairnessPolicyRef</codeph> - Specifies the fairness policy. The default <codeph>global-strict-fairness-policy</codeph> offers no tenant isolation and can result in starvation within a priority band. For equitable service distribution across tenants, use <codeph>round-robin-fairness-policy</codeph>.</li>
+            <li><codeph>plugins[].type: priority-holdback-policy</codeph> - Distributes saturation ceilings across priority bands so that lower-priority traffic is gated before higher-priority traffic under sustained load. The <codeph>domain</codeph> field controls how priority levels are mapped to positions in the ceiling range: <codeph>rank</codeph> maps by ordinal position, <codeph>value</codeph> maps proportionally to numerical values. The <codeph>shape</codeph> field selects the interpolation curve. Currently only <codeph>linear</codeph> is supported, which distributes ceilings evenly across the range. The <codeph>minCeiling</codeph> field is required and sets the admission ceiling for the lowest-priority traffic. The <codeph>maxCeiling</codeph> field defaults to 1.0 and sets the ceiling for the highest-priority traffic.</li>
+          </ul>
+        </info>
+      </step>
+    </steps>
+    <result>
+      <ol>
+        <li>Verify that flow control is routing requests by priority.
+          <p>Check the Endpoint Picker <codeph>/metrics</codeph> endpoint for the <codeph>llm_d_epp_flow_control_request_queue_duration_seconds</codeph> metric with a <codeph>priority</codeph> label matching your configured priority values. If this metric exists, flow control is classifying and queuing requests by priority.</p>
+        </li>
+        <li>Verify that flow control queues are active under load.
+          <p>Send sustained traffic with varying request priorities by using load testing tools. Priority differentiation is active whenever there are multiple requests waiting in the queue. Check that <codeph>vllm:num_requests_running</codeph> is at or near the <codeph>--max-num-seqs</codeph> cap and <codeph>vllm:num_requests_waiting</codeph> is above zero on model server pods. If both conditions are met, requests are queuing at the Endpoint Picker and being dispatched by policy.</p>
+        </li>
+        <li>Monitor flow control metrics in Prometheus:
+          <ul>
+            <li><codeph>llm_d_epp_flow_control_queue_size</codeph> - Queue depth for requests waiting to dispatch, broken down by fairness group and priority band</li>
+            <li><codeph>llm_d_epp_flow_control_queue_bytes</codeph> - Queue size in bytes</li>
+            <li><codeph>llm_d_epp_flow_control_request_queue_duration_seconds</codeph> - Time requests sit in the flow control queue</li>
+            <li><codeph>llm_d_epp_flow_control_pool_saturation</codeph> - Current pool saturation level. A value of 1.0 is the gating set point for the default <codeph>static-usage-limit-policy</codeph>, where dispatch halts. Values above 1.0 indicate the magnitude of oversubscription past the gating threshold. When a <codeph>priority-holdback-policy</codeph> is configured, lower-priority bands are gated at lower saturation thresholds</li>
+            <li><codeph>llm_d_epp_flow_control_requests_total</codeph> - Total requests processed by flow control, broken out by outcome label</li>
+          </ul>
+        </li>
+        <li>If queue depth remains at 0, increase concurrency to create saturation conditions where priority differentiation occurs.</li>
+      </ol>
+    </result>
+  </taskbody>
+  <related-links>
+    <link href="understanding-scheduler-configuration.dita">
+      <linktext>Configure scheduler for LLM inference services</linktext>
+    </link>
+    <link href="llmd-epp-metrics-reference.md#llmd-epp-metrics-reference" format="markdown">
+      <linktext>EPP metrics reference</linktext>
+    </link>
+  </related-links>
+</task>

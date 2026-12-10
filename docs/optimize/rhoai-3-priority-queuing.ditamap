@@ -1,0 +1,9 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<!DOCTYPE map PUBLIC "-//OASIS//DTD DITA Map//EN" "map.dtd">
+<map id="rhoai-3-priority-queuing">
+  <title>Manage mixed workloads by using priority queuing</title>
+  <topicref href="rhoai-3-priority-queuing.md" locktitle="yes" navtitle="Manage mixed workloads by using priority queuing" format="markdown">
+    <mapref format="ditamap" href="flow-control-overview.ditamap" type="map"/>
+    <mapref format="ditamap" href="configure-flow-control.ditamap" type="map"/>
+  </topicref>
+</map>

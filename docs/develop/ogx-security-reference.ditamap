@@ -1,0 +1,29 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<!DOCTYPE map PUBLIC "-//OASIS//DTD DITA Map//EN" "map.dtd">
+<map id="ogx-security-reference">
+  <title>Security reference for OGX</title>
+  <topicref href="ogx-security-reference.md" locktitle="yes" navtitle="Security reference for OGX" format="markdown">
+    <topicref href="ogx-network-and-tls-security.md" locktitle="yes" navtitle="OGX network and TLS security" toc="no" format="markdown">
+      <topicref href="ogx-network-exposure.md" locktitle="yes" navtitle="Network exposure" toc="no" type="reference" format="markdown">
+      </topicref>
+      <topicref href="ogx-tls-guidelines.md" locktitle="yes" navtitle="TLS guidelines" toc="no" type="reference" format="markdown">
+      </topicref>
+      <topicref href="ogx-network-config-ref.md" locktitle="yes" navtitle="NetworkPolicy configuration" toc="no" type="reference" format="markdown">
+      </topicref>
+    </topicref>
+    <topicref href="ogx-authentication-and-authorization.md" locktitle="yes" navtitle="OGX authentication and authorization" toc="no" format="markdown">
+      <topicref href="ogx-authentication-guide.md" locktitle="yes" navtitle="Authentication guidelines" toc="no" type="reference" format="markdown">
+      </topicref>
+      <topicref href="ogx-authorization-guide.md" locktitle="yes" navtitle="Authorization guidelines" toc="no" type="reference" format="markdown">
+      </topicref>
+    </topicref>
+    <topicref href="ogx-secrets-guardrails-and-hardening.md" locktitle="yes" navtitle="OGX secrets, guardrails, and hardening" toc="no" format="markdown">
+      <topicref href="ogx-secrets-management.md" locktitle="yes" navtitle="Secrets management" toc="no" type="reference" format="markdown">
+      </topicref>
+      <topicref href="ogx-guardrails-security-int.md" locktitle="yes" navtitle="Guardrails integration security" toc="no" type="reference" format="markdown">
+      </topicref>
+      <topicref href="ogx-hardening-recs.md" locktitle="yes" navtitle="Hardening recommendations" toc="no" type="reference" format="markdown">
+      </topicref>
+    </topicref>
+  </topicref>
+</map>

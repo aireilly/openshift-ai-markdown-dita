@@ -1,0 +1,16 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<!DOCTYPE map PUBLIC "-//OASIS//DTD DITA Map//EN" "map.dtd">
+<map id="evalhub-mcp-server">
+  <title>Use EvalHub with AI coding agents</title>
+  <topicref chunk="to-content" href="evalhub-mcp-server.md" locktitle="yes" navtitle="Use EvalHub with AI coding agents" format="markdown">
+    <topicref href="evalhub-mcp-server-overview.md" locktitle="yes" navtitle="EvalHub MCP server overview" toc="no" type="concept" format="markdown"/>
+    <topicref href="evalhub-agent-discoverable-evaluations-overview.md" locktitle="yes" navtitle="Agent-discoverable evaluations" toc="no" type="concept" format="markdown"/>
+    <topicref href="evalhub-deploy-mcp-server.md" locktitle="yes" navtitle="Deploy the EvalHub MCP server" toc="no" type="task" format="markdown"/>
+    <topicref href="evalhub-install-agent-skills.md" locktitle="yes" navtitle="Install the EvalHub agent skills plugin" toc="no" type="task" format="markdown"/>
+    <topicref href="evalhub-add-agent-metadata-to-a-provider.md" locktitle="yes" navtitle="Add agent metadata to a custom provider" toc="no" type="task" format="markdown"/>
+    <topicref href="evalhub-mcp-tools-reference.md" locktitle="yes" navtitle="EvalHub MCP tools reference" toc="no" type="reference" format="markdown"/>
+    <topicref href="evalhub-mcp-resources-reference.md" locktitle="yes" navtitle="EvalHub MCP resources reference" toc="no" type="reference" format="markdown"/>
+    <topicref href="evalhub-mcp-prompts-reference.md" locktitle="yes" navtitle="EvalHub MCP prompts reference" toc="no" type="reference" format="markdown"/>
+    <topicref href="evalhub-agent-metadata-reference.md" locktitle="yes" navtitle="Agent metadata fields reference" toc="no" type="reference" format="markdown"/>
+  </topicref>
+</map>

@@ -1,0 +1,25 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<!DOCTYPE map PUBLIC "-//OASIS//DTD DITA Map//EN" "map.dtd">
+<map id="rhoai-3-6-develop">
+  <title>Develop</title>
+  <topichead navtitle="Develop">
+    <mapref format="ditamap" href="rhoai-3-set-up-your-development-environment.ditamap" type="map">
+    </mapref>
+    <mapref format="ditamap" href="rhoai-3-prepare-and-manage-data.ditamap" type="map">
+    </mapref>
+    <mapref format="ditamap" href="rhoai-3-develop-models-from-experiment-to-production.ditamap" type="map">
+    </mapref>
+    <mapref format="ditamap" href="rhoai-3-train-and-customize-models-at-scale.ditamap" type="map">
+    </mapref>
+    <mapref format="ditamap" href="rhoai-3-build-ai-applications.ditamap" type="map">
+    </mapref>
+    <mapref format="ditamap" href="rhoai-3-access-maas-models.ditamap" type="map">
+    </mapref>
+    <mapref format="ditamap" href="rhoai-3-distribute-workloads.ditamap" type="map">
+    </mapref>
+    <mapref format="ditamap" href="rhoai-3-register-version-govern-and-discover-models.ditamap" type="map">
+    </mapref>
+    <mapref format="ditamap" href="rhoai-3-evaluate-ai-system-quality.ditamap" type="map">
+    </mapref>
+  </topichead>
+</map>

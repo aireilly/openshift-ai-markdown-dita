@@ -1,0 +1,15 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<!DOCTYPE map PUBLIC "-//OASIS//DTD DITA Map//EN" "map.dtd">
+<map id="GUID-7fae397c-eecf-42ed-aab4-ac0471b5a68c">
+  <title>Anthropic Messages API compatibility for llm-d deployments</title>
+  <topicref format="markdown" href="messages-api-on-llmd.md">
+    <topicref format="dita" href="llmd-anthropic-messages-api.dita">
+    </topicref>
+    <topicref format="dita" href="making-anthropic-messages-api-requests-to-llmd.dita">
+    </topicref>
+    <topicref format="dita" href="troubleshooting-anthropic-messages-api-for-llmd.dita">
+    </topicref>
+    <topicref format="dita" href="supported-anthropic-messages-api-configurations-for-llmd.dita">
+    </topicref>
+  </topicref>
+</map>

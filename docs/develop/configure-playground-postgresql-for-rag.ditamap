@@ -1,0 +1,9 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<!DOCTYPE map PUBLIC "-//OASIS//DTD DITA Map//EN" "map.dtd">
+<map id="configure-playground-postgresql-for-rag">
+  <title>Configure PostgreSQL for playground RAG</title>
+  <topicref chunk="to-content" href="configure-playground-postgresql-for-rag.md" locktitle="yes" navtitle="Configure PostgreSQL for playground RAG" format="markdown">
+    <topicref href="resources-created-when-you-create-a-playground.md" locktitle="yes" navtitle="Resources created when you create a playground" toc="no" type="reference" format="markdown"/>
+    <topicref href="configuring-a-custom-postgresql-instance-for-playground-rag.md" locktitle="yes" navtitle="Configure a custom PostgreSQL instance for playground RAG" toc="no" type="reference" format="markdown"/>
+  </topicref>
+</map>

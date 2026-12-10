@@ -1,0 +1,15 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<!DOCTYPE map PUBLIC "-//OASIS//DTD DITA Map//EN" "map.dtd">
+<map id="prepare-and-manage-data">
+  <title>Prepare and manage data</title>
+  <topicref href="header-rhoai-3-prepare-and-manage-data.md" locktitle="yes" navtitle="Prepare and manage data" type="concept" format="markdown">
+    <mapref format="ditamap" href="feature-store.ditamap" type="map">
+    </mapref>
+    <mapref format="ditamap" href="managing-s3-compatible-object-storage.ditamap" type="map">
+    </mapref>
+    <mapref format="ditamap" href="kubeflow-spark-operator.ditamap" type="map">
+    </mapref>
+    <mapref format="ditamap" href="offloading-batch-materialization-to-spark-clusters.ditamap" type="map">
+    </mapref>
+  </topicref>
+</map>

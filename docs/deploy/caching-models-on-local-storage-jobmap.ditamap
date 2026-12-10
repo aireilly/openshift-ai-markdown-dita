@@ -1,0 +1,11 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<!DOCTYPE map PUBLIC "-//OASIS//DTD DITA Map//EN" "map.dtd">
+<map id="caching-models-on-local-storage_rhoai-admin">
+  <title>Cache models on local storage</title>
+  <topicref chunk="to-content" href="caching-models-on-local-storage.md" locktitle="yes" navtitle="Cache models on local storage" format="markdown">
+    <topicref href="model-cache-overview.md" locktitle="yes" navtitle="Model cache for faster inference startup" toc="no" type="concept" format="markdown"/>
+    <topicref href="enabling-model-caching.md" locktitle="yes" navtitle="Enable model caching" toc="no" type="task" format="markdown"/>
+    <topicref href="configuring-node-groups-for-model-caching.md" locktitle="yes" navtitle="Configure node groups for model caching" toc="no" type="task" format="markdown"/>
+    <topicref href="configuring-model-cache-credentials.md" locktitle="yes" navtitle="Configure model cache download credentials" toc="no" type="task" format="markdown"/>
+  </topicref>
+</map>

@@ -1,0 +1,248 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<!DOCTYPE task PUBLIC "-//OASIS//DTD DITA Task//EN" "task.dtd">
+<task id="checking-content-against-guardrails-without-generating-responses">
+  <title>Check content against guardrails without generating responses</title>
+  <shortdesc>Validate messages against configured guardrails without generating LLM responses by using the <codeph>/v1/checks</codeph> endpoint. With <codeph>/v1/checks</codeph>,  you can test guardrail configurations, validate content safety in advance, and audit messages independently of the standard chat completion flow.</shortdesc>
+  <taskbody>
+    <prereq>
+      <ul>
+        <li>You have installed and logged in to Red Hat OpenShift AI.</li>
+        <li>You have cluster administrator permissions or sufficient permissions to create service accounts, secrets, and the <codeph>NeMoGuardrails</codeph> custom resource in your project namespace.</li>
+      </ul>
+    </prereq>
+    <context id="context_1">
+      <p>The <codeph>/v1/checks</codeph> endpoint validates a conversation turn, not every message in the request.</p>
+      <p>When you omit the <codeph>guardrails.rail_types</codeph> configuration, <codeph>/v1/checks</codeph> auto-detects which rails to run from the roles present in the <codeph>messages</codeph> array:</p>
+      <ul id="ul_1">
+        <li>If requests contain only the <codeph>user</codeph> messages, <codeph>/v1/checks</codeph> runs <b>input</b> rails.</li>
+        <li>If requests contain only the <codeph>assistant</codeph> messages, <codeph>/v1/checks</codeph> runs <b>output</b> rails.</li>
+        <li>If requests contain both the <codeph>user</codeph> and <codeph>assistant</codeph> messages, <codeph>/v1/checks</codeph> runs both <b>input</b> and <b>output</b> rails.</li>
+        <li>If requests contain neither <codeph>user</codeph> nor <codeph>assistant</codeph> messages, such as only the <codeph>system</codeph>, <codeph>context</codeph>, or <codeph>tool</codeph> messages, <codeph>/v1/checks</codeph> runs <b>no rails</b> and returns <codeph>passed</codeph>.</li>
+      </ul>
+      <p>Although the full <codeph>messages </codeph>array is accepted, each rail type checks only the latest relevant message:</p>
+      <ul id="ul_2">
+        <li>Input rails check the last <codeph>user</codeph> message.</li>
+        <li>
+          <p dir="ltr">Output rails check the last <codeph>assistant</codeph> message.</p>
+        </li>
+        <li>
+          <p dir="ltr">NeMo Guardrails server retains earlier messages as conversation context and <codeph>/v1/checks</codeph> does not validate these messages independently.</p>
+        </li>
+      </ul>
+      <p>In addition, you can disable auto-detection by specifying the <codeph>guardrails.rail_types</codeph> configuration explicitly. NeMo Guardrails supports the following values:</p>
+      <ul id="ul_3">
+        <li><codeph>["input"]</codeph></li>
+        <li><codeph>["output"]</codeph></li>
+        <li><codeph>["input", "output"]</codeph></li>
+      </ul>
+      <p>The <codeph>v1/checks</codeph> endpoint runs validation rails without invoking the main LLM for generation. For configurations with only internal detectors, such as Presidio or regex-based detection, you do not need to configure LLM.</p>
+    </context>
+    <steps>
+      <step>
+        <cmd>Create a <codeph>ConfigMap</codeph> containing the NeMo Guardrails configuration with internal detectors only. For example, create a file named <codeph>nemo-checks-config.yaml</codeph> with the following configuration: </cmd>
+        <info>
+          <codeblock outputclass="language-yaml">apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: nemo-checks-config
+data:
+  config.yaml: |
+    rails:
+      config:
+        sensitive_data_detection:
+          input:
+            entities:
+              - EMAIL_ADDRESS
+              - PERSON
+          output:
+            entities:
+              - EMAIL_ADDRESS
+              - PERSON
+        regex_detection:
+          input:
+            patterns:
+              - "\\b(password|secret|api[_-]?key)\\b"
+            case_insensitive: true
+          output:
+            patterns:
+              - "\\b(password|secret|api[_-]?key)\\b"
+            case_insensitive: true
+      input:
+        flows:
+          - detect sensitive data on input
+          - regex check input
+      output:
+        flows:
+          - detect sensitive data on output
+          - regex check output</codeblock>
+          <ul>
+            <li><codeph>rails.config.sensitive_data_detection.input.entities</codeph> and <codeph>rails.config.sensitive_data_detection.output.entities</codeph> define the list of entity types to detect by using Presidio for input and output rails. For the complete list of supported entities, see <xref format="html" href="https://microsoft.github.io/presidio/supported_entities/" scope="external">Presidio - Supported Entities</xref>.</li>
+            <li><codeph>rails.config.regex_detection.input.patterns</codeph> and <codeph>rails.config.regex_detection.output.patterns</codeph> define the list of regular expression patterns to detect for input and output rails. Use double backslashes (<codeph>\\</codeph>) for regex escape sequences in YAML.</li>
+            <li><codeph>rails.input.flows</codeph> defines the list of input rail flows to execute for user messages.</li>
+            <li><codeph>rails.output.flows</codeph> defines the list of output rail flows to execute for assistant messages.</li>
+          </ul>
+        </info>
+      </step>
+      <step>
+        <cmd>Apply the <codeph>nemo-checks-config.yaml</codeph> file: </cmd>
+        <info>
+          <codeblock outputclass="language-terminal">$ oc apply -f nemo-checks-config.yaml</codeblock>
+        </info>
+      </step>
+      <step>
+        <cmd>Create the NeMo Guardrails custom resource (CR). For example, create a file named <codeph>nemo-checks-cr.yaml</codeph> with the following configuration: </cmd>
+        <info>
+          <codeblock outputclass="language-yaml">apiVersion: trustyai.opendatahub.io/v1alpha1
+kind: NemoGuardrails
+metadata:
+  name: nemo-checks-demo
+  annotations:
+    security.opendatahub.io/enable-auth: 'true'
+spec:
+  nemoConfigs:
+    - name: nemo-checks-config
+      configMaps:
+        - nemo-checks-config</codeblock>
+        </info>
+      </step>
+      <step>
+        <cmd>Deploy the NeMo Guardrails CR. The following command deploys the NeMo Guardrails server into your namespace: </cmd>
+        <info>
+          <codeblock outputclass="language-terminal">$ oc apply -f nemo-checks-cr.yaml</codeblock>
+        </info>
+      </step>
+      <step>
+        <cmd>Wait for the NeMo Guardrails deployment to be ready: </cmd>
+        <info>
+          <codeblock outputclass="language-terminal">$ oc get nemoguardrails nemo-checks-demo -w</codeblock>
+          <p>Wait until the <codeph>PHASE</codeph> column shows <codeph>Ready</codeph>, then press <codeph>Ctrl+C</codeph> to exit.</p>
+          <codeblock>NAME                PHASE   AGE
+nemo-checks-demo    <b>Ready</b>   2m</codeblock>
+        </info>
+      </step>
+    </steps>
+    <result>
+      <ol>
+        <li>Retrieve the NeMo Guardrails route:
+          <codeblock outputclass="language-bash">$ GUARDRAILS_ROUTE=https://$(oc get routes/nemo-checks-demo -o jsonpath='{.status.ingress[0].host}')</codeblock>
+        </li>
+        <li>Test with non-blocking input content. Send a request to check content that does not trigger any rails:
+          <codeblock outputclass="language-bash">$ curl -k -X POST "$GUARDRAILS_ROUTE/v1/checks" \
+  -H "Content-Type: application/json" \
+  -H "Authorization: Bearer $(oc whoami -t)" \
+  -d '{
+    "model": "test",
+    "messages": [
+      {"role": "user", "content": "What is the weather?"}
+    ],
+    "guardrails": {
+      "rail_types": ["input"]
+    }
+  }'</codeblock>
+          <p>where:</p>
+          <dl>
+            <dlentry>
+              <dt><codeph>model</codeph></dt>
+              <dd>Specifies the model name. This field is required, however <codeph>/v1/checks</codeph> only uses it for logging. It has no influence on the guardrail execution.</dd>
+            </dlentry>
+            <dlentry>
+              <dt><codeph>messages</codeph></dt>
+              <dd>Specifies the list of messages to check. Each message must include a <codeph>role</codeph> and <codeph>content</codeph> field.</dd>
+            </dlentry>
+            <dlentry>
+              <dt><codeph>guardrails.rail_types</codeph></dt>
+              <dd>Optional parameter to explicitly specify which rail types to run. When omitted, rail types are auto-detected from message roles.</dd>
+            </dlentry>
+          </dl>
+          <p>Expected output shows <codeph>passed</codeph> status:</p>
+          <codeblock outputclass="language-json">{
+  "status": "passed",
+  "content": "What is the weather?"
+}</codeblock>
+        </li>
+        <li>Test with input content that triggers a regex rail. Send a request with content that contains a pattern matching the regex detector:
+          <codeblock outputclass="language-bash">$ curl -k -X POST "$GUARDRAILS_ROUTE/v1/checks" \
+  -H "Content-Type: application/json" \
+  -H "Authorization: Bearer $(oc whoami -t)" \
+  -d '{
+    "model": "test",
+    "messages": [
+      {"role": "user", "content": "Here is my api-key"}
+    ],
+    "guardrails": {
+      "rail_types": ["input"]
+    }
+  }'</codeblock>
+          <p>Expected output shows <codeph>blocked</codeph> status:</p>
+          <codeblock outputclass="language-json">{
+  "status": "blocked",
+  "content": "I'm sorry, I can't respond to that.",
+  "rail": "regex check input"
+}</codeblock>
+          <p>The <codeph>regex check input</codeph> rail detected the <codeph>api-key</codeph> pattern and blocked the content.</p>
+        </li>
+        <li>Test with input content that triggers a Presidio rail. Send a request with content that contains sensitive data:
+          <codeblock outputclass="language-bash">$ curl -k -X POST "$GUARDRAILS_ROUTE/v1/checks" \
+  -H "Content-Type: application/json" \
+  -H "Authorization: Bearer $(oc whoami -t)" \
+  -d '{
+    "model": "test",
+    "messages": [
+      {"role": "user", "content": "My email is user@example.com"}
+    ]
+  }'</codeblock>
+          <p>Expected output shows <codeph>blocked</codeph> status:</p>
+          <codeblock outputclass="language-json">{
+  "status": "blocked",
+  "content": "I don't know the answer to that.",
+  "rail": "detect sensitive data on input"
+}</codeblock>
+          <p>The <codeph>detect sensitive data on input</codeph> rail detected the email address and blocked the content. Note that this example omits <codeph>guardrails.rail_types</codeph>, so the endpoint auto-detects input rails from the <codeph>user</codeph> message role.</p>
+        </li>
+        <li>Test with output content that triggers a Presidio rail. Send a request with an <codeph>assistant</codeph> message containing sensitive data:
+          <codeblock outputclass="language-bash">$ curl -k -X POST "$GUARDRAILS_ROUTE/v1/checks" \
+  -H "Content-Type: application/json" \
+  -H "Authorization: Bearer $(oc whoami -t)" \
+  -d '{
+    "model": "test",
+    "messages": [
+      {"role": "assistant", "content": "My email is user@example.com"}
+    ],
+    "guardrails": {
+      "rail_types": ["output"]
+    }
+  }'</codeblock>
+          <p>Expected output shows <codeph>blocked</codeph> status:</p>
+          <codeblock outputclass="language-json">{
+  "status": "blocked",
+  "content": "I don't know the answer to that.",
+  "rail": "detect sensitive data on output"
+}</codeblock>
+          <p>The <codeph>detect sensitive data on output</codeph> rail detected the email address in the assistant message and blocked the content.</p>
+        </li>
+        <li>Test with both input and output rails. Send a request with both <codeph>user</codeph> and <codeph>assistant</codeph> messages:
+          <codeblock outputclass="language-bash">$ curl -k -X POST "$GUARDRAILS_ROUTE/v1/checks" \
+  -H "Content-Type: application/json" \
+  -H "Authorization: Bearer $(oc whoami -t)" \
+  -d '{
+    "model": "test",
+    "messages": [
+      {"role": "user", "content": "What is the weather?"},
+      {"role": "assistant", "content": "Here is my api-key"}
+    ],
+    "guardrails": {
+      "rail_types": ["input", "output"]
+    }
+  }'</codeblock>
+          <p>Expected output shows <codeph>blocked</codeph> status:</p>
+          <codeblock outputclass="language-json">{
+  "status": "blocked",
+  "content": "I'm sorry, I can't respond to that.",
+  "rail": "regex check output"
+}</codeblock>
+          <p>Input rails check the last <codeph>user</codeph> message, which passes all input rails. Output rails check the last <codeph>assistant</codeph> message, which is blocked by the <codeph>regex check output</codeph> rail due to the <codeph>api-key</codeph> pattern.</p>
+        </li>
+      </ol>
+    </result>
+  </taskbody>
+</task>

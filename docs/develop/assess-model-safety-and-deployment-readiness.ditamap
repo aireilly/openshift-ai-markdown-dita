@@ -1,0 +1,11 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<!DOCTYPE map PUBLIC "-//OASIS//DTD DITA Map//EN" "map.dtd">
+<map id="assess-model-safety-and-deployment-readiness_assess-model-safety-and-deployment-readiness">
+  <title>Assess model safety and deployment readiness</title>
+  <topicref chunk="to-content" href="assess-model-safety-and-deployment-readiness.md" locktitle="yes" navtitle="Assess model safety and deployment readiness" format="markdown">
+    <topicref href="about-model-catalog-operational-metrics.md" locktitle="yes" navtitle="Operational model metrics in the model catalog" toc="no" type="concept" format="markdown"/>
+    <topicref href="about-safety-and-security-insights.md" locktitle="yes" navtitle="Safety and security evaluation data in the model catalog" toc="no" type="concept" format="markdown"/>
+    <topicref href="viewing-safety-and-security-insights.md" locktitle="yes" navtitle="View safety and security insights for a model" toc="no" type="task" format="markdown"/>
+    <topicref href="filtering-safety-and-security-evaluation-results.md" locktitle="yes" navtitle="Filter and sort safety and security evaluation results" toc="no" type="task" format="markdown"/>
+  </topicref>
+</map>

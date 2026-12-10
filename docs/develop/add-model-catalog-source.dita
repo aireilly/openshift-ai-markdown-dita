@@ -1,0 +1,96 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<!DOCTYPE task PUBLIC "-//OASIS//DTD DITA Task//EN" "task.dtd">
+<task id="add-model-catalog-source">
+  <title>Add a model catalog source</title>
+  <shortdesc>You can add a model catalog source to make additional models available in the model catalog. You can add a catalog source from a Hugging Face repository or a YAML file.</shortdesc>
+  <taskbody>
+    <prereq>
+      <ul>
+        <li>You have logged in to the OpenShift AI dashboard as an administrator.</li>
+      </ul>
+    </prereq>
+    <steps>
+      <step>
+        <cmd>In the OpenShift AI dashboard, click <b>Settings</b> → <b>Model resources and operations</b> → <b>Model catalog settings</b>.</cmd>
+      </step>
+      <step>
+        <cmd>Click <b>Add a source</b>.</cmd>
+      </step>
+      <step>
+        <cmd>In the <b>Add a source</b> dialog, configure the following settings:
+</cmd>
+        <info>
+          <ul>
+            <li><b>Name</b>: Enter a descriptive name for the catalog source.</li>
+            <li><b>Source type</b>: Select the type of catalog source:
+<ul><li><b>Hugging Face repository</b>: A source from a Hugging Face repository and organization.</li><li><b>YAML file</b>: A source defined by a YAML file that contains model metadata.</li></ul></li>
+          </ul>
+        </info>
+      </step>
+      <step>
+        <cmd>Configure the catalog source based on the selected type:
+</cmd>
+        <info>
+          <ul>
+            <li>For a Hugging Face repository: In the <b>Allowed organization</b> field, enter the Hugging Face organization name to sync models from, for example, <codeph>meta-llama</codeph> or <codeph>ibm-granite</codeph>.
+<p>All public models from the specified organization will be available in the catalog.</p><note type="note"><p>You must enter the organization name used in the Hugging Face URL slug, for example, <codeph>meta-llama</codeph>, and not the display name of Meta Llama.</p></note></li>
+            <li>For a YAML file: In the <b>Upload a YAML file</b> field, drag and drop or click <b>Upload</b> to select your catalog YAML file. Alternatively, you can paste the contents of the YAML file into the text box.
+<p>The YAML file must contain the model definitions with metadata that includes model name, description, and deployment information.</p></li>
+          </ul>
+        </info>
+      </step>
+      <step>
+        <cmd>Optional: Configure model visibility settings to control which models are available to users:
+</cmd>
+        <substeps>
+          <substep>
+            <cmd>Click <b>Model visibility</b>.</cmd>
+          </substep>
+          <substep>
+            <cmd>To include only specific models, enter one or more patterns in the <b>Include models</b> field.
+</cmd>
+            <info>
+              <p>For example, <codeph>Llama*</codeph> only includes model names that start with <codeph>Llama</codeph>.</p>
+              <note type="important">
+                <p>For YAML sources, you must specify the full model name prefix including the organization. For Hugging Face sources, specify only the model name without the organization prefix.</p>
+              </note>
+            </info>
+          </substep>
+          <substep>
+            <cmd>To exclude specific models, enter one or more patterns in the <b>Exclude models</b> field.
+</cmd>
+            <info>
+              <p>For example, <codeph>Llama-2*</codeph> excludes all Llama 2 models, or <codeph>*DeepSeek*</codeph> excludes all models that contain <codeph>DeepSeek</codeph> in the name.</p>
+            </info>
+          </substep>
+          <substep>
+            <cmd>Click <b>Preview</b> to view the available models based on your visibility settings.
+</cmd>
+            <info>
+              <p>The preview shows which models are included and which are excluded based on your patterns.</p>
+            </info>
+          </substep>
+        </substeps>
+      </step>
+      <step>
+        <cmd>Optional: To enable the source in the catalog, select <b>Enable source</b>.
+</cmd>
+        <info>
+          <p>When the source is disabled, the source is saved but models are not available to users. You can enable the source later after reviewing the configuration.</p>
+        </info>
+      </step>
+      <step>
+        <cmd>Click <b>Add</b> to create the catalog source.</cmd>
+      </step>
+    </steps>
+    <result>
+      <ol>
+        <li>On the <b>Model catalog settings</b> page, verify that the new catalog source displays in the list.
+<p>If you enabled the source, the validation status is <b>Starting</b>. Wait for the validation status to update to <b>Connected</b>.</p></li>
+        <li>Click <b>AI hub</b> → <b>Models</b> → <b>Catalog</b>.</li>
+        <li>In the menu bar, verify that models from your new catalog source are displayed:
+<ul><li>If the source has no label, click <b>Other models</b>.</li><li>If the source has a label, click <b>&lt;your-label-name&gt; models</b>.</li></ul></li>
+      </ol>
+    </result>
+  </taskbody>
+</task>

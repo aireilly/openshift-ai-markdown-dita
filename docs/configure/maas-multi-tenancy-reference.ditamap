@@ -1,0 +1,18 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<!DOCTYPE map PUBLIC "-//OASIS//DTD DITA Map//EN" "map.dtd">
+<map id="maas-multi-tenancy-reference_maas-multi-tenancy">
+  <title>MaaS multi-tenancy reference</title>
+  <topicmeta>
+    <shortdesc>Reference information for MaaS multi-tenancy, including the AITenant custom resource specification, RBAC roles, and known limitations.</shortdesc>
+  </topicmeta>
+  <topicref format="markdown" href="maas-multi-tenancy-reference.md">
+    <topicref href="aitenant-cr-reference.dita" locktitle="yes" navtitle="AITenant custom resource reference" toc="no" type="reference">
+    </topicref>
+    <topicref format="markdown" href="maas-tenant-config-reference.md">
+    </topicref>
+    <topicref href="maas-tenant-rbac-reference.md" locktitle="yes" navtitle="MaaS tenant RBAC reference" toc="no" type="reference" format="markdown">
+    </topicref>
+    <topicref href="maas-multi-tenancy-known-limitations.dita" locktitle="yes" navtitle="MaaS multi-tenancy known limitations" toc="no" type="reference">
+    </topicref>
+  </topicref>
+</map>

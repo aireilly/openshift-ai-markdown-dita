@@ -1,0 +1,13 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<!DOCTYPE map PUBLIC "-//OASIS//DTD DITA Map//EN" "map.dtd">
+<map id="supported-model-serving-runtimes_rhoai-admin">
+  <title>Supported model-serving runtimes</title>
+  <topicref chunk="to-content" href="supported-model-serving-runtimes.md" locktitle="yes" navtitle="Supported model-serving runtimes" format="markdown">
+    <topicref href="understanding-vllm-support-levels.md" locktitle="yes" navtitle="vLLM runtime support levels" toc="no" type="concept" format="markdown"/>
+    <topicref href="unsupported-runtime-visibility.md" locktitle="yes" navtitle="Limited-support runtime visibility and gating" toc="no" type="concept" format="markdown"/>
+    <topicref href="model-serving-runtimes-for-accelerators.md" locktitle="yes" navtitle="Model-serving runtimes for accelerators" toc="no" type="reference" format="markdown">
+      <topicref href="preinstalled-model-serving-runtimes.md" locktitle="yes" navtitle="Preinstalled model-serving runtimes" toc="no" type="reference" format="markdown"/>
+      <topicref href="tested-verified-runtimes.md" locktitle="yes" navtitle="Tested and verified model-serving runtimes" toc="no" type="reference" format="markdown"/>
+    </topicref>
+  </topicref>
+</map>

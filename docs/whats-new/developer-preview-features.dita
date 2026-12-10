@@ -1,0 +1,13 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<!DOCTYPE reference PUBLIC "-//OASIS//DTD DITA Reference//EN" "reference.dtd">
+<reference id="GUID-d22925ee-0cd6-4b24-9b7c-dc07a93efa94">
+  <title>Developer Preview Features</title>
+  <shortdesc>This section describes Developer Preview features in Red Hat OpenShift AI {vernum}.</shortdesc>
+  <refbody>
+    <section id="section_1"><!--<title></title>-->
+      <p>
+        <note importance="high">Developer Preview features are not supported by Red Hat in any way and are not functionally complete or production-ready. Do not use Developer Preview features for production or business-critical workloads. Developer Preview features provide early access to functionality in advance of possible inclusion in a Red Hat product offering. Customers can use these features to test functionality and provide feedback during the development process. Developer Preview features might not have any documentation, are subject to change or removal at any time, and have received limited testing. Red Hat might provide ways to submit feedback on Developer Preview features without an associated SLA. For more information about the support scope of Red Hat Developer Preview features, see <xref format="html" href="https://access.redhat.com/support/offerings/devpreview/" scope="external">Developer Preview Support Scope</xref>.</note>
+      </p>
+    </section>
+  </refbody>
+</reference>

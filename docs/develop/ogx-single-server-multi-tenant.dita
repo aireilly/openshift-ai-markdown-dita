@@ -1,0 +1,319 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<!DOCTYPE task PUBLIC "-//OASIS//DTD DITA Task//EN" "task.dtd">
+<task id="ogx-single-server-multi-tenant">
+  <title>Create a single-server multi-tenant environment</title>
+  <shortdesc>A single-server multi-tenant environment allows you to run a single OGX server with multiple users connecting to a single namespace.</shortdesc>
+  <taskbody>
+    <prereq>
+      <ul>
+        <li>You have installed the OpenShift CLI (<codeph>oc</codeph>)</li>
+        <li>You have installed the OGX Operator on your OpenShift AI cluster.</li>
+      </ul>
+    </prereq>
+    <context>
+      <p>As a tenant admin, you need to configure security boundaries, mapping identities, and networking configurations.</p>
+      <p>
+        <b>Supported authentication providers</b>
+      </p>
+      <ul>
+        <li><b>OAuth2 JWKS:</b> Validates JWT with a JWKS endpoint, best used for Kubernetes OIDC, Keycloak and standard OIDC providers.</li>
+        <li><b>OAuth2 Introspection:</b> Validates tokens via RFC 7662, best used for legacy OAuth servers.</li>
+        <li><b>Kubernetes:</b> Validates via the K8s <codeph>SelfSubjectReview</codeph> API, best used for native in-cluster service accounts.</li>
+        <li><b>GitHub:</b> Validates GitHub PATs with the GitHub API, best used for open-source or deployments in GitHub environments.</li>
+        <li><b>Upstream Header:</b> Reads identity from gateway headers, best used for authorino, istio or API gateway setups.</li>
+        <li><b>Custom:</b> Forwards the token to a user-provided HTTP endpoint, best used for specific proprietary integrations.</li>
+      </ul>
+      <p>
+        <b>Authorization Layers</b>
+      </p>
+      <p>OGX enforces security through two distinct authorization mechanisms:</p>
+      <p><b>Access Policy (ABAC)</b> - This policy controls which specific resources a tenant user can create, read, update, and delete. This policy can be modified to allow team-based sharing.</p>
+      <p>Optional: <b>Route Policy (RBAC)</b> - OGX checks if the tenant users role is allowed to use the requested URL. For example, some tenant users can be restricted to inference endpoints while admins maintain full access</p>
+      <note type="important">
+        <p>Route policy capability is available in OpenShift AI but is not included in the default distribution configuration. Utilization requires deploying custom <codeph>config.yaml</codeph> configuration.</p>
+      </note>
+      <p>Each OGX resource has different Isolation levels.</p>
+      <table>
+        <title>Resource Isolation Matrix</title>
+        <tgroup cols="3">
+          <colspec colname="col_1" colwidth="25*"/>
+          <colspec colname="col_2" colwidth="25*"/>
+          <colspec colname="col_3" colwidth="50*"/>
+          <thead>
+            <row>
+              <entry>Resource Name</entry>
+              <entry>Isolation Level</entry>
+              <entry>Sharing / Access Model</entry>
+            </row>
+          </thead>
+          <tbody>
+            <row>
+              <entry>
+                <p>Responses</p>
+              </entry>
+              <entry>
+                <p><b>Isolated</b> (ABAC)</p>
+              </entry>
+              <entry>
+                <p>Fully private, each tenant sees only their own data.</p>
+              </entry>
+            </row>
+            <row>
+              <entry>
+                <p>Files</p>
+              </entry>
+              <entry>
+                <p><b>Isolated</b> (ABAC)</p>
+              </entry>
+              <entry>
+                <p>Fully private, each tenant sees only their own data.</p>
+              </entry>
+            </row>
+            <row>
+              <entry>
+                <p>Vector Stores</p>
+              </entry>
+              <entry>
+                <p><b>Isolated</b> (ABAC)</p>
+              </entry>
+              <entry>
+                <p>Fully private, each tenant sees only their own data.</p>
+              </entry>
+            </row>
+            <row>
+              <entry>
+                <p>Batches</p>
+              </entry>
+              <entry>
+                <p><b>Isolated</b> (ABAC)</p>
+              </entry>
+              <entry>
+                <p>Fully private, each tenant sees only their own data.</p>
+              </entry>
+            </row>
+            <row>
+              <entry>
+                <p>Interactions</p>
+              </entry>
+              <entry>
+                <p><b>Isolated</b> (ABAC)</p>
+              </entry>
+              <entry>
+                <p>Fully private, each tenant sees only their own data.</p>
+              </entry>
+            </row>
+            <row>
+              <entry>
+                <p>Inference Store</p>
+              </entry>
+              <entry>
+                <p><b>Isolated</b> (ABAC)</p>
+              </entry>
+              <entry>
+                <p>Fully private, each tenant sees only their own data.</p>
+              </entry>
+            </row>
+            <row>
+              <entry>
+                <p>Models</p>
+              </entry>
+              <entry>
+                <p><b>Shared</b> (Configurable)</p>
+              </entry>
+              <entry>
+                <p>Infrastructure resource, available to all tenants by default.</p>
+              </entry>
+            </row>
+            <row>
+              <entry>
+                <p>Tool Groups</p>
+              </entry>
+              <entry>
+                <p><b>Shared</b> (Configurable)</p>
+              </entry>
+              <entry>
+                <p>Available to all tenants by default, but can be restricted per-team via access policy.</p>
+              </entry>
+            </row>
+          </tbody>
+        </tgroup>
+      </table>
+      <p>The following procedures describe how to set up an OGX server with custom authentication and routing</p>
+    </context>
+    <steps>
+      <step>
+        <cmd>Deploy an <codeph>OGXServer</codeph> CR with your custom configuration. For more information, see "Deploying an OGX Server".</cmd>
+      </step>
+      <step>
+        <cmd>Configure claims mapping in the <codeph>config.yaml</codeph> file
+</cmd>
+        <info>
+          <codeblock outputclass="language-yaml">server:
+  auth:
+    provider_config:
+      claims_mapping:
+        realm_access.roles: roles
+        groups: teams
+        tenant_id: namespaces</codeblock>
+        </info>
+      </step>
+      <step>
+        <cmd>You now need to enable authentication on your server. You can enable Kubernetes OIDC, which is recommended for in-cluster workloads, or Keycloak for basic users and external clients.
+</cmd>
+        <info>
+          <ul>
+            <li>
+              <b>Enabling authorization with Kubernetes OIDC</b>
+              <ol>
+                <li>Get the clusters OIDC endpoints with the following command:
+<codeblock outputclass="language-terminal">$ AUTH_ISSUER=$(oc get --raw /.well-known/openid-configuration | jq .issuer -r)
+$ AUTH_JWKS_URI=$(oc get --raw /.well-known/openid-configuration | jq .jwks_uri -r)</codeblock></li>
+                <li>Set the following additional environment variables:
+<codeblock outputclass="language-terminal">AUTH_AUDIENCE=ogx
+AUTH_VERIFY_TLS=true</codeblock></li>
+                <li>The default distribution configuration activates when you set the necessary environment variables.
+<p outputclass="title"><b>Default auth configuration YAML</b></p><codeblock outputclass="language-yaml">auth:
+  provider_config:
+    type: ${env.AUTH_ISSUER:+oauth2_token}   # activates only when AUTH_ISSUER is set
+    audience: ${env.AUTH_AUDIENCE:=ogx}
+    issuer: ${env.AUTH_ISSUER:=}
+    jwks:
+      uri: ${env.AUTH_JWKS_URI:=}
+    verify_tls: ${env.AUTH_VERIFY_TLS:=true}</codeblock></li>
+              </ol>
+            </li>
+            <li>
+              <b>Enabling authorization with Keycloak</b>
+              <ol>
+                <li>Set your Keycloak details in the <codeph>OGXServer</codeph> custom resource
+<codeblock outputclass="language-yaml">apiVersion: ogx.io/v1beta1
+kind: OGXServer
+metadata:
+  name: ogx-shared-server
+  namespace: ogx-system
+spec:
+  env:
+    - name: AUTH_ISSUER
+      value: "https://keycloak.example.com/realms/my-org"
+    - name: AUTH_JWKS_URI
+      value: "https://keycloak.example.com/realms/my-org/protocol/openid-connect/certs"
+    - name: AUTH_AUDIENCE
+      value: "ogx-api"</codeblock></li>
+              </ol>
+            </li>
+          </ul>
+        </info>
+      </step>
+      <step>
+        <cmd>You then need to configure the access policy of your server. OpenShift AI ships a default access policy that provides owner-based isolation.
+</cmd>
+        <info>
+          <p outputclass="title">
+            <b>Default access policy YAML</b>
+          </p>
+          <codeblock outputclass="language-yaml">auth:
+  access_policy:
+    # System resources are readable by all
+    - permit:
+        actions: [read]
+      when: resource is unowned
+      description: "All users can read system resources"
+    # Any authenticated user can create resources
+    - permit:
+        actions: [create]
+      description: "Authenticated users can create resources"
+    # Only the owner can read, update, or delete resources
+    - permit:
+        actions: [read, update, delete]
+      when: user is owner
+      description: "Owners can manage their own resources"</codeblock>
+        </info>
+        <substeps>
+          <substep>
+            <cmd>For team-based sharing where users can see the resources of users on the same team, use the following example <codeph>access_policy</codeph> config:
+</cmd>
+            <info>
+              <codeblock outputclass="language-yaml">auth:
+  access_policy:
+    - permit:
+        actions: [read]
+      when: resource is unowned
+      description: "All users can read system resources"
+    - permit:
+        actions: [create]
+      description: "Authenticated users can create resources"
+    - permit:
+        actions: [read, update, delete]
+      when: user is owner
+      description: "Owners can manage their own resources"
+    - permit:
+        actions: [read]
+      when: user in owners teams
+      description: "Team members can read each others resources"</codeblock>
+            </info>
+          </substep>
+          <substep>
+            <cmd>For permissions where an admin can access everything, use the following example <codeph>access_policy</codeph> config:
+</cmd>
+            <info>
+              <codeblock outputclass="language-yaml">auth:
+  access_policy:
+    # Admin bypass: full access to all resources
+    - permit:
+        actions: [create, read, update, delete]
+      when: user with admin in roles
+      description: "Admins have full access"
+    # Standard user policies
+    - permit:
+        actions: [read]
+      when: resource is unowned
+    - permit:
+        actions: [create]
+    - permit:
+        actions: [read, update, delete]
+      when: user is owner</codeblock>
+            </info>
+          </substep>
+        </substeps>
+      </step>
+      <step>
+        <cmd>Create the project namespaces, for example:
+</cmd>
+        <info>
+          <codeblock outputclass="language-terminal">$ oc new-project &lt;project-a&gt;
+$ oc new-project &lt;project-b&gt;</codeblock>
+        </info>
+      </step>
+      <step>
+        <cmd>Set the service accounts for each role, for example
+</cmd>
+        <info>
+          <codeblock outputclass="language-terminal">$ oc create serviceaccount ogx-developer -n &lt;project-a&gt;
+$ oc create serviceaccount ogx-agent -n  &lt;project-b&gt;</codeblock>
+        </info>
+      </step>
+      <step>
+        <cmd>The tenant admin is responsible for provisioning auth tokens for the tenant users. You can generate the tokens using Kubernetes OIDC, which is recommended for cluster workloads, or Keycloak for basic users or external clients.
+</cmd>
+        <info>
+          <ul>
+            <li>Accessing a Kubernetes OIDC token
+<ol><li>You can create a token based on team roles and project names:
+<codeblock outputclass="language-terminal">$ TOKEN=$(oc create token ogx-developer -n &lt;project-a&gt; --audience ogx --duration=3600s)</codeblock></li></ol></li>
+            <li>Accessing a Keycloak token
+<ol><li>Configure your <codeph>config.yaml</codeph> file to trust KeyCloak
+<codeblock outputclass="language-yaml">auth.provider_config.issuer: https://keycloak.example.com/realms/ai-platform
+auth.provider_config.jwks.uri: https://keycloak.example.com/realms/ai-platform/protocol/openid-connect/certs</codeblock></li><li>Access and set the token environment variable:
+<codeblock outputclass="language-terminal">TOKEN=$(curl -s -X POST \
+  "https://keycloak.example.com/realms/ai-platform/protocol/openid-connect/token" \
+  -d "grant_type=password&amp;client_id=ogx&amp;username=alice&amp;password=***" \
+  | jq -r .access_token)</codeblock></li></ol></li>
+          </ul>
+        </info>
+      </step>
+      <step>
+        <cmd>Your tenant users can now access the resources on the namespace. For more information, see "Using APIs as a tenant user".</cmd>
+      </step>
+    </steps>
+  </taskbody>
+</task>

@@ -1,0 +1,68 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<!DOCTYPE map PUBLIC "-//OASIS//DTD DITA Map//EN" "map.dtd">
+<map id="training-a-custom-draft-model-for-speculative-decoding">
+  <title>Train a custom draft model for speculative decoding</title>
+  <topicmeta>
+    <shortdesc>Train a custom EAGLE3 draft model in Red Hat OpenShift AI 3.6, then evaluate and serve it with your verifier model.</shortdesc>
+  </topicmeta>
+
+  <keydef format="html" href="https://docs.vllm.ai/projects/speculators/en/v0.6.0/user_guide/getting_started/" keys="speculators-getting-started" scope="external"/>
+  <keydef format="html" href="https://docs.vllm.ai/projects/speculators/en/v0.6.0/user_guide/tutorials/train_eagle3_offline/" keys="speculators-offline-training" scope="external"/>
+  <keydef format="html" href="https://docs.vllm.ai/projects/speculators/en/v0.6.0/user_guide/tutorials/train_eagle3_online/" keys="speculators-online-training" scope="external"/>
+  <keydef format="html" href="https://docs.vllm.ai/projects/speculators/en/v0.6.0/cli/train/#vocabulary-mapping-arguments" keys="speculators-vocabulary" scope="external"/>
+  <keydef format="html" href="https://docs.vllm.ai/projects/speculators/en/v0.6.0/user_guide/tutorials/evaluating_performance/" keys="speculators-performance" scope="external"/>
+  <keydef format="html" href="https://docs.redhat.com/en/documentation/red_hat_openshift_ai_self-managed/3.4/html/deploying_models/deploying_models" keys="rhoai-deploying-models" scope="external"/>
+  <keydef format="html" href="https://docs.redhat.com/en/documentation/red_hat_openshift_ai_self-managed/3.4/html/govern_llm_access_with_models-as-a-service/deploy-and-manage-models-as-a-service_maas" keys="rhoai-maas" scope="external"/>
+  <keydef format="html" href="https://docs.redhat.com/en/documentation/red_hat_openshift_ai_self-managed/3.5/html/upgrading_openshift_ai_self-managed_in_a_disconnected_environment/updating-installation-status-of-openshift-ai-components-using-web-console_upgrade" keys="rhoai-enable-kubeflow-trainer" scope="external"/>
+  <keydef format="html" href="https://docs.redhat.com/en/documentation/red_hat_openshift_ai_self-managed/3.3/html-single/getting_started_with_red_hat_openshift_ai_self-managed/index#logging-in_get-started" keys="rhoai-login" scope="external"/>
+
+  <keydef format="html" href="https://github.com/hrathina/red-hat-ai-examples/blob/add-speculator-serving-evaluation/examples/fine-tuning/rhoai-3.6/manifests/evaluation/README.md" keys="ai-examples-evaluation" scope="external"/>
+  <keydef format="html" href="https://github.com/hrathina/red-hat-ai-examples/blob/add-speculator-serving-evaluation/examples/fine-tuning/rhoai-3.6/manifests/serving/README.md" keys="ai-examples-serving" scope="external"/>
+  <keydef format="html" href="https://github.com/JaZeeGH/red-hat-ai-examples/blob/speculator-external-vllm-example/examples/fine-tuning/rhoai-3.6/manifests/external-vllm/README.md" keys="ai-examples-external-vllm" scope="external"/>
+  <keydef format="html" href="https://github.com/red-hat-data-services/red-hat-ai-examples/blob/main/examples/fine-tuning/rhoai-3.6/speculator/README.md#hardware-requirements" keys="ai-examples-hardware" scope="external"/>
+  <keydef format="html" href="https://docs.vllm.ai/projects/speculators/en/v0.6.0/cli/train/" keys="speculators-training" scope="external"/>
+  <keydef format="html" href="https://docs.vllm.ai/projects/speculators/en/v0.6.0/cli/train/#checkpoint-arguments" keys="speculators-checkpoints" scope="external"/>
+  <keydef format="html" href="https://docs.vllm.ai/projects/speculators/en/v0.6.0/cli/train/#data-arguments" keys="speculators-data-arguments" scope="external"/>
+  <keydef format="html" href="https://docs.vllm.ai/projects/speculators/en/v0.6.0/cli/launch_vllm/" keys="speculators-vllm-extraction" scope="external"/>
+  <keydef format="html" href="https://docs.vllm.ai/projects/speculators/en/v0.6.0/user_guide/tutorials/response_regeneration/" keys="speculators-response-regeneration" scope="external"/>
+  <keydef format="html" href="https://github.com/red-hat-data-services/red-hat-ai-examples/blob/main/examples/fine-tuning/rhoai-3.6/speculator/data-only/speculator-data-only-example.ipynb" keys="ai-examples-data-only-notebook" scope="external"/>
+  <keydef format="html" href="https://github.com/red-hat-data-services/red-hat-ai-examples/blob/main/examples/fine-tuning/rhoai-3.6/speculator/train-only/speculator-train-only-example.ipynb" keys="ai-examples-train-only-notebook" scope="external"/>
+  <keydef format="html" href="https://github.com/red-hat-data-services/red-hat-ai-examples/blob/main/examples/fine-tuning/rhoai-3.6/speculator/offline/speculator-offline-example.ipynb" keys="ai-examples-offline-notebook" scope="external"/>
+  <keydef format="html" href="https://github.com/red-hat-data-services/red-hat-ai-examples/blob/main/examples/fine-tuning/rhoai-3.6/speculator/online/speculator-online-example.ipynb" keys="ai-examples-online-notebook" scope="external"/>
+  <keydef format="html" href="https://docs.vllm.ai/projects/speculators/en/v0.6.0/cli/prepare_data/" keys="speculators-prepare-data" scope="external"/>
+  <keydef format="html" href="https://aws.amazon.com/ec2/instance-types/g6e/" keys="aws-g6e" scope="external"/>
+
+  <topicref chunk="to-content" href="training-a-custom-draft-model-for-speculative-decoding.md" locktitle="yes" navtitle="Train a custom draft model for speculative decoding" format="markdown">
+    <topichead navtitle="Decide and plan">
+      <topicref href="speculative-decoding-and-draft-models.md" locktitle="yes" navtitle="Speculative decoding and draft models" toc="no" type="concept" format="markdown"/>
+      <topicref href="draft-model-training-supported-configurations.md" locktitle="yes" navtitle="Supported configurations and limitations for draft model training" toc="no" type="reference" format="markdown"/>
+      <topicref href="draft-model-training-prerequisites.md" locktitle="yes" navtitle="Draft model training prerequisites" toc="no" type="reference" format="markdown"/>
+      <topicref href="choose-a-draft-model-training-path.md" locktitle="yes" navtitle="Choose a draft model training path" toc="no" type="concept" format="markdown"/>
+      <topicref href="draft-model-training-modes.md" locktitle="yes" navtitle="Draft model training modes and resume behavior" toc="no" type="reference" format="markdown"/>
+    </topichead>
+    <topichead navtitle="Prepare the environment">
+      <topicref href="draft-model-training-permissions.md" locktitle="yes" navtitle="Draft model training permissions" toc="no" type="reference" format="markdown"/>
+      <topicref href="prepare-a-project-for-draft-model-training.md" locktitle="yes" navtitle="Prepare a project for draft model training" toc="no" type="task" format="markdown"/>
+      <topicref href="create-a-workbench-with-shared-storage.md" locktitle="yes" navtitle="Create a workbench with shared storage" toc="no" type="task" format="markdown"/>
+      <topicref href="open-the-draft-model-training-notebook.md" locktitle="yes" navtitle="Open the draft model training notebook" toc="no" type="task" format="markdown"/>
+      <topicref href="shared-storage-and-pvc-paths.md" locktitle="yes" navtitle="Shared storage and PVC paths for draft model training" toc="no" type="reference" format="markdown"/>
+    </topichead>
+    <topichead navtitle="Train the draft model">
+      <topicref href="select-a-training-dataset.md" locktitle="yes" navtitle="Select a training dataset and responses" toc="no" type="reference" format="markdown"/>
+      <topicref href="draft-model-training-output-artifacts.md" locktitle="yes" navtitle="Draft model training output artifacts" toc="no" type="reference" format="markdown"/>
+      <topicref href="draft-model-vocabulary-mapping-files.md" locktitle="yes" navtitle="Draft model vocabulary mapping files" toc="no" type="reference" format="markdown"/>
+      <topicref href="verify-trained-draft-model-checkpoints.md" locktitle="yes" navtitle="Verify trained draft model checkpoints" toc="no" type="task" format="markdown"/>
+      <topicref href="extract-hidden-states-with-a-managed-vllm-sidecar.md" locktitle="yes" navtitle="Extract hidden states with a managed vLLM sidecar" toc="no" type="task" format="markdown"/>
+      <topicref href="extract-hidden-states-with-an-external-vllm-service.md" locktitle="yes" navtitle="Extract hidden states with an external vLLM service" toc="no" type="task" format="markdown"/>
+      <topicref href="train-a-draft-model-from-saved-hidden-states.md" locktitle="yes" navtitle="Train a draft model from saved hidden states" toc="no" type="task" format="markdown"/>
+      <topicref href="extract-hidden-states-and-train-in-one-offline-job.dita" locktitle="yes" navtitle="Extract hidden states and train in one offline job" toc="no" type="task"/>
+      <topicref href="train-a-draft-model-with-on-demand-hidden-states.dita" locktitle="yes" navtitle="Train a draft model with on-demand hidden states" toc="no" type="task"/>
+      <topicref href="resume-an-interrupted-draft-model-training-job.md" locktitle="yes" navtitle="Resume an interrupted draft model training job" toc="no" type="task" format="markdown"/>
+      <topicref href="troubleshoot-common-draft-model-training-issues.md" locktitle="yes" navtitle="Troubleshoot common draft model training issues" toc="no" type="reference" format="markdown"/>
+    </topichead>
+    <topichead navtitle="Evaluate and serve">
+      <topicref href="evaluate-a-trained-draft-model.md" locktitle="yes" navtitle="Evaluate a trained draft model" toc="no" type="concept" format="markdown"/>
+      <topicref href="serve-a-verifier-model-with-a-trained-draft-model.md" locktitle="yes" navtitle="Serve a verifier model with a trained draft model" toc="no" type="concept" format="markdown"/>
+    </topichead>
+  </topicref>
+</map>

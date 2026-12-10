@@ -1,0 +1,126 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<!DOCTYPE task PUBLIC "-//OASIS//DTD DITA Task//EN" "task.dtd">
+<task id="controlling-caching-in-pipelines">
+  <title>Control caching in pipelines</title>
+  <shortdesc>Caching is enabled by default in OpenShift AI to improve performance. However, there are instances when disabling caching might be necessary for specific tasks, an entire pipeline, or all pipelines.</shortdesc>
+  <taskbody>
+    <context>
+      <note type="caution">
+        <p>Disabling caching at the pipeline or pipeline server level causes all tasks to re-run, potentially increasing compute time and resource usage.</p>
+      </note>
+      <p>You can control caching for AI pipelines in the following ways:</p>
+      <ul>
+        <li><b>Individual task</b>: Data scientists can disable caching for specific steps in a pipeline.</li>
+        <li><b>Pipeline (submit time)</b>: Data scientists can disable caching when submitting a pipeline run.</li>
+        <li><b>Pipeline (compile time)</b>: Data scientists can disable caching when compiling a pipeline.</li>
+        <li><b>All pipelines (pipeline server)</b>: You can disable caching for all pipelines in the pipeline server, which overrides all pipeline and task-level caching settings.</li>
+      </ul>
+    </context>
+    <steps>
+      <step>
+        <cmd>To disable caching for individual tasks, apply the <codeph>set_caching_options</codeph> method directly to the task in your pipeline code:
+</cmd>
+        <info>
+          <codeblock>task_name.set_caching_options(False)</codeblock>
+          <p>After applying this setting, OpenShift AI runs the task in future pipeline runs, ignoring any cached results.</p>
+          <p>You can re-enable caching for individual tasks by setting the <codeph>set_caching_options</codeph> parameter to <codeph>True</codeph> or by omitting <codeph>set_caching_options</codeph>.</p>
+          <p>This setting is ignored if caching is disabled in the pipeline server.</p>
+        </info>
+      </step>
+      <step>
+        <cmd>To disable caching for a pipeline at submit time, set the <codeph>enable_caching</codeph> parameter to <codeph>False</codeph> in your pipeline code. This setting ensures that no steps are cached during pipeline execution. The <codeph>enable_caching</codeph> parameter is available only when using the <codeph>kfp.client</codeph> to submit pipelines or start pipeline runs, such as the <codeph>run_pipeline</codeph> method.
+</cmd>
+        <info>
+          <p>Example:</p>
+          <codeblock outputclass="language-python">import kfp
+client = kfp.Client()
+client.run_pipeline(
+    experiment_id=experiment.id,
+    pipeline_id=pipeline.id,
+    job_name="no-cache-run",
+    params={},                # optional
+    enable_caching=False,
+)</codeblock>
+          <p>This setting is ignored if caching is disabled during pipeline compilation or in the pipeline server.</p>
+        </info>
+      </step>
+      <step>
+        <cmd>To disable caching for a pipeline at compile time, set one of the following options in your local environment or workbench:
+</cmd>
+        <info>
+          <div>
+            <ul>
+              <li>Environment variable:
+<codeblock outputclass="language-bash">export KFP_DISABLE_EXECUTION_CACHING_BY_DEFAULT=true</codeblock></li>
+              <li>CLI flag (when using <codeph>kfp dsl compile</codeph>):
+<codeblock outputclass="language-bash">kfp dsl compile --disable-execution-caching-by-default</codeblock></li>
+            </ul>
+          </div>
+          <p>These settings are ignored if caching is disabled in the pipeline server.</p>
+        </info>
+      </step>
+      <step>
+        <cmd>To disable caching for all pipelines in the pipeline server and override all pipeline and task-level caching settings, use either of the following methods:
+</cmd>
+        <info>
+          <div>
+            <dl>
+              <dlentry>
+                <dt>Pipeline server configuration</dt>
+                <dd>
+                  <ol>
+                    <li>From the OpenShift AI dashboard, click <b>Develop &amp; train</b> → <b>Pipelines</b> → <b>Pipeline definitions</b>.</li>
+                    <li>On the <b>Pipeline definitions</b> page, from the <b>Project</b> drop-down list, select the project that contains the pipeline server that you want to configure.</li>
+                    <li>From the <b>Pipeline server actions</b> list, select <b>Manage pipeline server configuration</b>.</li>
+                    <li>In the <b>Pipeline caching</b> section, clear the <b>Allow caching to be configured per pipeline and task</b> checkbox.</li>
+                    <li>Click <b>Save</b>.</li>
+                  </ol>
+                </dd>
+              </dlentry>
+              <dlentry>
+                <dt>DataSciencePipelinesApplication (cluster administrator)</dt>
+                <dd>
+                  <p>In the OpenShift console or CLI, set the <codeph>cacheEnabled</codeph> field to <codeph>false</codeph> in the <codeph>DataSciencePipelinesApplication</codeph> (DSPA) custom resource for the project.</p>
+                  <p>Example:</p>
+                  <codeblock outputclass="language-yaml">apiVersion: datasciencepipelinesapplications.opendatahub.io/v1
+kind: DataSciencePipelinesApplication
+metadata:
+  name: my-dspa
+  namespace: my-namespace
+spec:
+  apiServer:
+    cacheEnabled: false</codeblock>
+                  <p>To allow caching to be configured at the pipeline and task level, set the <codeph>cacheEnabled</codeph> field to <codeph>true</codeph> in the DSPA custom resource.</p>
+                </dd>
+              </dlentry>
+            </dl>
+          </div>
+          <p>After applying this setting, all pipeline and task-level caching settings are ignored.</p>
+          <note type="note">
+            <p>Changing this setting updates the <codeph>CACHEENABLED</codeph> environment variable in the pipeline server deployment.</p>
+          </note>
+        </info>
+      </step>
+    </steps>
+    <result>
+      <p>After configuring caching settings, you can verify its behavior by using one of the following methods:</p>
+      <ul>
+        <li><b>Check the UI</b>: Locate the green icons in the task list to identify cached steps.</li>
+        <li><b>Test task re-runs</b>: Disable caching on specific tasks or the pipeline to confirm that steps re-execute as expected.</li>
+        <li><b>Validate inputs</b>: Ensure the task inputs, parameters, and runtime settings are unchanged when caching is applied.</li>
+      </ul>
+      <note type="note">
+        <p>You can also disable caching for a single node or for your entire pipeline in JupyterLab using Elyra.
+For more information, see <xref href="disabling-node-caching-in-elyra.md" format="markdown">Disabling node caching in Elyra</xref>.</p>
+      </note>
+    </result>
+  </taskbody>
+  <related-links>
+    <link format="html" href="https://www.kubeflow.org/docs/components/pipelines/user-guides/core-functions/caching/" scope="external">
+      <linktext>Kubeflow Pipelines - Use Caching</linktext>
+    </link>
+    <link format="html" href="https://kubeflow-pipelines.readthedocs.io/en/stable/source/client.html#kfp.client.Client.run_pipeline.enable_caching" scope="external">
+      <linktext>KFP SDK API Reference - kfp.client</linktext>
+    </link>
+  </related-links>
+</task>

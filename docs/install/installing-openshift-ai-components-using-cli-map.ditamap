@@ -1,0 +1,10 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<!DOCTYPE map PUBLIC "-//OASIS//DTD DITA Map//EN" "map.dtd">
+<map id="installing-openshift-ai-components-by-using-cli-map">
+  <title>Install and manage Red Hat OpenShift AI components by using the CLI</title>
+  <topicref chunk="to-content" href="installing-openshift-ai-components-using-cli.md" format="markdown">
+    <topicref href="installing-openshift-ai-components-using-cli-procedure.md" toc="no" type="task" format="markdown">
+      <topicref href="configuring-oauth-proxy-sidecar-resources.md" toc="no" type="task" format="markdown"/>
+    </topicref>
+  </topicref>
+</map>

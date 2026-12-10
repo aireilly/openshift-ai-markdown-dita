@@ -1,0 +1,144 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<!DOCTYPE task PUBLIC "-//OASIS//DTD DITA Task//EN" "task.dtd">
+<task id="llmd-enabling-metrics-collection">
+  <title>Verify metrics collection for llm-d deployments</title>
+  <shortdesc>On OpenShift, the controller automatically creates <codeph>PodMonitor</codeph> and <codeph>ServiceMonitor</codeph> resources to scrape metrics from vLLM engines and the inference scheduler when you deploy an <codeph>LLMInferenceService</codeph>.</shortdesc>
+  <taskbody>
+    <prereq>
+      <ul>
+        <li>You have a deployed Distributed Inference with llm-d inference deployment on Red Hat OpenShift AI <ph conref="../shared/variables.dita#variables/product-version"/>.</li>
+        <li>You have cluster administrator access.</li>
+        <li>You have a Prometheus-based monitoring stack configured in your cluster.
+<div><p>On OpenShift, enable user workload monitoring (UWM) or the OpenShift AI observability stack.
+UWM includes the Prometheus Operator automatically.
+The observability stack scrapes the same <codeph>PodMonitor</codeph> and <codeph>ServiceMonitor</codeph> resources through its own Prometheus instance.
+See <xref format="html" href="https://docs.redhat.com/en/documentation/monitoring_stack_for_red_hat_openshift/latest/html/configuring_user_workload_monitoring/index" scope="external">Configuring user workload monitoring</xref>.</p><p>On other Kubernetes platforms, you must have the <xref format="html" href="https://github.com/prometheus-operator/prometheus-operator" scope="external">Prometheus Operator</xref> installed if you want to use <codeph>PodMonitor</codeph> and <codeph>ServiceMonitor</codeph> resources, or a standalone Prometheus deployment configured with static or service-discovery-based scrape targets.</p></div></li>
+      </ul>
+    </prereq>
+    <context>
+      <p>On other Kubernetes platforms, the controller does not create these resources. You must configure Prometheus scrape targets manually to collect metrics.</p>
+      <p>The following scrape targets expose llm-d metrics:</p>
+      <dl>
+        <dlentry>
+          <dt>vLLM engine metrics</dt>
+          <dd>Exposed on port <codeph>8000</codeph> at the <codeph>/metrics</codeph> endpoint on each model server pod.</dd>
+        </dlentry>
+        <dlentry>
+          <dt>EPP and inference scheduler metrics</dt>
+          <dd>Exposed at the <codeph>/metrics</codeph> endpoint on the <codeph>metrics</codeph> service port of the scheduler service.</dd>
+        </dlentry>
+      </dl>
+    </context>
+    <steps>
+      <step>
+        <cmd>On OpenShift, verify that the <codeph>PodMonitor</codeph> resource for vLLM engine metrics exists in your deployment namespace:
+</cmd>
+        <info>
+          <codeblock outputclass="language-terminal">$ kubectl get podmonitors -n &lt;NAMESPACE&gt; -l app.kubernetes.io/component=llm-monitoring</codeblock>
+          <p>Replace <codeph>&lt;NAMESPACE&gt;</codeph> with the namespace where your llm-d deployment runs.</p>
+          <p>The output shows a <codeph>PodMonitor</codeph> resource with a name that begins with <codeph>kserve-llm-isvc-vllm-engine</codeph>.
+This resource scrapes vLLM metrics from port <codeph>8000</codeph> on all model server pods.</p>
+        </info>
+      </step>
+      <step>
+        <cmd>On OpenShift, verify that the <codeph>ServiceMonitor</codeph> resource for inference scheduler metrics exists in your deployment namespace:
+</cmd>
+        <info>
+          <codeblock outputclass="language-terminal">$ kubectl get servicemonitors -n &lt;NAMESPACE&gt; -l app.kubernetes.io/component=llm-monitoring</codeblock>
+          <p>The output shows a <codeph>ServiceMonitor</codeph> resource with a name that begins with <codeph>kserve-llm-isvc-scheduler</codeph>.
+This resource scrapes EPP and inference scheduler metrics from the <codeph>metrics</codeph> port on the scheduler service.</p>
+        </info>
+      </step>
+      <step>
+        <cmd>On other Kubernetes platforms without the Prometheus Operator, configure your Prometheus instance to scrape the following targets in your deployment namespace:
+</cmd>
+        <info>
+          <div>
+            <table>
+              <tgroup cols="4">
+                <colspec colname="col_1" colwidth="20*"/>
+                <colspec colname="col_2" colwidth="20*"/>
+                <colspec colname="col_3" colwidth="20*"/>
+                <colspec colname="col_4" colwidth="40*"/>
+                <thead>
+                  <row>
+                    <entry>Component</entry>
+                    <entry>Port</entry>
+                    <entry>Path</entry>
+                    <entry>Pod selector</entry>
+                  </row>
+                </thead>
+                <tbody>
+                  <row>
+                    <entry>
+                      <p>vLLM engine</p>
+                    </entry>
+                    <entry>
+                      <p>
+                        <codeph>8000</codeph>
+                      </p>
+                    </entry>
+                    <entry>
+                      <p>
+                        <codeph>/metrics</codeph>
+                      </p>
+                    </entry>
+                    <entry>
+                      <p>Pods with the label <codeph>app: &lt;POOL_NAME&gt;</codeph>, where <codeph>&lt;POOL_NAME&gt;</codeph> is the name of your <codeph>InferencePool</codeph> resource.</p>
+                    </entry>
+                  </row>
+                  <row>
+                    <entry>
+                      <p>EPP and inference scheduler</p>
+                    </entry>
+                    <entry>
+                      <p>
+                        <codeph>9090</codeph>
+                      </p>
+                    </entry>
+                    <entry>
+                      <p>
+                        <codeph>/metrics</codeph>
+                      </p>
+                    </entry>
+                    <entry>
+                      <p>The EPP service, selected by the label <codeph>app: &lt;EPP_NAME&gt;</codeph>, where <codeph>&lt;EPP_NAME&gt;</codeph> is the name of your EPP deployment.</p>
+                    </entry>
+                  </row>
+                </tbody>
+              </tgroup>
+            </table>
+          </div>
+        </info>
+      </step>
+      <step>
+        <cmd>On all platforms, verify that Prometheus is scraping vLLM metrics by running the following PromQL query against your Prometheus instance:
+</cmd>
+        <info>
+          <codeblock outputclass="language-terminal">vllm:num_requests_running{namespace="&lt;NAMESPACE&gt;"}</codeblock>
+          <p>Replace <codeph>&lt;NAMESPACE&gt;</codeph> with your deployment namespace.</p>
+          <div>
+            <p>On OpenShift, run this query from the web console by navigating to <b>Observe</b> &gt; <b>Metrics</b>.</p>
+            <p>On other Kubernetes platforms, run this query by using your Prometheus web UI or API.</p>
+          </div>
+          <p>If the query returns results, Prometheus is successfully scraping vLLM metrics.</p>
+        </info>
+      </step>
+      <step>
+        <cmd>Verify that Prometheus is scraping EPP and inference scheduler metrics by running the following PromQL query:
+</cmd>
+        <info>
+          <codeblock outputclass="language-terminal">llm_d_inference_scheduler_disagg_decision_total{namespace="&lt;NAMESPACE&gt;"}</codeblock>
+          <p>Replace <codeph>&lt;NAMESPACE&gt;</codeph> with your deployment namespace.</p>
+          <p>If the query returns results, Prometheus is successfully scraping inference scheduler metrics.</p>
+          <note type="note">
+            <p>Metrics might take up to 60 seconds to appear after the <codeph>LLMInferenceService</codeph> is deployed.
+If metrics do not appear, verify that your monitoring stack is configured to scrape metrics from the deployment namespace.
+On OpenShift, verify that user workload monitoring or the OpenShift AI observability stack is enabled and that <codeph>PodMonitor</codeph> and <codeph>ServiceMonitor</codeph> resources are present.
+On other platforms, verify that the Prometheus scrape configuration targets the correct namespace, ports, and label selectors.</p>
+          </note>
+        </info>
+      </step>
+    </steps>
+  </taskbody>
+</task>

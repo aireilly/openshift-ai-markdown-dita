@@ -1,0 +1,16 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<!DOCTYPE map PUBLIC "-//OASIS//DTD DITA Map//EN" "map.dtd">
+<map id="GUID-345bb72f-c785-415c-a34b-2d498538d375">
+  <!-- Use a map to build the structure of your HTML output. -->
+  <title>Build and optimize RAG applications</title>
+  <topicref href="build-and-optimize-rag-applications.md" type="concept" format="markdown">
+    <mapref format="ditamap" href="rhoai-3-build-a-rag-application.ditamap" type="map">
+    </mapref>
+    <mapref format="ditamap" href="evaluating-rag-systems-with-ogx.ditamap" type="map">
+    </mapref>
+    <mapref format="ditamap" href="run-and-optimize-autorag.ditamap" type="map">
+    </mapref>
+    <mapref format="ditamap" href="autorag-evaluation-and-configuration.ditamap" type="map">
+    </mapref>
+  </topicref>
+</map>

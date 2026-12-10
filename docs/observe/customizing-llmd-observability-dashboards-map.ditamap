@@ -1,0 +1,13 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<!DOCTYPE map PUBLIC "-//OASIS//DTD DITA Map//EN" "map.dtd">
+<map id="customizing-llmd-observability-dashboards_customizing-llmd-observability-dashboards-map">
+  <title>Customize Distributed Inference with llm-d observability dashboards</title>
+  <topicref chunk="to-content" href="customizing-llmd-observability-dashboards.md" format="markdown">
+    <topicref href="interpret-and-customize-llmd-monitoring-views.md" toc="no" type="concept" format="markdown">
+      <topicref href="llmd-dashboard-panels-reference.md" toc="no" type="reference" format="markdown"/>
+      <topicref href="llmd-example-promql-queries.md" toc="no" type="reference" format="markdown"/>
+      <topicref href="llmd-grafana-dashboards.md" toc="no" type="task" format="markdown"/>
+      <topicref href="llmd-vllm-metrics-reference.md" toc="no" type="reference" format="markdown"/>
+    </topicref>
+  </topicref>
+</map>

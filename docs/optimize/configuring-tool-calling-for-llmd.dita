@@ -1,0 +1,226 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<!DOCTYPE task PUBLIC "-//OASIS//DTD DITA Task//EN" "task.dtd">
+<task id="configuring-tool-calling-for-llmd">
+  <title>Configure tool calling for Distributed Inference with llm-d deployments</title>
+  <shortdesc>Enable tool calling for models served through Distributed Inference with llm-d by adding vLLM tool calling arguments to the LLMInferenceService custom resource. The stack forwards these parameters to vLLM without modification.</shortdesc>
+  <taskbody>
+    <prereq>
+      <ul id="ul_1">
+        <li>You have deployed a model using Distributed Inference with llm-d.</li>
+        <li>The model you deployed supports tool calling. For supported models and parser values, see <xref format="html" href="https://docs.vllm.ai/en/v0.24.0/features/tool_calling.html#automatic-function-calling" scope="external">vLLM tool calling documentation</xref>.</li>
+      </ul>
+      <ul id="ul_2">
+        <li>You have <codeph>kubectl</codeph> installed and configured with access to your cluster.</li>
+      </ul>
+    </prereq>
+    <steps>
+      <step>
+        <cmd>Identify the correct <codeph>--tool-call-parser</codeph> value for your model. </cmd>
+        <info>
+          <p>The parser must match the chat template format used by the model. For the list of supported parsers by model, see <xref format="html" href="https://docs.vllm.ai/en/v0.24.0/features/tool_calling.html#automatic-function-calling" scope="external">vLLM tool calling documentation</xref>. Most supported models provide a compatible chat template, but some models also require an explicit <codeph>--chat-template</codeph>.</p>
+          <p>The parser requirement applies to requests that use the Chat Completions API or the Messages API.</p>
+        </info>
+      </step>
+      <step>
+        <cmd>Create or edit the <codeph>LLMInferenceService</codeph> custom resource to include the tool calling arguments. </cmd>
+        <info>
+          <p>Add <codeph>--enable-auto-tool-choice</codeph> and <codeph>--tool-call-parser</codeph> to the <codeph>VLLM_ADDITIONAL_ARGS</codeph> environment variable under <codeph>spec.template.containers</codeph> for the container named <codeph>main</codeph>. Save the following YAML to a file named <codeph>llminferenceservice.yaml</codeph>:</p>
+          <codeblock outputclass="language-yaml">apiVersion: serving.kserve.io/v1alpha2
+kind: LLMInferenceService
+metadata:
+  name: my-tool-calling-service
+  namespace: &lt;my_namespace&gt;
+spec:
+  replicas: 1
+  model:
+    uri: hf://RedHatAI/Qwen3.5-9B-FP8-dynamic
+    name: RedHatAI/Qwen3.5-9B-FP8-dynamic
+  router:
+    route: {}
+    gateway: {}
+    scheduler: {}
+  template:
+    containers:
+    - name: main
+      env:
+      - name: VLLM_ADDITIONAL_ARGS
+        value: &gt;-
+          --enable-auto-tool-choice
+          --tool-call-parser=qwen3_coder
+          --reasoning-parser=qwen3
+      resources:
+        limits:
+          cpu: '4'
+          memory: 32Gi
+          nvidia.com/gpu: "1"
+        requests:
+          cpu: '2'
+          memory: 16Gi
+          nvidia.com/gpu: "1"</codeblock>
+          <p>where:</p>
+          <dl>
+            <dlentry>
+              <dt> <codeph>--enable-auto-tool-choice</codeph> </dt>
+              <dd>Enables automatic tool choice for supported models. When a request uses <codeph>tool_choice="auto"</codeph>, the model can decide whether to return a text response or generate one or more tool calls. Automatic tool choice requires a compatible <codeph>--tool-call-parser</codeph> for the model. This flag defaults to <codeph>false</codeph> in vLLM, so it must be set explicitly.</dd>
+            </dlentry>
+            <dlentry>
+              <dt> <codeph>--tool-call-parser</codeph> </dt>
+              <dd>Specifies the parser that vLLM uses to extract tool calls from the model’s output. This value must match the chat template format of the model.</dd>
+            </dlentry>
+            <dlentry>
+              <dt> <codeph>--reasoning-parser</codeph> </dt>
+              <dd>Specifies the parser that vLLM uses to separate the model’s internal reasoning from its generated content. This flag does not enable reasoning in the model but tells the engine to treat reasoning and output separately. The reasoning parser is unrelated to tool calling but is recommended for this model.</dd>
+            </dlentry>
+          </dl>
+        </info>
+      </step>
+      <step>
+        <cmd>Apply the custom resource: </cmd>
+        <info>
+          <div>
+            <codeblock outputclass="language-terminal">$ kubectl apply -f llminferenceservice.yaml -n &lt;my_namespace&gt;</codeblock>
+          </div>
+        </info>
+      </step>
+      <step>
+        <cmd>Wait for the deployment to become ready: </cmd>
+        <info>
+          <div>
+            <codeblock outputclass="language-terminal">$ kubectl get llminferenceservice my-tool-calling-service -n &lt;my_namespace&gt; -w</codeblock>
+            <p>Example output:</p>
+            <codeblock outputclass="language-terminal">NAME                      READY   AGE
+my-tool-calling-service   True    3m</codeblock>
+            <p>The READY column shows <codeph>True</codeph> when the deployment is ready to serve requests.</p>
+          </div>
+        </info>
+      </step>
+    </steps>
+    <result>
+      <ol id="ol_1">
+        <li>Get the route URL for your model endpoint:
+          <div>
+            <codeblock outputclass="language-terminal">$ ROUTE_URL=$(kubectl get llmisvc -n &lt;my_namespace&gt; my-tool-calling-service -o jsonpath='{.status.url}')</codeblock>
+          </div>
+        </li>
+        <li>Send a tool calling request to verify the configuration:
+          <div>
+            <codeblock outputclass="language-terminal">$ curl -s -X POST "${ROUTE_URL}/v1/chat/completions" \
+  -H "Content-Type: application/json" \
+  -H "Authorization: Bearer &lt;token&gt;" \
+  -d '{
+    "model": "RedHatAI/Qwen3.5-9B-FP8-dynamic",
+    "temperature": 0,
+    "messages": [
+      {
+        "role": "system",
+        "content": "You are a helpful assistant with access to tools. Use the get_weather tool when asked about weather."
+      },
+      {
+        "role": "user",
+        "content": "What is the weather in San Francisco?"
+      }
+    ],
+    "tools": [
+      {
+        "type": "function",
+        "function": {
+          "name": "get_weather",
+          "description": "Get the current weather in a given location.",
+          "parameters": {
+            "type": "object",
+            "properties": {
+              "location": {
+                "type": "string",
+                "description": "City and state."
+              },
+              "unit": {
+                "type": "string",
+                "enum": ["celsius", "fahrenheit"]
+              }
+            },
+            "required": ["location"]
+          }
+        }
+      }
+    ],
+    "tool_choice": "auto"
+  }' | python3 -m json.tool</codeblock>
+            <p>Replace <codeph>&lt;token&gt;</codeph> with a valid authentication token for your Kubernetes cluster.</p>
+            <p>The <codeph>| python3 -m json.tool</codeph> part of the command is optional and formats the JSON output for readability.</p>
+            <p>Setting <codeph>"tool_choice": "auto"</codeph> in the request lets the model decide whether to call a tool based on the request content. If the application must generate a tool call, use <codeph>required</codeph> or a named function mode. Confirm that the deployed vLLM version, parser, backend, and strictness settings support the argument-schema enforcement your application requires. For the full list of <codeph>tool_choice</codeph> values, see <xref format="dita" href="supported-tool-calling-parameters-for-llmd.dita">Supported tool calling parameters for Distributed Inference with llm-d</xref>.</p>
+          </div>
+        </li>
+        <li>Verify the response contains a <codeph>tool_calls</codeph> array with <codeph>function.name</codeph> set to <codeph>get_weather</codeph> and <codeph>function.arguments</codeph> containing a <codeph>location</codeph> value.
+          <div>
+            <p>Example output:</p>
+            <codeblock outputclass="language-json">{
+    "id": "chatcmpl-abc123",
+    "object": "chat.completion",
+    "model": "RedHatAI/Qwen3.5-9B-FP8-dynamic",
+    "choices": [
+        {
+            "index": 0,
+            "message": {
+                "role": "assistant",
+                "content": null,
+                "tool_calls": [
+                    {
+                        "id": "call_abc123",
+                        "type": "function",
+                        "function": {
+                            "name": "get_weather",
+                            "arguments": "{\"location\": \"San Francisco, CA\"}"
+                        }
+                    }
+                ]
+            },
+            "finish_reason": "tool_calls"
+        }
+    ]
+}</codeblock>
+            <p>With <codeph>tool_choice</codeph> set to <codeph>auto</codeph>, a text response without tool calls can be valid. If the model does not call the tool when you expect it to, see <xref format="dita" href="troubleshooting-tool-calling-for-llmd.dita">Tool calling troubleshooting for Distributed Inference with llm-d</xref>.</p>
+            <p>After you verify that the response contains a tool call, continue the exchange by sending the function result back to the model in a follow-up request. For the Chat Completions API, use a message with <codeph>role</codeph> set to <codeph>tool</codeph>, the matching <codeph>tool_call_id</codeph>, and the function result. For the Messages API, use a <codeph>tool_result</codeph> content block that contains the function result. The Distributed Inference with llm-d stack preserves tool result messages in the same way as tool call requests. For step-by-step instructions, see <xref format="dita" href="complete-a-tool-calling-loop-through-the-messages-api.dita">Complete a tool-calling loop</xref>.</p>
+          </div>
+        </li>
+        <li>
+          <p>Verify the Messages API path:</p>
+          <codeblock outputclass="language-terminal">$ curl -s -X POST "${ROUTE_URL}/v1/messages" \
+  -H "Content-Type: application/json" \
+  -H "Authorization: Bearer &lt;token&gt;" \
+  -d '{
+    "model": "&lt;model_name&gt;",
+    "max_tokens": 128,
+    "messages": [{
+      "role": "user",
+      "content": "What is the weather in San Francisco?"
+    }],
+    "tools": [{
+      "name": "get_weather",
+      "description": "Get the current weather in a given location.",
+      "input_schema": {
+        "type": "object",
+        "properties": {"location": {"type": "string"}},
+        "required": ["location"]
+      }
+    }],
+    "tool_choice": {"type": "auto"}
+  }' | python3 -m json.tool</codeblock>
+          <p>Replace <codeph>&lt;token&gt;</codeph> and <codeph>&lt;model_name&gt;</codeph> with values for the deployed service. If the model selects a tool, the response contains a <codeph>tool_use</codeph> content block. With automatic tool choice, a text response without a tool call can also be valid. After your application executes a requested function, return its result in a <codeph>tool_result</codeph> content block with the matching <codeph>tool_use_id</codeph> in a follow-up Messages API request.</p>
+        </li>
+      </ol>
+    </result>
+  </taskbody>
+  <related-links>
+    <link format="dita" href="troubleshooting-tool-calling-for-llmd.dita">
+    </link>
+    <link format="dita" href="complete-a-tool-calling-loop-through-the-messages-api.dita">
+    </link>
+    <link format="dita" href="supported-tool-calling-parameters-for-llmd.dita">
+    </link>
+    <link format="dita" href="tool-calling-through-llmd.dita">
+    </link>
+    <link format="markdown" href="../_shared/ai-inference/3/3-6/extend/tools-using-custom-chat-templates-with-models.md#tools-using-custom-chat-templates-with-models">
+      <linktext>Using custom chat templates with models</linktext>
+    </link>
+  </related-links>
+</task>

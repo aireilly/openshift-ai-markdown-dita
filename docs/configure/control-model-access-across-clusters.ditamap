@@ -1,0 +1,62 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<!DOCTYPE map PUBLIC "-//OASIS//DTD DITA Map//EN" "map.dtd">
+<map id="publish-models-across-clusters-and-onboard-organizations">
+  <title>Control model access across multiple clusters</title>
+  <topicmeta>
+    <shortdesc>Connect Red Hat OpenShift AI clusters into one AI grid, publish model deployments once, and govern identity, subscriptions, and usage from a single control plane with one entry endpoint.</shortdesc>
+  </topicmeta>
+  <topicref format="markdown" href="control-model-access-across-clusters.md" locktitle="yes" navtitle="Control model access across multiple clusters">
+    <topicref format="markdown" href="choose-how-to-govern-model-access.md" locktitle="yes" navtitle="When to control access across clusters">
+    </topicref>
+    <topicref format="markdown" href="plan-ai-grid-model-access.md" locktitle="yes" navtitle="Plan model access across clusters">
+      <topicref href="ai-grid-concepts.md" locktitle="yes" navtitle="AI grid concepts" format="markdown">
+      </topicref>
+      <topicref href="ai-grid-governance-overview_3-6.md" locktitle="yes" navtitle="Roles and responsibilities" format="markdown">
+      </topicref>
+    </topicref>
+    <topicref format="markdown" href="connect-serving-sites-to-a-stable-model-endpoint.md" locktitle="yes" navtitle="Sites and stable model endpoints">
+    </topicref>
+    <topicref format="markdown" href="ai-grid-foundation-prerequisites-and-dependencies_3-6.md">
+    </topicref>
+    <topicref format="markdown" href="publish-serving-sites-as-ai-grid-providers.md" locktitle="yes" navtitle="Enroll a site into the grid">
+    </topicref>
+    <topicref format="markdown" href="manage-serving-sites-in-the-provider-console.md" locktitle="yes" navtitle="Manage sites in the provider console">
+    </topicref>
+    <topicref format="markdown" href="configure-serving-deployment-for-ai-grid-publication.md" locktitle="yes" navtitle="Configure a model deployment for publication">
+    </topicref>
+    <topicref format="markdown" href="onboard-organizations-and-govern-model-access.md" locktitle="yes" navtitle="Onboard organizations and govern model access">
+      <topicref href="configure-provider-subscriptions-and-entitlements.md" locktitle="yes" navtitle="Subscriptions and organization access" format="markdown">
+      </topicref>
+      <topicref href="ai-grid-provider-identity-onboarding-boundary.md" locktitle="yes" navtitle="Organization identity and access boundaries" format="markdown">
+      </topicref>
+      <topicref format="markdown" href="create-organization-subscription.md" locktitle="yes" navtitle="Create an organization subscription">
+      </topicref>
+    </topicref>
+    <topicref format="markdown" href="ai-grid-access-and-destination-authentication_3-6.md" locktitle="yes" navtitle="Application access and destination authentication boundaries">
+    </topicref>
+    <topicref format="markdown" href="operate-ai-grid-model-access.md" locktitle="yes" navtitle="Review readiness and publication status">
+    </topicref>
+    <topicref format="markdown" href="monitor-ai-grid-fleet-and-model-usage.md" locktitle="yes" navtitle="Monitor fleet health and usage" type="task">
+      <topicref format="markdown" href="cross-cluster-observability-overview.md" locktitle="yes" navtitle="Cross-cluster observability" type="concept">
+      </topicref>
+      <topicref format="markdown" href="configure-usage-log-forwarding-ai-grid.md" locktitle="yes" navtitle="Configure usage-log forwarding to the hub" type="task">
+      </topicref>
+      <topicref format="markdown" href="export-ai-grid-metrics-external-stack.md" locktitle="yes" navtitle="Export aggregated metrics to an external observability stack" type="task">
+      </topicref>
+    </topicref>
+    <topicref format="markdown" href="investigate-ai-grid-foundation-and-publication-issues.md" locktitle="yes" navtitle="Troubleshoot model access">
+      <topicref href="troubleshoot-ai-grid-model-access.md" locktitle="yes" navtitle="Model-access symptoms and checks" format="markdown">
+      </topicref>
+      <topicref href="ai-grid-foundation-and-enrollment-failures_3-6.md" locktitle="yes" navtitle="Troubleshoot grid and publication failures" format="markdown">
+      </topicref>
+      <topicref href="ai-grid-authentication-and-entitlement-failures_3-6.md" locktitle="yes" navtitle="Troubleshoot authentication and entitlement failures" format="markdown">
+      </topicref>
+    </topicref>
+    <topicref format="markdown" href="model-access-behavior-and-limits.md" locktitle="yes" navtitle="Behavior and limits">
+      <topicref href="ai-grid-status-and-readiness-reference_3-6.md" locktitle="yes" navtitle="Access, routing, and readiness boundaries" format="markdown">
+      </topicref>
+      <topicref href="ai-grid-known-limits_3-6.md" locktitle="yes" navtitle="Known limits" format="markdown">
+      </topicref>
+    </topicref>
+  </topicref>
+</map>

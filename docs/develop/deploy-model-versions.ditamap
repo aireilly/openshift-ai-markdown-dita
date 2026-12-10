@@ -1,0 +1,10 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<!DOCTYPE map PUBLIC "-//OASIS//DTD DITA Map//EN" "map.dtd">
+<map id="deploy-model-versions_deploy-model-versions">
+  <title>Deploy model versions</title>
+  <topicref chunk="to-content" href="deploy-model-versions.md" locktitle="yes" navtitle="Deploy model versions" format="markdown">
+    <topicref href="deploying-a-model-version-from-a-model-registry.md" locktitle="yes" navtitle="Deploy a model version from a model registry" toc="no" type="task" format="markdown"/>
+    <topicref href="editing-the-deployment-properties-of-a-model-deployed-by-using-the-model-serving-platform.md" locktitle="yes" navtitle="Edit the deployment properties of a model deployed by using the model serving platform" toc="no" type="task" format="markdown"/>
+    <topicref href="deleting-a-deployed-model-version-from-a-model-registry.md" locktitle="yes" navtitle="Delete a deployed model version from a model registry" toc="no" type="task" format="markdown"/>
+  </topicref>
+</map>

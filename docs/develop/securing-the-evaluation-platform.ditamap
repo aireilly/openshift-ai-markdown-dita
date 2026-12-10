@@ -1,0 +1,31 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<!DOCTYPE map PUBLIC "-//OASIS//DTD DITA Map//EN" "map.dtd">
+<map id="secure-the-evaluation-platform">
+  <title>Secure the evaluation platform</title>
+  <topicref chunk="to-content" href="securing-the-evaluation-platform.md" locktitle="yes" navtitle="Secure the evaluation platform" format="markdown">
+    <topicref href="secure-the-evaluation-platform.md" locktitle="yes" navtitle="Evaluation platform security and access control" toc="no" type="concept" format="markdown">
+    </topicref>
+    <topicref href="evalhub-configure-api-key-authentication.md" locktitle="yes" navtitle="Configure API key authentication for model endpoints" toc="no" type="task" format="markdown">
+    </topicref>
+    <topicref href="evalhub-authenticate-models-with-serviceaccount-token.md" locktitle="yes" navtitle="Authenticate models with a ServiceAccount token" toc="no" type="task" format="markdown">
+    </topicref>
+    <topicref format="markdown" href="evalhub-tenancy-modes-concept.md">
+      <topicref href="evalhub-deploy-per-tenant-proc.md" type="task" format="markdown">
+      </topicref>
+      <topicref format="markdown" href="evalhub-add-tenant-scoped-collection-configmap.md" type="task">
+      </topicref>
+      <topicref href="evalhub-add-tenant-scoped-provider-configmap.md" type="task" format="markdown">
+      </topicref>
+      <topicref href="evalhub-multi-tenancy.md" locktitle="yes" navtitle="EvalHub multi-tenancy" toc="no" type="concept" format="markdown">
+      </topicref>
+      <topicref href="evalhub-multi-tenancy-and-rbac.md" locktitle="yes" navtitle="EvalHub multi-tenancy and RBAC" toc="no" type="concept" format="markdown">
+      </topicref>
+    </topicref>
+    <topicref href="evalhub-set-up-a-tenant-namespace.md" locktitle="yes" navtitle="Set up a tenant namespace" toc="no" type="task" format="markdown">
+    </topicref>
+    <topicref href="evalhub-grant-access-to-evalhub.md" locktitle="yes" navtitle="Grant access to EvalHub" toc="no" type="task" format="markdown">
+    </topicref>
+    <topicref href="configure-a-custom-certificate-for-evalhub-to-connect-to-mlflow.dita" type="task">
+    </topicref>
+  </topicref>
+</map>

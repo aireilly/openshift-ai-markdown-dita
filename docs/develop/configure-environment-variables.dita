@@ -1,0 +1,73 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<!DOCTYPE concept PUBLIC "-//OASIS//DTD DITA Concept//EN" "concept.dtd">
+<concept id="configure-environment-variables">
+  <title>Environment variable types for workbenches</title>
+  <shortdesc>You can provide credentials, service endpoints, and runtime configuration to your workbench by adding environment variables in the <b>Environment variables</b> section of the workbench creation or edit form.
+Environment variables are injected into the workbench container at startup, so your notebooks and scripts can access them without hardcoding values.</shortdesc>
+  <conbody>
+    <p>When you add an environment variable, you first select a variable type.
+OpenShift AI provides three variable types for managing sensitive values:</p>
+    <dl>
+      <dlentry>
+        <dt>
+          <b>Secret</b>
+        </dt>
+        <dd>
+          <p>Creates a new Kubernetes Secret in the project namespace.
+You enter key-value pairs directly in the form or upload them from a file.
+Use this option for one-off credentials specific to a single workbench, such as API tokens or database passwords.
+Within the <b>Secret</b> type, you can choose one of the following data entry methods:</p>
+          <ul>
+            <li><b>Key / value</b>: Enter key-value pairs manually.</li>
+            <li><b>Upload</b>: Import key-value pairs from an environment file.</li>
+          </ul>
+        </dd>
+      </dlentry>
+      <dlentry>
+        <dt>
+          <b>Existing secret</b>
+        </dt>
+        <dd>References a pre-existing Kubernetes Secret by name without displaying or duplicating its values.
+Use this option for credentials managed outside OpenShift AI by your platform team or external tools such as External Secrets Operator, HashiCorp Vault, ArgoCD, or <codeph>kubectl</codeph>.
+You can select one or more secrets from a searchable dropdown and choose to inject all keys or specific keys from each secret.</dd>
+      </dlentry>
+      <dlentry>
+        <dt>
+          <b>Config Map</b>
+        </dt>
+        <dd>Creates a new Kubernetes ConfigMap for non-sensitive configuration data.
+Use this option for settings that do not require encryption, such as feature flags, endpoint URLs, or runtime parameters.</dd>
+      </dlentry>
+    </dl>
+    <note type="important">
+      <p>The <b>Existing secret</b> option supports only Kubernetes Secrets of type <codeph>Opaque</codeph>.
+Referencing existing ConfigMaps as workbench environment variables through the dashboard is not supported in this release.</p>
+    </note>
+    <p id="_existing_secrets_compared_with_connections" outputclass="title sect1">
+      <b>Existing secrets compared with connections</b>
+    </p>
+    <p>OpenShift AI provides two distinct mechanisms for attaching external credentials to a workbench: existing secret references and connections.
+Choosing the right mechanism depends on who manages the credentials and how they are consumed.</p>
+    <p>Existing secret references are best for raw Kubernetes Secrets managed outside OpenShift AI by platform teams or external tools.
+Secret values are never displayed in the dashboard, and the workbench accesses them through individual <codeph>secretKeyRef</codeph> entries in its container specification.
+Existing secret references are not reusable across workbenches: each workbench independently references the secrets it needs.</p>
+    <p>Connections are OpenShift AI-managed typed abstractions for reusable data connections such as S3 object storage, databases, or URIs.
+Connections have lifecycle tracking in the dashboard, display editable field values, and can be shared across multiple workbenches within a project.
+For reusable credentials such as S3 or database connections, use the <b>Connections</b> section of the workbench form instead of existing secret references.</p>
+    <p id="_secret_eligibility_for_the_existing_secret_dropdown" outputclass="title sect1">
+      <b>Secret eligibility for the existing secret dropdown</b>
+    </p>
+    <p>Only secrets that meet all of the following criteria appear in the <b>Existing secret</b> dropdown:</p>
+    <ul>
+      <li>The secret type is <codeph>Opaque</codeph>.</li>
+      <li>The secret does not have connection-type annotations (<codeph>opendatahub.io/connection-type-protocol</codeph> or <codeph>opendatahub.io/connection-type-ref</codeph>).</li>
+      <li>The secret does not have the <codeph>opendatahub.io/dashboard=true</codeph> label, which indicates a dashboard-managed resource.</li>
+      <li>The secret is in the same namespace as the data science project.</li>
+    </ul>
+    <p>If your platform team provisions secrets by using external tools and those secrets are not displayed in the dropdown, verify that the secrets meet these criteria.</p>
+    <note type="note">
+      <p>Secret values are never displayed in the OpenShift AI dashboard.
+Only key names are visible when you expand a secret reference in the workbench form.</p>
+    </note>
+  </conbody>
+</concept>

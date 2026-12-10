@@ -1,0 +1,11 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<!DOCTYPE map PUBLIC "-//OASIS//DTD DITA Map//EN" "map.dtd">
+<map id="nemo-guardrails-library-flows_nemo-guardrails-library-flows">
+  <title>Find detector types and configuration patterns</title>
+  <topicref chunk="to-content" href="nemo-guardrails-library-flows.md" locktitle="yes" navtitle="Find detector types and configuration patterns" format="markdown">
+    <topicref href="find-detector-types-and-configuration-patterns.md" locktitle="yes" navtitle="Find detector types and configuration patterns" toc="no" type="concept" format="markdown">
+      <topicref href="nemo-guardrails-library-flows-reference.md" locktitle="yes" navtitle="Understand NeMo library flows and dependencies" toc="no" type="reference" format="markdown"/>
+      <topicref href="common-guardrail-configuration-examples.md" locktitle="yes" navtitle="Use common configuration examples" toc="no" type="reference" format="markdown"/>
+    </topicref>
+  </topicref>
+</map>

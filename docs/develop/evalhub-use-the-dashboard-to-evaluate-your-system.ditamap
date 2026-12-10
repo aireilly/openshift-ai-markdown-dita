@@ -1,0 +1,21 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<!DOCTYPE map PUBLIC "-//OASIS//DTD DITA Map//EN" "map.dtd">
+<map id="evalhub-use-the-dashboard-to-evaluate-your-system">
+  <title>Evaluate your system by using the OpenShift AI dashboard</title>
+  <topicref href="evalhub-use-the-dashboard-to-evaluate-your-system.md" locktitle="yes" navtitle="Evaluate your system by using the OpenShift AI dashboard" format="markdown">
+    <topicref href="evalhub-dashboard-evaluation-requirements.md" locktitle="yes" navtitle="Requirements for dashboard-based evaluations" format="markdown">
+    </topicref>
+    <topicref href="evalhub-evaluate-using-collections-gallery-ui.dita" type="task">
+    </topicref>
+    <topicref href="evalhub-create-a-custom-collection-in-collections-ui.md" format="markdown" type="task">
+    </topicref>
+    <topicref href="evalhub-submit-evaluation-job-dashboard.md" format="markdown" type="task">
+    </topicref>
+    <topicref href="evalhub-evaluation-run-comparison.md" locktitle="yes" navtitle="Evaluation run comparison" format="markdown">
+    </topicref>
+    <topicref href="evalhub-comparison-limitations.md" locktitle="yes" navtitle="Evaluation run comparison limitations" format="markdown" type="reference">
+    </topicref>
+    <topicref href="evalhub-compare-evaluation-runs.md" locktitle="yes" navtitle="Compare evaluation runs in the OpenShift AI dashboard" format="markdown" type="task">
+    </topicref>
+  </topicref>
+</map>

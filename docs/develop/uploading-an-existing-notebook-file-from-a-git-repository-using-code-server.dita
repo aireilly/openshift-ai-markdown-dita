@@ -1,0 +1,49 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<!DOCTYPE task PUBLIC "-//OASIS//DTD DITA Task//EN" "task.dtd">
+<task id="uploading-an-existing-notebook-file-from-a-git-repository-using-code-server">
+  <title>Upload an existing notebook file from a Git repository by using code-server</title>
+  <shortdesc>You can use the code-server user interface to clone a Git repository into your workspace to continue your work or integrate files from an external project.</shortdesc>
+  <taskbody>
+    <prereq>
+      <ul>
+        <li>You have a running code-server workbench.</li>
+        <li>You have read access for the Git repository you want to clone.</li>
+      </ul>
+    </prereq>
+    <steps>
+      <step>
+        <cmd>Copy the HTTPS URL for the Git repository. </cmd>
+        <info>
+          <ul>
+            <li>In GitHub, click <b>⤓ Code</b> → <b>HTTPS</b> and then click the <b>Copy URL to clipboard</b> icon.</li>
+            <li>In GitLab, click <b>Code</b> and then click the <b>Copy URL</b> icon under <b>Clone with HTTPS</b>.</li>
+          </ul>
+        </info>
+      </step>
+      <step>
+        <cmd>In your code-server window, from the Activity Bar, select the menu icon (<image href="../images/codeserver-menu-icon.png" id="image_1" placement="inline">
+            <alt>Menu icon</alt></image>) → <b>View</b> → <b>Command Palette</b>.</cmd>
+      </step>
+      <step>
+        <cmd>In the Command Palette, enter <codeph>Git: Clone</codeph>, and then select <codeph>Git: Clone</codeph> from the list.</cmd>
+      </step>
+      <step>
+        <cmd>Paste the HTTPS URL of the repository that contains your notebook file, and then press Enter.</cmd>
+      </step>
+      <step>
+        <cmd>If prompted, enter your username and password for the Git repository.</cmd>
+      </step>
+      <step>
+        <cmd>Select a folder to clone the repository into, and then click <b>OK</b>.</cmd>
+      </step>
+      <step>
+        <cmd>When the repository is cloned, a dialog opens asking if you want to open the cloned repository. Click <b>Open</b> in the dialog.</cmd>
+      </step>
+    </steps>
+    <result>
+      <ul>
+        <li>Check that the contents of the repository are visible in the code-server Explorer view, or run the <codeph>ls</codeph> command in the terminal to verify that the repository shows as a directory.</li>
+      </ul>
+    </result>
+  </taskbody>
+</task>

@@ -1,0 +1,10 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<!DOCTYPE map PUBLIC "-//OASIS//DTD DITA Map//EN" "map.dtd">
+<map id="configure-external-storage-for-rag">
+  <title>Configure external storage for RAG</title>
+  <topicref chunk="to-content" href="configure-external-storage-for-rag.md" locktitle="yes" navtitle="Configure external storage for RAG" format="markdown">
+    <topicref href="external-s3-provider-for-files-endpoint.md" locktitle="yes" navtitle="External S3-compatible provider for the /v1/files endpoint" toc="no" type="concept" format="markdown"/>
+    <topicref href="creating-secrets-for-the-external-s3-compatible-files-provider.md" locktitle="yes" navtitle="Create secrets for the external S3-compatible files provider" toc="no" type="task" format="markdown"/>
+    <topicref href="configuring-external-s3-compatible-providers-for-the-files-endpoint.md" locktitle="yes" navtitle="Configure the external S3-compatible provider for the /v1/files endpoint" toc="no" type="task" format="markdown"/>
+  </topicref>
+</map>

@@ -1,0 +1,241 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<!DOCTYPE task PUBLIC "-//OASIS//DTD DITA Task//EN" "task.dtd">
+<task id="deploying-models-using-multiple-gpu-nodes">
+  <title>Deploy models by using multiple GPU nodes</title>
+  <shortdesc>Deploy models across multiple GPU nodes to handle large models, such as large language models (LLMs).</shortdesc>
+  <taskbody>
+    <prereq>
+      <ul>
+        <li>You have cluster administrator privileges for your OpenShift cluster.</li>
+        <li>You have installed the OpenShift CLI (<codeph>oc</codeph>) as described in the appropriate documentation for your cluster:
+<ul><li><xref format="html" href="https://docs.redhat.com/en/documentation/openshift_container_platform/4.20/html/cli_tools/openshift-cli-oc#installing-openshift-cli" scope="external">Installing the OpenShift CLI</xref> for OpenShift Container Platform</li><li><xref format="html" href="https://docs.redhat.com/en/documentation/red_hat_openshift_service_on_aws/4/html/cli_tools/openshift-cli-oc#installing-openshift-cli" scope="external">Installing the OpenShift CLI</xref> for Red Hat OpenShift Service on AWS</li></ul></li>
+        <li>You have enabled the operators for your GPU type, such as Node Feature Discovery Operator, NVIDIA GPU Operator. For more information about enabling accelerators, see <xref href="../install/enabling-accelerators.md#enabling-accelerators" format="markdown">Enabling accelerators</xref>.
+<ul><li>You are using an NVIDIA GPU (<codeph>nvidia.com/gpu</codeph>).</li><li>You have specified the GPU type through either the <codeph>ServingRuntime</codeph> or <codeph>InferenceService</codeph>. If the GPU type specified in the <codeph>ServingRuntime</codeph> differs from what is set in the <codeph>InferenceService</codeph>, both GPU types are assigned to the resource and can cause errors.</li></ul></li>
+        <li>You have enabled KServe on your cluster.</li>
+        <li>You have only one head pod in your setup. Do not adjust the replica count using the <codeph>min_replicas</codeph> or <codeph>max_replicas</codeph> settings in the <codeph>InferenceService</codeph>. Creating additional head pods can cause them to be excluded from the Ray cluster.</li>
+        <li><b>To deploy from a PVC</b>: You have a persistent volume claim (PVC) set up and configured for ReadWriteMany (RWX) access mode.</li>
+        <li><b>To deploy from an OCI container image</b>:
+<ul><li>You have stored a model in an OCI container image.</li><li>If the model is stored in a private OCI repository, you have configured an image pull secret.</li></ul></li>
+      </ul>
+    </prereq>
+    <context>
+      <p>You can serve models on Red Hat OpenShift AI across multiple GPU nodes using the vLLM serving framework. Multi-node inferencing uses the <codeph>vllm-multinode-runtime</codeph> custom runtime, which uses the same image as the <b>vLLM NVIDIA GPU ServingRuntime for KServe</b> runtime and also includes information necessary for multi-GPU inferencing.</p>
+      <p>You can deploy the model from a persistent volume claim (PVC) or from an Open Container Initiative (OCI) container image.</p>
+      <note type="important">
+        <p><b>Deploying models by using multiple GPU nodes</b> is currently available in Red Hat OpenShift AI as a Technology Preview feature only. Technology Preview features are not supported with Red Hat production service level agreements (SLAs) and might not be functionally complete. Red Hat does not recommend using them in production. These features provide early access to upcoming product features, enabling customers to test functionality and provide feedback during the development process.</p>
+        <p>For more information about the support scope of Red Hat Technology Preview features, see <xref format="html" href="https://access.redhat.com/support/offerings/techpreview" scope="external">Technology Preview Features Support Scope</xref></p>
+      </note>
+    </context>
+    <steps>
+      <step>
+        <cmd>In a terminal window, if you are not already logged in to your OpenShift cluster as a cluster administrator, log in to the OpenShift CLI as shown in the following example:
+</cmd>
+        <info>
+          <codeblock>$ oc login &lt;openshift_cluster_url&gt; -u &lt;admin_username&gt; -p &lt;password&gt;</codeblock>
+        </info>
+      </step>
+      <step>
+        <cmd>Select or create a namespace for deploying the model. For example, run the following command to create the <codeph>kserve-demo</codeph> namespace:
+</cmd>
+        <info>
+          <codeblock>oc new-project kserve-demo</codeblock>
+        </info>
+      </step>
+      <step>
+        <cmd><b>(Deploying a model from a PVC only)</b> Create a PVC for model storage in the namespace where you want to deploy the model. Create a storage class using <codeph>Filesystem volumeMode</codeph> and use this storage class for your PVC. The storage size must be larger than the size of the model files on disk. For example:
+</cmd>
+        <info>
+          <note type="note">If you have already configured a PVC or are deploying a model from an OCI container image, you can skip this step.</note>
+          <codeblock>kubectl apply -f -
+apiVersion: v1
+kind: PersistentVolumeClaim
+metadata:
+  name: granite-8b-code-base-pvc
+spec:
+  accessModes:
+    - ReadWriteMany
+  volumeMode: Filesystem
+  resources:
+    requests:
+      storage: &lt;model size&gt;
+  storageClassName: &lt;storage class&gt;</codeblock>
+        </info>
+        <substeps>
+          <substep>
+            <cmd>Create a pod to download the model to the PVC you created. Update the sample YAML with your bucket name, model path, and credentials:
+</cmd>
+            <info>
+              <codeblock>apiVersion: v1
+kind: Pod
+metadata:
+  name: download-granite-8b-code
+  labels:
+    name: download-granite-8b-code
+spec:
+  volumes:
+    - name: model-volume
+      persistentVolumeClaim:
+        claimName: granite-8b-code-base-pvc
+  restartPolicy: Never
+  initContainers:
+    - name: fix-volume-permissions
+      image: quay.io/quay/busybox@sha256:92f3298bf80a1ba949140d77987f5de081f010337880cd771f7e7fc928f8c74d
+      command: ["sh"]
+      args: ["-c", "mkdir -p /mnt/models/$(MODEL_PATH) &amp;&amp; chmod -R 777 /mnt/models"]
+      volumeMounts:
+        - mountPath: "/mnt/models/"
+          name: model-volume
+      env:
+        - name: MODEL_PATH
+          value: &lt;model path&gt;
+  containers:
+    - resources:
+        requests:
+          memory: 40Gi
+      name: download-model
+      imagePullPolicy: IfNotPresent
+      image: quay.io/opendatahub/kserve-storage-initializer:v0.14
+      args:
+        - 's3://$(BUCKET_NAME)/$(MODEL_PATH)/'
+        - /mnt/models/$(MODEL_PATH)
+      env:
+        - name: AWS_ACCESS_KEY_ID
+          value: &lt;id&gt;
+        - name: AWS_SECRET_ACCESS_KEY
+          value: &lt;secret&gt;
+        - name: BUCKET_NAME
+          value: &lt;bucket_name&gt;
+        - name: MODEL_PATH
+          value: &lt;model path&gt;
+        - name: S3_USE_HTTPS
+          value: "1"
+        - name: AWS_ENDPOINT_URL
+          value: &lt;AWS endpoint&gt;
+        - name: awsAnonymousCredential
+          value: 'false'
+        - name: AWS_DEFAULT_REGION
+          value: &lt;region&gt;
+        - name: S3_VERIFY_SSL
+          value: 'true'
+      volumeMounts:
+        - mountPath: "/mnt/models/"
+          name: model-volume</codeblock>
+              <p>Where:</p>
+              <ul>
+                <li><codeph>chmod -R 777</codeph>: The <codeph>chmod</codeph> operation is permitted only if your pod is running as root. Remove <codeph>chmod -R 777</codeph> from the arguments if you are not running the pod as root.</li>
+                <li><codeph>MODEL_PATH</codeph>: Specify the path to the model.</li>
+                <li><codeph>image</codeph>: The value for <codeph>containers.image</codeph>, located in your <codeph>InferenceService</codeph>. To access this value, run the following command: <codeph>oc get configmap inferenceservice-config -n redhat-ods-operator -oyaml | grep kserve-storage-initializer:</codeph></li>
+                <li><codeph>AWS_ACCESS_KEY_ID</codeph>: The access key ID to your S3 bucket.</li>
+                <li><codeph>AWS_SECRET_ACCESS_KEY</codeph>: The secret access key to your S3 bucket.</li>
+                <li><codeph>BUCKET_NAME</codeph>: The name of your S3 bucket.</li>
+                <li><codeph>AWS_ENDPOINT_URL</codeph>: The endpoint to your S3 bucket.</li>
+                <li><codeph>AWS_DEFAULT_REGION</codeph>: The region for your S3 bucket if using an AWS S3 bucket. If using other S3-compatible storage, such as ODF or Minio, you can remove the <codeph>AWS_DEFAULT_REGION</codeph> environment variable.</li>
+                <li><codeph>S3_VERIFY_SSL</codeph>: If you encounter SSL errors, change <codeph>S3_VERIFY_SSL</codeph> to <codeph>false</codeph>.</li>
+              </ul>
+            </info>
+          </substep>
+        </substeps>
+      </step>
+      <step>
+        <cmd>Create the <codeph>vllm-multinode-runtime</codeph> custom runtime in your project namespace:
+</cmd>
+        <info>
+          <codeblock>oc process vllm-multinode-runtime-template -n redhat-ods-applications|oc apply -n kserve-demo -f -</codeblock>
+        </info>
+      </step>
+      <step>
+        <cmd>Deploy the model using the following <codeph>InferenceService</codeph> configuration:
+</cmd>
+        <info>
+          <codeblock>apiVersion: serving.kserve.io/v1beta1
+kind: InferenceService
+metadata:
+  annotations:
+    serving.kserve.io/deploymentMode: RawDeployment
+    serving.kserve.io/autoscalerClass: external
+  name: &lt;inference service name&gt;
+spec:
+  predictor:
+    model:
+      modelFormat:
+        name: vLLM
+      runtime: vllm-multinode-runtime
+      storageUri: &lt;storage_uri_path&gt;
+    workerSpec: {}</codeblock>
+          <p>Where:</p>
+          <ul>
+            <li><codeph>storageUri</codeph>: Specify the path to your model based on your deployment method:
+<ul><li><b>For PVC</b>: <codeph>pvc://&lt;pvc_name&gt;/&lt;model_path&gt;</codeph></li><li><b>For an OCI container image</b>: <codeph>oci://&lt;registry_host&gt;/&lt;org_or_username&gt;/&lt;repository_name&gt;&lt;tag_or_digest&gt;</codeph></li></ul></li>
+            <li><codeph>workerSpec</codeph>: The following configuration can be added to the <codeph>InferenceService</codeph>:
+<ul><li><codeph>workerSpec.tensorParallelSize</codeph>: Determines how many GPUs are used per node. The GPU type count in both the head and worker node deployment resources is updated automatically. Ensure that the value of <codeph>workerSpec.tensorParallelSize</codeph> is at least <codeph>1</codeph>.</li><li><codeph>workerSpec.pipelineParallelSize</codeph>: Determines how many nodes are used to balance the model in deployment. This variable represents the total number of nodes, including both the head and worker nodes. Ensure that the value of <codeph>workerSpec.pipelineParallelSize</codeph> is at least <codeph>2</codeph>. Do not modify this value in production environments.
+<note type="note">You may need to specify additional arguments, depending on your environment and model size.</note></li></ul></li>
+          </ul>
+        </info>
+      </step>
+      <step>
+        <cmd>Deploy the model by applying the <codeph>InferenceService</codeph> configuration:
+</cmd>
+        <info>
+          <codeblock>oc apply -f &lt;inference-service-file.yaml&gt;</codeblock>
+        </info>
+      </step>
+    </steps>
+    <result>
+      <p>To confirm that you have set up your environment to deploy models on multiple GPU nodes, check the GPU resource status, the <codeph>InferenceService</codeph> status, the Ray cluster status, and send a request to the model.</p>
+      <ul>
+        <li>Check the GPU resource status:
+<ul><li>Retrieve the pod names for the head and worker nodes:
+<codeblock># Get pod name
+podName=$(oc get pod -l app=isvc.granite-8b-code-base-pvc-predictor --no-headers|cut -d' ' -f1)
+workerPodName=$(oc get pod -l app=isvc.granite-8b-code-base-pvc-predictor-worker --no-headers|cut -d' ' -f1)
+
+oc wait --for=condition=ready pod/${podName} --timeout=300s
+# Check the GPU memory size for both the head and worker pods:
+echo "### HEAD NODE GPU Memory Size"
+kubectl exec $podName -- nvidia-smi
+echo "### Worker NODE GPU Memory Size"
+kubectl exec $workerPodName -- nvidia-smi</codeblock><codeblock>+-----------------------------------------------------------------------------------------+
+| NVIDIA-SMI 550.90.07              Driver Version: 550.90.07      CUDA Version: 12.4     |
+|-----------------------------------------+------------------------+----------------------+
+| GPU  Name                 Persistence-M | Bus-Id          Disp.A | Volatile Uncorr. ECC |
+| Fan  Temp   Perf          Pwr:Usage/Cap |           Memory-Usage | GPU-Util  Compute M. |
+|                                         |                        |               MIG M. |
+|=========================================+========================+======================|
+|   0  NVIDIA A10G                    On  |   00000000:00:1E.0 Off |                    0 |
+|  0%   33C    P0             71W /  300W |19031MiB /  23028MiB &lt;1&gt;|      0%      Default |
+|                                         |                        |                  N/A |
++-----------------------------------------+------------------------+----------------------+
+         ...
++-----------------------------------------------------------------------------------------+
+| NVIDIA-SMI 550.90.07              Driver Version: 550.90.07      CUDA Version: 12.4     |
+|-----------------------------------------+------------------------+----------------------+
+| GPU  Name                 Persistence-M | Bus-Id          Disp.A | Volatile Uncorr. ECC |
+| Fan  Temp   Perf          Pwr:Usage/Cap |           Memory-Usage | GPU-Util  Compute M. |
+|                                         |                        |               MIG M. |
+|=========================================+========================+======================|
+|   0  NVIDIA A10G                    On  |   00000000:00:1E.0 Off |                    0 |
+|  0%   30C    P0             69W /  300W |18959MiB /  23028MiB &lt;2&gt;|      0%      Default |
+|                                         |                        |                  N/A |
++-----------------------------------------+------------------------+----------------------+</codeblock><p>Confirm that the model loaded properly by checking the values of &lt;1&gt; and &lt;2&gt;. If the model did not load, the value of these fields is <codeph>0MiB</codeph>.</p></li></ul></li>
+        <li>Verify the status of your <codeph>InferenceService</codeph> using the following command:
+NOTE: In the Technology Preview, you can only use port forwarding for inferencing.
+<codeblock>oc wait --for=condition=ready pod/${podName} -n $DEMO_NAMESPACE --timeout=300s
+export MODEL_NAME=granite-8b-code-base-pvc</codeblock><codeblock>   NAME                 URL                                                   READY   PREV   LATEST   PREVROLLEDOUTREVISION   LATESTREADYREVISION                          AGE
+   granite-8b-code-base-pvc   http://granite-8b-code-base-pvc.default.example.com</codeblock></li>
+        <li>Send a request to the model to confirm that the model is available for inference:
+<codeblock>oc wait --for=condition=ready pod/${podName} -n vllm-multinode --timeout=300s
+
+oc port-forward $podName 8080:8080 &amp;
+
+curl http://localhost:8080/v1/completions \
+       -H "Content-Type: application/json" \
+       -d "{
+            'model': "$MODEL_NAME",
+            'prompt': 'At what temperature does Nitrogen boil?',
+            'max_tokens': 100,
+            'temperature': 0
+        }"</codeblock></li>
+      </ul>
+    </result>
+  </taskbody>
+</task>

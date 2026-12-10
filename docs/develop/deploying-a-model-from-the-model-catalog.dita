@@ -1,0 +1,151 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<!DOCTYPE task PUBLIC "-//OASIS//DTD DITA Task//EN" "task.dtd">
+<task id="deploying-a-model-from-the-model-catalog">
+  <title>Deploy a model from the model catalog</title>
+  <shortdesc>You can deploy models directly from the model catalog.</shortdesc>
+  <taskbody>
+    <prereq>
+      <ul>
+        <li>You have completed the prerequisites in <xref href="../deploy/deploying-models-on-the-model-serving-platform.md#deploying-models-on-the-model-serving-platform" format="markdown">Deploying models</xref>.</li>
+        <li>The model registry component is enabled in your OpenShift AI deployment. For more information, see <xref href="enabling-the-model-registry-component.md#enabling-the-model-registry-component" format="markdown">Enabling the model registry component</xref>.</li>
+      </ul>
+    </prereq>
+    <context>
+      <note type="note">
+        <p>OpenShift AI model serving deployments use the global cluster pull secret to pull models in OCI-compliant ModelCar format from the catalog.</p>
+        <p>For more information about using pull secrets in OpenShift, see <xref format="html" href="https://docs.redhat.com/en/documentation/openshift_container_platform/4.20/html/images/managing-images#images-update-global-pull-secret_using-image-pull-secrets" scope="external">Updating the global cluster pull secret</xref> in the OpenShift documentation.</p>
+      </note>
+    </context>
+    <steps>
+      <step>
+        <cmd>From the OpenShift AI dashboard, click <b>AI hub</b> → <b>Models</b> → <b>Catalog</b>.</cmd>
+      </step>
+      <step>
+        <cmd>The <b>Catalog</b> page provides a high-level view of available models, including the model category, name, description, and labels such as task, license, and provider.</cmd>
+      </step>
+      <step>
+        <cmd>You can use the search bar to search by model name, description, or provider.</cmd>
+      </step>
+      <step>
+        <cmd>You can use the filter menu to search and select filters by task, provider, or license.</cmd>
+      </step>
+      <step>
+        <cmd>Click the name of a model to view the model details page.</cmd>
+      </step>
+      <step>
+        <cmd>Click <b>Deploy model</b> to display the <b>Deploy a model</b> wizard.</cmd>
+      </step>
+      <step>
+        <cmd>On the <b>Model details</b> page, in the <b>Model type</b> field, you can select <b>Generative AI model</b> or <b>Predictive model</b>. The default model type in the catalog is generative.
+</cmd>
+        <info>
+          <note type="note">
+            <p>For models in the catalog, the <b>Model details</b> page displays read-only information in the <b>Model location</b> and <b>URI</b> fields.</p>
+          </note>
+        </info>
+      </step>
+      <step>
+        <cmd>In the <b>Model deployment</b> page, configure the deployment as follows:
+</cmd>
+        <substeps>
+          <substep>
+            <cmd>From the <b>Project</b> list, select the project in which to deploy your model.</cmd>
+          </substep>
+          <substep>
+            <cmd>In the <b>Model deployment name</b> field, enter a unique name for your model deployment. This field is autofilled with the model name by default.
+</cmd>
+            <info>
+              <p>This is the name of the inference service created when the model is deployed.</p>
+            </info>
+          </substep>
+          <substep>
+            <cmd>Optional: Click <b>Edit resource name</b>, and enter a specific name in the <b>Resource name</b> field. By default, the resource name matches the name of the model deployment.
+</cmd>
+            <info>
+              <note type="important">
+                <p>Resource names are what your resources are labeled as in OpenShift. Your resource name cannot exceed 253 characters, must consist of lowercase alphanumeric characters or '-', and must start and end with an alphanumeric character. You cannot edit resource names after creation.</p>
+                <p>The resource name must not match the name of any other model deployment resource in your OpenShift cluster.</p>
+              </note>
+            </info>
+          </substep>
+          <substep>
+            <cmd>In the <b>Description</b> field, enter a description of your deployment.</cmd>
+          </substep>
+          <substep>
+            <cmd>From the <b>Hardware profile</b> list, select a hardware profile. Models provided in the catalog use the <codeph>default-profile</codeph>.</cmd>
+          </substep>
+          <substep>
+            <cmd>Optional: To modify the default resource allocation, click <b>Customize resource requests and limits</b> and enter new values for the CPU and memory requests and limits.</cmd>
+          </substep>
+          <substep>
+            <cmd>In the <b>Serving runtime</b> field, select one of the following options:
+</cmd>
+            <info>
+              <ul>
+                <li>
+                  <b>Auto-select the best runtime for your model based on model type, model format, and hardware profile</b>
+                  <p>The system analyzes the selected model framework and your available hardware profiles to recommend a serving runtime.</p>
+                </li>
+                <li>
+                  <b>Select from a list of serving runtimes, including custom ones</b>
+                  <p>Select this option to manually choose a runtime from the list of global and project-scoped serving runtime templates.</p>
+                  <p>For more information about how the system determines the best runtime and administrator overrides, see <xref href="../deploy/automatic-selection-of-serving-runtimes.md#automatic-selection-of-serving-runtimes" format="markdown">Automatic selection of serving runtimes</xref>.</p>
+                </li>
+              </ul>
+            </info>
+          </substep>
+          <substep>
+            <cmd>Optional: For predictive AI models only, you can select a framework from the <b>Model framework (name - version)</b> list. This field is not displayed for generative AI models.</cmd>
+          </substep>
+          <substep>
+            <cmd>In the <b>Number of model server replicas to deploy</b> field, specify a value.</cmd>
+          </substep>
+          <substep>
+            <cmd>Click <b>Next</b>.</cmd>
+          </substep>
+        </substeps>
+      </step>
+      <step>
+        <cmd>On the <b>Advanced settings</b> page, configure the following options:
+</cmd>
+        <info>
+          <ul>
+            <li>Select the <b>Add as AI asset endpoint</b> checkbox if you want to add your gen AI model endpoint to the <b>Gen AI studio</b> → <b>AI asset endpoints</b> page.
+<ul><li>In the <b>Use case</b> field, enter the types of tasks that your model performs, such as chat, multimodal, or natural language processing.
+<note type="note"><p>You must add your model as an AI asset endpoint to test your model on the <b>Gen AI studio</b> → <b>playground</b> page.</p></note></li></ul></li>
+            <li>To require token authentication for inference requests to the deployed model, select <b>Require token authentication</b>.</li>
+            <li>In the <b>Service account name</b> field, enter the service account name that the token will be generated for.
+<ul><li>To add an additional service account, click <b>Add a service account</b> and enter another service account name.</li></ul></li>
+            <li>In the <b>Configuration parameters</b> section:
+<ul><li>Select <b>Add custom runtime arguments</b>, and then enter arguments in the text field.</li><li>Select <b>Add custom runtime environment variables</b>, and then click <b>Add variable</b> to enter custom variables in the text field.</li></ul></li>
+            <li>In the <b>Deployment strategy</b> section, select one of the following options:
+<ul><li><b>Rolling update</b>: Existing inference service pods are terminated <i>after</i> new pods are started. This ensures zero downtime and continuous availability. This is the default option.</li><li><b>Recreate</b>: Existing inference service pods are terminated <i>before</i> new pods are started. This saves resources but guarantees a period of downtime.</li></ul></li>
+          </ul>
+        </info>
+      </step>
+      <step>
+        <cmd>On the <b>Review</b> page, review the settings that you have selected before deploying the model.</cmd>
+      </step>
+      <step>
+        <cmd>Click <b>Deploy model</b>.
+</cmd>
+        <info>
+          <note type="note">
+            <p>Advanced settings are not supported on the <codeph>s390x</codeph> architecture.</p>
+          </note>
+        </info>
+      </step>
+    </steps>
+    <result>
+      <ul>
+        <li>The model deployment is displayed in the following places in the dashboard:
+<ul><li>The <b>AI hub</b> → <b>Models</b> → <b>Deployments</b> page.</li><li>The <b>Latest deployments</b> section of the model details page.</li><li>The <b>Deployments</b> tab for the model version.</li></ul></li>
+      </ul>
+    </result>
+  </taskbody>
+  <related-links>
+    <link href="../deploy/deploying-models-on-the-model-serving-platform.md#deploying-models-on-the-model-serving-platform" format="markdown">
+      <linktext>Deploying models on the model serving platform</linktext>
+    </link>
+  </related-links>
+</task>

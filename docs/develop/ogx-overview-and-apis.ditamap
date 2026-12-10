@@ -1,0 +1,15 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<!DOCTYPE map PUBLIC "-//OASIS//DTD DITA Map//EN" "map.dtd">
+<map id="ogx-overview-and-apis">
+  <title>OGX overview and APIs</title>
+  <topicref chunk="to-content" href="ogx-overview-and-apis.md" locktitle="yes" navtitle="OGX overview and APIs" format="markdown">
+    <topicref href="overview-of-ogx.md" locktitle="yes" navtitle="OGX overview" toc="no" type="concept" format="markdown">
+    </topicref>
+    <topicref href="ogx-apis.md" toc="no" type="reference" format="markdown">
+    </topicref>
+    <topicref href="openai-compatibility-for-rag-apis-in-ogx.md" toc="no" type="concept" format="markdown">
+    </topicref>
+    <topicref href="ogx-providers-support.md" toc="no" type="reference" format="markdown">
+    </topicref>
+  </topicref>
+</map>

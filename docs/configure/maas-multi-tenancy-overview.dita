@@ -1,0 +1,68 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<!DOCTYPE concept PUBLIC "-//OASIS//DTD DITA Concept//EN" "concept.dtd">
+<concept id="maas-multi-tenancy-overview">
+  <title>Models-as-a-Service multi-tenancy</title>
+  <shortdesc>MaaS multi-tenancy isolates tenants so teams can share a platform without accessing one another’s resources. Multi-tenancy is a Technology Preview feature in Red Hat OpenShift AI.</shortdesc>
+  <conbody>
+    <note type="important">
+      <p>MaaS multi-tenancy is a Technology Preview feature only. Technology Preview features are not supported with Red Hat production service level agreements (SLAs) and might not be functionally complete. Red Hat does not recommend using them in production. These features provide early access to upcoming product features, enabling customers to test functionality and provide feedback during the development process.</p>
+    </note>
+    <p>In a multitenant deployment, you create an <codeph>AITenant</codeph> custom resource for each organizational team. The controller automatically bootstraps the tenant infrastructure: a dedicated namespace, a per-tenant <codeph>maas-api</codeph> instance, gateway-scoped authentication and rate-limit policies, and tenant-admin RBAC Roles. Each tenant operates as an independent MaaS environment from the user’s perspective. Users within a tenant create API keys, manage subscriptions, and access models through the tenant’s dedicated gateway endpoint.</p>
+    <p> <b>Default tenant and additional tenants:</b> </p>
+    <p>When you deploy MaaS, the controller automatically creates a default tenant named <codeph>models-as-a-service</codeph>. This default tenant uses the namespace <codeph>models-as-a-service</codeph> and references the <codeph>maas-default-gateway</codeph> Gateway. The controller migrates the previous <codeph>Tenant</codeph> resource to a <codeph>MaasTenantConfig</codeph> resource, preserving existing API keys, subscriptions, and models.</p>
+    <p>Additional tenants are provisioned by creating <codeph>AITenant</codeph> custom resources in the management namespace, which is <codeph>ai-tenants</codeph> by default. For each additional tenant, the controller creates a namespace named <codeph>ai-tenant-&lt;aitenant_name&gt;</codeph>, deploys a per-tenant <codeph>maas-api</codeph> instance, and configures gateway-scoped authentication policies.</p>
+    <p> <b>Tenant isolation boundaries:</b> </p>
+    <p>Each tenant has isolated access to the following resources:</p>
+    <ul id="ul_1">
+      <li><b>Identity realm</b>: Each tenant can use a separate OIDC identity provider or the OpenShift <codeph>TokenReview</codeph> identity. API keys are scoped to the tenant where they were created and cannot authenticate against other tenants.</li>
+      <li><b>Gateway</b>: Each tenant requires a dedicated Gateway API Gateway. The gateway enforces tenant-specific authentication and authorization rules.</li>
+      <li><b>Namespace</b>: Tenant-scoped MaaS resources such as subscriptions, authorization policies, and model references are created in the tenant namespace.</li>
+      <li><b>API keys and JWT tokens</b>: Tokens minted for one tenant are rejected by other tenants' gateways.</li>
+      <li><b>Subscriptions and authorization policies</b>: Each tenant manages its own subscriptions and authorization policies independently.</li>
+      <li><b>Usage data</b>: Prometheus metrics, OpenTelemetry (OTEL) traces, and structured logs include the tenant name, enabling per-tenant observability filtering.</li>
+    </ul>
+    <p>When a <codeph>MaaSModelRef</codeph> omits <codeph>spec.tenantRef</codeph>, MaaSModelRef reconciliation resolves the tenant from the Gateway referenced by the model backend <codeph>HTTPRoute</codeph>. The <codeph>AITenant</codeph> admission webhook enforces that each Gateway is claimed by only one tenant; it does not validate the route's tenant resolution. If the route references Gateways owned by different <codeph>AITenant</codeph> resources, MaaSModelRef reconciliation fails. For error and recovery guidance, see the MaaS multi-tenancy known limitations topic.</p>
+    <p>When an <codeph>AITenant</codeph> is deleted, the controller attempts to invalidate the tenant's API keys. If the shared <codeph>Config</codeph> is missing or terminating, or the tenant's <codeph>MaasTenantConfig</codeph> is missing or terminating, the controller skips key revocation and records an <codeph>APIKeysRevoked</codeph> condition with reason <codeph>RevocationOperandsUnavailable</codeph>. This reason means revocation was skipped; it does not confirm that the keys were invalidated. See the AITenant custom resource reference for details.</p>
+    <p>The following resources are shared across all tenants:</p>
+    <ul id="ul_2">
+      <li><b>GPU compute and model weights</b>: Model serving infrastructure is shared across tenants.</li>
+      <li><b>PostgreSQL database</b>: All tenants share the same database instance for API key storage.</li>
+      <li><b>Cluster infrastructure</b>: OpenShift control plane, networking, and storage.</li>
+      <li><b>Authorino and Limitador</b>: Platform-level authentication and rate-limiting components.</li>
+      <li><b>Observability stack</b>: Prometheus, Grafana, and OpenTelemetry collectors.</li>
+    </ul>
+    <p> <b>Layered access control model:</b> </p>
+    <p>Multi-tenancy uses three layers of access control to enforce tenant boundaries:</p>
+    <dl>
+      <dlentry>
+        <dt>Namespace-scoped Kubernetes RBAC</dt>
+        <dd>Controls which users can create and manage MaaS custom resources such as subscriptions, authorization policies, and model references within a tenant namespace. The controller creates tenant-admin and object-admin Roles, but platform administrators must create <codeph>RoleBindings</codeph> to grant access.</dd>
+      </dlentry>
+      <dlentry>
+        <dt>Gateway-scoped Kuadrant <codeph>AuthPolicies</codeph></dt>
+        <dd>The controller creates one gateway-scoped <codeph>AuthPolicy</codeph> for each tenant Gateway. The policy aggregates authentication and authorization rules for all models served through that Gateway. It enforces API key validation, OIDC token verification, subscription checks, and tenant-gateway isolation through Common Expression Language (CEL) expressions.</dd>
+      </dlentry>
+      <dlentry>
+        <dt>MaaS subscription-based access control</dt>
+        <dd>Within each tenant, subscriptions define which groups have quota for which models with configurable token rate limits. Authorization policies authorize groups to access model endpoints through the gateway. Both a subscription and an authorization policy are required for users to access models.</dd>
+      </dlentry>
+    </dl>
+  </conbody>
+  <related-links>
+    <link format="html" href="https://access.redhat.com/support/offerings/techpreview/" scope="external">
+      <linktext>Technology Preview Features Support Scope</linktext>
+    </link>
+    <link href="maas-multi-tenancy-prerequisites.md#maas-multi-tenancy-prerequisites" format="markdown">
+      <linktext>Multi-tenancy prerequisites for Models-as-a-Service</linktext>
+    </link>
+    <link href="provision-maas-tenant.md#provision-maas-tenant" format="markdown">
+      <linktext>Provision a MaaS tenant</linktext>
+    </link>
+    <link href="aitenant-cr-reference.dita#aitenant-cr-reference">
+      <linktext>AITenant custom resource reference</linktext>
+    </link>
+    <link href="maas-tenant-rbac-reference.md#maas-tenant-rbac-reference" format="markdown">
+      <linktext>MaaS tenant RBAC reference</linktext>
+    </link>
+  </related-links>
+</concept>

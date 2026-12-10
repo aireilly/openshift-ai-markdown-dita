@@ -1,0 +1,22 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<!DOCTYPE map PUBLIC "-//OASIS//DTD DITA Map//EN" "map.dtd">
+<map id="GUID-475548a5-5e32-4a6c-8314-e053e0b1a3d1">
+  <!-- Use a map to build the structure of your HTML output. -->
+  <title>Install and enable OpenShell</title>
+  <topicref href="../develop/about-openshell-agent-workloads.md" type="concept" format="markdown">
+  </topicref>
+  <topicref href="openshell-deployment-topology.md" type="concept" format="markdown">
+  </topicref>
+  <topicref href="openshell-installation-prerequisites.md" type="reference" format="markdown">
+  </topicref>
+  <topicref href="configure-oidc-for-openshell.md" type="task" format="markdown">
+  </topicref>
+  <topicref href="install-the-openshell-gateway-and-dashboard.md" type="task" format="markdown">
+  </topicref>
+  <topicref href="connect-the-openshell-cli-to-a-gateway.md" type="task" format="markdown">
+  </topicref>
+  <topicref href="log-in-to-the-openshell-dashboard-as-an-administrator.md" type="task" format="markdown">
+  </topicref>
+  <topicref href="verify-the-openshell-deployment.md" type="task" format="markdown">
+  </topicref>
+</map>

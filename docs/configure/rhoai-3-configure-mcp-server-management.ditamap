@@ -1,0 +1,11 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<!DOCTYPE map PUBLIC "-//OASIS//DTD DITA Map//EN" "map.dtd">
+<map id="configure-mcp-server-management">
+  <title>Configure MCP server management</title>
+  <topicref href="header-rhoai-3-configure-mcp-server-management.md" locktitle="yes" navtitle="Configure MCP server management" type="concept" format="markdown">
+    <topicref href="install-mcp-gateway-operator.md" locktitle="yes" navtitle="Install the MCP gateway Operator" type="task" format="markdown">
+    </topicref>
+    <mapref format="ditamap" href="enabling-mcp-lifecycle-management.ditamap" type="map">
+    </mapref>
+  </topicref>
+</map>

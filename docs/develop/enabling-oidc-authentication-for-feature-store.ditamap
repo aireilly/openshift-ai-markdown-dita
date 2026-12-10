@@ -1,0 +1,10 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<!DOCTYPE map PUBLIC "-//OASIS//DTD DITA Map//EN" "map.dtd">
+<map id="enabling-oidc-authentication-for-feature-store">
+  <title>Enable OpenID Connect authentication for Feature Store</title>
+  <topicref chunk="to-content" href="enabling-oidc-authentication-for-feature-store.md" locktitle="yes" navtitle="Enable OIDC authentication" format="markdown">
+    <topicref href="oidc-authentication-for-feature-store.md" locktitle="yes" navtitle="OpenID Connect authentication for Feature Store" toc="no" type="concept" format="markdown"/>
+    <topicref href="configuring-oidc-authentication-for-feature-store.md" locktitle="yes" navtitle="Configure OpenID Connect authentication for Feature Store" toc="no" type="task" format="markdown"/>
+    <topicref href="accessing-feature-store-data-by-using-single-sign-on.md" locktitle="yes" navtitle="Access Feature Store data by using a single sign-on" toc="no" type="task" format="markdown"/>
+  </topicref>
+</map>

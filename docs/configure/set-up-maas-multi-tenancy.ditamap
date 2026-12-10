@@ -1,0 +1,16 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<!DOCTYPE map PUBLIC "-//OASIS//DTD DITA Map//EN" "map.dtd">
+<map id="set-up-maas-multi-tenancy_maas-multi-tenancy">
+  <title>Set up MaaS multi-tenancy</title>
+  <topicmeta>
+    <shortdesc>Set up multi-tenancy for Models-as-a-Service.</shortdesc>
+  </topicmeta>
+  <topicref chunk="to-content" href="set-up-maas-multi-tenancy.md" locktitle="yes" navtitle="Set up MaaS multi-tenancy" format="markdown">
+    <topicref href="maas-multi-tenancy-overview.dita" locktitle="yes" navtitle="Models-as-a-Service multi-tenancy" toc="no" type="concept">
+    </topicref>
+    <topicref href="maas-multi-tenancy-prerequisites.md" locktitle="yes" navtitle="Multi-tenancy prerequisites for Models-as-a-Service" toc="no" type="reference" format="markdown">
+    </topicref>
+    <topicref href="provision-maas-tenant.md" locktitle="yes" navtitle="Provision a MaaS tenant" toc="no" type="task" format="markdown">
+    </topicref>
+  </topicref>
+</map>

@@ -1,0 +1,12 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<!DOCTYPE map PUBLIC "-//OASIS//DTD DITA Map//EN" "map.dtd">
+<map id="deploying-and-managing-mcp-servers">
+  <title>Deploy and manage MCP servers</title>
+  <topicref chunk="to-content" href="deploying-and-managing-mcp-servers.md" locktitle="yes" navtitle="Deploy and manage MCP servers" format="markdown">
+    <topicref href="deploying-mcp-servers-from-the-mcp-catalog.md" locktitle="yes" navtitle="Deploy MCP servers from the MCP Catalog" toc="no" type="task" format="markdown"/>
+    <topicref href="upgrade-an-mcp-server.md" locktitle="yes" navtitle="Upgrade an MCP server" toc="no" type="task" format="markdown"/>
+    <topicref href="scale-an-mcp-server.md" locktitle="yes" navtitle="Scale an MCP server" toc="no" type="task" format="markdown"/>
+    <topicref href="remove-an-mcp-server.md" locktitle="yes" navtitle="Remove an MCP server" toc="no" type="task" format="markdown"/>
+    <topicref href="monitor-mcp-server-health.md" locktitle="yes" navtitle="Monitor MCP server health" toc="no" type="task" format="markdown"/>
+  </topicref>
+</map>

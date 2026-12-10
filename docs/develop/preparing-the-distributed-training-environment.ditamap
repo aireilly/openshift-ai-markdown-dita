@@ -1,0 +1,9 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<!DOCTYPE map PUBLIC "-//OASIS//DTD DITA Map//EN" "map.dtd">
+<map id="preparing-the-distributed-training-environment">
+  <title>Prepare the distributed training environment</title>
+  <topicref chunk="to-content" href="preparing-the-distributed-training-environment.md" locktitle="yes" navtitle="Prepare the distributed training environment" format="markdown">
+    <topicref href="creating-a-workbench-for-distributed-training.md" locktitle="yes" navtitle="Create a workbench for distributed training" toc="no" type="task" format="markdown"/>
+    <topicref href="using-the-cluster-server-and-token-to-authenticate.dita" locktitle="yes" navtitle="Use the cluster server and token to authenticate" toc="no" type="task"/>
+  </topicref>
+</map>

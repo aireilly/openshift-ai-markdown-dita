@@ -1,0 +1,15 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<!DOCTYPE map PUBLIC "-//OASIS//DTD DITA Map//EN" "map.dtd">
+<map id="managing-jupyterlab-runtime-configurations">
+  <title>Manage runtime configurations in JupyterLab</title>
+  <topicref chunk="to-content" href="managing-jupyterlab-runtime-configurations.md" locktitle="yes" navtitle="Manage runtime configurations in JupyterLab" format="markdown">
+    <topicref href="creating-a-runtime-configuration.md" toc="no" type="task" format="markdown">
+    </topicref>
+    <topicref href="updating-a-runtime-configuration.md" toc="no" type="task" format="markdown">
+    </topicref>
+    <topicref href="deleting-a-runtime-configuration.md" toc="no" type="task" format="markdown">
+    </topicref>
+    <topicref href="duplicating-a-runtime-configuration.md" toc="no" type="task" format="markdown">
+    </topicref>
+  </topicref>
+</map>

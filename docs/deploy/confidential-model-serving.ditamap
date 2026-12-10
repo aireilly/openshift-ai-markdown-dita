@@ -1,0 +1,21 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<!DOCTYPE map PUBLIC "-//OASIS//DTD DITA Map//EN" "map.dtd">
+<map id="confidential_model_serving">
+  <title>Set up confidential model serving with KServe</title>
+  <topicref href="confidential-model-serving.md" type="concept" format="markdown">
+    <topicref href="prerequisites-for-confidential-model-serving.md" type="concept" format="markdown">
+    </topicref>
+    <topicref href="verify-attestation-configuration.md" type="task" format="markdown">
+    </topicref>
+    <topicref href="encrypt-model-artifacts-for-confidential-serving.dita" type="task">
+    </topicref>
+    <topicref href="configure-object-storage-credentials.md" type="task" format="markdown">
+    </topicref>
+    <topicref href="deploy-confidential-model-azure.md" type="task" format="markdown">
+    </topicref>
+    <topicref href="deploy-a-confidential-model-on-bare-metal.dita" type="task">
+    </topicref>
+    <topicref href="confidential-model-serving-reference.md" type="reference" format="markdown">
+    </topicref>
+  </topicref>
+</map>

@@ -1,0 +1,13 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<!DOCTYPE map PUBLIC "-//OASIS//DTD DITA Map//EN" "map.dtd">
+<map id="rhaistrat-432">
+  <title>Monitor model deployment scheduling</title>
+  <topicref format="markdown" href="monitor-model-deployment-scheduling.md">
+    <topicref href="kueue-status-model-deployments.md" format="markdown">
+    </topicref>
+    <topicref href="view-kueue-scheduling-status.dita">
+    </topicref>
+    <topicref href="kueue-workload-resource-details.md" format="markdown">
+    </topicref>
+  </topicref>
+</map>

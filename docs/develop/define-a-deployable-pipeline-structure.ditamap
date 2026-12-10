@@ -1,0 +1,14 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<!DOCTYPE map PUBLIC "-//OASIS//DTD DITA Map//EN" "map.dtd">
+<map id="GUID-bfa1177d-e6d5-4401-827d-7be6a1b5c73e">
+  <!-- Use a map to build the structure of your HTML output. -->
+  <title>Define a deployable pipeline structure</title>
+  <topicref href="define-a-deployable-pipeline-structure.md" type="concept" format="markdown">
+    <topicref href="defining-a-pipeline.md" toc="no" type="concept" format="markdown">
+    </topicref>
+    <topicref href="defining-a-pipeline-by-using-the-kubernetes-api.md" toc="no" type="task" format="markdown">
+    </topicref>
+    <topicref href="viewing-existing-pipelines.md" toc="no" type="task" format="markdown">
+    </topicref>
+  </topicref>
+</map>

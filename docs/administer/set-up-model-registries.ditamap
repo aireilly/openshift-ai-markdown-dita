@@ -1,0 +1,10 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<!DOCTYPE map PUBLIC "-//OASIS//DTD DITA Map//EN" "map.dtd">
+<map id="set-up-model-registries_set-up-model-registries">
+  <title>Set up model registries</title>
+  <topicref chunk="to-content" href="../develop/set-up-model-registries.md" locktitle="yes" navtitle="Set up model registries" format="markdown">
+    <topicref href="../develop/configure-secure-team-based-governance-boundaries.md" locktitle="yes" navtitle="Configure secure, team-based governance boundaries" toc="no" type="concept" format="markdown"/>
+    <topicref href="../develop/enabling-the-model-registry-component.md" locktitle="yes" navtitle="Enable the model registry component" toc="no" type="task" format="markdown"/>
+    <topicref href="../develop/creating-a-model-registry.dita" locktitle="yes" navtitle="Create a model registry" toc="no" type="task"/>
+  </topicref>
+</map>

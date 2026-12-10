@@ -1,0 +1,9 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<!DOCTYPE map PUBLIC "-//OASIS//DTD DITA Map//EN" "map.dtd">
+<map id="GUID-906b9774-279c-4447-ae4d-065dcd03118c">
+  <title>Make a model available through MaaS</title>
+  <topicref href="maas-model-availability-overview.md" type="concept" format="markdown">
+    <topicref href="configure-maas-model-tenant-resolution.md" type="task" format="markdown"/>
+    <topicref href="maas-model-ref-tenant-resolution.md" type="reference" format="markdown"/>
+  </topicref>
+</map>

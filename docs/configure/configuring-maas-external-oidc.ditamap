@@ -1,0 +1,12 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<!DOCTYPE map PUBLIC "-//OASIS//DTD DITA Map//EN" "map.dtd">
+<map id="configuring-maas-external-oidc_maas-oidc">
+  <title>Configure external OIDC authentication for MaaS</title>
+  <topicmeta>
+    <shortdesc>Configure external OpenID Connect authentication for Models-as-a-Service.</shortdesc>
+  </topicmeta>
+  <topicref chunk="to-content" href="configuring-maas-external-oidc.md" locktitle="yes" navtitle="Configure external OIDC authentication for MaaS" format="markdown">
+    <topicref href="about-maas-external-oidc.md" locktitle="yes" navtitle="External OIDC authentication for Models-as-a-Service" toc="no" type="concept" format="markdown"/>
+    <topicref href="configure-maas-external-oidc.dita" locktitle="yes" navtitle="Configure Models-as-a-Service for external OIDC users" toc="no" type="task"/>
+  </topicref>
+</map>

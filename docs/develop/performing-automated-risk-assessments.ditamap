@@ -1,0 +1,14 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<!DOCTYPE map PUBLIC "-//OASIS//DTD DITA Map//EN" "map.dtd">
+<map id="test-model-safety-with-automated-risk-assessment">
+  <title>Test model safety with automated risk assessment</title>
+  <topicref chunk="to-content" href="performing-automated-risk-assessments.md" locktitle="yes" navtitle="Test model safety with automated risk assessment" format="markdown">
+    <topicref href="automated-risk-assessment-overview.md" locktitle="yes" navtitle="Automated risk assessment overview" toc="no" type="concept" format="markdown"/>
+    <topicref href="prepare-a-disconnected-cluster-for-risk-assessment.md" locktitle="yes" navtitle="Prepare a disconnected cluster for risk assessment" toc="no" type="task" format="markdown"/>
+    <topicref href="run-a-risk-assessment.md" locktitle="yes" navtitle="Run a risk assessment" toc="no" type="task" format="markdown"/>
+    <topicref href="run-a-risk-assessment-with-kfp.md" locktitle="yes" navtitle="Run a risk assessment with the KFP Python SDK" toc="no" type="task" format="markdown"/>
+    <topicref href="understanding-risk-assessment-results.md" locktitle="yes" navtitle="Risk assessment results" toc="no" type="reference" format="markdown"/>
+    <topicref href="defining-custom-harm-categories.md" locktitle="yes" navtitle="Define custom harm categories" toc="no" type="task" format="markdown"/>
+    <topicref href="risk-assessment-configuration-reference.md" locktitle="yes" navtitle="Risk assessment configuration" toc="no" type="reference" format="markdown"/>
+  </topicref>
+</map>

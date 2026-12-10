@@ -1,0 +1,9 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<!DOCTYPE map PUBLIC "-//OASIS//DTD DITA Map//EN" "map.dtd">
+<map id="run-batch-inference-jobs_run-batch-inference-jobs">
+  <title>Run batch inference jobs</title>
+  <topicref chunk="to-content" href="run-batch-inference-jobs.md" locktitle="yes" navtitle="Run batch inference jobs" format="markdown">
+    <topicref href="llmd-submitting-batch-inference-job.md" locktitle="yes" navtitle="Submit a batch inference job" toc="no" type="task" format="markdown"/>
+    <topicref href="llmd-batch-inference-api-reference.md" locktitle="yes" navtitle="Batch inference API reference" toc="no" type="reference" format="markdown"/>
+  </topicref>
+</map>

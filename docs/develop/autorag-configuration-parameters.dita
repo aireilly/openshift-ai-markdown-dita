@@ -1,0 +1,107 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<!DOCTYPE reference PUBLIC "-//OASIS//DTD DITA Reference//EN" "reference.dtd">
+<reference id="autorag-configuration-parameters">
+  <title>AutoRAG run presets and limits</title>
+  <shortdesc>Compare AutoRAG run presets and check the defaults and limits that apply when configuring an optimization run.</shortdesc>
+  <refbody>
+    <section>
+      <table id="autorag-run-presets">
+        <tgroup cols="3">
+          <colspec colname="col_1" colwidth="22.2222*"/>
+          <colspec colname="col_2" colwidth="33.3333*"/>
+          <colspec colname="col_3" colwidth="44.4445*"/>
+          <thead>
+            <row>
+              <entry>Run preset</entry>
+              <entry>When to choose it</entry>
+              <entry>Processing and evaluation</entry>
+            </row>
+          </thead>
+          <tbody>
+            <row>
+              <entry>
+                <p>Faster, the default</p>
+              </entry>
+              <entry>
+                <p>Start with an initial comparison.</p>
+              </entry>
+              <entry>
+                <p>Uses recursive chunking and a smaller search space, with Unitxt evaluation metrics.</p>
+              </entry>
+            </row>
+            <row>
+              <entry>
+                <p>Better quality</p>
+              </entry>
+              <entry>
+                <p>Explore more document-processing configurations.</p>
+              </entry>
+              <entry>
+                <p>Uses recursive and hybrid chunking with document-structure processing and adds RAGAS evaluation metrics.</p>
+              </entry>
+            </row>
+          </tbody>
+        </tgroup>
+      </table>
+      <note>
+        <p>During model pre-selection and pattern evaluation, AutoRAG can evaluate benchmark questions concurrently. The Faster preset can issue up to 10 concurrent MaaS requests; the Better quality preset can issue up to 4.</p>
+        <p>For each benchmark question, AutoRAG sends one embedding request and then one chat completion request. After answer generation, the Better quality preset uses up to 4 RAGAS workers. Unitxt computes its metrics locally. Concurrent optimization runs and other clients share the MaaS gateway capacity.</p>
+      </note>
+      <p>Both presets use <b>Overall score</b> as the default optimization metric. To choose another metric, see <xref href="autorag-evaluation-metrics.md#autorag-evaluation-metrics" format="markdown">AutoRAG evaluation metrics</xref>. Compare the resulting scores and sample answers before selecting a pattern.</p>
+      <table>
+        <tgroup cols="2">
+          <colspec colname="col_1" colwidth="33.3333*"/>
+          <colspec colname="col_2" colwidth="66.6667*"/>
+          <thead>
+            <row>
+              <entry>Setting</entry>
+              <entry>Default or limit</entry>
+            </row>
+          </thead>
+          <tbody>
+            <row>
+              <entry>
+                <p>Input files or folders</p>
+              </entry>
+              <entry>
+                <p>1 to 10 input locations.</p>
+              </entry>
+            </row>
+            <row>
+              <entry>
+                <p>Local uploads</p>
+              </entry>
+              <entry>
+                <p>32 MiB per file. This limit applies to dashboard uploads, independently of optimization sampling or the size of existing S3 objects.</p>
+              </entry>
+            </row>
+            <row>
+              <entry>
+                <p>Maximum RAG patterns</p>
+              </entry>
+              <entry>
+                <p>Default: 5. Range: 4 to 10.</p>
+              </entry>
+            </row>
+            <row>
+              <entry>
+                <p>Model selection</p>
+              </entry>
+              <entry>
+                <p>At least one foundation model and one embedding model. A model cannot fill both roles in the same run.</p>
+              </entry>
+            </row>
+          </tbody>
+        </tgroup>
+      </table>
+    </section>
+  </refbody>
+  <related-links>
+    <link href="creating-autorag-optimization-run.md#creating-autorag-optimization-run" format="markdown">
+      <linktext>Create an AutoRAG optimization run</linktext>
+    </link>
+    <link href="prepare-autorag-documents.md#prepare-autorag-documents" format="markdown">
+      <linktext>Prepare documents for AutoRAG</linktext>
+    </link>
+  </related-links>
+</reference>

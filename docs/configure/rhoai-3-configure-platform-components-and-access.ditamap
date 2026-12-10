@@ -1,0 +1,11 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<!DOCTYPE map PUBLIC "-//OASIS//DTD DITA Map//EN" "map.dtd">
+<map id="configure-platform-components-and-access">
+  <title>Configure platform components and access</title>
+  <topicref href="header-rhoai-3-configure-platform-components-and-access.md" locktitle="yes" navtitle="Configure platform components and access" type="concept" format="markdown">
+    <mapref format="ditamap" href="set-up-user-access-and-identity.ditamap" type="map"/>
+    <mapref format="ditamap" href="provision-platform-components.ditamap" type="map"/>
+    <mapref format="ditamap" href="configuring-audit-logging.ditamap" type="map"/>
+    <mapref format="ditamap" href="set-up-hardware-profiles-and-accelerators.ditamap" type="map"/>
+  </topicref>
+</map>

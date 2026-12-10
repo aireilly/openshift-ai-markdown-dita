@@ -1,0 +1,182 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<!DOCTYPE task PUBLIC "-//OASIS//DTD DITA Task//EN" "task.dtd">
+<task id="train-a-draft-model-with-on-demand-hidden-states">
+  <title>Train a draft model with on-demand hidden states</title>
+  <shortdesc>Run the ONLINE mode so the managed vLLM sidecar generates hidden states as training and validation samples load, without retaining a full hidden-state dataset.</shortdesc>
+  <taskbody>
+    <prereq>
+      <ul>
+        <li>You confirmed the prerequisites in <xref href="draft-model-training-prerequisites.md" format="markdown"/>.</li>
+        <li>You created a workbench with shared storage and opened the notebook, as described in <xref href="create-a-workbench-with-shared-storage.md" format="markdown"/> and <xref href="open-the-draft-model-training-notebook.md" format="markdown"/>.</li>
+        <li>The <codeph>vllm-extract-cuda</codeph> ClusterTrainingRuntime is available.</li>
+        <li>The cluster has capacity for the verifier model and the training workload on GPUs at the same time.</li>
+      </ul>
+    </prereq>
+    <context>
+      <p><codeph>ONLINE</codeph> trains a draft model in one TrainJob with an SDK-managed vLLM sidecar.
+      Unlike <codeph>OFFLINE</codeph>, it does not extract and save hidden states for the full dataset before training.
+      When the job takes a sample for training or validation, it sends that sample to the verifier model through vLLM, loads the returned hidden states, and deletes the temporary hidden-state file.</p>
+      <p>The sidecar must remain available throughout training and validation, because samples need new hidden states when they are loaded again.
+      <codeph>ONLINE</codeph> avoids retaining a full indexed hidden-state dataset, but it still saves the processed dataset and checkpoints.
+      Total disk usage is not constant.</p>
+    </context>
+    <steps>
+      <step>
+        <cmd>Open the <xref keyref="ai-examples-online-notebook">ONLINE example notebook</xref> and run the setup and cluster-connection cells.</cmd>
+        <info>
+          <p>The example uses the Qwen3-0.6B verifier model and the built-in <codeph>magpie</codeph> dataset.</p>
+        </info>
+      </step>
+      <step>
+        <cmd>Set the model and storage values in the configuration cell.</cmd>
+        <info>
+          <ul>
+            <li><codeph>PVC_NAME</codeph> and <codeph>NOTEBOOK_SHARED_PATH</codeph>: your shared PVC and its workbench mount path.</li>
+            <li><codeph>VERIFIER_MODEL</codeph>: a Hugging Face model ID or a <codeph>pvc://<varname>claim</varname>/<varname>path</varname></codeph> URI to a downloaded verifier model.
+            A model on a PVC must use the same claim as the output directory.</li>
+            <li><codeph>TARGET_LAYER_IDS</codeph>: the four extraction layer IDs.
+            The example uses <codeph>[2, 14, 25, 28]</codeph> for Qwen3-0.6B.
+            Explicit IDs are required for a model on a PVC; the SDK can detect them for a Hugging Face model ID.</li>
+            <li><codeph>RUN_NAME</codeph>: a unique run name, such as <codeph>"run-02"</codeph>.
+            Later cells use it to name the job and its output directory.</li>
+          </ul>
+        </info>
+      </step>
+      <step>
+        <cmd>Set resources for both containers separately.</cmd>
+        <info>
+          <ul>
+            <li><codeph>TRAINING_RESOURCES</codeph>: the example requests one GPU, one CPU core, and <codeph>32Gi</codeph> of system memory for training.</li>
+            <li><codeph>VLLM_RESOURCES</codeph>: the example requests one GPU, one CPU core, and <codeph>48Gi</codeph> of system memory for the sidecar.
+            This system-memory request is separate from GPU memory.</li>
+          </ul>
+        </info>
+      </step>
+      <step>
+        <cmd>Confirm the trainer configuration.</cmd>
+        <info>
+          <p>The configuration cell starts with <codeph>online_trainer = SpeculativeDecodingTrainer(...)</codeph>.
+          Confirm these arguments inside the existing call:</p>
+          <ul>
+            <li><codeph>mode=SpeculatorMode.ONLINE</codeph> and <codeph>speculator_type=SpeculatorType.EAGLE3</codeph>.</li>
+            <li><codeph>verifier_model=VERIFIER_MODEL</codeph>.</li>
+            <li><codeph>training_resources=TRAINING_RESOURCES</codeph> and <codeph>vllm_resources=VLLM_RESOURCES</codeph>.</li>
+            <li><codeph>output_dir=ONLINE_OUTPUT</codeph>, using a PVC URI for the run's output directory.</li>
+            <li>In <codeph>config=SpeculatorConfig(...)</codeph>, set <codeph>target_layer_ids=TARGET_LAYER_IDS</codeph>.</li>
+          </ul>
+          <p>Leave <codeph>vllm_endpoint</codeph>, <codeph>data_path</codeph>, and <codeph>hidden_states_path</codeph> unset.
+          The SDK supplies the sidecar endpoint, prepares the dataset, and requests hidden states internally.</p>
+        </info>
+      </step>
+      <step>
+        <cmd>Select the dataset and responses.</cmd>
+        <info>
+          <p>Set <codeph>dataset_name</codeph> to <codeph>magpie</codeph>, <codeph>ultrachat</codeph>, or <codeph>gsm8k</codeph>, or to a supported custom JSON or JSONL dataset's PVC URI on the same claim.
+          The notebook enables <codeph>regenerate_responses=True</codeph>; set it to <codeph>False</codeph> to use existing assistant responses.
+          Custom datasets require <codeph>False</codeph>.
+          For details, see <xref href="select-a-training-dataset.md" format="markdown"/>.</p>
+        </info>
+      </step>
+      <step>
+        <cmd>Set the workload and the vLLM memory fraction.</cmd>
+        <info>
+          <p>For a first run, keep the example's <codeph>max_samples=500</codeph>, <codeph>total_seq_len=2048</codeph>, <codeph>epochs=3</codeph>, and <codeph>lr=1e-4</codeph>.
+          The example uses <codeph>vllm_gpu_memory_utilization=0.9</codeph> to configure the fraction of GPU memory available to vLLM; this does not allocate GPUs to the sidecar.</p>
+          <p>For a gated verifier model, pass an authorized token through <codeph>env={"HF_TOKEN": HF_TOKEN}</codeph>.
+          For a new experiment, use an unused output directory.
+          To resume training from a saved checkpoint, set <codeph>resume_from_checkpoint=True</codeph> inside <codeph>SpeculatorConfig</codeph>, keep the sidecar, and follow <xref href="resume-an-interrupted-draft-model-training-job.md" format="markdown"/>.</p>
+        </info>
+      </step>
+      <step>
+        <cmd>Submit the job with the <codeph>vllm-extract-cuda</codeph> runtime.</cmd>
+        <info>
+          <codeblock outputclass="language-python">trainer_client.train(
+    options=[Name(name=ONLINE_JOB)],
+    trainer=online_trainer,
+    runtime="vllm-extract-cuda",
+)</codeblock>
+        </info>
+      </step>
+      <step>
+        <cmd>Monitor the job and keep the sidecar running until it finishes.</cmd>
+        <info>
+          <p>While the job is <uicontrol>Running</uicontrol>, check the logs for vLLM readiness, preprocessing, and training and validation progress.
+          Unlike <codeph>OFFLINE</codeph>, there is no full extraction stage to finish first.</p>
+          <p>Training can wait for hidden states.
+          If progress stalls, check the sidecar logs as well as the training logs.</p>
+        </info>
+      </step>
+      <step>
+        <cmd>Verify the checkpoints and the saved data.</cmd>
+        <info>
+          <p>Confirm that the job completed and find the <codeph>Updated checkpoint_best</codeph> message.
+          Then open the output directory, which has this layout:</p>
+          <codeblock outputclass="language-terminal">&lt;ONLINE_OUTPUT&gt;/
+├── data/
+│   ├── data-*.arrow
+│   ├── dataset_info.json
+│   ├── state.json
+│   ├── token_freq.pt
+│   ├── d2t.npy
+│   └── t2d.npy
+├── 0/
+├── 1/
+├── 2/
+└── checkpoint_best -&gt; &lt;best-epoch&gt;/</codeblock>
+          <p>Open <filepath>checkpoint_best</filepath> and confirm that <filepath>config.json</filepath> and <filepath>model.safetensors</filepath> are present.
+          For the shared verification steps, see <xref href="verify-trained-draft-model-checkpoints.md" format="markdown"/>.</p>
+        </info>
+      </step>
+      <step>
+        <cmd>Check for remaining hidden-state files under the output directory.</cmd>
+        <info>
+          <p>If response regeneration is enabled, you might see <filepath>regenerated_responses.jsonl</filepath> and request-named <filepath>chatcmpl-*.safetensors</filepath> files or <filepath>.lock</filepath> markers under <filepath>hidden_states/</filepath>.
+          These can remain from response generation before training.
+          They are separate from the on-demand training and validation files, which are deleted after loading.
+          Lock markers are not hidden-state tensors.</p>
+          <p>The SDK generates hidden states when a sample is loaded and deletes the temporary file after use.
+          This corresponds to the <codeph>--on-missing generate</codeph> and <codeph>--on-generate delete</codeph> options in the <xref keyref="speculators-data-arguments">Speculators training reference</xref>.
+          The SDK sets these options automatically.</p>
+          <p>Stray files do not mean that <codeph>ONLINE</codeph> saved a complete indexed hidden-state dataset for <codeph>TRAIN_ONLY</codeph>.
+          Use <codeph>DATA_ONLY</codeph> or <codeph>OFFLINE</codeph> to produce reusable <filepath>hs_<varname>sample-index</varname>.safetensors</filepath> files.</p>
+        </info>
+        <stepresult>
+          <p>The job completes with a <filepath>data/</filepath> folder, epoch checkpoints, and <filepath>checkpoint_best</filepath> at the output root.</p>
+        </stepresult>
+      </step>
+    </steps>
+    <result>
+      <p>A trained draft model checkpoint exists on the shared PVC, and no complete hidden-state dataset is retained.</p>
+    </result>
+    <postreq>
+      <p>For another <codeph>ONLINE</codeph> experiment, use a new run name and output directory; hidden states are generated again during training and validation.
+      To measure the trained draft model, see <xref href="evaluate-a-trained-draft-model.md" format="markdown"/>.</p>
+    </postreq>
+  </taskbody>
+  <related-links>
+    <link href="shared-storage-and-pvc-paths.md" format="markdown">
+      <linktext>Shared storage and PVC paths for draft model training</linktext>
+    </link>
+    <link href="select-a-training-dataset.md" format="markdown">
+      <linktext>Select a training dataset and responses</linktext>
+    </link>
+    <link href="draft-model-training-output-artifacts.md" format="markdown">
+      <linktext>Draft model training output artifacts</linktext>
+    </link>
+    <link href="verify-trained-draft-model-checkpoints.md" format="markdown">
+      <linktext>Verify trained draft model checkpoints</linktext>
+    </link>
+    <link href="resume-an-interrupted-draft-model-training-job.md" format="markdown">
+      <linktext>Resume an interrupted draft model training job</linktext>
+    </link>
+    <link href="evaluate-a-trained-draft-model.md" format="markdown">
+      <linktext>Evaluate a trained draft model</linktext>
+    </link>
+    <link keyref="speculators-online-training">
+      <linktext>Speculators online training guide</linktext>
+    </link>
+    <link keyref="speculators-data-arguments">
+      <linktext>Speculators training data arguments reference</linktext>
+    </link>
+  </related-links>
+</task>

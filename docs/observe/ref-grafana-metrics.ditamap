@@ -1,0 +1,10 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<!DOCTYPE map PUBLIC "-//OASIS//DTD DITA Map//EN" "map.dtd">
+<map id="ref-grafana-metrics">
+  <title>Grafana metrics</title>
+  <topicref href="ref-grafana-metrics.md" type="concept" format="markdown">
+    <topicref href="ref-accelerator-metrics.md" type="reference" format="markdown"/>
+    <topicref href="ref-cpu-metrics.md" type="reference" format="markdown"/>
+    <topicref href="vllm-metrics.md" type="reference" format="markdown"/>
+  </topicref>
+</map>

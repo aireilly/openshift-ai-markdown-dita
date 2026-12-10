@@ -1,0 +1,106 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<!DOCTYPE reference PUBLIC "-//OASIS//DTD DITA Reference//EN" "reference.dtd">
+<reference id="troubleshooting-tool-calling-for-llmd">
+  <title>Tool calling troubleshooting for Distributed Inference with llm-d</title>
+  <shortdesc>Diagnose and resolve issues with tool calling through the Distributed Inference with llm-d serving stack. </shortdesc>
+  <refbody>
+    <section id="section_1">
+      <p>When troubleshooting tool calling, check the vLLM runtime configuration and the request first. Then use available telemetry to check whether the serving layers forwarded the relevant request fields and response objects. If configuration and forwarding are correct, investigate model support, chat-template processing, and tool-call parser behavior.</p>
+      <p>Apply the same checks to Messages API requests. Confirm that <codeph>tool_use</codeph> content blocks are preserved and that <codeph>tool_result</codeph> content blocks are returned to the model.</p>
+      <p>For Red Hat OpenShift AI, investigate both model or runtime configuration and serving-layer forwarding. The supported path includes the Gateway, Endpoint Picker, HTTP tokenizer client at <codeph>/render</codeph>, and vLLM. Disaggregated prefill-decode deployments also include the routing sidecar and prefill-to-decode handoff.</p>
+    </section>
+    <section id="section_2">
+      <dl>
+        <dlentry>
+          <dt>Model returns text instead of tool calls</dt>
+          <dd>
+            <div>
+              <p>With automatic tool choice, the model can return text without calling a tool. Use these checks when a tool call was required, or when the model does not call a tool when you expect it to.</p>
+              <p><b>Symptoms</b>:</p>
+              <ul id="ul_1">
+                <li>Agent frameworks receive plain text where <codeph>tool_calls</codeph> objects are expected</li>
+                <li>The response <codeph>content</codeph> field contains text and <codeph>tool_calls</codeph> is absent or empty</li>
+                <li>Application workflows stall because the agent framework cannot determine a next action</li>
+                <li>The HTTP response status is <codeph>200 OK</codeph> with no error</li>
+              </ul>
+              <p><b>Diagnosis</b>:</p>
+              <ol id="ol_1">
+                <li>
+                  <p>Verify the <codeph>LLMInferenceService</codeph> has vLLM tool calling arguments configured:</p>
+                  <codeblock outputclass="language-terminal">$ kubectl get llmisvc &lt;service_name&gt; -n &lt;my_namespace&gt; -o yaml | grep -A 2 "VLLM_ADDITIONAL_ARGS"</codeblock>
+                  <p>Inspect the complete <codeph>VLLM_ADDITIONAL_ARGS</codeph> value in the output.</p>
+                  <p>For automatic tool choice, <codeph>VLLM_ADDITIONAL_ARGS</codeph> must include <codeph>--enable-auto-tool-choice</codeph> and a compatible <codeph>--tool-call-parser=&lt;parser&gt;</codeph>. Missing flags are the most common cause: without them, the model does not process tool definitions. The <codeph>required</codeph> and named function tool-choice modes do not require <codeph>--enable-auto-tool-choice</codeph>.</p>
+                </li>
+                <li>Verify the <codeph>--tool-call-parser</codeph> value matches the model.
+                  <p>The parser must match the chat template format of the deployed model. An incorrect parser causes the model to generate tool calls that vLLM cannot extract, resulting in plain text responses. For the correct parser value, see <xref format="html" href="https://docs.vllm.ai/en/v0.24.0/features/tool_calling.html" scope="external">vLLM tool calling documentation</xref>.</p>
+                </li>
+                <li>Verify the request includes a <codeph>tools</codeph> array with valid function definitions.
+                  <p>Inspect the request body sent by the agent framework or test client. For the Chat Completions API, check <codeph>function.name</codeph> and the <codeph>parameters</codeph> schema of the function in the <codeph>tools</codeph> array. For the Messages API, check <codeph>name</codeph> and <codeph>input_schema</codeph> in the <codeph>tools</codeph> array.</p>
+                </li>
+              </ol>
+              <p><b>Resolution</b>:</p>
+              <ul id="ul_2">
+                <li>If vLLM tool calling arguments are missing or incorrect, update the <codeph>LLMInferenceService</codeph> custom resource. See <xref format="dita" href="configuring-tool-calling-for-llmd.dita">Configure tool calling for Distributed Inference with llm-d deployments</xref>.</li>
+                <li>If the request is missing the <codeph>tools</codeph> array, update the client or agent framework configuration.</li>
+                <li>If the runtime configuration is correct and the request includes tools, use the telemetry and trace guidance below to inspect serving-layer forwarding. If the available observations are consistent with the expected forwarding behavior, investigate model support, chat-template processing, and parser behavior. <!-- For model-specific tool calling configuration, chat templates, and parser selection, see <xref format="ditamap" href="GUID-1012b7ac-1ebd-4f87-922c-5a42fd40e6dd.ditamap"></xref> -->.</li>
+              </ul>
+            </div>
+          </dd>
+        </dlentry>
+        <dlentry>
+          <dt>Tool calls are corrupted or incomplete in streaming responses</dt>
+          <dd>
+            <div>
+              <p><b>Symptoms</b>:</p>
+              <ul id="ul_3">
+                <li>The <codeph>function.arguments</codeph> field in <codeph>tool_calls</codeph> contains malformed or truncated JSON</li>
+                <li>Multi-tool streaming responses are missing one or more expected <codeph>tool_calls</codeph> entries</li>
+                <li>The issue occurs only in streaming mode; non-streaming requests return correct tool calls</li>
+                <li>Agent frameworks fail to parse tool call arguments or receive fewer tool calls than expected</li>
+              </ul>
+              <p><b>Diagnosis</b>:</p>
+              <ol id="ol_3">
+                <li>
+                  <p>Verify whether speculative decoding or Multi-Token Prediction (MTP) is enabled on the deployment.</p>
+                  <p>Inspect the <codeph>LLMInferenceService</codeph> runtime arguments for speculative-decoding or MTP configuration. Depending on the deployed vLLM version, this can be configured through <codeph>--speculative-config</codeph> or version-specific arguments:</p>
+                  <codeblock outputclass="language-terminal">$ kubectl get llmisvc &lt;service_name&gt; -n &lt;my_namespace&gt; -o yaml | grep -A 2 "VLLM_ADDITIONAL_ARGS"</codeblock>
+                  <p>Inspect the complete <codeph>VLLM_ADDITIONAL_ARGS</codeph> value in the output.</p>
+                </li>
+                <li>Test the same request with speculative decoding or MTP disabled.
+                  <p>Remove the speculative decoding or MTP arguments from the <codeph>VLLM_ADDITIONAL_ARGS</codeph> environment variable in the <codeph>LLMInferenceService</codeph> custom resource and reapply it. If tool calling works correctly after removing these arguments, the issue is caused by the interaction between speculative decoding or MTP and tool call token generation.</p>
+                </li>
+                <li>Test with non-streaming mode to confirm the issue is specific to streaming.
+                  <p>Set <codeph>"stream": false</codeph> in the request body and verify that the response contains correct <codeph>tool_calls</codeph> objects.</p>
+                </li>
+              </ol>
+              <p><b>Resolution</b>:</p>
+              <ul id="ul_4">
+                <li>Disable speculative decoding or MTP for workloads that require tool calling. These features have not been validated with tool calling and can interfere with the token generation process that vLLM uses to construct streaming tool call deltas.
+                  <p>For more information, see <xref format="dita" href="tool-calling-through-llmd.dita">Tool calling through Distributed Inference with llm-d</xref>.</p>
+                </li>
+              </ul>
+            </div>
+          </dd>
+        </dlentry>
+      </dl>
+    </section>
+    <section id="tool-calling-observability">
+      <title>Tool-calling telemetry and traces</title>
+      <p>Tool-calling telemetry is disabled by default. Set <codeph>--enable-tool-calling-telemetry</codeph> on the EPP and, for disaggregated deployments, on the routing sidecar. Configure metric collection and trace export separately.</p>
+      <p>Use <codeph>llm_d_epp_tool_calling_field_status_total</codeph> for EPP and <codeph>llm_d_disagg_sidecar_tool_calling_field_status_total</codeph> for the disaggregated routing sidecar. The <codeph>component</codeph> label identifies the observed boundary: <codeph>epp</codeph>, <codeph>tokenizer_http</codeph>, or <codeph>routing_sidecar</codeph>. Use <codeph>direction</codeph>, <codeph>field</codeph>, and <codeph>status</codeph> to inspect request-field outcomes. These counters aggregate observations across requests; use recording spans to investigate individual requests.</p>
+      <p>EPP recording spans report whether tool calls were observed in upstream and forwarded JSON or SSE responses, and whether inspection was incomplete. These observations do not validate tool arguments or prove complete response preservation.</p>
+      <p>Enable tracing and W3C trace-context propagation for the components in your deployment. KServe configures tracing for supported components. The HTTP tokenizer client can emit client spans without vLLM render-server spans; complete linkage depends on the tracing support available in each deployed image. For disaggregated deployments, trace routing-sidecar forwarding and the prefill-to-decode handoff when those components are present.</p>
+      <note type="warning">
+        <p>Do not record raw tool definitions, schemas, function names, arguments, request bodies, or response bodies as metric labels, trace attributes, or other telemetry values.</p>
+      </note>
+      <p>For Messages API streaming requests, preserve event order and concatenate partial tool-input values before parsing the completed JSON. The absence of vLLM render-server or inference-response observability is not a RHOAI 3.6 blocker.</p>
+    </section>
+  </refbody>
+  <related-links>
+    <link format="dita" href="configuring-tool-calling-for-llmd.dita">
+    </link>
+    <link format="html" href="https://docs.vllm.ai/en/v0.24.0/features/tool_calling.html" scope="external">
+      <linktext>vLLM tool calling documentation</linktext>
+    </link>
+  </related-links>
+</reference>

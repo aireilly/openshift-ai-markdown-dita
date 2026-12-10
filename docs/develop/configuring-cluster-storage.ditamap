@@ -1,0 +1,12 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<!DOCTYPE map PUBLIC "-//OASIS//DTD DITA Map//EN" "map.dtd">
+<map id="configuring-cluster-storage">
+  <title>Configure cluster storage</title>
+  <topicref chunk="to-content" href="configuring-cluster-storage.md" type="concept" format="markdown">
+    <topicref href="../configure/about-persistent-storage.md" toc="no" type="concept" format="markdown"/>
+    <topicref href="adding-cluster-storage-to-your-project.md" toc="no" type="task" format="markdown"/>
+    <topicref href="updating-cluster-storage.md" toc="no" type="task" format="markdown"/>
+    <topicref href="changing-the-storage-class-for-an-existing-cluster-storage-instance.md" toc="no" type="task" format="markdown"/>
+    <topicref href="deleting-cluster-storage-from-a-project.md" toc="no" type="task" format="markdown"/>
+  </topicref>
+</map>

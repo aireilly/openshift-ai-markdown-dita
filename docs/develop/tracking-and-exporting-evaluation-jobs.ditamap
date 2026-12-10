@@ -1,0 +1,17 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<!DOCTYPE map PUBLIC "-//OASIS//DTD DITA Map//EN" "map.dtd">
+<map id="tracking-and-exporting-evaluation-jobs">
+  <title>Track and export evaluation jobs</title>
+  <topicref chunk="to-content" href="header-tracking-and-exporting-evaluation-jobs.md" locktitle="yes" navtitle="Track and export evaluation jobs" format="markdown">
+    <topicref href="tracking-and-exporting-evaluation-jobs.md" locktitle="yes" navtitle="Evaluation job lifecycle and data export" toc="no" type="concept" format="markdown">
+    </topicref>
+    <topicref href="evalhub-track-evaluation-jobs-and-results.md" locktitle="yes" navtitle="Track evaluation jobs and results" toc="no" type="task" format="markdown">
+    </topicref>
+    <topicref href="evalhub-export-evaluation-results-to-oci-registry.md" locktitle="yes" navtitle="Export evaluation results to an OCI registry" toc="no" type="task" format="markdown">
+    </topicref>
+    <topicref href="evalhub-configure-mlflow-experiment-tracking.md" locktitle="yes" navtitle="Configure MLflow experiment tracking for evaluation jobs" toc="no" type="task" format="markdown">
+    </topicref>
+    <topicref format="dita" href="evalhub-lifecycle-signals-with-kubernetes.dita" type="reference">
+    </topicref>
+  </topicref>
+</map>

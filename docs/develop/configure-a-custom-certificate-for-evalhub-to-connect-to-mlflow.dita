@@ -1,0 +1,96 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<!DOCTYPE task PUBLIC "-//OASIS//DTD DITA Task//EN" "task.dtd">
+<task id="GUID-9f9c9373-6422-43f9-b289-e88d385130fd">
+  <title>Configure a custom certificate for EvalHub to connect to MLflow</title>
+  <shortdesc>Configure EvalHub to use a custom CA certificate when connecting to MLflow over an external route with a custom TLS certificate.</shortdesc>
+  <taskbody>
+    <prereq>
+      <ul>
+        <li>You have cluster administrator privileges.</li>
+        <li>You have deployed EvalHub in your OpenShift cluster.</li>
+        <li>You have deployed MLflow with an external route that uses a custom TLS certificate (not the cluster default ingress certificate).</li>
+        <li>You have the Privacy Enhanced Mail (PEM)-encoded CA certificate (and any intermediate certificates) that signed the custom certificate on the MLflow route.</li>
+      </ul>
+    </prereq>
+    <context id="context_1">When you use a public hostname with a custom certificate, the `MLFLOW_TRACKING_URI` variable uses the public hostname, and the MLflow Route or Ingress presents a custom TLS certificate, not the cluster default certificate.</context>
+    <steps>
+      <step>
+        <cmd>Create a ConfigMap in the EvalHub instance namespace containing the custom CA certificate:</cmd>
+        <stepxmp>
+          <codeblock outputclass="terminal">$ oc create configmap mlflow-custom-ca \
+  --from-file=ca-bundle.crt=<varname>&lt;path_to_ca_certificate.pem&gt;</varname> \
+  -n <varname>&lt;evalhub_namespace&gt;</varname></codeblock>
+          <p>where:</p>
+          <parml>
+            <plentry>
+              <pt><varname>&lt;path_to_ca_certificate.pem&gt;</varname></pt>
+              <pd>Specifies the path to the PEM-encoded CA certificate file that signed the custom certificate on the MLflow route.</pd>
+            </plentry>
+            <plentry>
+              <pt><varname>&lt;evalhub_namespace&gt;</varname></pt>
+              <pd>Specifies the namespace where the EvalHub instance is deployed.</pd>
+            </plentry>
+          </parml>
+        </stepxmp>
+      </step>
+      <step>
+        <cmd>Update the EvalHub custom resource to reference the ConfigMap:</cmd>
+        <stepxmp>
+          <codeblock outputclass="yaml">apiVersion: trustyai.opendatahub.io/v1alpha1
+kind: EvalHub
+metadata:
+  name: evalhub
+  namespace: <varname>&lt;evalhub_namespace&gt;</varname>
+spec:
+  mlflow:
+    tls:
+      caBundle:
+        name: mlflow-custom-ca
+        key: ca-bundle.crt</codeblock>
+          <p>where:</p>
+          <parml>
+            <plentry>
+              <pt><codeph>tls.caBundle.name</codeph></pt>
+              <pd>Defines the name of the ConfigMap containing the custom CA certificate.</pd>
+            </plentry>
+            <plentry>
+              <pt><codeph>tls.caBundle.key</codeph></pt>
+              <pd>Defines the key in the ConfigMap that contains the PEM-encoded CA certificate. The default is <codeph>ca-bundle.crt</codeph>.</pd>
+            </plentry>
+          </parml>
+        </stepxmp>
+      </step>
+      <step>
+        <cmd>Wait for the EvalHub Operator to reconcile the configuration and rebuild the merged CA bundle.</cmd>
+      </step>
+    </steps>
+    <result>
+      <p>Verification steps:</p>
+      <ol>
+        <li>
+          <p>Verify that the merged CA bundle ConfigMap exists:</p>
+          <codeblock outputclass="terminal">$ oc get configmap evalhub-mlflow-ca-bundle -n <varname>&lt;evalhub_namespace&gt;</varname></codeblock>
+        </li>
+        <li>
+          <p>Verify that the EvalHub API pod mounts the merged CA bundle:</p>
+          <codeblock outputclass="terminal">$ oc describe pod -l app=evalhub-api -n <varname>&lt;evalhub_namespace&gt;</varname> | grep MLFLOW_CA_CERT_PATH</codeblock>
+          <p>The output shows <codeph>MLFLOW_CA_CERT_PATH=/etc/evalhub/mlflow-ca/ca-bundle.crt</codeph>.</p>
+        </li>
+        <li>
+          <p>Create a test evaluation job to verify that EvalHub can connect to MLflow without TLS errors:</p>
+          <codeblock outputclass="terminal">$ curl -X POST "http://evalhub:8080/api/v1/evaluations/jobs" \
+  -H "Content-Type: application/json" \
+  -d '{
+    "model": {"url": "http://vllm:8000/v1", "name": "test-model"},
+    "benchmarks": [{"id": "arc_easy", "provider_id": "lm_evaluation_harness"}],
+    "experiment": {
+      "name": "tls-verification-test",
+      "tags": [{"key": "test", "value": "true"}]
+    }
+  }'</codeblock>
+          <p>The job should complete without <codeph>mlflow_request_failed</codeph> errors.</p>
+        </li>
+      </ol>
+    </result>
+  </taskbody>
+</task>

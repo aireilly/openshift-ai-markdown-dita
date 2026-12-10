@@ -1,0 +1,9 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<!DOCTYPE map PUBLIC "-//OASIS//DTD DITA Map//EN" "map.dtd">
+<map id="automl-reference">
+  <title>AutoML reference</title>
+  <topicref chunk="to-content" href="automl-reference.md" locktitle="yes" navtitle="AutoML reference" format="markdown">
+    <topicref href="automl-evaluation-metrics.md" locktitle="yes" navtitle="AutoML evaluation metrics" toc="no" type="reference" format="markdown"/>
+    <topicref href="automl-configuration-parameters.md" locktitle="yes" navtitle="AutoML configuration parameters" toc="no" type="reference" format="markdown"/>
+  </topicref>
+</map>

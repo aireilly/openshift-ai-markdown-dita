@@ -1,0 +1,34 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<!DOCTYPE map PUBLIC "-//OASIS//DTD DITA Map//EN" "map.dtd">
+<map id="configuring-maas-external-models_maas-external-models">
+  <title>Configure routing to external models</title>
+  <topicmeta>
+    <shortdesc>Configure external models for Models-as-a-Service</shortdesc>
+  </topicmeta>
+  <topicref href="route-inference-traffic-to-external-model-providers.md" locktitle="yes" navtitle="Configure external models for MaaS" format="markdown">
+    <topicref href="about-maas-external-models.md" locktitle="yes" navtitle="External models for Models-as-a-Service" toc="no" type="concept" format="markdown">
+    </topicref>
+    <topicref format="markdown" href="configure-routing-external-model-providers.md" type="task">
+    </topicref>
+    <topicref href="verify-external-model-connection.md" type="task" format="markdown">
+    </topicref>
+    <topicref format="markdown" href="external-model-management-overview.md">
+    </topicref>
+    <topicref format="markdown" href="edit-external-provider-or-model.md" type="task">
+    </topicref>
+    <topicref format="markdown" href="delete-external-provider-or-model.md" type="task">
+    </topicref>
+    <topicref href="manage-cli-created-external-models.md" type="concept" format="markdown">
+    </topicref>
+    <topicref href="supported-external-model-providers.md" type="reference" format="markdown">
+    </topicref>
+    <topicref format="markdown" href="external-provider-and-model-fields.md" type="reference">
+    </topicref>
+    <topicref href="externalprovider-and-externalmodel-yaml-configuration-reference.md" type="reference" format="markdown">
+    </topicref>
+    <topicref format="markdown" href="troubleshoot-external-model-management.md" type="reference">
+    </topicref>
+    <topicref href="multi-provider-api-passthrough-overview.md" type="concept" format="markdown">
+    </topicref>
+  </topicref>
+</map>

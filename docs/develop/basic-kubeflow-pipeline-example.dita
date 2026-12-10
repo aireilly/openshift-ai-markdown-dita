@@ -1,0 +1,290 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<!DOCTYPE task PUBLIC "-//OASIS//DTD DITA Task//EN" "task.dtd">
+<task id="basic-kubeflow-pipeline-example">
+  <title>Basic Kubeflow pipeline example</title>
+  <shortdesc>The Kubeflow Pipelines guided example uses a minimal test pipeline to run a simple three-block flow that generates a question from each input document.</shortdesc>
+  <taskbody>
+    <prereq>
+      <ul>
+        <li>Access to an OpenShift AI cluster with Kubeflow Pipelines installed.</li>
+        <li>A deployed LLM endpoint compatible with the LiteLLM format, for example: openai/gpt-4o-mini .</li>
+        <li>The kfp Python SDK (version 2.15.2 or later) installed locally for pipeline compilation.</li>
+      </ul>
+    </prereq>
+    <context>
+      <p>You can replace this flow with your own to perform more complex data generation tasks, such as multi-step augmentation, knowledge Q&amp;A generation, or domain-specific transformations.</p>
+    </context>
+    <steps>
+      <step>
+        <cmd>Clone the Kubeflow Pipelines Components repository that includes the SDG component and pipeline:
+</cmd>
+        <info>
+          <codeblock outputclass="language-bash">$ git clone https://github.com/kubeflow/pipelines-components</codeblock>
+        </info>
+      </step>
+      <step>
+        <cmd>Navigate to the <codeph>pipelines/data_processing/sdg</codeph> directory.</cmd>
+      </step>
+      <step>
+        <cmd>Prepare Kubernetes resources for the pipeline:
+</cmd>
+        <substeps>
+          <substep>
+            <cmd>Create a ConfigMap containing your SDG flow YAML definition (the flow defines the sequence of data processing and LLM blocks to execute):
+</cmd>
+            <info>
+              <codeblock outputclass="language-bash">$ oc create configmap sdg-llm-test-flow --from-file=llm_test_flow.yaml</codeblock>
+            </info>
+          </substep>
+          <substep>
+            <cmd>Create a ConfigMap containing any prompt template files referenced by the flow:
+</cmd>
+            <info>
+              <codeblock outputclass="language-bash">$ oc create configmap sdg-llm-test-prompt --from-file=prompts/</codeblock>
+            </info>
+          </substep>
+          <substep>
+            <cmd>Create a Kubernetes Secret with your LLM API key:
+</cmd>
+            <info>
+              <codeblock outputclass="language-bash">$ oc create secret generic llm-credentials --from-literal=api_key=&lt;your-api-key&gt;</codeblock>
+            </info>
+          </substep>
+        </substeps>
+      </step>
+      <step>
+        <cmd>Compile the KFP pipeline YAML file:
+</cmd>
+        <info>
+          <codeblock outputclass="language-bash">$ python pipeline.py</codeblock>
+          <p>The output of this command is the <codeph>sdg_llm_pipeline.yaml</codeph> file.</p>
+        </info>
+      </step>
+      <step>
+        <cmd>Upload the compiled <codeph>sdg_llm_pipeline.yaml</codeph> file to OpenShift AI and deploy the pipeline. When creating a pipeline run, configure the following parameters:
+</cmd>
+        <info>
+          <table>
+            <tgroup cols="3">
+              <colspec colname="col_1" colwidth="20*"/>
+              <colspec colname="col_2" colwidth="20*"/>
+              <colspec colname="col_3" colwidth="60*"/>
+              <thead>
+                <row>
+                  <entry>Parameter</entry>
+                  <entry>Default</entry>
+                  <entry>Description</entry>
+                </row>
+              </thead>
+              <tbody>
+                <row>
+                  <entry>
+                    <p>
+                      <codeph>model</codeph>
+                    </p>
+                  </entry>
+                  <entry>
+                    <p>
+                      <codeph>openai/gpt-4o-mini</codeph>
+                    </p>
+                  </entry>
+                  <entry>
+                    <p>LiteLLM model identifier for your LLM endpoint.</p>
+                  </entry>
+                </row>
+                <row>
+                  <entry>
+                    <p>
+                      <codeph>max_concurrency</codeph>
+                    </p>
+                  </entry>
+                  <entry>
+                    <p>1</p>
+                  </entry>
+                  <entry>
+                    <p>Maximum concurrent LLM requests.</p>
+                  </entry>
+                </row>
+                <row>
+                  <entry>
+                    <p>
+                      <codeph>temperature</codeph>
+                    </p>
+                  </entry>
+                  <entry>
+                    <p>0.7</p>
+                  </entry>
+                  <entry>
+                    <p>LLM sampling temperature (0.0-2.0).</p>
+                  </entry>
+                </row>
+                <row>
+                  <entry>
+                    <p>
+                      <codeph>max_tokens</codeph>
+                    </p>
+                  </entry>
+                  <entry>
+                    <p>256</p>
+                  </entry>
+                  <entry>
+                    <p>Maximum response tokens per LLM call.</p>
+                  </entry>
+                </row>
+              </tbody>
+            </tgroup>
+          </table>
+          <p>The example pipeline uses <codeph>llm_test_flow.yaml</codeph>, a minimal three-block flow designed to demonstrate the SDG component end-to-end. It takes a JSONL data set with document and domain columns and generates a question for each document:</p>
+          <table>
+            <tgroup cols="3">
+              <colspec colname="col_1" colwidth="20*"/>
+              <colspec colname="col_2" colwidth="20*"/>
+              <colspec colname="col_3" colwidth="60*"/>
+              <thead>
+                <row>
+                  <entry>Block</entry>
+                  <entry>Type</entry>
+                  <entry>Purpose</entry>
+                </row>
+              </thead>
+              <tbody>
+                <row>
+                  <entry>
+                    <p>
+                      <codeph>build_question_prompt</codeph>
+                    </p>
+                  </entry>
+                  <entry>
+                    <p>
+                      <codeph>PromptBuilderBlock</codeph>
+                    </p>
+                  </entry>
+                  <entry>
+                    <p>Reads the document column and builds a chat prompt using a template (prompts/generate_question.yaml) that instructs the LLM to generate a short question about the text.</p>
+                  </entry>
+                </row>
+                <row>
+                  <entry>
+                    <p>
+                      <codeph>generate_question</codeph>
+                    </p>
+                  </entry>
+                  <entry>
+                    <p>
+                      <codeph>LLMChatBlock</codeph>
+                    </p>
+                  </entry>
+                  <entry>
+                    <p>Sends the constructed prompt to the configured LLM and captures the raw response.</p>
+                  </entry>
+                </row>
+                <row>
+                  <entry>
+                    <p>
+                      <codeph>extract_question</codeph>
+                    </p>
+                  </entry>
+                  <entry>
+                    <p>
+                      <codeph>LLMResponseExtractorBlock</codeph>
+                    </p>
+                  </entry>
+                  <entry>
+                    <p>Extracts the question text from the LLM response into a clean output column.</p>
+                  </entry>
+                </row>
+              </tbody>
+            </tgroup>
+          </table>
+          <p>The prompt template uses a system message ("You are a helpful assistant that generates a short question about the given text") and a user message that inserts the <codeph>{{document}}</codeph> content.</p>
+        </info>
+      </step>
+    </steps>
+    <result>
+      <p>The example pipeline executes two stages:</p>
+      <ol>
+        <li><b>Create sample data</b> - Generates a small JSONL data set with three rows containing document and domain columns.</li>
+        <li><b>Run SDG flow</b> - Executes the three-block flow above against the sample data using the configured LLM endpoint.</li>
+      </ol>
+      <p>When complete, the pipeline produces a KFP data set artifact containing the generated synthetic data in JSONL format (original columns plus the generated question columns), along with execution metrics (input rows, output rows, and execution time). If the pipeline server is linked to Cloud Object Storage, the artifacts are persisted there.</p>
+      <p>
+        <b>Customize the basic Kubeflow pipeline example</b>
+      </p>
+      <p>You can customize the basic Kubeflow pipeline example:</p>
+      <dl>
+        <dlentry>
+          <dt>Use a different flow</dt>
+          <dd>Replace the flow YAML with your own. A flow is a YAML file that defines a sequence of blocks to execute on your data. You can chain together any combination of blocks supported by SDG Hub.</dd>
+        </dlentry>
+        <dlentry>
+          <dt>Use a built-in flow from the SDG Hub registry</dt>
+          <dd>
+            <p>Instead of mounting a custom flow YAML, you can reference a built-in flow by its registry ID. In the <codeph>pipeline.py</codeph> file, replace <codeph>flow_yaml_path</codeph> with <codeph>flow_id</codeph>:</p>
+            <codeblock>sdg_task = sdg(
+    input_artifact=data_task.outputs["output_data"],
+    flow_id="your-builtin-flow-id",
+    model=model,
+    max_concurrency=max_concurrency,
+    temperature=temperature,
+    max_tokens=max_tokens,
+)</codeblock>
+            <p>When using a built-in flow, you do not need the flow ConfigMap.</p>
+          </dd>
+        </dlentry>
+        <dlentry>
+          <dt>Bring your own input data</dt>
+          <dd>
+            <p>The example pipeline generates sample data inline. To use your own data:</p>
+            <p>From a PVC: Mount a PersistentVolumeClaim and pass the path via the input_pvc_path parameter instead of input_artifact.</p>
+            <p>From an upstream component: Connect any KFP component that outputs a dsl.data set artifact in JSONL format to the input_artifact input of the SDG component.</p>
+            <p>Your input data must include the columns required by your chosen flow. These columns are defined in the flow’s data set_requirements.required_columns.</p>
+          </dd>
+        </dlentry>
+        <dlentry>
+          <dt>Override parameters at runtime</dt>
+          <dd>
+            <p>Use runtime_params to override individual block parameters without modifying the flow YAML:</p>
+            <codeblock>sdg_task = sdg(
+    ...,
+    runtime_params={"generate_question": {"temperature": 0.9, "max_tokens": 512}},
+)</codeblock>
+          </dd>
+        </dlentry>
+        <dlentry>
+          <dt>Enable checkpointing for large data sets</dt>
+          <dd>
+            <p>For long-running flows, enable checkpointing to allow resuming from the last saved state:</p>
+            <codeblock>sdg_task = sdg(
+    ...,
+    checkpoint_pvc_path="/mnt/checkpoints/my-run",
+    save_freq=50,
+)</codeblock>
+          </dd>
+        </dlentry>
+        <dlentry>
+          <dt>Export output to a PVC</dt>
+          <dd>
+            <p>In addition to the KFP artifact, you can export the generated data to a mounted PVC for direct access:</p>
+            <codeblock>sdg_task = sdg(
+    ...,
+    export_to_pvc=True,
+    export_path="/mnt/output",
+)</codeblock>
+            <p>The output is saved to <codeph>&lt;export_path&gt;/&lt;flow_name&gt;/&lt;timestamp&gt;/generated.jsonl</codeph>.</p>
+          </dd>
+        </dlentry>
+      </dl>
+    </result>
+  </taskbody>
+  <related-links>
+    <link format="html" href="https://github.com/Red-Hat-AI-Innovation-Team/sdg_hub" scope="external">
+      <linktext>SDG Hub documentation: Full library documentation including available flows and block types</linktext>
+    </link>
+    <link format="html" href="http://../components/data_processing/sdg/README.md" scope="external">
+      <linktext>SDG component README: Complete component parameter reference</linktext>
+    </link>
+    <link format="html" href="http://../pipelines/data_processing/sdg/README.md" scope="external">
+      <linktext>SDG pipeline README: Pipeline metadata and dependencies</linktext>
+    </link>
+  </related-links>
+</task>

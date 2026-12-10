@@ -1,0 +1,10 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<!DOCTYPE map PUBLIC "-//OASIS//DTD DITA Map//EN" "map.dtd">
+<map id="overview-of-evaluating-ai-systems">
+  <title>Evaluation tools and frameworks</title>
+  <topicref chunk="to-content" href="header-overview-of-evaluating-ai-systems.md" locktitle="yes" navtitle="Evaluation tools and frameworks" format="markdown">
+    <topicref href="overview-of-evaluating-ai-systems.md" locktitle="yes" navtitle="Evaluation tools in OpenShift AI" toc="no" type="concept" format="markdown"/>
+    <topicref href="evalhub-overview.md" locktitle="yes" navtitle="EvalHub evaluation orchestration service" toc="no" type="concept" format="markdown"/>
+    <topicref href="evalhub-architecture-overview.md" locktitle="yes" navtitle="EvalHub architecture overview" toc="no" type="concept" format="markdown"/>
+  </topicref>
+</map>

@@ -1,0 +1,11 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<!DOCTYPE map PUBLIC "-//OASIS//DTD DITA Map//EN" "map.dtd">
+<map id="nemo-guardrails-mcp-gateway-integration_nemo-guardrails">
+  <title>Enforce safety policies on agent tool calls</title>
+  <topicref chunk="to-content" href="nemo-guardrails-mcp-gateway-integration.md" locktitle="yes" navtitle="Enforce safety policies on agent tool calls" format="markdown">
+    <topicref href="enforce-safety-policies-on-agent-tool-calls.md" locktitle="yes" navtitle="Enforce safety policies on agent tool calls" toc="no" type="concept" format="markdown">
+      <topicref href="nemo-guardrails-mcp-gateway-integration-overview.md" locktitle="yes" navtitle="NeMo Guardrails integration with MCP gateway for agent tool-call enforcement" toc="no" type="concept" format="markdown"/>
+      <topicref href="configure-nemo-guardrails-to-enforce-guardrails-on-mcp-gateway-agent-tool-calls.md" locktitle="yes" navtitle="Configure NeMo Guardrails to enforce guardrails on MCP gateway agent tool calls" toc="no" type="task" format="markdown"/>
+    </topicref>
+  </topicref>
+</map>

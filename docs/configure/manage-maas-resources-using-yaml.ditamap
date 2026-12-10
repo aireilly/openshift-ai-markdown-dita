@@ -1,0 +1,14 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<!DOCTYPE map PUBLIC "-//OASIS//DTD DITA Map//EN" "map.dtd">
+<map id="manage-maas-resources-using-yaml">
+  <title>Manage MaaS resources by using YAML</title>
+  <topicmeta>
+    <shortdesc>Manage Models-as-a-Service resources by using YAML configuration files.</shortdesc>
+  </topicmeta>
+  <topicref chunk="to-content" href="manage-maas-resources-using-yaml.md" locktitle="yes" navtitle="Manage MaaS resources by using YAML" format="markdown">
+    <topicref href="publish-model-to-maas-yaml.md" locktitle="yes" navtitle="Publish a model to Models-as-a-Service by using YAML" toc="no" type="task" format="markdown"/>
+    <topicref href="create-maas-subscription-yaml.md" locktitle="yes" navtitle="Create a subscription using YAML" toc="no" type="task" format="markdown"/>
+    <topicref href="create-maas-authorization-policy-yaml.md" locktitle="yes" navtitle="Create an authorization policy using YAML" toc="no" type="task" format="markdown"/>
+    <topicref href="manage-api-keys-using-api.md" locktitle="yes" navtitle="Manage API keys using the Models-as-a-Service API" toc="no" type="task" format="markdown"/>
+  </topicref>
+</map>

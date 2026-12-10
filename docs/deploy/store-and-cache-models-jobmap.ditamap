@@ -1,0 +1,19 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<!DOCTYPE map PUBLIC "-//OASIS//DTD DITA Map//EN" "map.dtd">
+<map id="store-and-cache-models">
+  <title>Store and cache models</title>
+  <topicref format="markdown" href="store-and-cache-models.md">
+    <mapref format="ditamap" href="storing-models-jobmap.ditamap">
+    </mapref>
+    <mapref format="ditamap" href="precaching-models-for-deployment-jobmap.ditamap">
+    </mapref>
+    <mapref format="ditamap" href="model-cache-crds-jobmap.ditamap">
+    </mapref>
+    <mapref format="ditamap" href="caching-models-on-local-storage-jobmap.ditamap">
+    </mapref>
+    <topicref href="configure-shared-model-storage.md" navtitle="Configure shared storage for model cache content" format="markdown">
+    </topicref>
+    <mapref format="ditamap" href="model-caching-reference-and-troubleshooting-jobmap.ditamap">
+    </mapref>
+  </topicref>
+</map>

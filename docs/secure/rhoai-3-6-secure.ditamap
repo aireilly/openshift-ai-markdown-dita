@@ -1,0 +1,13 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<!DOCTYPE map PUBLIC "-//OASIS//DTD DITA Map//EN" "map.dtd">
+<map id="rhoai-3-6-secure">
+  <title>Secure</title>
+  <topichead navtitle="Secure">
+    <mapref format="ditamap" href="rhoai-3-ensure-ai-safety-with-guardrails.ditamap" type="map">
+    </mapref>
+    <mapref format="ditamap" href="rhoai-3-secure-model-endpoints.ditamap" type="map">
+    </mapref>
+    <mapref format="ditamap" href="rhoai-3-secure-connections.ditamap" type="map">
+    </mapref>
+  </topichead>
+</map>

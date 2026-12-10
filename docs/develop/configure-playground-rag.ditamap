@@ -1,0 +1,11 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<!DOCTYPE map PUBLIC "-//OASIS//DTD DITA Map//EN" "map.dtd">
+<map id="configure-playground-rag">
+  <title>Configure RAG in the playground</title>
+  <topicref chunk="to-content" href="configure-playground-rag.md" locktitle="yes" navtitle="Configure RAG in the playground" format="markdown">
+    <topicref href="testing-your-model-with-rag.md" locktitle="yes" navtitle="Test your model with retrieval augmented generation (RAG)" toc="no" type="task" format="markdown"/>
+    <topicref href="understanding-rag-settings.md" locktitle="yes" navtitle="RAG settings" toc="no" type="concept" format="markdown"/>
+    <topicref href="choosing-a-knowledge-source-for-playground-rag.md" locktitle="yes" navtitle="Choosing a knowledge source for playground RAG" toc="no" type="concept" format="markdown"/>
+    <topicref href="using-an-external-vector-store-for-rag-in-the-playground.md" locktitle="yes" navtitle="Use an external vector store for RAG in the playground" toc="no" type="task" format="markdown"/>
+  </topicref>
+</map>

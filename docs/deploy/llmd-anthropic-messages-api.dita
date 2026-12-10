@@ -1,0 +1,84 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<!DOCTYPE concept PUBLIC "-//OASIS//DTD DITA Concept//EN" "concept.dtd">
+<concept id="GUID-965a5fac-1ab0-4b52-b98f-e8854fa67dbc">
+  <title>Anthropic Messages API support and request format</title>
+  <shortdesc>Use the support matrix and request checks to evaluate Anthropic Messages API requests to a Distributed Inference with llm-d deployment.</shortdesc>
+  <conbody>
+    <p>Use the <xref format="dita" href="supported-anthropic-messages-api-configurations-for-llmd.dita">Anthropic Messages API support matrix for llm-d</xref> to determine which model, topology, and feature configurations are validated for the Anthropic Messages API at the <codeph>/v1/messages</codeph> endpoint.</p>
+    <p>For a validated configuration, <codeph>/v1/messages</codeph> requests pass through the Distributed Inference with llm-d gateway, the HTTPRoute, the Endpoint Picker (EPP), the routing sidecar, and vLLM. Use the authentication method that the configured product and gateway path requires.</p>
+    <p>The native Messages API path is separate from the Models-as-a-Service multi-provider passthrough path, which is documented for external-provider routing through the MaaS gateway.</p>
+    <p>Before you send a request, confirm the model name, the HTTPRoute path, and the credential policy for your deployment.</p>
+    <p>Support for streaming, tool use, extended thinking, prefix caching, and each Distributed Inference topology is limited to the configurations that the support matrix lists.</p>
+    <section id="messages-api-product-paths">
+      <title>Product and platform paths</title>
+      <p>The protocol request can be shared across product guides only when the selected product build contains the same validated vLLM and Distributed Inference components. The deployment and credential steps depend on the platform where the service runs.</p>
+      <p>On Red Hat OpenShift AI, platform authentication for inference endpoints uses Red Hat Connectivity Link and an authorized bearer token:</p>
+      <ul id="ul_1">
+        <li>
+          <p><b>Prerequisites:</b> Install and configure Red Hat Connectivity Link for Distributed Inference with llm-d. For the setup steps, see <xref format="markdown" href="../secure/configuring-authentication-for-llmd.md">Configure authentication for Distributed Inference with llm-d by using Red Hat Connectivity Link</xref>.</p>
+        </li>
+        <li>
+          <p><b>Default posture:</b> Platform authentication is enabled by default on each <codeph>LLMInferenceService</codeph> resource when Red Hat Connectivity Link is installed. No additional configuration is required to protect the endpoint.</p>
+        </li>
+        <li>
+          <p><b>Annotation control:</b> The <codeph>security.opendatahub.io/enable-auth</codeph> annotation enables or disables platform authentication for an individual resource. For the enable, disable, and verification procedure, see <xref format="markdown" href="../secure/enabling-authentication-and-authorization-for-llm-inference-service.md">Enable authentication and authorization for an LLM inference service</xref>.</p>
+        </li>
+        <li>
+          <p><b>Bearer token permissions:</b> A request must include a bearer token whose ServiceAccount has <codeph>get</codeph> permission on the <codeph>LLMInferenceService</codeph> resource. For the <codeph>Role</codeph>, <codeph>RoleBinding</codeph>, and token commands, see <xref format="markdown" href="../secure/configure-llminferenceservice-authentication.md">Configure authentication for LLMInferenceService resources</xref>.</p>
+        </li>
+      </ul>
+    </section>
+    <section id="messages-api-request-shape">
+      <title>Request and response shape</title>
+      <p>A non-streaming request uses Anthropic Messages API fields, including <codeph>model</codeph>, <codeph>max_tokens</codeph>, and <codeph>messages</codeph>.</p>
+      <codeblock outputclass="language-json">{
+  "model": "&lt;model-name&gt;",
+  "max_tokens": 128,
+  "messages": [
+    {
+      "role": "user",
+      "content": [
+        {
+          "type": "text",
+          "text": "What is the status of the deployment?"
+        }
+      ]
+    }
+  ],
+  "stream": false
+}</codeblock>
+      <p>A successful response returns the message identifier, the content blocks, the stop reason, and the usage fields:</p>
+      <codeblock outputclass="language-json">{
+  "id": "msg_01XFDUDYJgAACzvnptvVoYEL",
+  "type": "message",
+  "role": "assistant",
+  "model": "&lt;model-name&gt;",
+  "content": [
+    {
+      "type": "text",
+      "text": "The deployment is ready."
+    }
+  ],
+  "stop_reason": "end_turn",
+  "stop_sequence": null,
+  "usage": {
+    "input_tokens": 18,
+    "output_tokens": 12
+  }
+}</codeblock>
+      <p>When cache usage is reported separately, total input tokens equal <codeph>input_tokens + cache_read_input_tokens + cache_creation_input_tokens</codeph>. The <codeph>input_tokens</codeph> field alone can decrease between conversation turns when more tokens are served from cache. The availability of cache usage fields depends on the runtime configuration.</p>
+      <p>Treat the exact response shape as supported only when the support matrix lists your product build, model, and configuration.</p>
+    </section>
+    <section id="messages-api-feature-boundaries">
+      <title>Feature boundaries</title>
+      <ul id="ul_2">
+        <li>The native endpoint is an HTTP API surface provided by the model-serving runtime. It does not create server-side conversation state; send the conversation history required for each request.</li>
+        <li>Tool definitions and tool results may be available only when the matrix row confirms a model and vLLM tool-call parser for the requested tool format.</li>
+        <li>Extended thinking may be available only when the matrix row confirms a model, chat template, and vLLM configuration for Anthropic thinking blocks.</li>
+        <li>Server-side conversation state and the OpenAI Responses API are outside the scope of this documentation.</li>
+        <li>Anthropic built-in server-side tools are outside the scope of this documentation. Applications that use tool calls must execute tools and return tool results only when the selected matrix row covers that workflow.</li>
+        <li>Batch inference, Models-as-a-Service provider passthrough, and gateway translation are separate workflows. Do not use their endpoint or authentication behavior as evidence for native Messages API support.</li>
+      </ul>
+    </section>
+  </conbody>
+</concept>

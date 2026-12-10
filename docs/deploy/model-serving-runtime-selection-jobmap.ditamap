@@ -1,0 +1,10 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<!DOCTYPE map PUBLIC "-//OASIS//DTD DITA Map//EN" "map.dtd">
+<map id="model-serving-runtime-selection_rhoai-user">
+  <title>Model serving runtime selection</title>
+  <topicref chunk="to-content" href="model-serving-runtime-selection.md" locktitle="yes" navtitle="Model serving runtime selection" format="markdown">
+    <topicref href="automatic-selection-of-serving-runtimes.md" locktitle="yes" navtitle="Automatic selection of serving runtimes" toc="no" type="concept" format="markdown"/>
+    <topicref href="interpreting-runtime-badges.md" locktitle="yes" navtitle="Serving runtime badges" toc="no" type="reference" format="markdown"/>
+    <topicref href="deployment-strategies-for-resource-optimization.md" locktitle="yes" navtitle="Deployment strategies for resource optimization" toc="no" type="concept" format="markdown"/>
+  </topicref>
+</map>

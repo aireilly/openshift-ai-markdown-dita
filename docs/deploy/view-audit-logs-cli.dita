@@ -1,0 +1,51 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<!DOCTYPE task PUBLIC "-//OASIS//DTD DITA Task//EN" "task.dtd">
+<task id="viewing-audit-logs-from-the-cli">
+  <title>Viewing audit logs from the CLI</title>
+  <titlealts>
+  </titlealts>
+  <shortdesc>Retrieve audit records from the pods that emit them with the OpenShift CLI (<codeph>oc</codeph>).</shortdesc>
+  <taskbody>
+    <prereq id="prerequisites">
+      <ul>
+        <li>Audit logging is enabled for your workload type; see <i>Enable audit logging for distributed inference with llm-d</i> or <i>Enable audit logging for model serving</i></li>
+        <li>You have access to the namespace that holds the pods, or cluster-admin access</li>
+      </ul>
+    </prereq>
+    <context id="about-this-task">
+      <p>Red Hat OpenShift AI does not configure centralized log forwarding for audit records. Audit records are container logs on the pods that emit them, and you retrieve them with the <codeph>oc logs</codeph> command. If your cluster runs a logging stack such as LokiStack, you can additionally forward and query the records with your own <codeph>ClusterLogForwarder</codeph> configuration.</p>
+      <draft-comment>The exact pod selectors and log commands in this topic are pending SME confirmation. Verify the gateway pod selector for llm-d and the sidecar log format for model serving before publication.</draft-comment>
+    </context>
+    <steps>
+      <step>
+        <cmd>For <codeph>LLMInferenceService</codeph> workloads, retrieve the Authorino decision records from the Authorino pods in the RHCL installation namespace:</cmd>
+        <stepxmp>
+          <codeblock outputclass="language-bash">oc logs -n kuadrant-system -l authorino-resource=authorino --tail=50</codeblock>
+        </stepxmp>
+        <info>The records appear on the Authorino pod stdout, one JSON line per authorization decision. The default RHCL installation namespace is<codeph>kuadrant-system</codeph>; the<codeph> oc get kuadrant -A</codeph> command shows the namespace if RHCL was installed elsewhere.</info>
+      </step>
+      <step>
+        <cmd>For <codeph>InferenceService</codeph> workloads, retrieve the audit events from the <codeph>odh-kube-rbac-proxy</codeph> sidecar of the workload pods:</cmd>
+        <stepxmp>
+          <codeblock outputclass="language-bash">oc logs -n &lt;namespace&gt; &lt;inferenceservice-pod&gt; -c kube-rbac-proxy --tail=50</codeblock>
+        </stepxmp>
+        <info>
+          <p> For <codeph>InferenceService</codeph> workloads, the OCSF API Activity events appear on the sidecar stdout, one JSON record per authenticated request.</p>
+        </info>
+      </step>
+      <step>
+        <cmd>Filter the output for audit records. For <codeph>LLMInferenceService</codeph> workloads, match the message that marks a decision record:</cmd>
+        <stepxmp>
+          <codeblock>oc logs -n kuadrant-system -l authorino-resource=authorino | grep '"outgoing authorization response"'</codeblock>
+          <codeblock outputclass="language-bash">oc logs -n &lt;namespace&gt; &lt;inferenceservice-pod&gt; -c kube-rbac-proxy | grep '"class_uid":6003'</codeblock>
+        </stepxmp>
+        <info>
+          <p>For<codeph> InferenceService</codeph> workloads, match the OCSF class of the API Activity record. Because the records are structured JSON, you can also pipe the output through a JSON parser such as <codeph>jq</codeph> to select fields.</p>
+        </info>
+      </step>
+    </steps>
+    <result id="verification">
+      <p>The command output contains the audit records for the requests sent to your workloads: Authorino decision records for <codeph>LLMInferenceService</codeph> and OCSF records for <codeph>InferenceService</codeph>.</p>
+    </result>
+  </taskbody>
+</task>

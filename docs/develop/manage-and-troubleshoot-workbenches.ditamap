@@ -1,0 +1,41 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<!DOCTYPE map PUBLIC "-//OASIS//DTD DITA Map//EN" "map.dtd">
+<map id="manage-and-troubleshoot-workbenches">
+  <title>Manage and troubleshoot workbenches</title>
+  <topicref chunk="to-content" href="manage-and-troubleshoot-workbenches.md" locktitle="yes" navtitle="Manage and troubleshoot workbenches" format="markdown">
+    <topicref href="updating-a-project-workbench.dita" toc="no" type="task">
+    </topicref>
+    <topicref href="updating-workbench-settings-by-restarting-your-workbench.md" locktitle="yes" navtitle="Update workbench settings by restarting your workbench" toc="no" type="task" format="markdown">
+    </topicref>
+     <topicref chunk="to-content" href="stopping-project-workbenches.md" type="concept" format="markdown">
+    <topicref href="stopping-project-workbenches-console.md" toc="no" type="task" format="markdown">
+    </topicref>
+    <topicref href="stopping-project-workbenches-cli.md" toc="no" type="task" format="markdown">
+    </topicref>
+    <topicref href="deleting-a-workbench-from-a-project.md" toc="no" type="task" format="markdown">
+    </topicref>
+  </topicref>
+    <topicref href="customize-workbench-runtime-packages.md" toc="no" type="task" format="markdown">
+    </topicref>
+    <topicref href="build-custom-workbench-images.md" toc="no" type="task" format="markdown">
+    </topicref>
+    <topicref href="workbench-customization-decision-guide.md" toc="no" type="reference" format="markdown">
+    </topicref>
+    <topicref href="configure-jupyter-cpu-elyra-runtime.md" toc="no" type="task" format="markdown">
+    </topicref>
+    <topicref href="viewing-workbench-scheduling-status.md" toc="no" type="task" format="markdown">
+    </topicref>
+    <topicref href="kueue-workbench-scheduling-status.md" toc="no" type="concept" format="markdown">
+    </topicref>
+    <topicref href="kueue-workbench-status-reference.md" toc="no" type="reference" format="markdown">
+    </topicref>
+    <topicref href="troubleshooting-common-problems-in-workbenches-for-users.md" locktitle="yes" navtitle="Common workbench problems for users" toc="no" type="reference" format="markdown">
+    </topicref>
+    <topicref href="migrate-from-deprecated-images.md" toc="no" type="task" format="markdown">
+    </topicref>
+    <topicref href="troubleshooting-workbench-scheduling-issues.md" toc="no" type="reference" format="markdown">
+    </topicref>
+    <topicref href="troubleshooting-existing-secret-references-in-workbenches.md" toc="no" type="reference" format="markdown">
+    </topicref>
+  </topicref>
+</map>

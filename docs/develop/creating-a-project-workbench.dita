@@ -1,0 +1,209 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<!DOCTYPE task PUBLIC "-//OASIS//DTD DITA Task//EN" "task.dtd">
+<task id="creating-a-project-workbench">
+  <title>Create a workbench</title>
+  <shortdesc>When you create a workbench, you specify an image (an IDE, packages, and other dependencies). You can also configure connections, cluster storage, and add container storage.</shortdesc>
+  <taskbody>
+    <prereq>
+      <ul>
+        <li>You have logged in to Red Hat OpenShift AI.</li>
+        <li>You have created a project.</li>
+        <li>If you created a Simple Storage Service (S3) account outside of Red Hat OpenShift AI and want to connect to your existing S3 storage buckets, you have the following credential information:
+          <div>
+            <ul>
+              <li>Endpoint URL</li>
+              <li>Access key</li>
+              <li>Secret key</li>
+              <li>Region</li>
+              <li>Bucket name</li>
+            </ul>
+          </div>
+          <p>For more information, see <xref href="managing-s3-compatible-object-storage.md" format="markdown">Working with data in an S3-compatible object store</xref>.</p>
+        </li>
+      </ul>
+    </prereq>
+    <steps>
+      <step>
+        <cmd>From the OpenShift AI dashboard, click <b>Projects</b>, click the name of the project that you want to add the workbench to, and then click the <b>Workbenches</b> tab.</cmd>
+      </step>
+      <step>
+        <cmd>Click <b>Create workbench</b>. </cmd>
+        <info>
+          <p>The <b>Create workbench</b> page opens.</p>
+        </info>
+      </step>
+      <step>
+        <cmd>In the <b>Name</b> field, enter a unique name for your workbench. </cmd>
+        <info>
+          <p>Optional: Click <b>Edit resource name</b> to change the default resource name for your workbench. The resource name is used to identify your resource in Kubernetes. Valid characters include lowercase letters, numbers, and hyphens (-). The resource name cannot exceed 250 characters, and it must start with a letter and end with a letter or number.</p>
+          <note type="note">
+            <p>You cannot change the resource name after the workbench is created. You can edit only the display name and the description.</p>
+          </note>
+          <p>Optional: In the <b>Description</b> field, enter a description for your workbench.</p>
+        </info>
+      </step>
+      <step>
+        <cmd>In the <b>Workbench image</b> section, complete the fields to specify the workbench image to use with your workbench. </cmd>
+        <info>
+          <p>From the <b>Image selection</b> list, select a workbench image that suits your use case. A workbench image includes an IDE and Python packages (reusable code). If project-scoped images exist, the <b>Image selection</b> list includes subheadings to distinguish between global images and project-scoped images.</p>
+          <note type="note">
+            <p>The <b>Image selection</b> list shows only workbench images that have been enabled by an administrator. If an expected workbench image is not visible, contact your OpenShift AI administrator.</p>
+          </note>
+          <p>Optional: Click <b>View package information</b> to view a list of packages that are included in the image that you selected.</p>
+          <p>If the workbench image has multiple versions available, select the version to use from the <b>Version selection</b> list. Red Hat recommends that you use the latest version.</p>
+          <note type="note">You can change the workbench image after you create the workbench.</note>
+        </info>
+      </step>
+      <step>
+        <cmd>In the <b>Deployment size</b> section, from the <b>Hardware profile</b> list, select a suitable hardware profile for your workbench. </cmd>
+        <info>
+          <p>If project-scoped hardware profiles exist, the <b>Hardware profile</b> list includes subheadings to distinguish between global hardware profiles and project-scoped hardware profiles.</p>
+          <p>The hardware profile specifies the CPU and memory requests and limits for the container.</p>
+        </info>
+        <substeps>
+          <substep>
+            <cmd>Optional: To change the default values, click <b>Customize resource requests and limits</b>.</cmd>
+          </substep>
+        </substeps>
+      </step>
+      <step>
+        <cmd>Optional: In the <b>Environment variables</b> section, add environment variables to provide credentials or configuration values to the workbench. Setting environment variables during workbench configuration means you do not need to define them in the body of your notebooks or with the IDE command line interface. </cmd>
+        <info>
+          <p>Environment variables set here are available in the workbench container when it starts.</p>
+        </info>
+        <substeps>
+          <substep>
+            <cmd>Click <b>Add environment variable</b>.</cmd>
+          </substep>
+          <substep>
+            <cmd>From the <b>Variable type</b> list, select the type of environment variable to add: </cmd>
+            <info>
+              <div>
+                <ul>
+                  <li>Select <b>Secret</b> to create a new Kubernetes Secret with key-value pairs entered directly or uploaded from a file.</li>
+                  <li>Select <b>Config Map</b> to create a new ConfigMap for non-sensitive configuration values.</li>
+                  <li>Select <b>Existing secret</b> to reference a pre-existing Kubernetes Secret already present in the project namespace. Use this option for credentials managed outside OpenShift AI by your platform team or external tools.</li>
+                </ul>
+              </div>
+            </info>
+          </substep>
+          <substep>
+            <cmd>If you selected <b>Secret</b>, choose a data entry method: </cmd>
+            <info>
+              <ul>
+                <li>Select <b>Key / value</b> to enter key-value pairs manually.</li>
+                <li>Select <b>Upload</b> to import key-value pairs from an environment file.</li>
+              </ul>
+            </info>
+          </substep>
+          <substep>
+            <cmd>If you selected <b>Existing secret</b>, complete the following steps: </cmd>
+            <info>
+              <ol>
+                <li>From the <b>Secrets</b> dropdown, search for and select one or more secrets by name.
+                  <p>Only Kubernetes Secrets of type <codeph>Opaque</codeph> that are not managed by the connections framework appear in this dropdown.</p>
+                </li>
+                <li>For each selected secret, expand the secret entry to view its keys. Choose <b>Select all</b> to inject all keys, or select individual key checkboxes to inject specific keys. A badge displays the number of selected keys out of the total keys available.</li>
+                <li>Required: Review any environment variable name conflict warnings.
+                  <p>If the same key name exists in multiple sources, such as across existing secrets and inline secrets, the form displays a warning that lists the conflicting key names and their sources. To resolve a conflict, clear the conflicting key from one source, remove a secret reference, or rename an inline key.</p>
+                  <note type="note">
+                    <p>Environment variables from existing secrets are set at workbench startup. If secret values change after the workbench starts, for example during a credential rotation, restart the workbench to pick up the new values.</p>
+                  </note>
+                </li>
+              </ol>
+            </info>
+          </substep>
+          <substep>
+            <cmd>Optional: To add another environment variable, click <b>Add environment variable</b> and repeat the preceding steps. </cmd>
+            <info>
+              <p>For more information about environment variable types and secret eligibility, see <xref href="configure-environment-variables.dita">Environment variable types for workbenches</xref>. For detailed reference information about the existing secret interface, see <xref href="referencing-existing-secrets-in-workbenches.dita">Existing secret reference details for workbenches</xref>.</p>
+            </info>
+          </substep>
+        </substeps>
+      </step>
+      <step>
+        <cmd>In the <b>Cluster storage</b> section, configure the storage for your workbench. Select one of the following options: </cmd>
+        <info>
+          <ul>
+            <li><b>Create new persistent storage</b> to create storage that is retained after you shut down your workbench. Complete the relevant fields to define the storage:
+              <ol>
+                <li>Enter a <b>name</b> for the cluster storage.</li>
+                <li>Enter a <b>description</b> for the cluster storage.</li>
+                <li>Select a <b>storage class</b> for the cluster storage.
+                  <note type="note">You cannot change the storage class after you add the cluster storage to the workbench.</note>
+                </li>
+                <li>For storage classes that support multiple access modes, select an <b>Access mode</b> to define how the volume can be accessed. For more information, see <xref format="markdown" href="../configure/about-persistent-storage.md" scope="local">Persistent storage for workbenches</xref>.
+                  <p>Only the access modes that have been enabled for the storage class by your cluster and OpenShift AI administrators are visible.</p>
+                </li>
+                <li>Under <b>Persistent storage size</b>, enter a new size in gibibytes or mebibytes.</li>
+              </ol>
+            </li>
+            <li><b>Use existing persistent storage</b> to reuse existing storage and select the storage from the <b>Persistent storage</b> list.</li>
+          </ul>
+        </info>
+      </step>
+      <step>
+        <cmd>Optional: You can add a connection to your workbench. A connection is a resource that contains the configuration parameters needed to connect to a data source or sink, such as an object storage bucket. You can use storage buckets for storing data, models, and pipeline artifacts. You can also use a connection to specify the location of a model that you want to deploy. </cmd>
+        <info>
+          <p>In the <b>Connections</b> section, use an existing connection or create a new connection:</p>
+          <div>
+            <ul>
+              <li>Use an existing connection as follows:
+                <ol>
+                  <li>Click <b>Attach existing connections</b>.</li>
+                  <li>From the <b>Connection</b> list, select a connection that you previously defined.</li>
+                </ol>
+              </li>
+              <li>Create a new connection as follows:
+                <ol>
+                  <li>Click <b>Create connection</b>. The <b>Add connection</b> dialog opens.</li>
+                  <li>From the <b>Connection type</b> drop-down list, select the type of connection. The <b>Connection details</b> section is displayed.</li>
+                  <li>If you selected <b>S3 compatible object storage</b> in the preceding step, configure the connection details:
+                    <ol>
+                      <li>In the <b>Connection name</b> field, enter a unique name for the connection.</li>
+                      <li>Optional: In the <b>Description</b> field, enter a description for the connection.</li>
+                      <li>In the <b>Access key</b> field, enter the access key ID for the S3-compatible object storage provider.</li>
+                      <li>In the <b>Secret key</b> field, enter the secret access key for the S3-compatible object storage account that you specified.</li>
+                      <li>In the <b>Endpoint</b> field, enter the endpoint of your S3-compatible object storage bucket.</li>
+                      <li>Optional: In the <b>Region</b> field, enter the default region of your S3-compatible object storage account.</li>
+                      <li>Optional: In the <b>Bucket</b> field, enter the name of your S3-compatible object storage bucket.</li>
+                      <li>Click <b>Create</b>.</li>
+                    </ol>
+                  </li>
+                  <li>If you selected <b>URI</b> in the preceding step, configure the connection details:
+                    <ol>
+                      <li>In the <b>Connection name</b> field, enter a unique name for the connection.</li>
+                      <li>Optional: In the <b>Description</b> field, enter a description for the connection.</li>
+                      <li>In the <b>URI</b> field, enter the Uniform Resource Identifier (URI).</li>
+                      <li>Click <b>Create</b>.</li>
+                    </ol>
+                  </li>
+                </ol>
+              </li>
+            </ul>
+          </div>
+        </info>
+      </step>
+      <step>
+        <cmd>Click <b>Create workbench</b>.</cmd>
+      </step>
+    </steps>
+    <result>
+      <ul>
+        <li>The workbench that you created is visible on the <b>Workbenches</b> tab for the project.</li>
+        <li>Any cluster storage that you associated with the workbench during the creation process is displayed on the <b>Cluster storage</b> tab for the project.</li>
+        <li>The <b>Status</b> column on the <b>Workbenches</b> tab displays a status of <b>Starting</b> when the workbench server is starting, and <b>Ready</b> when the workbench has successfully started.</li>
+        <li>Optional: Click the open icon (<image href="../images/open.png" id="image_1">
+            <alt>The open icon</alt></image>) to open the IDE in a new window. </li>
+      </ul>
+    </result>
+  </taskbody>
+  <related-links>
+    <link href="managing-s3-compatible-object-storage.md" format="markdown">
+      <linktext>Working with data in an S3-compatible object store</linktext>
+    </link>
+    <link href="../configure/about-persistent-storage.md#about-persistent-storage" format="markdown">
+      <linktext>About persistent storage</linktext>
+    </link>
+  </related-links>
+</task>

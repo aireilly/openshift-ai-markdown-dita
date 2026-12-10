@@ -1,0 +1,9 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<!DOCTYPE map PUBLIC "-//OASIS//DTD DITA Map//EN" "map.dtd">
+<map id="deploy-and-test-a-llama-model">
+  <title>Deploy and test a Llama model</title>
+  <topicref chunk="to-content" href="deploy-and-test-a-llama-model.md" locktitle="yes" navtitle="Deploy and test a Llama model" format="markdown">
+    <topicref href="deploying-a-llama-model-with-kserve.md" locktitle="yes" navtitle="Deploy a Llama model with KServe" toc="no" type="task" format="markdown"/>
+    <topicref href="testing-your-vllm-model-endpoints.md" locktitle="yes" navtitle="Test your vLLM model endpoints" toc="no" type="task" format="markdown"/>
+  </topicref>
+</map>

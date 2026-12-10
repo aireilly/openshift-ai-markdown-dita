@@ -1,0 +1,46 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<!DOCTYPE reference PUBLIC "-//OASIS//DTD DITA Reference//EN" "reference.dtd">
+<reference id="audit-log-field-reference-isvc"><title>Audit log field reference for model serving</title><titlealts/><shortdesc>Audit records for <codeph>InferenceService</codeph> workloads are structured JSON documents that follow the OCSF 1.9.0 API Activity schema.</shortdesc><refbody><section id="ocsf-api-activity-fields"><title>OCSF API Activity fields</title><p>The following fields appear in the OCSF API Activity audit events that the <codeph>odh-kube-rbac-proxy</codeph> sidecar emits:</p><table><tgroup cols="3"><colspec colname="col1" colnum="1"/><colspec colname="col2" colnum="2"/><colspec colname="col3" colnum="3"/><thead><row><entry colname="col1">Field</entry><entry colname="col2">Type</entry><entry colname="col3">Description</entry></row></thead><tbody><row><entry colname="col1"><codeph>activity_id</codeph></entry><entry colname="col2">integer</entry><entry colname="col3">OCSF activity identifier, for example 1 for access</entry></row><row><entry colname="col1"><codeph>activity_name</codeph></entry><entry colname="col2">string</entry><entry colname="col3">Human-readable activity name, for example "Access"</entry></row><row><entry colname="col1"><codeph>actor.user.name</codeph></entry><entry colname="col2">string</entry><entry colname="col3">Authenticated identity derived via TokenReview, for example user@example.com or system:serviceaccount:namespace:sa-name</entry></row><row><entry colname="col1"><codeph>api.operation</codeph></entry><entry colname="col2">string</entry><entry colname="col3">HTTP method of the request</entry></row><row><entry colname="col1"><codeph>api.request.uid</codeph></entry><entry colname="col2">string</entry><entry colname="col3">Unique request identifier for correlation</entry></row><row><entry colname="col1"><codeph>http_request.http_method</codeph></entry><entry colname="col2">string</entry><entry colname="col3">HTTP method of the request</entry></row><row><entry colname="col1"><codeph>http_request.url.path</codeph></entry><entry colname="col2">string</entry><entry colname="col3">Request path, for example /v1/models/granite:infer</entry></row><row><entry colname="col1"><codeph>http_response.code</codeph></entry><entry colname="col2">integer</entry><entry colname="col3">HTTP response status code: 200 for success, 401 for authentication failure, 403 for authorization failure</entry></row><row><entry colname="col1"><codeph>metadata.product.name</codeph></entry><entry colname="col2">string</entry><entry colname="col3">Product identifier</entry></row><row><entry colname="col1"><codeph>metadata.version</codeph></entry><entry colname="col2">string</entry><entry colname="col3">OCSF schema version, 1.9.0</entry></row><row><entry colname="col1"><codeph>resources[0].name</codeph></entry><entry colname="col2">string</entry><entry colname="col3">InferenceService name</entry></row><row><entry colname="col1"><codeph>resources[0].namespace</codeph></entry><entry colname="col2">string</entry><entry colname="col3">InferenceService namespace</entry></row><row><entry colname="col1"><codeph>resources[0].type</codeph></entry><entry colname="col2">string</entry><entry colname="col3">Resource type identifier, InferenceService</entry></row><row><entry colname="col1"><codeph>severity_id</codeph></entry><entry colname="col2">integer</entry><entry colname="col3">OCSF severity level, 1 for informational</entry></row><row><entry colname="col1"><codeph>src_endpoint.ip</codeph></entry><entry colname="col2">string</entry><entry colname="col3">Client source IP address</entry></row><row><entry colname="col1"><codeph>time</codeph></entry><entry colname="col2">integer</entry><entry colname="col3">Timestamp in Unix epoch milliseconds</entry></row><row><entry colname="col1"><codeph>time_dt</codeph></entry><entry colname="col2">string</entry><entry colname="col3">Timestamp in UTC ISO 8601 format</entry></row><row><entry colname="col1"><codeph>type_uid</codeph></entry><entry colname="col2">integer</entry><entry colname="col3">OCSF event type UID, 600301 for API Activity Access</entry></row><row><entry colname="col1"><codeph>observables[].name</codeph></entry><entry colname="col2">string</entry><entry colname="col3">W3C trace context fields (trace_id, span_id) when the request includes a traceparent header</entry></row></tbody></tgroup></table></section><section id="field-presence-conditions"><title>Field presence conditions</title><dl><dlentry><dt>Core OCSF fields</dt><dd><p>Always present in audit events.</p></dd></dlentry><dlentry><dt><codeph>actor.user.name</codeph></dt><dd><p>Populated when the bearer token is successfully validated via TokenReview. Null or omitted when authentication fails.</p></dd></dlentry><dlentry><dt><codeph>trace_id</codeph> and <codeph>span_id</codeph></dt><dd><p>Present only when the request includes a W3C traceparent header.</p></dd></dlentry></dl></section><section id="excluded-data"><title>Excluded data</title><p>The metadata-only audit profile never logs request or response bodies, raw bearer tokens, query strings, cookies, or arbitrary HTTP headers. Only the authenticated identity derived from TokenReview is recorded, never the token itself.</p></section><section id="example-record"><title>Example record</title><draft-comment>Illustrative example assembled from the documented field list. Replace with a real sample record from the SMEs before publication.</draft-comment><codeblock outputclass="language-json">{
+  "activity_id": 1,
+  "activity_name": "Access",
+  "actor": {
+    "user": {
+      "name": "developer@example.com"
+    }
+  },
+  "api": {
+    "operation": "POST",
+    "request": {
+      "uid": "8f14e45f-ea9f-4b3c-a1d2-7c9b1e4f5a6b"
+    }
+  },
+  "http_request": {
+    "http_method": "POST",
+    "url": {
+      "path": "/v1/models/granite-classifier:infer"
+    }
+  },
+  "http_response": {
+    "code": 200
+  },
+  "metadata": {
+    "product": {
+      "name": "Red Hat OpenShift AI"
+    },
+    "version": "1.9.0"
+  },
+  "resources": [
+    {
+      "name": "granite-classifier",
+      "namespace": "ml-inference",
+      "type": "InferenceService"
+    }
+  ],
+  "severity_id": 1,
+  "src_endpoint": {
+    "ip": "10.0.0.15"
+  },
+  "time": 1762450562123,
+  "time_dt": "2026-11-06T14:56:02.123Z",
+  "type_uid": 600301
+}</codeblock></section></refbody><related-links><link format="html" href="https://schema.ocsf.io/classes/api_activity" scope="external"><linktext>OCSF API Activity schema (class 6003)</linktext></link></related-links></reference>

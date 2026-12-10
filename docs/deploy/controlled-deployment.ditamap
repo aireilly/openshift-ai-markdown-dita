@@ -1,0 +1,27 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<!DOCTYPE map PUBLIC "-//OASIS//DTD DITA Map//EN" "map.dtd">
+<map id="controlled-deployment">
+  <title>Validate inference workload changes with controlled deployment</title>
+  <topicref chunk="to-content" href="controlled-deployment.md" type="concept" format="markdown">
+    <topicref href="controlled-deployment-overview.md" toc="no" type="concept" format="markdown">
+    </topicref>
+    <topicref href="deploying-a-canary-inference-workload.md" toc="no" type="task" format="markdown">
+    </topicref>
+    <topicref href="monitoring-per-version-inference-metrics.md" toc="no" type="task" format="markdown">
+    </topicref>
+    <topicref href="promoting-or-rolling-back-a-controlled-deployment.md" toc="no" type="task" format="markdown">
+    </topicref>
+    <topicref href="controlled-deployment-authorization.md" toc="no" type="concept" format="markdown">
+      <topicref href="granting-model-level-access-for-inference.md" toc="no" type="task" format="markdown">
+      </topicref>
+    </topicref>
+    <topicref href="controlled-deployment-api-reference.md" toc="no" type="reference" format="markdown">
+    </topicref>
+    <topicref href="controlled-deployment-metrics-reference.md" toc="no" type="reference" format="markdown">
+    </topicref>
+    <topicref href="model-level-rbac-roles-reference.md" toc="no" type="reference" format="markdown">
+    </topicref>
+    <topicref href="troubleshooting-controlled-deployment.md" toc="no" type="reference" format="markdown">
+    </topicref>
+  </topicref>
+</map>

@@ -1,0 +1,15 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<!DOCTYPE map PUBLIC "-//OASIS//DTD DITA Map//EN" "map.dtd">
+<map id="train-the-model-by-using-your-prepared-data">
+  <title>Train the model by using your prepared data</title>
+  <topicref chunk="to-content" href="train-the-model-by-using-your-prepared-data.md" locktitle="yes" navtitle="Train the model" format="markdown">
+    <topicref href="explore-the-training-hub-examples.md" locktitle="yes" navtitle="Explore Training Hub examples" toc="no" type="task" format="markdown"/>
+    <topicref href="training-hub-algorithm-and-model-support-matrix.md" locktitle="yes" navtitle="Training Hub algorithm and model support matrix" toc="no" type="concept" format="markdown"/>
+    <topicref href="estimate-memory-usage.md" locktitle="yes" navtitle="Estimate memory usage" toc="no" type="concept" format="markdown"/>
+    <topicref href="compare-the-performance-of-osft-and-sft.md" locktitle="yes" navtitle="Compare the performance of OSFT, SFT, and LoRA training algorithms" toc="no" type="concept" format="markdown"/>
+    <topicref href="training-hub-in-openshift-ai.md" locktitle="yes" navtitle="Training Hub in OpenShift AI" toc="no" type="concept" format="markdown"/>
+    <topicref href="track-experiments-with-mlflow.dita" locktitle="yes" navtitle="Track experiments with MLflow and Training Hub" toc="no" type="task"/>
+    <topicref href="distribute-training-jobs.md" locktitle="yes" navtitle="Distribute training jobs by using the Kubeflow Trainer" toc="no" type="concept" format="markdown"/>
+    <topicref href="fine-tune-models-using-training-hub-and-ray.md" locktitle="yes" navtitle="Model fine-tuning with Training Hub and Ray" toc="no" type="concept" format="markdown"/>
+  </topicref>
+</map>

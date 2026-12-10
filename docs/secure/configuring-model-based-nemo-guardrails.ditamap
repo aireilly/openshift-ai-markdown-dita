@@ -1,0 +1,11 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<!DOCTYPE map PUBLIC "-//OASIS//DTD DITA Map//EN" "map.dtd">
+<map id="configuring-model-based-nemo-guardrails_configuring-model-based-nemo-guardrails">
+  <title>Optimize performance using multi-model deployment</title>
+  <topicref chunk="to-content" href="configuring-model-based-nemo-guardrails.md" locktitle="yes" navtitle="Optimize performance using multi-model deployment" format="markdown">
+    <topicref href="optimize-performance-using-multi-model-deployment.md" locktitle="yes" navtitle="Optimize performance using multi-model deployment" toc="no" type="concept" format="markdown">
+      <topicref href="using-a-separate-model-for-self-check-guardrails.md" locktitle="yes" navtitle="Use a separate model for self-check guardrails" toc="no" type="task" format="markdown"/>
+      <topicref href="classifying-content-with-huggingface-models.md" locktitle="yes" navtitle="Configure Hugging Face classifier guardrails" toc="no" type="task" format="markdown"/>
+    </topicref>
+  </topicref>
+</map>

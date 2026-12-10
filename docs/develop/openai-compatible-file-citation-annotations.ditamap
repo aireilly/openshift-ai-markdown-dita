@@ -1,0 +1,8 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<!DOCTYPE map PUBLIC "-//OASIS//DTD DITA Map//EN" "map.dtd">
+<map id="openai-compatible-file-citation-annotations">
+  <title>OpenAI-compatible file citation annotations</title>
+  <topicref chunk="to-content" href="openai-compatible-file-citation-annotations.md" locktitle="yes" navtitle="OpenAI-compatible file citation annotations" format="markdown">
+    <topicref href="viewing-file-citation-annotations-in-responses-api-output.md" locktitle="yes" navtitle="View file citation annotations in Responses API output" toc="no" type="task" format="markdown"/>
+  </topicref>
+</map>

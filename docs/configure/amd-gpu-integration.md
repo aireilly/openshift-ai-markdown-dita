@@ -1,0 +1,12 @@
+---
+$schema: urn:oasis:names:tc:dita:xsd:concept.xsd
+---
+
+# AMD GPU integration {#amd-gpu-integration}
+
+You can use AMD GPUs with OpenShift AI to accelerate AI and machine learning \(ML\) workloads. AMD GPUs provide high-performance compute capabilities, allowing users to process large data sets, train deep neural networks, and perform complex inference tasks more efficiently.
+
+Integrating AMD GPUs with OpenShift AI involves the following components:
+
+-   **ROCm workbench images**: Use the ROCm workbench images to streamline AI/ML workflows on AMD GPUs. These images include libraries and frameworks optimized with the AMD ROCm platform, enabling high-performance workloads for PyTorch and TensorFlow. The pre-configured images reduce setup time and provide an optimized environment for GPU-accelerated development and experimentation.
+-   **AMD GPU Operator**: The AMD GPU Operator simplifies GPU integration by automating driver installation, device plugin setup, and node labeling for GPU resource management. It ensures compatibility between OpenShift and AMD hardware while enabling scaling of GPU-enabled workloads.

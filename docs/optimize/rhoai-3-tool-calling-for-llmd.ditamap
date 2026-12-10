@@ -1,0 +1,12 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<!DOCTYPE map PUBLIC "-//OASIS//DTD DITA Map//EN" "map.dtd">
+<map id="rhoai-3-tool-calling-for-llmd">
+  <title>Tool calling for Distributed Inference with llm-d</title>
+  <topicref href="header-tool-calling-for-llmd.md" locktitle="yes" navtitle="Tool calling for Distributed Inference with llm-d" type="concept" format="markdown">
+    <topicref href="tool-calling-through-llmd.dita" locktitle="yes" navtitle="Tool calling through Distributed Inference with llm-d" type="concept"/>
+    <topicref format="dita" href="complete-a-tool-calling-loop-through-the-messages-api.dita" locktitle="yes" navtitle="Complete a tool-calling loop" type="task"/>
+    <topicref href="configuring-tool-calling-for-llmd.dita" locktitle="yes" navtitle="Configure tool calling for Distributed Inference with llm-d deployments" type="task"/>
+    <topicref href="supported-tool-calling-parameters-for-llmd.dita" locktitle="yes" navtitle="Supported tool calling parameters for Distributed Inference with llm-d" type="reference"/>
+    <topicref href="troubleshooting-tool-calling-for-llmd.dita" locktitle="yes" navtitle="Tool calling troubleshooting for Distributed Inference with llm-d" type="reference"/>
+  </topicref>
+</map>

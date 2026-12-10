@@ -1,0 +1,14 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<!DOCTYPE map PUBLIC "-//OASIS//DTD DITA Map//EN" "map.dtd">
+<map id="managing-connection-types">
+  <title>Manage connection types</title>
+  <topicref chunk="to-content" href="managing-connection-types.md" locktitle="yes" navtitle="Manage connection types" format="markdown">
+    <topicref href="viewing-connection-types.dita" locktitle="yes" navtitle="View connection types" toc="no" type="task"/>
+    <topicref href="creating-a-connection-type.md" locktitle="yes" navtitle="Create a connection type" toc="no" type="task" format="markdown"/>
+    <topicref href="creating-a-connection-type-for-a-python-package-index.md" locktitle="yes" navtitle="Create a connection type for a Python package index" toc="no" type="task" format="markdown"/>
+    <topicref href="duplicating-a-connection-type.dita" locktitle="yes" navtitle="Duplicate a connection type" toc="no" type="task"/>
+    <topicref href="editing-a-connection-type.dita" locktitle="yes" navtitle="Edit a connection type" toc="no" type="task"/>
+    <topicref href="enabling-a-connection-type.md" locktitle="yes" navtitle="Enable a connection type" toc="no" type="task" format="markdown"/>
+    <topicref href="deleting-a-connection-type.dita" locktitle="yes" navtitle="Delete a connection type" toc="no" type="task"/>
+  </topicref>
+</map>

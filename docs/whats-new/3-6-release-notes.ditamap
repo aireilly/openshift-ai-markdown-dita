@@ -1,0 +1,95 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<!DOCTYPE map PUBLIC "-//OASIS//DTD DITA Map//EN" "map.dtd">
+<map id="GUID-717b4c6b-2666-49c0-80e1-162691bd0501">
+  <title>3.6 Release Notes</title>
+  <topicref chunk="to-content" format="markdown" href="red-hat-openshift-ai-3-6-release-notes.md">
+    <topicref format="markdown" href="new-features-and-enhancements.md">
+      <topicref href="new-feature-3-6-ga-monitor-cluster-queue-utilization-for-kueue-accelerator-quotas.md" toc="no" type="reference" format="markdown">
+      </topicref>
+      <topicref href="new-feature-3-6-ga-governed-feature-access-for-ai-agents-with-feast-mcp.md" toc="no" type="reference" format="markdown">
+      </topicref>
+      <topicref href="enhancement-3-6-ga-kubeflow-pipelines-support-grpo-fine-tuning-with-lora.md" toc="no" type="reference" format="markdown">
+      </topicref>
+      <topicref href="new-feature-3-6-ga-tls-profile-support-for-kubeflow-trainer.md" toc="no" type="reference" format="markdown">
+      </topicref>
+      <topicref href="llm-d-new-features-and-enhancements.md" format="markdown">
+      </topicref>
+      <topicref href="aisafety-new-features-and-enhancements.md" format="markdown">
+      </topicref>
+      <topicref href="model-serving-new-features-and-enhancements.md" format="markdown">
+      </topicref>
+      <topicref href="automl-new-features-and-enhancements.md" format="markdown">
+      </topicref>
+      <topicref href="autorag-new-features-and-enhancements.md" format="markdown">
+      </topicref>
+      <topicref href="ibm-z-new-features-and-enhancements.md" format="markdown">
+      </topicref>
+      <topicref href="workbenches-new-features-and-enhancements.md" format="markdown">
+      </topicref>
+      <topicref href="gen-ai-studio-new-features-and-enhancements.md" format="markdown">
+      </topicref>
+      <topicref href="maas-new-features-and-enhancements.md" format="markdown">
+      </topicref>
+      <topicref href="serving-orchestration-new-features-and-enhancements.md" format="markdown">
+      </topicref>
+      <topicref href="tls-new-features-and-enhancements.md" format="markdown">
+      </topicref>
+    </topicref>
+    <topicref format="markdown" href="known-issues.md">
+      <topicref href="autorag-known-issues.md" format="markdown">
+      </topicref>
+      <topicref href="model-serving-known-issues.md" format="markdown">
+      </topicref>
+      <topicref format="markdown" href="llm-d-known-issues.md">
+      </topicref>
+      <topicref format="markdown" href="maas-known-issues.md">
+      </topicref>
+    </topicref>
+    <topicref format="markdown" href="technology-preview-features.md">
+      <topicref href="technology-preview-features-3-6-ga-codeflare-sdk-multi-worker-group-support.md" toc="no" type="reference" format="markdown">
+      </topicref>
+      <topicref href="technology-preview-features-3-6-ga-data-asset-registration-and-discovery-in-the-dashboard.md" toc="no" type="reference" format="markdown">
+      </topicref>
+      <topicref href="technology-preview-features-3-6-ga-data-registry-api-for-data-asset-registration-and-discovery.md" toc="no" type="reference" format="markdown">
+      </topicref>
+      <topicref href="technology-preview-features-3-6-ga-mpi-workloads-in-distributed-workloads.md" toc="no" type="reference" format="markdown">
+      </topicref>
+      <topicref format="markdown" href="distributed-workloads-technology-preview-features.md" type="concept">
+      </topicref>
+      <topicref href="aisafety-technology-preview-features.md" format="markdown">
+      </topicref>
+      <topicref href="autorag-technology-preview-features.md" format="markdown">
+      </topicref>
+      <topicref href="llm-d-technology-preview-features.md" format="markdown">
+      </topicref>
+      <topicref href="maas-technology-preview-features.md" format="markdown">
+      </topicref>
+      <topicref href="model-serving-technology-preview-features.md" format="markdown">
+      </topicref>
+      <topicref href="workbenches-support-removals.md" type="concept" format="markdown">
+      </topicref>
+      <topicref href="workbench-image-lifecycle-timeline.md" type="reference" format="markdown">
+      </topicref>
+      <topicref href="gen-ai-studio-technology-preview-features.md" format="markdown">
+      </topicref>
+      <topicref href="ai-core-technology-preview.md" format="markdown">
+      </topicref>
+    </topicref>
+    <topicref format="dita" href="developer-preview-features.dita">
+      <topicref href="llm-d-developer-preview-features.md" format="markdown">
+      </topicref>
+      <topicref href="ogx-developer-preview-features.md" type="concept" format="markdown">
+      </topicref>
+      <topicref href="gen-ai-studio-developer-preview-features.md" format="markdown">
+      </topicref>
+    </topicref>
+    <topicref format="markdown" href="support-removals.md">
+      <topicref href="rhaii-support-removals_1.md" type="concept" format="markdown">
+      </topicref>
+      <topicref href="llm-d-support-removals.md" format="markdown">
+      </topicref>
+    </topicref>
+    <topicref format="markdown" href="resolved-issues.md">
+    </topicref>
+  </topicref>
+</map>

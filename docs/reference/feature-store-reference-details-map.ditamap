@@ -1,0 +1,8 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<!DOCTYPE map PUBLIC "-//OASIS//DTD DITA Map//EN" "map.dtd">
+<map id="feature-store-reference-details-map">
+  <title>Feature Store configuration reference</title>
+  <topicref chunk="to-content" href="feature-store-reference-details.md" format="markdown">
+    <topicref href="reference-feature-store-configuration-details.md" toc="no" type="reference" format="markdown"/>
+  </topicref>
+</map>

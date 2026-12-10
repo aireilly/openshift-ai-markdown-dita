@@ -1,0 +1,11 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<!DOCTYPE map PUBLIC "-//OASIS//DTD DITA Map//EN" "map.dtd">
+<map id="using-mlflow-in-workbenches">
+  <title>Use and manage MLflow in workbenches</title>
+  <topicref chunk="to-content" href="using-mlflow-in-workbenches.md" locktitle="yes" navtitle="Use MLflow in workbenches" format="markdown">
+    <topicref href="using-mlflow-sdk-in-workbenches.md" locktitle="yes" navtitle="Use the MLflow SDK in a workbench notebook" toc="no" type="task" format="markdown"/>
+    <topicref href="disabling-mlflow-integration-for-workbenches.md" locktitle="yes" navtitle="Disable MLflow integration for a workbench" toc="no" type="task" format="markdown"/>
+    <topicref href="troubleshooting-mlflow-annotation-removal.md" locktitle="yes" navtitle="Resolve MLflow annotation removal rejection" toc="no" type="task" format="markdown"/>
+    <topicref href="mlflow-workbench-environment-variables-reference.md" locktitle="yes" navtitle="MLflow workbench environment variables and annotations" toc="no" type="reference" format="markdown"/>
+  </topicref>
+</map>

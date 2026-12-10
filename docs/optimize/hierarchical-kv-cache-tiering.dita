@@ -1,0 +1,167 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<!DOCTYPE reference PUBLIC "-//OASIS//DTD DITA Reference//EN" "reference.dtd">
+<reference id="GUID-c6ccf162-f116-4514-959f-ddf867804271">
+  <title>Hierarchical KV cache tiering for Distributed Inference with llm-d</title>
+  <shortdesc>Hierarchical key-value (KV) cache tiering moves cache blocks from GPU memory to CPU memory, and from CPU memory to filesystem storage, to extend the capacity of the KV cache for long-context and multi-turn workloads.</shortdesc>
+  <refbody>
+    <section id="section_scope">
+      <title>Technology Preview scope</title>
+      <note type="important">Technology Preview features are not supported with Red Hat production service level agreements (SLAs), might not be functionally complete, and are not recommended for production use. They provide early access to upcoming features. For details, see <xref format="html" href="https://access.redhat.com/support/offerings/techpreview/" scope="external">Technology Preview Features Support Scope</xref>.</note>
+      <p>This Technology Preview supports single-node workloads on NVIDIA GPUs. A POSIX-compliant filesystem is the only supported secondary tier. It excludes:</p>
+      <ul id="ul_excluded">
+        <li>
+          <p>Multi-node deployments, including disaggregated prefill and decode deployments.</p>
+        </li>
+        <li>
+          <p>Object storage and peer-to-peer KV cache sharing as secondary tiers.</p>
+        </li>
+        <li>
+          <p>Production performance, capacity, or scale guarantees.</p>
+        </li>
+        <li>
+          <p>Dashboards, tracing, or General Availability (GA)-level observability guarantees.</p>
+        </li>
+      </ul>
+    </section>
+    <section id="section_tiers">
+      <title>Cache tiers</title>
+      <p>The hierarchy has three tiers:</p>
+      <ul id="ul_tiers">
+        <li>
+          <p><b>GPU high-bandwidth memory (HBM):</b> The fastest tier. It holds the active KV cache used during inference.</p>
+        </li>
+        <li>
+          <p><b>CPU dynamic random-access memory (DRAM):</b> The primary offloading tier.</p>
+        </li>
+        <li>
+          <p><b>POSIX-compliant filesystem storage:</b> The secondary tier. It provides more capacity at a lower access speed.</p>
+        </li>
+      </ul>
+      <p>Only the CPU tier transfers blocks to and from GPU memory. When GPU HBM needs capacity, blocks move to CPU memory. Blocks move to the filesystem only when the CPU tier is full, and a block that is promoted from the filesystem returns through CPU memory before it reaches the GPU.</p>
+      <p>When a request uses a prefix that is not resident in GPU memory, the connector looks up the missing blocks in the CPU tier first, and then in each secondary tier in the order that the tiers are configured. Lookups are block-granular and apply to the prompt only, so a shared prefix reduces recomputation only when it matches on a block boundary. A hit in a lower tier avoids recomputation but adds the latency of the lower-tier read.</p>
+      <p>Each tier handles a full cache differently:</p>
+      <ul id="ul_eviction">
+        <li>
+          <p>The CPU tier evicts blocks according to the configured eviction policy, which is least recently used (LRU) by default.</p>
+        </li>
+        <li>
+          <p>The filesystem tier does not evict blocks. If it reaches capacity, new cache writes fail and later requests for those prefixes recompute them. For a PVC-backed filesystem tier, KServe runs a cache evictor that deletes cold blocks when the volume reaches its cleanup threshold and stops at its target threshold.</p>
+        </li>
+      </ul>
+    </section>
+    <section id="section_storage">
+      <title>Filesystem tier storage options</title>
+      <p>You configure the filesystem tier with a Kubernetes volume. The option you choose determines whether cached blocks survive a pod restart and whether replicas can share them.</p>
+      <table id="table_storage">
+        <title>Filesystem tier storage options</title>
+        <tgroup cols="4">
+          <colspec colname="col_1" colwidth="25*"/>
+          <colspec colname="col_2" colwidth="25*"/>
+          <colspec colname="col_3" colwidth="25*"/>
+          <colspec colname="col_4" colwidth="25*"/>
+          <thead>
+            <row>
+              <entry>Option</entry>
+              <entry>Survives pod restart</entry>
+              <entry>Shared across replicas</entry>
+              <entry>Cache evictor</entry>
+            </row>
+          </thead>
+          <tbody>
+            <row>
+              <entry>
+                <p><codeph>emptyDir</codeph></p>
+              </entry>
+              <entry>
+                <p>No</p>
+              </entry>
+              <entry>
+                <p>No</p>
+              </entry>
+              <entry>
+                <p>None. The disk is deleted with the pod.</p>
+              </entry>
+            </row>
+            <row>
+              <entry>
+                <p><codeph>pvc.spec</codeph></p>
+              </entry>
+              <entry>
+                <p>No</p>
+              </entry>
+              <entry>
+                <p>No</p>
+              </entry>
+              <entry>
+                <p>Sidecar container in each inference pod.</p>
+              </entry>
+            </row>
+            <row>
+              <entry>
+                <p><codeph>pvc.ref</codeph> with <codeph>ReadWriteOnce</codeph></p>
+              </entry>
+              <entry>
+                <p>Yes</p>
+              </entry>
+              <entry>
+                <p>No</p>
+              </entry>
+              <entry>
+                <p>Separate Deployment, placed on the same node as the inference pod.</p>
+              </entry>
+            </row>
+            <row>
+              <entry>
+                <p><codeph>pvc.ref</codeph> with <codeph>ReadWriteMany</codeph>, for example CephFS</p>
+              </entry>
+              <entry>
+                <p>Yes</p>
+              </entry>
+              <entry>
+                <p>Yes</p>
+              </entry>
+              <entry>
+                <p>Separate Deployment, which can run on a different node.</p>
+              </entry>
+            </row>
+          </tbody>
+        </tgroup>
+      </table>
+      <p>A PVC-backed tier must use a writable claim, because the evictor deletes cache files from it. Do not mount the cache read-only.</p>
+    </section>
+    <section id="section_config_examples">
+      <title>Offloading configuration examples</title>
+      <p>Each example sets <codeph>spec.kvCacheOffloading</codeph> on an <codeph>LLMInferenceService</codeph>. Replace the resource values with values that you size for your workload. For a complete service manifest that uses <codeph>emptyDir</codeph>, see <xref href="configure-hierarchical-kv-cache-tiering.dita">Configure hierarchical KV cache tiering</xref>.</p>
+      <p>To use only the CPU tier, omit the <codeph>secondary</codeph> field. The CPU tier evicts blocks by policy.</p>
+      <codeblock outputclass="language-yaml">  kvCacheOffloading:
+    cpu: "10Gi"
+    evictionPolicy: lru</codeblock>
+      <p>To have KServe create one PVC for each pod and run the cache evictor as a sidecar container in that pod, use <codeph>pvc.spec</codeph>. The cache does not survive a pod restart.</p>
+      <codeblock outputclass="language-yaml">  kvCacheOffloading:
+    cpu: "10Gi"
+    secondary:
+      - fileSystem:
+          pvc:
+            spec:
+              storageClassName: fast-local-nvme
+              accessModes:
+                - ReadWriteOnce
+              resources:
+                requests:
+                  storage: 100Gi</codeblock>
+      <p>To keep the cache across pod restarts, or to share it across replicas, use an existing claim with <codeph>pvc.ref</codeph>. KServe creates one evictor Deployment for each claim and cache path.</p>
+      <codeblock outputclass="language-yaml">  kvCacheOffloading:
+    cpu: "10Gi"
+    secondary:
+      - fileSystem:
+          pvc:
+            ref:
+              name: kv-cache-pvc
+              path: kv-cache/</codeblock>
+    </section>
+    <section id="section_more">
+      <title>For more information</title>
+      <p>For the complete configuration reference, including CPU tier sizing and the shared memory and container memory requirements, see <xref format="html" href="https://github.com/red-hat-data-services/kserve/tree/rhoai-3.6/docs/samples/llmisvc/kv-cache-offloading" scope="external">KV cache offloading</xref>.</p>
+    </section>
+  </refbody>
+</reference>

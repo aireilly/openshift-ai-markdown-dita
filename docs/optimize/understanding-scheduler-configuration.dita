@@ -1,0 +1,76 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<!DOCTYPE concept PUBLIC "-//OASIS//DTD DITA Concept//EN" "concept.dtd">
+<concept id="understanding-scheduler-configuration">
+  <title>Scheduler configuration for LLM inference services</title>
+  <shortdesc>The EndpointPicker (EPP) routes each request to a model replica by using a scheduler configuration. If you do not supply one, OpenShift AI applies a default configuration that depends on whether the service uses disaggregated prefill/decode.</shortdesc>
+  <conbody>
+    <p>The EndpointPicker (EPP) routes incoming requests to available model endpoints in your LLM inference service deployment. When multiple replicas of a model are running, the scheduler decides which specific replica handles each request.</p>
+    <note type="note">
+      <p>Existing LLM inference services keep the scheduler configuration they already run when you upgrade OpenShift AI or AI Inference. A new default applies to services that you create after the upgrade.</p>
+    </note>
+    <p>You can configure scheduler settings in two ways:</p>
+    <ul id="ul_2">
+      <li><b>Inline configuration</b>: Inline configuration embeds the scheduler settings directly in the <codeph>LLMInferenceService</codeph> resource specification. This method is suitable for simple configurations or when you have unique scheduler settings for a specific service. It keeps all settings for a service in one place for easy viewing.</li>
+      <li><b>ConfigMap-based configuration</b>: ConfigMap-based configuration stores scheduler settings in a Kubernetes ConfigMap and references it from the <codeph>LLMInferenceService</codeph> resource. This method is ideal when you want to reuse the same scheduler configuration across multiple LLM inference services, or when you prefer to manage configurations separately from service definitions. It also enables centralized configuration management and easier updates to multiple services.
+        <p>The two configuration methods are mutually exclusive. You cannot use both inline and ConfigMap-based configuration in the same <codeph>LLMInferenceService</codeph> resource.</p>
+      </li>
+    </ul>
+    <p>OpenShift AI applies a default configuration when neither the service nor a referenced base configuration supplies a scheduler configuration. An inline or ConfigMap-based configuration replaces the default entirely, so the controller does not merge plugins from the default into your configuration. When the service defines LoRA adapters in <codeph>spec.model.lora.adapters</codeph>, the controller also adds the <codeph>lora-affinity-scorer</codeph> plugin with a weight of 4 to every scheduling profile of the default configuration.</p>
+    <p>For text inference with the OpenShift AI 3.6 scheduler, the default configurations ship as <codeph>LLMInferenceServiceConfig</codeph> resources named <codeph>kserve-config-llm-scheduler-eppconfig-default</codeph> for standard deployments and <codeph>kserve-config-llm-scheduler-eppconfig-default-pd</codeph> for disaggregated prefill/decode deployments. Each resource carries the following <codeph>EndpointPickerConfig</codeph>:</p>
+    <dl>
+      <dlentry>
+        <dt>Default scheduler configuration for standard deployments</dt>
+        <dd>
+          <codeblock outputclass="language-yaml">apiVersion: llm-d.ai/v1
+kind: EndpointPickerConfig
+plugins:
+  - type: approx-prefix-cache-producer
+  - type: inflight-load-producer
+  - type: prefix-cache-affinity-filter
+  - type: token-load-scorer
+schedulingProfiles:
+  - name: default
+    plugins:
+      - pluginRef: prefix-cache-affinity-filter
+      - pluginRef: token-load-scorer</codeblock>
+          <p>The <codeph>approx-prefix-cache-producer</codeph> and <codeph>inflight-load-producer</codeph> plugins prepare prefix cache and load data for every request. The <codeph>prefix-cache-affinity-filter</codeph> plugin narrows the candidates to replicas that hold a cached prefix of the prompt, and the <codeph>token-load-scorer</codeph> plugin favors the remaining replicas that are processing the fewest tokens.</p>
+        </dd>
+      </dlentry>
+      <dlentry>
+        <dt>Default scheduler configuration for disaggregated prefill/decode deployments</dt>
+        <dd>
+          <p>When you configure <codeph>spec.prefill</codeph> in the <codeph>LLMInferenceService</codeph> resource, the default configuration uses separate <codeph>prefill</codeph> and <codeph>decode</codeph> scheduling profiles. The <codeph>disagg-profile-handler</codeph> plugin runs the <codeph>decode</codeph> profile first. The <codeph>always-disagg-pd-decider</codeph> plugin then requests a prefill replica for every request, so the <codeph>prefill</codeph> profile also runs.</p>
+          <codeblock outputclass="language-yaml">apiVersion: llm-d.ai/v1
+kind: EndpointPickerConfig
+plugins:
+  - type: always-disagg-pd-decider
+  - type: disagg-profile-handler
+    parameters:
+      deciders:
+        prefill: always-disagg-pd-decider
+  - type: prefill-filter
+  - type: decode-filter
+  - type: approx-prefix-cache-producer
+  - type: inflight-load-producer
+  - type: prefix-cache-affinity-filter
+  - type: token-load-scorer
+  - type: active-request-scorer
+  - type: max-score-picker
+schedulingProfiles:
+  - name: prefill
+    plugins:
+      - pluginRef: prefill-filter
+      - pluginRef: prefix-cache-affinity-filter
+      - pluginRef: token-load-scorer
+      - pluginRef: max-score-picker
+  - name: decode
+    plugins:
+      - pluginRef: decode-filter
+      - pluginRef: active-request-scorer
+      - pluginRef: max-score-picker</codeblock>
+        </dd>
+      </dlentry>
+    </dl>
+    <p>OpenShift AI 3.5 used a different default: the <codeph>queue-scorer</codeph>, <codeph>kv-cache-utilization-scorer</codeph>, <codeph>prefix-cache-scorer</codeph>, and <codeph>no-hit-lru-scorer</codeph> plugins with weights 2:2:3:2. To keep that behavior for a service, set it as an inline configuration.</p>
+  </conbody>
+</concept>

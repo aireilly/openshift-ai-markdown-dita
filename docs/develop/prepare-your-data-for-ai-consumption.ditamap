@@ -1,0 +1,9 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<!DOCTYPE map PUBLIC "-//OASIS//DTD DITA Map//EN" "map.dtd">
+<map id="prepare-your-data-for-ai-consumption">
+  <title>Prepare your data for AI consumption</title>
+  <topicref chunk="to-content" href="prepare-your-data-for-ai-consumption.md" locktitle="yes" navtitle="Prepare your data" format="markdown">
+    <topicref href="explore-the-data-processing-examples.dita" locktitle="yes" navtitle="Explore the data processing examples" toc="no" type="task"/>
+    <topicref href="explore-the-kubeflow-pipeline-examples.md" locktitle="yes" navtitle="Explore the Kubeflow Pipeline examples" toc="no" type="task" format="markdown"/>
+  </topicref>
+</map>

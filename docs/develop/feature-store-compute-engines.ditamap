@@ -1,0 +1,31 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<!DOCTYPE map PUBLIC "-//OASIS//DTD DITA Map//EN" "map.dtd">
+<map id="feature-store-compute-engines">
+  <title>Configure compute engines in Feature Store</title>
+  <topicref chunk="to-content" href="feature-store-compute-engines.md" locktitle="yes" navtitle="Configure compute engines" format="markdown">
+    <topicref chunk="to-content" href="understanding-the-ray-compute-engine-in-feature-store.md" type="concept" format="markdown">
+      <topicref href="getting-started-using-the-ray-template.md" toc="no" type="task" format="markdown">
+      </topicref>
+      <topicref href="configuring-ray-in-your-feature-store-yaml-file.dita" toc="no" type="task">
+      </topicref>
+      <topicref href="understanding-ray-mode-detection-precedence-in-feature-store.md" toc="no" type="concept" format="markdown">
+      </topicref>
+      <topicref href="using-ray-join-strategies-in-feature-store.md" toc="no" type="concept" format="markdown">
+      </topicref>
+      <topicref href="using-ray-dag-node-types-in-feature-store.md" toc="no" type="concept" format="markdown">
+      </topicref>
+      <topicref href="understanding-ray-performance-optimization-for-feature-store.md" toc="no" type="concept" format="markdown">
+      </topicref>
+      <topicref href="understanding-ray-monitoring-and-metrics-in-feature-store.md" toc="no" type="concept" format="markdown">
+      </topicref>
+      <topicref href="reference-integrating-ray-with-other-components-in-feature-store.md" toc="no" type="reference" format="markdown">
+      </topicref>
+    </topicref>
+    <topicref href="understanding-the-spark-compute-engine-in-feature-store.md" type="concept" format="markdown">
+      <topicref href="configuring-spark-in-your-feature-store-yaml-file.md" type="task" format="markdown">
+      </topicref>
+      <topicref href="configuring-the-sparkapplication-batch-engine.md" type="task" format="markdown">
+      </topicref>
+    </topicref>
+  </topicref>
+</map>

@@ -1,0 +1,13 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<!DOCTYPE map PUBLIC "-//OASIS//DTD DITA Map//EN" "map.dtd">
+<map id="run-and-optimize-autorag">
+  <title>Run and optimize AutoRAG</title>
+  <topicref chunk="to-content" href="run-and-optimize-autorag.md" locktitle="yes" navtitle="Run and optimize AutoRAG" format="markdown">
+    <topicref href="autorag-overview.dita" locktitle="yes" navtitle="AutoRAG overview" toc="no" type="concept"/>
+    <topicref href="prepare-autorag-project.md" locktitle="yes" navtitle="Prepare a project for AutoRAG" toc="no" type="task" format="markdown"/>
+    <topicref href="prepare-autorag-documents.md" locktitle="yes" navtitle="Prepare source documents for AutoRAG" toc="no" type="task" format="markdown"/>
+    <topicref href="preparing-test-data-for-autorag.md" locktitle="yes" navtitle="Prepare test data for AutoRAG" toc="no" type="task" format="markdown"/>
+    <topicref href="creating-autorag-optimization-run.md" locktitle="yes" navtitle="Create an AutoRAG optimization run" toc="no" type="task" format="markdown"/>
+    <topicref href="evaluating-autorag-results.md" locktitle="yes" navtitle="Evaluate AutoRAG results" toc="no" type="task" format="markdown"/>
+  </topicref>
+</map>

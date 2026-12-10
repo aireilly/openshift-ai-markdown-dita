@@ -1,0 +1,17 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<!DOCTYPE map PUBLIC "-//OASIS//DTD DITA Map//EN" "map.dtd">
+<map id="set-up-a-playground">
+  <title>Set up a playground for your project</title>
+  <topicref chunk="to-content" href="set-up-a-playground.md" locktitle="yes" navtitle="Set up a playground for your project" format="markdown">
+    <topicref href="playground-overview.md" locktitle="yes" navtitle="Playground overview" toc="no" type="concept" format="markdown">
+    </topicref>
+    <topicref href="playground-prerequisites.md" toc="no" type="concept" format="markdown">
+    </topicref>
+    <topicref href="configuring-a-playground-for-your-project.md" locktitle="yes" navtitle="Configure a playground for your project" toc="no" type="task" format="markdown">
+    </topicref>
+    <topicref href="enable-custom-endpoints-for-the-playground.md" locktitle="yes" navtitle="Enable custom endpoints for the playground" toc="no" type="task" format="markdown">
+    </topicref>
+    <topicref href="openai-compatible-apis-in-ogx.md" toc="no" type="reference" format="markdown">
+    </topicref>
+  </topicref>
+</map>

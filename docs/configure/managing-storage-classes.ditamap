@@ -1,0 +1,11 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<!DOCTYPE map PUBLIC "-//OASIS//DTD DITA Map//EN" "map.dtd">
+<map id="managing-storage-classes">
+  <title>Configure storage classes</title>
+  <topicref chunk="to-content" href="managing-storage-classes.md" locktitle="yes" navtitle="Configure storage classes" format="markdown">
+    <topicref href="about-persistent-storage.md" locktitle="yes" navtitle="Persistent storage for workbenches" toc="no" type="concept" format="markdown"/>
+    <topicref href="configuring-storage-class-settings.md" locktitle="yes" navtitle="Configure storage class settings" toc="no" type="task" format="markdown"/>
+    <topicref href="configuring-the-default-storage-class-for-your-cluster.md" locktitle="yes" navtitle="Configure the default storage class for your cluster" toc="no" type="task" format="markdown"/>
+    <topicref href="overview-of-object-storage-endpoints.md" locktitle="yes" navtitle="Object storage endpoints" toc="no" type="concept" format="markdown"/>
+  </topicref>
+</map>

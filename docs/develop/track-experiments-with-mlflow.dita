@@ -1,0 +1,145 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<!DOCTYPE task PUBLIC "-//OASIS//DTD DITA Task//EN" "task.dtd">
+<task id="track-experiments-with-mlflow">
+  <title>Track experiments with MLflow and Training Hub</title>
+  <shortdesc>Training Hub provides automatic experiment tracking integration with MLflow. You can track, compare, and manage machine learning experiments across different  training runs and algorithms. MLflow is an open-source platform for managing the ML lifecycle, including experimentation, reproducibility, and deployment.</shortdesc>
+  <taskbody>
+    <prereq>
+      <ul>
+        <li>You have access to an MLflow tracking server.</li>
+        <li>You can run MLflow locally or use an enterprise MLflow deployment.</li>
+      </ul>
+    </prereq>
+    <context>
+      <p>Training Hub automatically logs the following information to MLflow:</p>
+      <ul>
+        <li>All training hyperparameters, such as learning rate, batch size, and number of epochs.</li>
+        <li>Training metrics, such as loss, learning rate schedule, and gradient norms.</li>
+        <li>Model configuration and architecture details.</li>
+        <li>Run metadata, such as timestamps, duration, and hardware configuration.</li>
+      </ul>
+      <note type="note">
+        <p>In distributed training for multi-GPU or multi-node, to avoid duplicate entries, only rank 0 performs logging.</p>
+      </note>
+      <p>The integration works alongside other logging systems, such as Weights &amp; Biases, TensorBoard, and JSONL logging.</p>
+      <p>
+        <b>Benefits of experiment tracking</b>
+      </p>
+      <p>Experiment tracking eliminates the need to manually track hyperparameters, metrics, and results in spreadsheets or notebooks. With MLflow integration, Training Hub automatically logs all training parameters and metrics. You can use the logs to help you with the following tasks:
+* Compare performance across different model configurations with standardized logging
+* Maintain a complete record of all training runs with full reproducibility context
+* Share experimental results with team members through live dashboards instead of files or screenshots
+* Make data-driven decisions for hyperparameter selection based on easy comparison  across runs
+* Accelerate experimentation velocity by eliminating manual bookkeeping overhead.</p>
+      <p>
+        <b>Enable MLflow tracking</b>
+      </p>
+      <p>Training Hub supports MLflow tracking for all training algorithms: Supervised  Fine-tuning (SFT), Orthogonal Subspace Fine-tuning (OSFT), and Low-Rank Adaptation  (LoRA).</p>
+    </context>
+    <steps>
+      <step>
+        <cmd>To enable MLflow tracking, provide the MLflow tracking URI when you call a training function as shown in the following example:
+</cmd>
+        <info>
+          <codeblock outputclass="language-python">from training_hub import sft
+
+  sft(
+      model_path="Qwen/Qwen2.5-7B-Instruct",
+      data_path="./data.jsonl",
+      ckpt_output_dir="./checkpoints",
+      num_epochs=3,
+      learning_rate=2e-5,
+      mlflow_tracking_uri="http://localhost:5000",
+      mlflow_experiment_name="qwen-sft-experiments",
+      mlflow_run_name="baseline-run"
+  )</codeblock>
+        </info>
+      </step>
+      <step>
+        <cmd>Optional. Configure MLflow tracking by using API parameters or environment variables as listed in the following table:
+</cmd>
+        <info>
+          <table>
+            <tgroup cols="4">
+              <colspec colname="col_1" colwidth="33.3333*"/>
+              <colspec colname="col_2" colwidth="16.6666*"/>
+              <colspec colname="col_3" colwidth="16.6666*"/>
+              <colspec colname="col_4" colwidth="33.3335*"/>
+              <thead>
+                <row>
+                  <entry>Configuration description</entry>
+                  <entry>API Parameter</entry>
+                  <entry>Environment Variable</entry>
+                  <entry>Required?</entry>
+                </row>
+              </thead>
+              <tbody>
+                <row>
+                  <entry>
+                    <p>The URI of the MLflow tracking server.</p>
+                    <p>Training Hub automatically enables MLflow logging without requiring additional configuration.</p>
+                  </entry>
+                  <entry>
+                    <p>
+                      <codeph>mlflow_tracking_uri</codeph>
+                    </p>
+                  </entry>
+                  <entry>
+                    <p>
+                      <codeph>MLFLOW_TRACKING_URI</codeph>
+                    </p>
+                  </entry>
+                  <entry>
+                    <p>Required.</p>
+                    <p>The workbench exposes the <codeph>MLFLOW_TRACKING_URI</codeph> environment variable.</p>
+                  </entry>
+                </row>
+                <row>
+                  <entry>
+                    <p>The name of the MLflow experiment to log runs under</p>
+                  </entry>
+                  <entry>
+                    <p>
+                      <codeph>mlflow_experiment_name</codeph>
+                    </p>
+                  </entry>
+                  <entry>
+                    <p>
+                      <codeph>MLFLOW_EXPERIMENT_NAME</codeph>
+                    </p>
+                  </entry>
+                  <entry>
+                    <p>Optional</p>
+                  </entry>
+                </row>
+                <row>
+                  <entry>
+                    <p>The name for this specific training run</p>
+                  </entry>
+                  <entry>
+                    <p>
+                      <codeph>mlflow_run_name</codeph>
+                    </p>
+                  </entry>
+                  <entry>
+                    <p>
+                      <codeph>MLFLOW_RUN_NAME</codeph>
+                    </p>
+                  </entry>
+                  <entry>
+                    <p>Optional</p>
+                  </entry>
+                </row>
+              </tbody>
+            </tgroup>
+          </table>
+        </info>
+      </step>
+    </steps>
+  </taskbody>
+  <related-links>
+    <link format="html" href="https://github.com/Red-Hat-AI-Innovation-Team/training_hub/blob/fdb270c811fa765267aea3a6e8d87de5c5c633f1/docs/guides/logging.md?plain=1#L23" scope="external">
+      <linktext>Training Hub documentation: Detailed parameter documentation and advanced configuration options</linktext>
+    </link>
+  </related-links>
+</task>

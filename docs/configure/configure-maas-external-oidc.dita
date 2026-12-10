@@ -1,0 +1,181 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<!DOCTYPE task PUBLIC "-//OASIS//DTD DITA Task//EN" "task.dtd">
+<task id="configure-maas-external-oidc">
+  <title>Configure Models-as-a-Service for external OIDC users</title>
+  <shortdesc>In Red Hat OpenShift AI, you can configure Models-as-a-Service (MaaS) to authenticate users through an external OpenID Connect (OIDC) identity provider to enforce group-based access control without requiring OpenShift accounts for every user.</shortdesc>
+  <taskbody>
+    <prereq>
+      <ul>
+        <li>You have cluster administrator privileges for the OpenShift cluster where OpenShift AI is installed.</li>
+        <li>You have installed Red Hat OpenShift AI.</li>
+        <li>You have deployed Models-as-a-Service.</li>
+        <li>You have an external OIDC provider (such as Keycloak) with an OIDC client configured for MaaS.</li>
+        <li>You have registered a client application in your OIDC provider and obtained the issuer URL and client ID.</li>
+        <li>You have created user groups in your external OIDC provider.</li>
+        <li>Your external OIDC provider is configured to include group claims in access tokens.
+For Keycloak, this requires a Group Membership protocol mapper with <uicontrol>Token Claim Name</uicontrol> set to <codeph>groups</codeph> and <uicontrol>Add to access token</uicontrol> enabled.
+See <xref href="configuring-external-oidc-provider-overview.md#configuring-external-oidc-provider-overview" format="markdown">Configure an external OIDC identity provider</xref>.</li>
+      </ul>
+    </prereq>
+    <steps>
+      <step>
+        <cmd>Configure your OIDC client to emit group claims in access tokens.</cmd>
+        <info>
+          <p>The following substeps show how to configure a Group Membership mapper in Keycloak.
+If you use a different OIDC provider, configure the equivalent group membership claim setting according to that provider's documentation, then continue with Step 2.</p>
+          <p>By default, Keycloak does not include group membership in OIDC tokens.
+Complete the following substeps to add a Group Membership mapper to your client:</p>
+        </info>
+        <substeps>
+          <substep>
+            <cmd>In the Keycloak admin console, navigate to your realm and select <uicontrol>Clients</uicontrol>.</cmd>
+          </substep>
+          <substep>
+            <cmd>Open the OIDC client that MaaS uses, then click the <uicontrol>Client Scopes</uicontrol> tab.</cmd>
+          </substep>
+          <substep>
+            <cmd>Click the dedicated scope link (for example, <codeph>maas-dedicated</codeph>), then click <uicontrol>Add mapper</uicontrol> and select <uicontrol>By configuration</uicontrol>.</cmd>
+          </substep>
+          <substep>
+            <cmd>Select <uicontrol>Group Membership</uicontrol> as the mapper type.</cmd>
+          </substep>
+          <substep>
+            <cmd>In the mapper settings, set the <uicontrol>Token Claim Name</uicontrol> to <codeph>groups</codeph>.</cmd>
+          </substep>
+          <substep>
+            <cmd>Enable <uicontrol>Add to access token</uicontrol>.</cmd>
+          </substep>
+          <substep>
+            <cmd>Click <uicontrol>Save</uicontrol>.</cmd>
+          </substep>
+          <substep>
+            <cmd>Return to the client's main settings and verify that <uicontrol>Full Scope Allowed</uicontrol> is enabled, or confirm that the scope containing the Group Membership mapper is listed in the client's <uicontrol>Assigned client scopes</uicontrol>.</cmd>
+          </substep>
+        </substeps>
+        <stepresult>
+          <p>Keycloak now includes a <codeph>groups</codeph> array in access tokens when users authenticate.</p>
+        </stepresult>
+      </step>
+      <step>
+        <cmd>Obtain a user access token from Keycloak and verify that the <codeph>groups</codeph> claim is present before proceeding.</cmd>
+        <info>
+          <p>Use an interactive flow such as authorization code or device grant to obtain a token.
+Do not use the <codeph>client_credentials</codeph> grant — that flow authenticates the client application rather than a user, and group membership mappers are not evaluated for it.</p>
+          <p>To decode an access token you have obtained, run the following command, replacing <codeph>&lt;access-token&gt;</codeph> with the token value:</p>
+          <codeblock outputclass="language-terminal">$ python3 -c "import base64,sys,json; p=sys.argv[1].split('.')[1]; p+='='*(4-len(p)%4); print(json.dumps(json.loads(base64.urlsafe_b64decode(p).decode()),indent=2))" &lt;access-token&gt;</codeblock>
+        </info>
+        <stepresult>
+          <p>The decoded payload contains a <codeph>groups</codeph> field listing the user's group memberships.
+Note the exact format of the group names — you must use this same format when creating MaaS subscriptions in Step 4.
+If the field is absent, check that the mapper is saved and that <uicontrol>Full Scope Allowed</uicontrol> is enabled or the correct scope is assigned to the client.</p>
+        </stepresult>
+      </step>
+      <step>
+        <cmd>Edit the <codeph>AITenant</codeph> custom resource to add the OIDC configuration, using one of the following methods.</cmd>
+        <info>
+          <dl>
+            <dlentry>
+              <dt>Using the OpenShift console</dt>
+              <dd>
+                <ol>
+                  <li>In the OpenShift console, navigate to <uicontrol>Administration</uicontrol> → <uicontrol>CustomResourceDefinitions</uicontrol>.</li>
+                  <li>Search for <codeph>AITenant</codeph> and click the resource name.</li>
+                  <li>Click the <uicontrol>Instances</uicontrol> tab.</li>
+                  <li>Click <uicontrol>models-as-a-service</uicontrol>.</li>
+                  <li>Click the <uicontrol>YAML</uicontrol> tab.</li>
+                  <li>In the YAML editor, locate the <codeph>spec</codeph> section and add or update the <codeph>oidc</codeph> configuration:
+<codeblock outputclass="language-yaml">spec:
+  oidc:
+    clientId: &lt;oidc-client-id&gt;
+    issuerUrl: &lt;oidc-provider-issuer-url&gt;
+    ttl: &lt;cache-duration&gt;</codeblock></li>
+                  <li>Click <uicontrol>Save</uicontrol>.</li>
+                </ol>
+              </dd>
+            </dlentry>
+            <dlentry>
+              <dt>Using the OpenShift CLI</dt>
+              <dd>
+                <note type="note">
+                  <p>The <codeph>ai-tenants</codeph> namespace is the default namespace for <codeph>AITenant</codeph> resources.
+If your MaaS deployment uses a different namespace, replace <codeph>ai-tenants</codeph> with your actual namespace in the following command.</p>
+                </note>
+                <p>Run the following command:</p>
+                <codeblock outputclass="language-terminal">$ oc patch aitenants.maas.opendatahub.io models-as-a-service -n ai-tenants \\
+  --type merge \\
+  -p '{
+    "spec": {
+      "oidc": {
+        "clientId": "&lt;oidc-client-id&gt;",
+        "issuerUrl": "&lt;oidc-provider-issuer-url&gt;",
+        "ttl": &lt;cache-duration&gt;
+      }
+    }
+  }'</codeblock>
+              </dd>
+            </dlentry>
+          </dl>
+          <p>where:</p>
+          <dl>
+            <dlentry>
+              <dt><codeph>&lt;oidc-client-id&gt;</codeph></dt>
+              <dd>Specifies the client ID for your MaaS application registered with the OIDC provider.</dd>
+            </dlentry>
+            <dlentry>
+              <dt><codeph>&lt;oidc-provider-issuer-url&gt;</codeph></dt>
+              <dd>Specifies the OIDC issuer URL for your external identity provider.</dd>
+            </dlentry>
+            <dlentry>
+              <dt><codeph>&lt;cache-duration&gt;</codeph></dt>
+              <dd>
+                <p>Specifies how long, in seconds, the system caches your identity provider's signing keys before refreshing them.
+The default value is <codeph>300</codeph>.
+The minimum value is <codeph>30</codeph>.</p>
+              </dd>
+            </dlentry>
+          </dl>
+        </info>
+      </step>
+      <step>
+        <cmd>Verify that the <codeph>AITenant</codeph> custom resource was accepted by the operator.</cmd>
+        <info>
+          <p>Run the following command to check the resource status:</p>
+          <codeblock outputclass="language-terminal">$ oc get aitenants.maas.opendatahub.io models-as-a-service -n ai-tenants -o jsonpath='{.status}'</codeblock>
+          <!-- TODO SME-1: Confirm the exact condition name and value that indicates successful OIDC configuration. The suggested success indicator below requires SME verification before publication. -->
+          <p>A successful configuration shows a <codeph>Ready</codeph> condition with a status of <codeph>True</codeph> in the <codeph>status.conditions</codeph> array.
+If the <codeph>Ready</codeph> condition is <codeph>False</codeph>, the <codeph>message</codeph> field contains the error reason.</p>
+        </info>
+      </step>
+      <step>
+        <cmd>Create MaaS subscriptions that include the groups from your OIDC provider.</cmd>
+        <info>
+          <p>When configuring subscriptions, enter group names exactly as they appear in your OIDC token's <codeph>groups</codeph> claim — including any leading slash.
+For example, if decoding your token in Step 2 showed <codeph>groups: ["/data-scientists"]</codeph>, enter <codeph>/data-scientists</codeph> in the subscription.</p>
+          <note type="note">
+            <p>Keycloak emits group names with a leading slash by default (for example, <codeph>/data-scientists</codeph>).
+If you want to omit the leading slash, disable the <uicontrol>Full group path</uicontrol> option in the Group Membership mapper settings before creating subscriptions.
+For details, see <xref href="configuring-external-oidc-provider-overview.md#configuring-external-oidc-provider-overview" format="markdown">Configure an external OIDC identity provider</xref>.</p>
+          </note>
+          <p>For information about creating subscriptions, see <xref href="managing-maas-subscriptions-dashboard.md#managing-maas-subscriptions-dashboard" format="markdown">Managing subscriptions for Models-as-a-Service</xref>.</p>
+        </info>
+      </step>
+    </steps>
+    <result>
+      <p>To verify external OIDC authentication, obtain a user access token from your identity provider by using an interactive flow such as authorization code or device grant.</p>
+      <ol>
+        <li>Use the OIDC token to list available models:
+<codeblock outputclass="language-terminal">$ curl -H "Authorization: Bearer &lt;oidc-token&gt;" \\
+  https://&lt;maas-gateway-url&gt;/maas-api/v1/models</codeblock><p>A successful response returns a list of models available to the groups in your token.
+An empty list means the user has no matching subscription groups.
+An HTTP 401 response indicates a token validation failure — check the <codeph>issuerUrl</codeph> and <codeph>clientId</codeph> values in the <codeph>AITenant</codeph> resource.</p></li>
+      </ol>
+    </result>
+    <postreq>
+      <ul>
+        <li>
+          <xref href="../develop/create-user-api-key.md#create-user-api-key" format="markdown">Create an API key</xref>
+        </li>
+      </ul>
+    </postreq>
+  </taskbody>
+</task>

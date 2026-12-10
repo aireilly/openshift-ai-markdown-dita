@@ -1,0 +1,9 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<!DOCTYPE map PUBLIC "-//OASIS//DTD DITA Map//EN" "map.dtd">
+<map id="activate-and-deploy-ogx-server">
+  <title>Activate the OGX Operator and deploy a server</title>
+  <topicref chunk="to-content" href="activate-and-deploy-ogx-server.md" locktitle="yes" navtitle="Activate the OGX Operator and deploy a server" format="markdown">
+    <topicref href="activating-the-ogx-operator.md" locktitle="yes" navtitle="Activate the OGX Operator" toc="no" type="task" format="markdown"/>
+    <topicref href="deploying-ogx-server.md" locktitle="yes" navtitle="Deploy an OGX server" toc="no" type="task" format="markdown"/>
+  </topicref>
+</map>

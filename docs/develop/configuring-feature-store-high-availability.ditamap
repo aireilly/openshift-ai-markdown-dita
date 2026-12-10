@@ -1,0 +1,11 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<!DOCTYPE map PUBLIC "-//OASIS//DTD DITA Map//EN" "map.dtd">
+<map id="configuring-feature-store-high-availability">
+  <title>Configure high availability and autoscaling</title>
+  <topicref chunk="to-content" href="configuring-feature-store-high-availability.md" locktitle="yes" navtitle="Configure high availability" format="markdown">
+    <topicref href="high-availability-and-autoscaling.md" locktitle="yes" navtitle="Feature server high availability and autoscaling on Kubernetes" toc="no" type="concept" format="markdown"/>
+    <topicref href="configuring-static-replicas-feature-servers.md" locktitle="yes" navtitle="Configure static replicas for feature servers" toc="no" type="task" format="markdown"/>
+    <topicref href="configuring-hpa-autoscaling-for-feature-servers.md" locktitle="yes" navtitle="Configure a horizontal pod autoscaler for feature servers" toc="no" type="task" format="markdown"/>
+    <topicref href="customizing-feature-server-high-availability.md" locktitle="yes" navtitle="Customize feature server high availability" toc="no" type="task" format="markdown"/>
+  </topicref>
+</map>

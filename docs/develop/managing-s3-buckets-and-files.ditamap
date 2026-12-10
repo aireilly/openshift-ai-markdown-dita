@@ -1,0 +1,15 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<!DOCTYPE map PUBLIC "-//OASIS//DTD DITA Map//EN" "map.dtd">
+<map id="managing-s3-buckets-and-files">
+  <title>Manage buckets and files</title>
+  <topicref chunk="to-content" href="managing-s3-buckets-and-files.md" locktitle="yes" navtitle="Manage buckets and files" format="markdown">
+    <topicref href="listing-available-buckets.md" locktitle="yes" navtitle="List available buckets in your object store" toc="no" type="task" format="markdown"/>
+    <topicref href="creating-a-bucket.md" locktitle="yes" navtitle="Create a bucket in your object store" toc="no" type="task" format="markdown"/>
+    <topicref href="deleting-a-bucket.md" locktitle="yes" navtitle="Delete a bucket from your object store" toc="no" type="task" format="markdown"/>
+    <topicref href="listing-files-in-bucket.md" locktitle="yes" navtitle="List files in your bucket" toc="no" type="task" format="markdown"/>
+    <topicref href="downloading-files-from-bucket.md" locktitle="yes" navtitle="Download files from your bucket" toc="no" type="task" format="markdown"/>
+    <topicref href="uploading-files-to-bucket.md" locktitle="yes" navtitle="Upload files to your bucket" toc="no" type="task" format="markdown"/>
+    <topicref href="copying-files-between-buckets.md" locktitle="yes" navtitle="Copy files between buckets" toc="no" type="task" format="markdown"/>
+    <topicref href="deleting-files-in-bucket.md" locktitle="yes" navtitle="Delete files from your bucket" toc="no" type="task" format="markdown"/>
+  </topicref>
+</map>

@@ -1,0 +1,13 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<!DOCTYPE map PUBLIC "-//OASIS//DTD DITA Map//EN" "map.dtd">
+<map id="use-external-storage-for-rag">
+  <title>Use external storage for RAG</title>
+  <topicref chunk="to-content" href="use-external-storage-for-rag.md" locktitle="yes" navtitle="Use external storage for RAG" format="markdown">
+    <topicref href="using-the-v1-files-endpoint-with-external-s3-compatible-storage.md" locktitle="yes" navtitle="Use the /v1/files endpoint with external S3-compatible storage" toc="no" type="task" format="markdown">
+    </topicref>
+    <topicref href="about-the-iam-policy-for-external-s3-compatible-files-providers.md" locktitle="yes" navtitle="IAM policy for external S3-compatible file providers" toc="no" type="reference" format="markdown">
+    </topicref>
+    <topicref href="limitations-of-external-s3-compatible-files-providers.md" toc="no" type="reference" format="markdown">
+    </topicref>
+  </topicref>
+</map>

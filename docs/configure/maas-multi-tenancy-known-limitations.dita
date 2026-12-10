@@ -1,0 +1,51 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<!DOCTYPE reference PUBLIC "-//OASIS//DTD DITA Reference//EN" "reference.dtd">
+<reference id="maas-multi-tenancy-known-limitations">
+  <title>MaaS multi-tenancy known limitations</title>
+  <shortdesc>Multi-tenancy for Models-as-a-Service has the following known limitations in the current Technology Preview release. Review these limitations before you provision additional tenants.</shortdesc>
+  <refbody>
+    <section id="section_1">
+      <note type="important">
+        <p>MaaS multi-tenancy is a Technology Preview feature only. Technology Preview features are not supported with Red Hat production service level agreements (SLAs) and might not be functionally complete. Red Hat does not recommend using them in production. These features provide early access to upcoming product features, enabling customers to test functionality and provide feedback during the development process.</p>
+        <p>For more information about the support scope of Red Hat Technology Preview features, see <xref format="html" href="https://access.redhat.com/support/offerings/techpreview/" scope="external">Technology Preview Features Support Scope</xref>.</p>
+      </note>
+    </section>
+    <section id="cross-tenant-access-prevention">
+      <title>Cross-tenant access prevention</title>
+      <p>API keys, OIDC tokens, subscriptions, and model discovery are scoped per tenant. The following isolation mechanisms prevent cross-tenant access:</p>
+      <ul id="ul_1">
+        <li><b>API key rejection</b>: An API key created in one tenant returns an HTTP 404 error with <codeph>{error: API key not found}</codeph> when used against another tenant’s gateway. Each tenant’s <codeph>maas-api</codeph> instance queries only its own tenant’s API keys.</li>
+        <li><b>OIDC token rejection</b>: OIDC tokens are validated against the tenant-specific identity provider configuration. Tokens from a different tenant’s identity provider are rejected by the gateway <codeph>AuthPolicy</codeph>.</li>
+        <li><b>Subscription scoping</b>: Each tenant manages its own subscriptions independently. The <codeph>GET /v1/subscriptions</codeph> endpoint returns only the requesting tenant’s data.</li>
+        <li><b>Model discovery scoping</b>: The <codeph>GET /v1/models</codeph> endpoint returns only models associated with the tenant through <codeph>MaaSModelRef</codeph> resources in the tenant namespace or with a matching <codeph>tenantRef</codeph>.</li>
+      </ul>
+    </section>
+    <section id="known-limitation-deletion">
+      <title>Deletion and API-key invalidation</title>
+      <p>Deleting a <codeph>MaaSSubscription</codeph> invalidates the API keys associated with that subscription. During <codeph>AITenant</codeph> deletion, the controller attempts to revoke all API keys for the tenant. If the shared <codeph>Config</codeph> is missing or terminating, or the tenant's <codeph>MaasTenantConfig</codeph> is missing or terminating, the controller skips revocation and records an <codeph>APIKeysRevoked</codeph> condition with reason <codeph>RevocationOperandsUnavailable</codeph>. This reason indicates that revocation was skipped, not that the keys were invalidated. Inspect the condition before treating deletion as complete. When cleanup operands are available but the revocation service is temporarily unavailable, deletion remains pending while the controller retries cleanup. The finalizer force-removal timeout applies only after API-key invalidation completes. If invalidation remains stuck, deletion remains blocked indefinitely.</p>
+    </section>
+    <section id="technology-preview-limitations">
+      <title>Technology Preview limitations</title>
+      <ul id="ul_2">
+        <li>The <codeph>spec.rbac</codeph> field on the <codeph>AITenant</codeph> custom resource is deprecated and ignored. Create standard Kubernetes <codeph>RoleBindings</codeph> to grant tenant access.</li>
+        <li>Multi-tenancy is a Technology Preview feature and is not supported with Red Hat production service level agreements.</li>
+      </ul>
+    </section>
+    <section id="tenant-selection-ambiguous-gateway-references">
+      <title>Tenant selection and ambiguous Gateway references</title>
+      <p>When a <codeph>MaaSModelRef</codeph> omits <codeph>spec.tenantRef</codeph>, MaaSModelRef reconciliation resolves the tenant from the associated <codeph>HTTPRoute</codeph> Gateway parent references. The <codeph>AITenant</codeph> admission webhook enforces that each Gateway is claimed by only one tenant; MaaSModelRef reconciliation detects route references that match Gateways owned by different <codeph>AITenants</codeph> and fails deployment with an error similar to <codeph>multiple gateways on HTTPRoute ... match different AITenants: set spec.tenantRef explicitly to select the desired tenant</codeph>. Remove the ambiguous Gateway reference, or set <codeph>spec.tenantRef</codeph> explicitly to select the intended tenant. An explicit tenant reference remains subject to validation.</p>
+    </section>
+    <section id="known-limitation-health-visibility">
+      <title>Per-tenant health visibility</title>
+      <p>MaaS reports an aggregated health status. The OpenShift AI dashboard does not display health status for individual tenants.</p>
+    </section>
+  </refbody>
+  <related-links>
+    <link href="maas-multi-tenancy-overview.dita#maas-multi-tenancy-overview">
+      <linktext>Models-as-a-Service multi-tenancy overview</linktext>
+    </link>
+    <link href="about-maas-external-models.md#about-maas-external-models" format="markdown">
+      <linktext>About external models for Models-as-a-Service</linktext>
+    </link>
+  </related-links>
+</reference>

@@ -1,0 +1,364 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<!DOCTYPE task PUBLIC "-//OASIS//DTD DITA Task//EN" "task.dtd">
+<task id="configuring-ray-in-your-feature-store-yaml-file">
+  <title>Configure Ray in your Feature Store YAML file</title>
+  <shortdesc>Configure the Ray compute engine in Feature Store by defining Ray-specific settings in the <codeph>feature_store.yaml</codeph> file. This enables distributed execution of feature pipelines for materialization and historical feature retrieval.</shortdesc>
+  <taskbody>
+    <prereq>
+      <ul>
+        <li>Your Ray cluster is running.</li>
+      </ul>
+    </prereq>
+    <steps>
+      <step>
+        <cmd>Configure the Ray compute engine in your <codeph>feature_store.yaml</codeph> file:
+</cmd>
+        <info>
+          <table>
+            <tgroup cols="2">
+              <colspec colname="col_1" colwidth="50*"/>
+              <colspec colname="col_2" colwidth="50*"/>
+              <tbody>
+                <row>
+                  <entry>
+                    <p>YAML</p>
+                  </entry>
+                  <entry>
+                    <p>Available options</p>
+                  </entry>
+                </row>
+                <row>
+                  <entry>
+                    <codeblock outputclass="language-yaml">project: my_project</codeblock>
+                  </entry>
+                  <entry>
+                    <p>None</p>
+                  </entry>
+                </row>
+                <row>
+                  <entry>
+                    <codeblock outputclass="language-yaml">registry: data/registry.db</codeblock>
+                  </entry>
+                  <entry>
+                    <p>None</p>
+                  </entry>
+                </row>
+                <row>
+                  <entry>
+                    <codeblock outputclass="language-yaml">provider: local</codeblock>
+                  </entry>
+                  <entry>
+                    <p>None</p>
+                  </entry>
+                </row>
+                <row>
+                  <entry>
+                    <codeblock outputclass="language-yaml">offline_store:
+    type: ray
+    storage_path: data/ray_storage</codeblock>
+                  </entry>
+                  <entry>
+                    <p>None</p>
+                  </entry>
+                </row>
+                <row>
+                  <entry>
+                    <codeblock outputclass="language-yaml">batch_engine:
+    type: ray.engine
+    max_workers: 4</codeblock>
+                  </entry>
+                  <entry>
+                    <p>Maximum number of workers</p>
+                  </entry>
+                </row>
+                <row>
+                  <entry>
+                    <codeblock outputclass="language-yaml">broadcast_join_threshold_mb: 100</codeblock>
+                  </entry>
+                  <entry>
+                    <p>Broadcast join threshold (MB)</p>
+                  </entry>
+                </row>
+                <row>
+                  <entry>
+                    <codeblock outputclass="language-yaml">max_parallelism_multiplier: 2</codeblock>
+                  </entry>
+                  <entry>
+                    <p>Parallelism multiplier</p>
+                  </entry>
+                </row>
+                <row>
+                  <entry>
+                    <codeblock outputclass="language-yaml">target_partition_size_mb: 64</codeblock>
+                  </entry>
+                  <entry>
+                    <p>Target partition size (MB)</p>
+                  </entry>
+                </row>
+                <row>
+                  <entry>
+                    <codeblock outputclass="language-yaml">window_size_for_joins: "1H"</codeblock>
+                  </entry>
+                  <entry>
+                    <p>Time window for distributed joins</p>
+                  </entry>
+                </row>
+                <row>
+                  <entry>
+                    <codeblock outputclass="language-yaml">ray_address: localhost</codeblock>
+                  </entry>
+                  <entry>
+                    <p>Ray cluster address</p>
+                  </entry>
+                </row>
+              </tbody>
+            </tgroup>
+          </table>
+          <table>
+            <title>Ray Configuration options in Feature Store</title>
+            <tgroup cols="4">
+              <colspec colname="col_1" colwidth="25*"/>
+              <colspec colname="col_2" colwidth="25*"/>
+              <colspec colname="col_3" colwidth="25*"/>
+              <colspec colname="col_4" colwidth="25*"/>
+              <thead>
+                <row>
+                  <entry>Option</entry>
+                  <entry>Type</entry>
+                  <entry>Default</entry>
+                  <entry>Description</entry>
+                </row>
+              </thead>
+              <tbody>
+                <row>
+                  <entry>
+                    <p>type</p>
+                  </entry>
+                  <entry>
+                    <p>string</p>
+                  </entry>
+                  <entry>
+                    <p>
+                      <codeph>ray.engine</codeph>
+                    </p>
+                  </entry>
+                  <entry>
+                    <p>Must be ray.engine</p>
+                  </entry>
+                </row>
+                <row>
+                  <entry>
+                    <p>
+                      <codeph>max_workers</codeph>
+                    </p>
+                  </entry>
+                  <entry>
+                    <p>integer</p>
+                  </entry>
+                  <entry>
+                    <p>none (uses all cores)</p>
+                  </entry>
+                  <entry>
+                    <p>This enables the maximum number of Ray workers.</p>
+                  </entry>
+                </row>
+                <row>
+                  <entry>
+                    <p>
+                      <codeph>enable_optimization</codeph>
+                    </p>
+                  </entry>
+                  <entry>
+                    <p>boolean</p>
+                  </entry>
+                  <entry>
+                    <p>true</p>
+                  </entry>
+                  <entry>
+                    <p>This enables performance optimizations.</p>
+                  </entry>
+                </row>
+                <row>
+                  <entry>
+                    <p>
+                      <codeph>broadcast_join_threshold_mb</codeph>
+                    </p>
+                  </entry>
+                  <entry>
+                    <p>integer</p>
+                  </entry>
+                  <entry>
+                    <p>100</p>
+                  </entry>
+                  <entry>
+                    <p>This is the size threshold for broadcast joins (MB).</p>
+                  </entry>
+                </row>
+                <row>
+                  <entry>
+                    <p>
+                      <codeph>max_parallelism_multiplier</codeph>
+                    </p>
+                  </entry>
+                  <entry>
+                    <p>integer</p>
+                  </entry>
+                  <entry>
+                    <p>2</p>
+                  </entry>
+                  <entry>
+                    <p>This enables you to run many CPU cores simultaneously.</p>
+                  </entry>
+                </row>
+                <row>
+                  <entry>
+                    <p>
+                      <codeph>target_partition_size_mb</codeph>
+                    </p>
+                  </entry>
+                  <entry>
+                    <p>integer</p>
+                  </entry>
+                  <entry>
+                    <p>64</p>
+                  </entry>
+                  <entry>
+                    <p>This allows you to identify a partition size (MB).</p>
+                  </entry>
+                </row>
+                <row>
+                  <entry>
+                    <p>
+                      <codeph>window_size_for_joins</codeph>
+                    </p>
+                  </entry>
+                  <entry>
+                    <p>string</p>
+                  </entry>
+                  <entry>
+                    <p>1H</p>
+                  </entry>
+                  <entry>
+                    <p>This enables a time window for distributed joins.</p>
+                  </entry>
+                </row>
+                <row>
+                  <entry>
+                    <p>
+                      <codeph>ray_address</codeph>
+                    </p>
+                  </entry>
+                  <entry>
+                    <p>string</p>
+                  </entry>
+                  <entry>
+                    <p>none</p>
+                  </entry>
+                  <entry>
+                    <p>This enables the Ray cluster address, which triggers the remote mode.</p>
+                  </entry>
+                </row>
+                <row>
+                  <entry>
+                    <p>
+                      <codeph>use_kuberay</codeph>
+                    </p>
+                  </entry>
+                  <entry>
+                    <p>boolean</p>
+                  </entry>
+                  <entry>
+                    <p>none</p>
+                  </entry>
+                  <entry>
+                    <p>This enables KubeRay mode (overrides <codeph>ray_address</codeph>).</p>
+                  </entry>
+                </row>
+                <row>
+                  <entry>
+                    <p>
+                      <codeph>kuberay_conf</codeph>
+                    </p>
+                  </entry>
+                  <entry>
+                    <p>dictionary</p>
+                  </entry>
+                  <entry>
+                    <p>none</p>
+                  </entry>
+                  <entry>
+                    <p>This enables KubeRay configuration dictionary with keys: <codeph>cluster_name</codeph> (required), namespace (default: default), <codeph>auth_token</codeph>, <codeph>auth_server</codeph>, <codeph>skip_tls</codeph> (default: false).</p>
+                  </entry>
+                </row>
+                <row>
+                  <entry>
+                    <p>
+                      <codeph>enable_ray_logging</codeph>
+                    </p>
+                  </entry>
+                  <entry>
+                    <p>boolean</p>
+                  </entry>
+                  <entry>
+                    <p>false</p>
+                  </entry>
+                  <entry>
+                    <p>This enables Ray progress bars and logging.</p>
+                  </entry>
+                </row>
+                <row>
+                  <entry>
+                    <p>
+                      <codeph>enable_distributed_joins</codeph>
+                    </p>
+                  </entry>
+                  <entry>
+                    <p>boolean</p>
+                  </entry>
+                  <entry>
+                    <p>true</p>
+                  </entry>
+                  <entry>
+                    <p>This enables distributed joins for large datasets.</p>
+                  </entry>
+                </row>
+                <row>
+                  <entry>
+                    <p>
+                      <codeph>staging_location</codeph>
+                    </p>
+                  </entry>
+                  <entry>
+                    <p>string</p>
+                  </entry>
+                  <entry>
+                    <p>none</p>
+                  </entry>
+                  <entry>
+                    <p>This is the remote path for batch materialization jobs.</p>
+                  </entry>
+                </row>
+                <row>
+                  <entry>
+                    <p>
+                      <codeph>ray_conf</codeph>
+                    </p>
+                  </entry>
+                  <entry>
+                    <p>dictionary</p>
+                  </entry>
+                  <entry>
+                    <p>none</p>
+                  </entry>
+                  <entry>
+                    <p>These are Ray configuration parameters such as memory and CPU limits.</p>
+                  </entry>
+                </row>
+              </tbody>
+            </tgroup>
+          </table>
+        </info>
+      </step>
+    </steps>
+  </taskbody>
+</task>

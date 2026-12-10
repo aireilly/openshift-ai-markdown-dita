@@ -1,0 +1,11 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<!DOCTYPE map PUBLIC "-//OASIS//DTD DITA Map//EN" "map.dtd">
+<map id="collecting-and-reviewing-llmd-diagnostics_collecting-and-reviewing-llmd-diagnostics-map">
+  <title>Collect and review Distributed Inference with llm-d diagnostics on OpenShift</title>
+  <topicref chunk="to-content" href="collecting-and-reviewing-llmd-diagnostics.md" locktitle="yes" navtitle="Diagnose Distributed Inference with llm-d issues on OpenShift" format="markdown">
+    <topicref href="diagnose-llmd-issues-on-openshift.md" toc="no" type="concept" format="markdown">
+      <topicref href="running-must-gather-on-openshift.md" toc="no" type="task" format="markdown"/>
+      <topicref href="llmd-troubleshooting-llmd-on-openshift.md" toc="no" type="reference" format="markdown"/>
+    </topicref>
+  </topicref>
+</map>

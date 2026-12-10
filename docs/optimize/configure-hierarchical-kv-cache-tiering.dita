@@ -1,0 +1,105 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<!DOCTYPE task PUBLIC "-//OASIS//DTD DITA Task//EN" "task.dtd">
+<task id="GUID-708acfc5-9d0d-45a7-859d-87b79d6f574b">
+  <title>Configure hierarchical KV cache tiering</title>
+  <shortdesc>Prepare a filesystem cache tier and enable hierarchical KV cache tiering in an <codeph>LLMInferenceService</codeph>.</shortdesc>
+  <taskbody>
+    <prereq>
+      <p>Confirm that your workload meets the support limits in <xref href="hierarchical-kv-cache-tiering.dita">Hierarchical KV cache tiering for Distributed Inference with llm-d</xref>.</p>
+      <ul id="ul_1">
+        <li>
+          <p>You have a single-node workload with an NVIDIA GPU.</p>
+        </li>
+        <li>
+          <p>You have a Distributed Inference with llm-d deployment that uses an <codeph>LLMInferenceService</codeph>.</p>
+        </li>
+        <li>
+          <p>You have enough CPU memory for the primary offload tier.</p>
+        </li>
+        <li>
+          <p>You have enough storage capacity for the expected cache working set.</p>
+        </li>
+      </ul>
+    </prereq>
+    <context>
+      <p>Hierarchical KV cache tiering uses CPU memory as the primary offload tier, and a filesystem as a secondary tier. You enable both tiers with the <codeph>spec.kvCacheOffloading</codeph> field of the <codeph>LLMInferenceService</codeph>. KServe renders the vLLM connector configuration from this field, so do not also pass a <codeph>--kv-transfer-config</codeph> argument to the server.</p>
+    </context>
+    <steps>
+      <step>
+        <cmd>Choose the storage for the filesystem tier.</cmd>
+        <info>
+          <p>Use the storage option that matches your requirement to keep or share cached blocks. The <codeph>emptyDir</codeph> option requires no storage class and is deleted with the pod. Use a <codeph>pvc.ref</codeph> claim to keep the cache across pod restarts or to share it across replicas. For the differences between the options, see <xref href="hierarchical-kv-cache-tiering.dita#GUID-c6ccf162-f116-4514-959f-ddf867804271/section_storage">Filesystem tier storage options</xref>.</p>
+        </info>
+      </step>
+      <step>
+        <cmd>Add the <codeph>kvCacheOffloading</codeph> configuration to the <codeph>LLMInferenceService</codeph>.</cmd>
+        <stepxmp outputclass="language-yaml">
+          <codeblock outputclass="language-yaml">apiVersion: serving.kserve.io/v1alpha2
+kind: LLMInferenceService
+metadata:
+  name: qwen2-7b-kv-cache-offloading
+spec:
+  model:
+    uri: hf://Qwen/Qwen2.5-7B-Instruct
+    name: Qwen/Qwen2.5-7B-Instruct
+  router:
+    scheduler: {}
+    route: {}
+    gateway: {}
+  template:
+    containers:
+      - name: main
+        resources:
+          limits:
+            cpu: "8"
+            memory: 74Gi
+            nvidia.com/gpu: "1"
+          requests:
+            cpu: "4"
+            memory: 42Gi
+            nvidia.com/gpu: "1"
+  kvCacheOffloading:
+    cpu: "10Gi"
+    evictionPolicy: lru
+    secondary:
+      - fileSystem:
+          emptyDir:
+            size: "100Gi"</codeblock>
+        </stepxmp>
+        <info>
+          <p>The example uses a node-local <codeph>emptyDir</codeph> for the filesystem tier and a 10 GiB CPU tier. Replace the resource values with values that you size for your workload. To use only the CPU tier, omit the <codeph>secondary</codeph> field. For <codeph>pvc.spec</codeph> and <codeph>pvc.ref</codeph> examples, see <xref href="hierarchical-kv-cache-tiering.dita#GUID-c6ccf162-f116-4514-959f-ddf867804271/section_config_examples">Offloading configuration examples</xref>.</p>
+          <note>
+            <p>For a PVC-backed tier, KServe runs the cache evictor automatically. With <codeph>pvc.spec</codeph>, KServe creates one PVC for each pod and runs the evictor as a sidecar container in that pod. With <codeph>pvc.ref</codeph>, KServe creates one evictor Deployment for each referenced PVC and cache path. The claim must be writable, because the evictor deletes cache files from it. Do not override the evictor image or its settings. For the security settings that KServe applies to the evictor, see <xref href="kv-cache-evictor-security.dita">KV cache evictor security</xref>.</p>
+          </note>
+          <p>KServe adds the required volume and mount to the inference container and sets the vLLM connector configuration. You do not mount the path or set the configuration yourself.</p>
+        </info>
+      </step>
+      <step>
+        <cmd>Size the memory for the CPU tier.</cmd>
+        <info>
+          <ul id="ul_2">
+            <li>
+              <p>KServe sizes the shared memory volume that holds the CPU tier automatically. Do not declare your own <codeph>dshm</codeph> volume: a size that you declare replaces the automatic sizing and is used as written.</p>
+            </li>
+            <li>
+              <p>The CPU tier is resident in shared memory and is charged to the container memory limit. Set the <codeph>memory</codeph> limit to cover the model working set, the CPU tier, any additional local engine, and runtime headroom. An insufficient limit causes the pod to be terminated with an out-of-memory error.</p>
+            </li>
+          </ul>
+        </info>
+      </step>
+      <step>
+        <cmd>Apply the configuration and confirm that the service is ready.</cmd>
+        <stepxmp outputclass="language-bash">
+          <codeblock outputclass="language-bash">oc apply -f llm-inference-service-kv-cache.yaml
+oc get llminferenceservice &lt;name&gt;</codeblock>
+        </stepxmp>
+        <info>
+          <p>For a PVC-backed filesystem tier, the service reports the <codeph>PVCEvictorReady</codeph> condition when the cache evictor is running.</p>
+        </info>
+      </step>
+    </steps>
+    <postreq>
+      <p>To confirm that the workload uses the filesystem tier, see <xref href="evaluate-hierarchical-kv-cache-tiering.dita">Verify that the filesystem tier is used</xref>.</p>
+    </postreq>
+  </taskbody>
+</task>

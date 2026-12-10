@@ -1,0 +1,47 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<!DOCTYPE task PUBLIC "-//OASIS//DTD DITA Task//EN" "task.dtd">
+<task id="duplicating-a-connection-type">
+  <title>Duplicate a connection type</title>
+  <shortdesc>As an OpenShift AI administrator, you can create a new connection type by duplicating an existing one, as described in this procedure, or you can create a new connection type as described in <xref href="creating-a-connection-type.md#creating-a-connection-type" format="markdown">Creating a connection type</xref>.</shortdesc>
+  <taskbody>
+    <prereq>
+      <ul>
+        <li>You have logged in to OpenShift AI as a user with OpenShift AI administrator privileges.</li>
+      </ul>
+    </prereq>
+    <context>
+      <p>You might also want to duplicate a connection type if you want to create versions of a specific connection type.</p>
+    </context>
+    <steps>
+      <step>
+        <cmd>From the OpenShift AI dashboard, click <b>Settings</b> → <b>Environment setup</b> → <b>Connection types</b>.</cmd>
+      </step>
+      <step>
+        <cmd>From the list of available connection types, find the connection type that you want to duplicate. </cmd>
+        <info>
+          <p>Optionally, you can select the Options menu <image href="../images/codeserver-menu-icon.png" id="image_1" placement="inline">
+              <alt>Options menu</alt></image> and then click <b>Preview</b> to see how the related connection form is displayed to your users.</p>
+        </info>
+      </step>
+      <step>
+        <cmd>Click the Options menu <image href="../images/codeserver-menu-icon.png" id="image_2" placement="inline">
+            <alt>Options menu</alt></image>, and then click <b>Duplicate</b>. </cmd>
+        <info>
+          <p>The <b>Create connection type</b> form is displayed populated with the information from the connection type that you duplicated.</p>
+        </info>
+      </step>
+      <step>
+        <cmd>Edit the form according to your use case.</cmd>
+      </step>
+      <step>
+        <cmd>Click <b>Preview</b> to open a preview of the connection form as it will appear to your users and verify that the form is displayed as you expect.</cmd>
+      </step>
+      <step>
+        <cmd>Click <b>Save</b>.</cmd>
+      </step>
+    </steps>
+    <result>
+      <p>In the <b>Settings</b> → <b>Environment setup</b> → <b>Connection types</b> page, the duplicated connection type is displayed in the list.</p>
+    </result>
+  </taskbody>
+</task>

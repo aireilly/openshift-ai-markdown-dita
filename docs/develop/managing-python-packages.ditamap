@@ -1,0 +1,9 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<!DOCTYPE map PUBLIC "-//OASIS//DTD DITA Map//EN" "map.dtd">
+<map id="managing-python-packages">
+  <title>Manage Python packages</title>
+  <topicref chunk="to-content" href="managing-python-packages.md" locktitle="yes" navtitle="Manage Python packages" format="markdown">
+    <topicref href="viewing-python-packages-installed-on-your-workbench.md" locktitle="yes" navtitle="View Python packages installed on your workbench" toc="no" type="task" format="markdown"/>
+    <topicref href="installing-python-packages-on-your-workbench.md" locktitle="yes" navtitle="Install Python packages on your workbench" toc="no" type="task" format="markdown"/>
+  </topicref>
+</map>

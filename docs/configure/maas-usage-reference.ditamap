@@ -1,0 +1,12 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<!DOCTYPE map PUBLIC "-//OASIS//DTD DITA Map//EN" "map.dtd">
+<map id="maas-usage-reference_maas-ref">
+  <title>MaaS usage reference and best practices</title>
+  <topicmeta>
+    <shortdesc>Review Models-as-a-Service usage guidance and best practices.</shortdesc>
+  </topicmeta>
+  <topicref chunk="to-content" href="maas-usage-reference.md" locktitle="yes" navtitle="MaaS usage reference and best practices" format="markdown">
+    <topicref href="maas-rate-limit-responses.md" locktitle="yes" navtitle="Token limit responses" toc="no" type="reference" format="markdown"/>
+    <topicref href="maas-best-practices.md" locktitle="yes" navtitle="Best practices for MaaS" toc="no" type="reference" format="markdown"/>
+  </topicref>
+</map>

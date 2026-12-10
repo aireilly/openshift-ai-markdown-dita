@@ -1,0 +1,9 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<!DOCTYPE map PUBLIC "-//OASIS//DTD DITA Map//EN" "map.dtd">
+<map id="managing-your-data-science-projects">
+  <title>Manage your data science projects</title>
+  <topicref chunk="to-content" href="managing-your-data-science-projects.md" locktitle="yes" navtitle="Manage your data science projects" format="markdown">
+    <topicref href="updating-a-project.md" locktitle="yes" navtitle="Updating a project" toc="no" type="task" format="markdown"/>
+    <topicref href="deleting-a-project.md" locktitle="yes" navtitle="Deleting a project" toc="no" type="task" format="markdown"/>
+  </topicref>
+</map>

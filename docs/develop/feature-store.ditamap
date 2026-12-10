@@ -1,0 +1,49 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<!DOCTYPE map PUBLIC "-//OASIS//DTD DITA Map//EN" "map.dtd">
+<map id="feature-store">
+  <title>Manage machine learning features</title>
+  <topicref href="feature-store.md" locktitle="yes" navtitle="Manage machine learning features" format="markdown">
+    <topicref chunk="to-content" href="feature-store-overview.dita" type="concept">
+      <topicref href="audience-for-feature-store.md" toc="no" type="concept" format="markdown">
+      </topicref>
+      <topicref href="feature-store-workflow.md" toc="no" type="concept" format="markdown">
+      </topicref>
+    </topicref>
+    <topicref chunk="to-content" href="set-up-feature-store.md" locktitle="yes" navtitle="Set up Feature Store" format="markdown">
+      <topicref href="before-you-begin.md" toc="no" type="concept" format="markdown">
+      </topicref>
+      <topicref href="enabling-the-feature-store-component.md" locktitle="yes" navtitle="Enable the Feature Store component" toc="no" type="task" format="markdown">
+      </topicref>
+      <topicref href="creating-a-feature-store-instance-in-a-project.md" toc="no" type="task" format="markdown">
+      </topicref>
+      <topicref href="setting-up-feature-store-ui.md" locktitle="yes" navtitle="Set up the Feature Store user interface for initial use" toc="no" type="task" format="markdown">
+      </topicref>
+    </topicref>
+    <mapref format="ditamap" href="feature-store-integration-with-workbenches.ditamap" type="map">
+    </mapref>
+    <mapref format="ditamap" href="configuring-feature-store-access.ditamap" type="map">
+    </mapref>
+    <mapref format="ditamap" href="configuring-feature-store-data-stores.ditamap" type="map">
+    </mapref>
+    <mapref format="ditamap" href="defining-feature-store-features.ditamap" type="map">
+    </mapref>
+    <mapref format="ditamap" href="creating-feature-views-and-sources.ditamap" type="map">
+    </mapref>
+    <topicref href="retrieving-data-science-features.md" type="task" format="markdown">
+    </topicref>
+    <mapref format="ditamap" href="feature-store-compute-engines.ditamap" type="map">
+    </mapref>
+    <mapref format="ditamap" href="configuring-feature-store-high-availability.ditamap" type="map">
+    </mapref>
+    <mapref format="ditamap" href="enabling-oidc-authentication-for-feature-store.ditamap" type="map">
+    </mapref>
+    <mapref format="ditamap" href="tuning-feature-store-performance.ditamap" type="map">
+    </mapref>
+    <mapref format="ditamap" href="optimizing-feature-serving.ditamap" type="map">
+    </mapref>
+    <mapref format="ditamap" href="deploying-feature-store-in-production.ditamap" type="map">
+    </mapref>
+    <mapref format="ditamap" href="command-line-interface-options-feature-store.ditamap" type="map">
+    </mapref>
+  </topicref>
+</map>

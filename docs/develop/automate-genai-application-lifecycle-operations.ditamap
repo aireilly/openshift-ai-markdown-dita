@@ -1,0 +1,16 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<!DOCTYPE map PUBLIC "-//OASIS//DTD DITA Map//EN" "map.dtd">
+<map id="GUID-cf6393e7-2a90-470b-95aa-352befc7cd33">
+  <!-- Use a map to build the structure of your HTML output. -->
+  <title>Automate agentic application lifecycle operations</title>
+  <topicref href="automate-genai-application-lifecycle-operations.md" type="concept" format="markdown">
+    <mapref format="ditamap" href="ogx-overview-and-apis.ditamap" type="map">
+    </mapref>
+    <mapref format="ditamap" href="migrate-from-llama-stack-to-ogx.ditamap" type="map">
+    </mapref>
+    <topicref href="openai-compatible-apis-in-ogx.md" type="reference" format="markdown">
+    </topicref>
+    <mapref format="ditamap" href="openai-compatible-file-citation-annotations.ditamap" type="map">
+    </mapref>
+  </topicref>
+</map>

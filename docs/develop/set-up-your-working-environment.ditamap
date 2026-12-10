@@ -1,0 +1,13 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<!DOCTYPE map PUBLIC "-//OASIS//DTD DITA Map//EN" "map.dtd">
+<map id="set-up-your-working-environment">
+  <title>Set up your working environment for model customization</title>
+  <topicref chunk="to-content" href="set-up-your-working-environment.md" locktitle="yes" navtitle="Set up your working environment" format="markdown">
+    <topicref href="about-the-python-index.md" locktitle="yes" navtitle="The Red Hat Python index" toc="no" type="concept" format="markdown"/>
+    <topicref href="mirror-the-python-index.md" locktitle="yes" navtitle="Mirror the Python index for your disconnected environment" toc="no" type="concept" format="markdown"/>
+    <topicref href="install-packages-and-jupyterlab.md" locktitle="yes" navtitle="Install packages and JupyterLab" toc="no" type="concept" format="markdown"/>
+    <topicref href="import-example-notebooks.md" locktitle="yes" navtitle="Import example notebooks" toc="no" type="concept" format="markdown">
+      <topicref href="clone-an-example-git-repository.md" locktitle="yes" navtitle="Clone an example Git repository" toc="no" type="task" format="markdown"/>
+    </topicref>
+  </topicref>
+</map>

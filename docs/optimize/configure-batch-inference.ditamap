@@ -1,0 +1,10 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<!DOCTYPE map PUBLIC "-//OASIS//DTD DITA Map//EN" "map.dtd">
+<map id="configure-batch-inference_configure-batch-inference">
+  <title>Configure batch inference for Distributed Inference with llm-d</title>
+  <topicref chunk="to-content" href="configure-batch-inference.md" locktitle="yes" navtitle="Configure batch inference for Distributed Inference with llm-d" format="markdown">
+    <topicref href="llmd-configuring-batch-inference-on-xks.md" locktitle="yes" navtitle="Configure batch inference for Distributed Inference with llm-d on managed Kubernetes" toc="no" type="task" format="markdown"/>
+    <topicref href="llmd-configuring-batch-inference-on-ocp.md" locktitle="yes" navtitle="Configure batch inference for Distributed Inference with llm-d on OpenShift" toc="no" type="task" format="markdown"/>
+    <topicref href="llmd-configuring-batch-inference.md" locktitle="yes" navtitle="Configure batch inference for Distributed Inference with llm-d with OpenShift AI" toc="no" type="task" format="markdown"/>
+  </topicref>
+</map>

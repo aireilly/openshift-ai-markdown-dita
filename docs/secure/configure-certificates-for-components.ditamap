@@ -1,0 +1,21 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<!DOCTYPE map PUBLIC "-//OASIS//DTD DITA Map//EN" "map.dtd">
+<map id="configure-certificates-for-components">
+  <title>Configure certificates for OpenShift AI components</title>
+  <topicref chunk="to-content" href="configure-certificates-for-components.md" locktitle="yes" navtitle="Configure certificates for OpenShift AI components" format="markdown">
+    <topicref href="../develop/accessing-s3-compatible-object-storage-with-self-signed-certificates.md" locktitle="yes" navtitle="Secure access to S3-compatible object storage" toc="no" type="task" format="markdown">
+    </topicref>
+    <topicref href="configuring-a-certificate-for-workbenches.md" locktitle="yes" navtitle="Enable workbenches to trust certificates" toc="no" type="task" format="markdown">
+    </topicref>
+    <topicref href="configuring-a-certificate-for-pipelines.md" locktitle="yes" navtitle="Enable pipeline servers to connect to secured endpoints" toc="no" type="task" format="markdown">
+    </topicref>
+    <topicref href="using-the-cluster-ca-bundle-for-model-serving.md" locktitle="yes" navtitle="Configure model serving endpoints to trust the cluster-wide certificate" toc="no" type="task" format="markdown">
+    </topicref>
+    <topicref href="configuring-a-ca-bundle-for-ogx.md" locktitle="yes" navtitle="Trust custom certificates from an OGX server" toc="no" type="task" format="markdown">
+      <topicref href="about-ca-bundle-configuration-for-ogx.md" toc="no" type="concept" format="markdown">
+      </topicref>
+      <topicref href="ca-bundle-configuration-for-ogx.md" locktitle="yes" navtitle="CA bundle configuration reference for the OGX server" toc="no" type="reference" format="markdown">
+      </topicref>
+    </topicref>
+  </topicref>
+</map>

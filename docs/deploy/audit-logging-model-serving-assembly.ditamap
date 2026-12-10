@@ -1,0 +1,15 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<!DOCTYPE map PUBLIC "-//OASIS//DTD DITA Map//EN" "map.dtd">
+<map id="enable-audit-logging-for-model-serving">
+  <title>Enable audit logging for model serving</title>
+
+  <topicref href="audit-logging-model-serving-concept.md" type="concept" format="markdown">
+    <topicmeta>
+      <navtitle>How audit logging works for model serving</navtitle>
+    </topicmeta>
+  </topicref>
+
+  <topicref href="override-isvc-audit-logging.dita" type="task"/>
+
+  <topicref href="audit-log-field-reference-isvc.dita" type="reference"/>
+</map>

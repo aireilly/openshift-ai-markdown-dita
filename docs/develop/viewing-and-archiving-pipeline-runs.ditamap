@@ -1,0 +1,19 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<!DOCTYPE map PUBLIC "-//OASIS//DTD DITA Map//EN" "map.dtd">
+<map id="viewing-and-archiving-pipeline-runs">
+  <title>View and archive pipeline runs</title>
+  <topicref chunk="to-content" href="viewing-and-archiving-pipeline-runs.md" locktitle="yes" navtitle="View and archive pipeline runs" format="markdown">
+    <topicref href="viewing-the-details-of-a-pipeline-run.md" toc="no" type="task" format="markdown">
+    </topicref>
+    <topicref href="viewing-archived-pipeline-runs.md" toc="no" type="task" format="markdown">
+    </topicref>
+    <topicref href="archiving-a-pipeline-run.md" toc="no" type="task" format="markdown">
+    </topicref>
+    <topicref href="restoring-an-archived-pipeline-run.md" toc="no" type="task" format="markdown">
+    </topicref>
+    <topicref href="duplicating-an-archived-pipeline-run.md" toc="no" type="task" format="markdown">
+    </topicref>
+    <topicref href="deleting-an-archived-pipeline-run.md" toc="no" type="task" format="markdown">
+    </topicref>
+  </topicref>
+</map>

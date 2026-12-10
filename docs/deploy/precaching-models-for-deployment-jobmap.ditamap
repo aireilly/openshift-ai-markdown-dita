@@ -1,0 +1,12 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<!DOCTYPE map PUBLIC "-//OASIS//DTD DITA Map//EN" "map.dtd">
+<map id="precaching-models-for-deployment_rhoai-user">
+  <title>Precache models for faster deployment</title>
+  <topicref chunk="to-content" href="precaching-models-for-deployment.md" locktitle="yes" navtitle="Precache models for faster deployment" format="markdown">
+    <topicref href="caching-a-model-on-cluster-nodes.md" locktitle="yes" navtitle="Cache a model on cluster nodes" toc="no" type="task" format="markdown"/>
+    <topicref href="caching-a-model-within-a-namespace.md" locktitle="yes" navtitle="Cache a model within a namespace" toc="no" type="task" format="markdown"/>
+    <topicref href="monitoring-model-cache-download-status.md" locktitle="yes" navtitle="Monitor model cache download status" toc="no" type="task" format="markdown"/>
+    <topicref href="deploying-an-inferenceservice-with-a-cached-model.md" locktitle="yes" navtitle="Deploy an InferenceService with a cached model" toc="no" type="task" format="markdown"/>
+    <topicref href="deploying-an-llminferenceservice-with-a-cached-model.md" locktitle="yes" navtitle="Deploy an LLMInferenceService with a cached model" toc="no" type="task" format="markdown"/>
+  </topicref>
+</map>

@@ -1,0 +1,9 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<!DOCTYPE map PUBLIC "-//OASIS//DTD DITA Map//EN" "map.dtd">
+<map id="running-trainerv2-distributed-training-workloads">
+  <title>Run distributed training workloads with Trainer v2</title>
+  <topicref chunk="to-content" href="running-trainerv2-distributed-training-workloads.md" locktitle="yes" navtitle="Run distributed training workloads with Trainer v2" format="markdown">
+    <topicref href="using-kubeflow-trainerv2-to-run-distributed-training-workloads.md" locktitle="yes" navtitle="Distributed training with Kubeflow Trainer v2" toc="no" type="concept" format="markdown"/>
+    <topicref href="using-the-kubeflow-sdk-to-run-distributed-training-workloads.md" locktitle="yes" navtitle="Distributed training with the Kubeflow SDK" toc="no" type="concept" format="markdown"/>
+  </topicref>
+</map>

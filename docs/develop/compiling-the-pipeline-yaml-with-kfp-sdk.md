@@ -1,0 +1,41 @@
+---
+$schema: urn:oasis:names:tc:dita:xsd:task.xsd
+---
+
+# Compile the pipeline YAML with the Kubeflow Pipelines SDK {#compiling-the-pipeline-yaml-with-kfp-sdk}
+
+Before you can define your pipeline in the cluster, you must convert your Python-defined pipeline into YAML format. You can use the Kubeflow Pipelines \(KFP\) Software Development Kit \(SDK\) to compile your pipeline code into a deployable YAML file for declarative GitOps deployment.
+
+## Prerequisites
+
+-   You have installed Python 3.11 or later in your local environment.
+-   You have installed the Kubeflow Pipelines SDK package \(`kfp`\) version 2.14.3 or later.
+-   You have a valid Python pipeline definition file.
+
+## Procedure
+
+1.  Compile your pipeline by using the KFP SDK to generate the pipeline YAML file.
+
+    In the following example, replace *&lt;pipeline\_file&gt;.py* with the name of your Python pipeline file and specify an output file for the compiled YAML:
+
+    ```
+    $ kfp dsl compile \
+        --py <pipeline_file>.py \
+        --output <compiled_pipeline_file>.yaml
+    ```
+
+    !!! note
+        The generated `<compiled_pipeline_file>.yaml` file contains the compiled pipeline specification in YAML format. You can use this content as the value of the `pipelineSpec` field when you create a `PipelineVersion` custom resource \(CR\). You can also store the file in Git for declarative or GitOps-based deployment.
+
+
+## Verification
+
+Verify that the generated file includes a `pipelineSpec` key followed by the compiled pipeline definition:
+
+```
+$ head -n 10 <compiled_pipeline_file>.yaml
+```
+
+## Additional resources
+
+-   [Compiling a pipeline with the Kubeflow Pipelines SDK](https://www.kubeflow.org/docs/components/pipelines/user-guides/core-functions/compile-a-pipeline/)

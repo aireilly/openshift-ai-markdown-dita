@@ -1,0 +1,24 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<!DOCTYPE map PUBLIC "-//OASIS//DTD DITA Map//EN" "map.dtd">
+<map id="provision-platform-components">
+  <title>Provision platform components</title>
+  <topicref chunk="to-content" href="header-provision-platform-components.md" locktitle="yes" navtitle="Provision platform components" format="markdown">
+    <topicref href="provision-platform-components.md" locktitle="yes" navtitle="Platform component configuration" toc="no" type="concept" format="markdown"/>
+    <topicref href="installing-extensions-with-code-server.md" locktitle="yes" navtitle="Install extensions with code-server" toc="no" type="task" format="markdown"/>
+    <topicref href="configure-workbench-images.md" locktitle="yes" navtitle="Configure workbench images" toc="no" type="concept" format="markdown">
+      <topicref href="creating-custom-workbench-images-overview.md" locktitle="yes" navtitle="Create custom workbench images" toc="no" type="concept" format="markdown"/>
+      <topicref href="creating-a-custom-image-from-default-image.md" locktitle="yes" navtitle="Create a custom image from a default OpenShift AI image" toc="no" type="task" format="markdown"/>
+      <topicref href="creating-a-custom-image-from-your-own-image.md" locktitle="yes" navtitle="Gudielines to create a custom image from your own image" toc="no" type="concept" format="markdown"/>
+      <topicref href="enabling-custom-images.md" locktitle="yes" navtitle="Enable custom images in OpenShift AI" toc="no" type="concept" format="markdown"/>
+      <topicref href="hiding-and-showing-preinstalled-workbench-images.md" locktitle="yes" navtitle="Hide and show pre-installed workbench images" toc="no" type="task" format="markdown"/>
+      <topicref href="importing-a-custom-workbench-image.md" locktitle="yes" navtitle="Import a custom workbench image" toc="no" type="task" format="markdown"/>
+      <topicref href="introducing-kubernetes-gateway-api-overview.md" locktitle="yes" navtitle="Migrate custom images to Kubernetes Gateway API" toc="no" type="concept" format="markdown"/>
+      <topicref href="understanding-path-based-routing.md" locktitle="yes" navtitle="Path-based routing for workbench access" toc="no" type="concept" format="markdown"/>
+      <topicref href="migrating-to-kubernetes-gateway-api.md" locktitle="yes" navtitle="Migrate custom workbench images to the Kubernetes Gateway API" toc="no" type="task" format="markdown"/>
+      <topicref href="migrating-to-kubernetes-gateway-api-with-nginx.md" locktitle="yes" navtitle="Migrate custom workbench images to the Kubernetes Gateway API with NGINX" toc="no" type="task" format="markdown"/>
+      <topicref href="api-workbench-overview.md" locktitle="yes" navtitle="Custom workbench from a CRD" toc="no" type="concept" format="markdown"/>
+      <topicref href="api-custom-image-creating.md" locktitle="yes" navtitle="Create a custom image by using the ImageStream CRD" toc="no" type="task" format="markdown"/>
+      <topicref href="api-workbench-creating.md" locktitle="yes" navtitle="Create a workbench by using the Notebook CRD" toc="no" type="task" format="markdown"/>
+    </topicref>
+  </topicref>
+</map>

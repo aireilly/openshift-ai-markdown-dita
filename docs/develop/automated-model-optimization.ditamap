@@ -1,0 +1,11 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<!DOCTYPE map PUBLIC "-//OASIS//DTD DITA Map//EN" "map.dtd">
+<map id="automated-model-optimization">
+  <title>Automate model selection for tabular data</title>
+  <topicref href="automated-model-optimization.dita" locktitle="yes" navtitle="Automate model selection">
+    <mapref format="ditamap" href="running-automl-optimization-runs.ditamap" type="map"/>
+    <mapref format="ditamap" href="select-and-use-automl-model.ditamap" type="map"/>
+    <mapref format="ditamap" href="run-automl-experiment-notebook.ditamap" type="map"/>
+    <mapref format="ditamap" href="automl-reference.ditamap" type="map"/>
+  </topicref>
+</map>

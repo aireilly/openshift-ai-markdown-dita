@@ -1,0 +1,33 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<!DOCTYPE map PUBLIC "-//OASIS//DTD DITA Map//EN" "map.dtd">
+<map id="using-connections">
+  <title>Use connections</title>
+  <topicref chunk="to-content" href="using-connections.md" type="concept" format="markdown">
+    <topicref href="adding-a-connection-to-your-project.md" toc="no" type="task" format="markdown">
+    </topicref>
+    <topicref href="updating-a-connection.md" toc="no" type="task" format="markdown">
+    </topicref>
+    <topicref href="deleting-a-connection.md" toc="no" type="task" format="markdown">
+    </topicref>
+    <topicref href="../reference/using-connections-api.md" toc="no" type="concept" format="markdown">
+      <topicref href="creating-s3-compatible-connection-type-api.md" toc="no" type="task" format="markdown">
+      </topicref>
+      <topicref href="using-an-s3-connection-with-inferenceservice.md" toc="no" type="task" format="markdown">
+      </topicref>
+      <topicref href="using-an-s3-connection-with-llminferenceservice.md" toc="no" type="task" format="markdown">
+      </topicref>
+      <topicref href="creating-uri-compatible-connection-type-api.md" toc="no" type="task" format="markdown">
+      </topicref>
+      <topicref href="using-a-uri-connection-with-inferenceservice.md" toc="no" type="task" format="markdown">
+      </topicref>
+      <topicref href="using-a-uri-connection-with-llminferenceservice.md" toc="no" type="task" format="markdown">
+      </topicref>
+      <topicref href="creating-oci-compatible-connection-types-api.md" toc="no" type="task" format="markdown">
+      </topicref>
+      <topicref href="using-an-oci-connection-with-inferenceservice.md" toc="no" type="task" format="markdown">
+      </topicref>
+      <topicref href="using-an-oci-connection-with-llminferenceservice.md" toc="no" type="task" format="markdown">
+      </topicref>
+    </topicref>
+  </topicref>
+</map>

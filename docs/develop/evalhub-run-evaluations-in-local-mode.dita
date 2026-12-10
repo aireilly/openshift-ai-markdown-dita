@@ -1,0 +1,363 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<!DOCTYPE task PUBLIC "-//OASIS//DTD DITA Task//EN" "task.dtd">
+<task id="evalhub-run-evaluations-in-local-mode">
+  <title>Run evaluations in EvalHub local mode</title>
+  <shortdesc>Run EvalHub on your workstation, register a Bring Your Own Framework (BYOF) provider with <codeph>runtime.local</codeph>, and submit a mock evaluation job. </shortdesc>
+  <taskbody>
+    <prereq>
+      <ul>
+        <li>You have Python 3.11 or later installed.</li>
+        <li>You have network access to install Python packages from PyPI.</li>
+        <li>Optional: You have <codeph>podman</codeph> or <codeph>docker</codeph> installed if you want to run a local Open Container Initiative (OCI) registry.</li>
+        <li>Optional: You have the <codeph>oras</codeph> CLI installed if you want to inspect OCI artifacts.</li>
+      </ul>
+    </prereq>
+    <context id="context_1">Local mode runs each job as a sub-process in your Python environment so you can fix adapter code and re-run without building container images or deploying to a cluster.</context>
+    <steps>
+      <step>
+        <cmd>Create a project directory and a Python virtual environment, then install the EvalHub SDK with the server, adapter, and CLI extras. Local mode requires <codeph>eval-hub-sdk</codeph> 0.4.3 or later. </cmd>
+        <info>
+          <codeblock outputclass="language-terminal">$ mkdir my-project
+$ cd my-project
+$ python3 -m venv .venv
+$ source .venv/bin/activate
+$ pip install "eval-hub-sdk[server,adapter,cli]"</codeblock>
+          <p>where:</p>
+          <dl>
+            <dlentry>
+              <dt> <codeph>server</codeph> </dt>
+              <dd>Specifies the EvalHub Server binary lifecycle managed through the <codeph>evalhub server</codeph> commands.</dd>
+            </dlentry>
+            <dlentry>
+              <dt> <codeph>adapter</codeph> </dt>
+              <dd>Specifies the Python adapter SDK that your <codeph>main.py</codeph> uses to communicate with the server.</dd>
+            </dlentry>
+            <dlentry>
+              <dt> <codeph>cli</codeph> </dt>
+              <dd>
+                <p>Specifies the <codeph>evalhub</codeph> command-line interface.</p>
+                <p>Optional: To enable MLflow experiment tracking, also install MLflow:</p>
+                <codeblock outputclass="language-terminal">$ pip install mlflow</codeblock>
+                <note type="note">
+                  <p>You do not need a deployed EvalHub instance on OpenShift AI to complete this procedure. For an overview of local mode compared with cluster mode, see <xref href="#evalhub-local-mode-overview"/>.</p>
+                </note>
+              </dd>
+            </dlentry>
+          </dl>
+        </info>
+      </step>
+      <step>
+        <cmd>Create a BYOF adapter file named <codeph>main.py</codeph> with a mock data set loader and evaluation framework. The mock path does not call a real model endpoint. </cmd>
+        <info>
+          <p> <codeph>main.py</codeph> </p>
+          <codeblock outputclass="language-python">import json
+import logging
+import time
+from datetime import UTC, datetime
+from pathlib import Path
+
+logger = logging.getLogger(__name__)
+
+from evalhub.adapter import (
+    FrameworkAdapter,
+    JobCallbacks,
+    JobPhase,
+    JobResults,
+    JobSpec,
+    JobStatusUpdate,
+    MessageInfo,
+    OCIArtifactSpec,
+)
+from evalhub.adapter.callbacks import DefaultCallbacks
+from evalhub.models import EvaluationResult, JobStatus
+
+
+def load_my_dataset(benchmark_id: str, num_examples: int) -&gt; list[dict]:
+    return [{"input": f"sample_{i}", "label": i % 2} for i in range(num_examples)]
+
+
+def _run_my_framework(
+    model_url: str, model_name: str, dataset: list[dict], params: dict
+) -&gt; dict:
+    return {"accuracy": 0.85, "exact_match": 0.82}
+
+
+class MyEvalAdapter(FrameworkAdapter):
+    def run_benchmark_job(self, config: JobSpec, callbacks: JobCallbacks) -&gt; JobResults:
+        start = time.monotonic()
+        logger.info("Starting job %s for benchmark %s", config.id, config.benchmark_id)
+
+        callbacks.report_status(
+            JobStatusUpdate(
+                status=JobStatus.RUNNING,
+                phase=JobPhase.INITIALIZING,
+            )
+        )
+
+        callbacks.report_status(
+            JobStatusUpdate(
+                status=JobStatus.RUNNING,
+                phase=JobPhase.LOADING_DATA,
+            )
+        )
+        num_examples = config.num_examples or 500
+        dataset = load_my_dataset(config.benchmark_id, num_examples)
+
+        callbacks.report_status(
+            JobStatusUpdate(
+                status=JobStatus.RUNNING,
+                phase=JobPhase.RUNNING_EVALUATION,
+            )
+        )
+        raw_results = _run_my_framework(
+            model_url=config.model.url,
+            model_name=config.model.name,
+            dataset=dataset,
+            params=config.parameters,
+        )
+
+        callbacks.report_status(
+            JobStatusUpdate(
+                status=JobStatus.RUNNING,
+                phase=JobPhase.POST_PROCESSING,
+            )
+        )
+        metrics = [
+            EvaluationResult(
+                metric_name="accuracy",
+                metric_value=raw_results["accuracy"],
+            ),
+            EvaluationResult(
+                metric_name="exact_match",
+                metric_value=raw_results["exact_match"],
+            ),
+        ]
+        overall = raw_results["accuracy"] * 100
+
+        callbacks.report_status(
+            JobStatusUpdate(
+                status=JobStatus.RUNNING,
+                phase=JobPhase.PERSISTING_ARTIFACTS,
+            )
+        )
+        artifacts_dir = self.local_jobs_base_path or Path("/tmp/results")
+        artifacts_dir.mkdir(parents=True, exist_ok=True)
+        (artifacts_dir / "results.json").write_text(json.dumps(raw_results, indent=2))
+
+        oci_result = None
+        oci_exports = config.exports.oci if config.exports else None
+        if oci_exports is not None:
+            coords = oci_exports.coordinates.model_copy(deep=True)
+            oci_result = callbacks.create_oci_artifact(
+                OCIArtifactSpec(
+                    files_path=artifacts_dir,
+                    coordinates=coords,
+                )
+            )
+
+        duration = time.monotonic() - start
+        logger.info(
+            "Job %s completed in %.2fs, overall score: %s",
+            config.id,
+            duration,
+            overall,
+        )
+
+        return JobResults(
+            id=config.id,
+            benchmark_id=config.benchmark_id,
+            benchmark_index=config.benchmark_index,
+            model_name=config.model.name,
+            results=metrics,
+            overall_score=overall,
+            num_examples_evaluated=len(dataset),
+            duration_seconds=duration,
+            completed_at=datetime.now(UTC),
+            evaluation_metadata={"framework": "my-framework", "version": "1.0"},
+            oci_artifact=oci_result,
+        )
+
+
+def main():
+    logging.basicConfig(
+        level=logging.INFO,
+        format="%(asctime)s - %(name)s - %(levelname)s - %(message)s",
+    )
+    adapter = MyEvalAdapter()
+    callbacks = DefaultCallbacks.from_adapter(adapter)
+
+    try:
+        results = adapter.run_benchmark_job(adapter.job_spec, callbacks)
+        run_id = callbacks.mlflow.save(results, adapter.job_spec)
+        if run_id:
+            results.mlflow_run_id = run_id
+            logger.info("MLflow run created: %s", run_id)
+    except Exception as e:
+        logger.exception("Benchmark job failed: %s: %s", type(e).__name__, e)
+        callbacks.report_status(
+            JobStatusUpdate(
+                status=JobStatus.FAILED,
+                error_message=MessageInfo(message=str(e), message_code="error"),
+            )
+        )
+        return
+
+    callbacks.report_results(results)
+
+
+if __name__ == "__main__":
+    main()</codeblock>
+          <p>Replace <codeph>load_my_dataset</codeph> and <codeph>_run_my_framework</codeph> with your framework when you move beyond the mock path. For more information about the adapter interface, see <xref href="#evalhub-write-a-custom-evaluation-adapter"/>.</p>
+          <p>The mock adapter writes output files such as <codeph>results.json</codeph> under <codeph>self.local_jobs_base_path</codeph>. In local mode, EvalHub sets that path so artifacts land under <codeph>/tmp/evalhub-jobs/&lt;job_id&gt;/&lt;benchmark_index&gt;/&lt;provider_id&gt;/&lt;benchmark_id&gt;/</codeph>. In cluster mode, <codeph>self.local_jobs_base_path</codeph> is <codeph>None</codeph>, so the same code falls back to a path such as <codeph>/tmp/results</codeph> inside the container. Use this pattern so that the same adapter code ports from local mode into a <codeph>Containerfile</codeph> for cluster deployment.</p>
+        </info>
+      </step>
+      <step>
+        <cmd>Optional: Start MLflow and a local OCI registry so that evaluation jobs can record experiments and push artifacts. </cmd>
+        <info>
+          <p>Start the MLflow UI, which listens on <codeph><xref format="html" href="http://localhost:5000" scope="external">http://localhost:5000</xref></codeph> by default:</p>
+          <codeblock outputclass="language-terminal">$ mlflow ui</codeblock>
+          <p>In a separate terminal, start an OCI-compatible registry on port <codeph>5001</codeph>:</p>
+          <codeblock outputclass="language-terminal">$ podman pull docker.io/library/registry:2
+$ podman run -d -p 5001:5000 \
+    --name eval-hub-oci-registry \
+    -e REGISTRY_STORAGE_DELETE_ENABLED=true \
+    docker.io/library/registry:2</codeblock>
+          <p>You can use <codeph>docker</codeph> instead of <codeph>podman</codeph> if that is your container runtime.</p>
+        </info>
+      </step>
+      <step>
+        <cmd>Create a server configuration file named <codeph>my-config.yaml</codeph>: </cmd>
+        <info>
+          <p> <codeph>my-config.yaml</codeph> </p>
+          <codeblock outputclass="language-yaml">service:
+  port: 8080
+
+database:
+  driver: sqlite
+  url: file::eval_hub:?mode=memory&amp;cache=shared
+
+mlflow:
+  tracking_uri: http://localhost:5000</codeblock>
+          <p>Omit the <codeph>mlflow</codeph> section if you are not using MLflow.</p>
+          <p>Register the configuration and start the server:</p>
+          <codeblock outputclass="language-terminal">$ evalhub config set server_config_file my-config.yaml
+$ evalhub server start</codeblock>
+          <p>Example output:</p>
+          <codeblock outputclass="language-terminal">Server started (PID 21082).
+  URL:  http://localhost:8080
+  Logs: ~/.config/evalhub/server/server.log</codeblock>
+          <p>Local mode disables authentication and enables CORS automatically. Evaluation job subprocesses inherit the Python environment of the shell that started the server. To stop the server later, run <codeph>evalhub server stop</codeph>.</p>
+        </info>
+      </step>
+      <step>
+        <cmd>Point the CLI at the local server and register a provider that defines <codeph>runtime.local</codeph>: </cmd>
+        <info>
+          <codeblock outputclass="language-terminal">$ evalhub config set base_url http://localhost:8080</codeblock>
+          <p>Create <codeph>my-provider.yaml</codeph>. Set <codeph>OCI_INSECURE</codeph> to <codeph>"true"</codeph> when you use an HTTP registry without TLS:</p>
+          <p> <codeph>my-provider.yaml</codeph> </p>
+          <codeblock outputclass="language-yaml">name: my-provider
+title: My Provider
+description: My BYOF
+runtime:
+  local:
+    command: "python main.py"
+    env:
+      - name: MLFLOW_TRACKING_URI
+        value: http://localhost:5000
+      - name: OCI_INSECURE
+        value: "true"
+benchmarks:
+  - id: my-benchmark
+    name: My Benchmark
+    description: |-
+      Mock evaluation benchmark with accuracy and exact_match metrics.
+    category: general
+    metrics:
+      - accuracy
+      - exact_match
+    num_few_shot: 0
+    dataset_size: 500
+    tags:
+      - general
+      - custom
+      - byof
+    primary_score:
+      metric: accuracy
+      lower_is_better: false
+    pass_criteria:
+      threshold: 0.25</codeblock>
+          <p>Register the provider and list providers to confirm creation:</p>
+          <codeblock outputclass="language-terminal">$ evalhub providers create --file my-provider.yaml
+$ evalhub providers list</codeblock>
+          <p>Note the provider ID from the create command output. You need it in the job configuration.</p>
+        </info>
+      </step>
+      <step>
+        <cmd>Create a job configuration file named <codeph>job.yaml</codeph>. Replace <codeph>&lt;provider-id&gt;</codeph> with the provider ID from the previous step: </cmd>
+        <info>
+          <p> <codeph>job.yaml</codeph> </p>
+          <codeblock outputclass="language-yaml">name: my-job
+model:
+  url: http://localhost:11434/v1
+  name: llama3.2:3b-instruct-q4_K_M
+benchmarks:
+  - id: my-benchmark
+    provider_id: &lt;provider-id&gt;
+    parameters:
+      num_examples: 10
+      num_few_shot: 0
+experiment:
+  name: my-experiment
+exports:
+  oci:
+    coordinates:
+      oci_host: localhost:5001
+      oci_repository: myorg/eval-results</codeblock>
+          <p>The mock <codeph>\_run_my_framework</codeph> function ignores the model URL, so you do not need a running model for this example. Omit the <codeph>experiment</codeph> and <codeph>exports</codeph> sections if you are not using MLflow or an OCI registry.</p>
+          <p>Submit the evaluation and wait for completion, then retrieve results:</p>
+          <codeblock outputclass="language-terminal">$ evalhub eval run --config job.yaml --wait
+$ evalhub eval results &lt;job_id&gt;</codeblock>
+          <p>Replace <codeph>&lt;job_id&gt;</codeph> with the job ID from the <codeph>eval run</codeph> output. The <codeph>evalhub eval results</codeph> command prints a tabular view of benchmark metrics. To retrieve the full job payload, including MLflow and OCI identifiers, run <codeph>evalhub eval status &lt;job_id&gt; --format=json</codeph>.</p>
+        </info>
+      </step>
+      <step>
+        <cmd>Optional: Inspect MLflow runs and OCI artifacts after a successful job. </cmd>
+        <info>
+          <p>Open the MLflow UI at <codeph><xref format="html" href="http://localhost:5000" scope="external">http://localhost:5000</xref></codeph> and expand the experiment runs for <codeph>my-experiment</codeph>.</p>
+          <p>To inspect an OCI artifact with <codeph>oras</codeph>, fetch the <codeph>oci_reference</codeph> from the job status JSON, then fetch the manifest:</p>
+          <codeblock outputclass="language-terminal">$ evalhub eval status &lt;job_id&gt; --format=json
+$ OCI_REFERENCE="&lt;oci_reference&gt;"
+$ oras manifest fetch --pretty $OCI_REFERENCE</codeblock>
+          <p>where:</p>
+          <dl>
+            <dlentry>
+              <dt> <codeph>&lt;oci_reference&gt;</codeph> </dt>
+              <dd>Specifies the value of <codeph>artifacts.oci_reference</codeph> from the <codeph>evalhub eval status</codeph> JSON output.</dd>
+            </dlentry>
+          </dl>
+        </info>
+      </step>
+    </steps>
+    <result>
+      <ul>
+        <li>Confirm that the local server is healthy:
+          <codeblock outputclass="language-terminal">$ evalhub health</codeblock>
+        </li>
+        <li>Confirm that <codeph>evalhub eval run --config job.yaml --wait</codeph> finishes with a state of <codeph>completed</codeph>.</li>
+        <li>Confirm that <codeph>evalhub eval results &lt;job_id&gt;</codeph> lists the <codeph>accuracy</codeph> and <codeph>exact_match</codeph> metrics for <codeph>my-benchmark</codeph>.</li>
+        <li>If a job fails, the server captures the error message. To view the error message, run <codeph>evalhub eval status &lt;job_id&gt; --format=json</codeph>. For the full adapter traceback, check the process log at <codeph>/tmp/evalhub-jobs/&lt;job_id&gt;/0/&lt;provider_id&gt;/my-benchmark/jobrun.log</codeph>. After you fix the adapter code, submit the job again. You do not need to rebuild a container image or restart the EvalHub Server. For the full directory layout, see <xref href="#evalhub-local-mode-overview"/>.</li>
+      </ul>
+    </result>
+  </taskbody>
+  <related-links>
+    <link href="#evalhub-deploy-with-the-trustyai-operator">
+    </link>
+    <link href="#evalhub-write-a-custom-evaluation-adapter">
+    </link>
+    <link href="#evalhub-submit-an-evaluation-job">
+    </link>
+    <link format="html" href="https://eval-hub.github.io/guides/local-mode-tutorial/" scope="external">
+      <linktext>Local Mode Tutorial</linktext>
+    </link>
+  </related-links>
+</task>

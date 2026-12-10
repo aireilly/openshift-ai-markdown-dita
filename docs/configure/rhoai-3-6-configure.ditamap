@@ -1,0 +1,19 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<!DOCTYPE map PUBLIC "-//OASIS//DTD DITA Map//EN" "map.dtd">
+<map id="rhoai-3-6-configure">
+  <title>Configure</title>
+  <topichead navtitle="Configure">
+    <mapref format="ditamap" href="rhoai-3-configure-platform-storage-resources-and-dashboard.ditamap" type="map">
+    </mapref>
+    <mapref format="ditamap" href="rhoai-3-configure-platform-components-and-access.ditamap" type="map">
+    </mapref>
+    <mapref format="ditamap" href="rhoai-3-configure-mcp-server-management.ditamap" type="map">
+    </mapref>
+    <mapref format="ditamap" href="rhoai-3-configure-and-manage-maas.ditamap" type="map">
+    </mapref>
+    <mapref format="ditamap" href="control-model-access-across-clusters.ditamap" type="map">
+    </mapref>
+    <mapref format="ditamap" href="manage-organization-access-to-subscribed-models.ditamap" type="map">
+    </mapref>
+  </topichead>
+</map>

@@ -1,0 +1,59 @@
+---
+$schema: urn:oasis:names:tc:dita:xsd:concept.xsd
+---
+
+# Persistent storage for workbenches {#about-persistent-storage}
+
+OpenShift AI uses persistent storage to support workbenches, project data, and model training.
+
+Persistent storage is provisioned through OpenShift storage classes and persistent volumes. Volume provisioning and data access are determined by access modes.
+
+Understanding storage classes and access modes can help you choose the right storage for your use case and avoid potential risks when sharing data across multiple workbenches.
+
+## Storage classes in OpenShift AI {#_storage_classes_in_openshift_ai .section}
+
+Storage classes in OpenShift AI are available from the underlying OpenShift cluster. A storage class defines how persistent volumes are provisioned, including which storage backend is used and what access modes the provisioned volumes can support.
+
+Cluster administrators create and configure storage classes in the OpenShift cluster. These storage classes provision persistent volumes that support one or more access modes, depending on the capabilities of the storage backend. OpenShift AI administrators then enable specific storage classes and access modes for use in OpenShift AI. For more information, see *Dynamic provisioning* in the OpenShift documentation.
+
+When adding cluster storage to your project or workbench, you can choose from any enabled storage classes and access modes.
+
+## Access modes {#_access_modes .section}
+
+Storage classes create persistent volumes that can support different access modes, depending on the storage backend. Access modes control how a volume can be mounted and used by one or more workbenches. If a storage class allows more than one access mode, you can select the one that best fits your needs when you request storage. All persistent volumes support `ReadWriteOnce (RWO)` by default.
+
+<table>
+<thead>
+<tr><th>Access mode</th><th>Description</th></tr>
+</thead>
+<tbody>
+<tr><td><p><code>ReadWriteOnce (RWO)</code> (Default)</p></td><td><p>The storage can be attached to a single workbench or pod at a time and is ideal for most individual workloads. <code>RWO</code> is always enabled by default and cannot be disabled by the administrator.</p></td></tr>
+<tr><td><p><code>ReadWriteMany (RWX)</code></p></td><td><p>The storage can be attached to many workbenches simultaneously. <code>RWX</code> enables shared data access, but can introduce data risks.</p></td></tr>
+<tr><td><p><code>ReadOnlyMany (ROX)</code></p></td><td><p>The storage can be attached to many workbenches as read-only. <code>ROX</code> is useful for sharing reference data without allowing changes.</p></td></tr>
+<tr><td><p><code>ReadWriteOncePod (RWOP)</code></p></td><td><p>The storage can be attached to a single pod on a single node with read-write permissions. <code>RWOP</code> is similar to <code>RWO</code> but includes additional node-level restrictions.</p></td></tr>
+</tbody>
+</table>
+
+!!! note
+    You can enable access modes that are required. A warning is displayed if you request an access mode with unknown support, but you can continue to select **Save** to create the storage class with the selected access mode.
+
+## Using shared storage \(RWX\) {#_using_shared_storage_rwx .section}
+
+The `ReadWriteMany (RWX)` access mode allows multiple workbenches to access and write to the same storage volume at the same time. Use `RWX` access mode for collaborative work where multiple users need to access shared datasets or project files.
+
+However, shared storage introduces several risks:
+
+-   **Data corruption or data loss**: If multiple workbenches modify the same part of a file simultaneously, the data can become corrupted or lost. Ensure your applications or workflows are designed to safely handle shared access, for example, by using file locking or database transactions.
+-   **Security and privacy**: If a workbench with access to shared storage is compromised, all data on that volume might be at risk. Only share sensitive data with trusted workbenches and users.
+
+To use shared storage safely:
+
+-   Ensure that your tools or workflows are designed to work with shared storage and can manage simultaneous writes. For example, use databases or distributed data processing frameworks.
+-   Be cautious with changes. Deleting or editing files affects everyone who shares the volume.
+-   Back up your data regularly, which can help prevent data loss due to mistakes or misconfigurations.
+-   Limit access to RWX volumes to trusted users and secure workbenches.
+-   Use `ReadWriteMany (RWX)` only when collaboration on a shared volume is required. For most individual tasks, `ReadWriteOnce (RWO)` is ideal because only one workbench can write to the volume at a time.
+
+## Additional resources
+
+-   [Dynamic provisioning \(OpenShift documentation\)](https://docs.redhat.com/en/documentation/openshift_container_platform/4.20/html/storage/understanding-persistent-storage)

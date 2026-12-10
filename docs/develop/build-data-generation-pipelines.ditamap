@@ -1,0 +1,10 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<!DOCTYPE map PUBLIC "-//OASIS//DTD DITA Map//EN" "map.dtd">
+<map id="build-data-generation-pipelines">
+  <title>Build data generation pipelines</title>
+  <topicref chunk="to-content" href="build-data-generation-pipelines.md" locktitle="yes" navtitle="Build data generation pipelines" format="markdown">
+    <topicref href="guided-example-build-a-kfp-pipeline-for-sdg.md" locktitle="yes" navtitle="Guided examples - Build a KFP pipeline for SDG" toc="no" type="task" format="markdown">
+      <topicref href="basic-kubeflow-pipeline-example.dita" locktitle="yes" navtitle="Basic Kubeflow pipeline example" toc="no" type="task"/>
+    </topicref>
+  </topicref>
+</map>

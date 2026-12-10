@@ -1,0 +1,10 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<!DOCTYPE map PUBLIC "-//OASIS//DTD DITA Map//EN" "map.dtd">
+<map id="configure-flow-control_configure-flow-control">
+  <title>Configure flow control for Distributed Inference with llm-d</title>
+  <topicref chunk="to-content" href="configure-flow-control.md" locktitle="yes" navtitle="Configure flow control for Distributed Inference with llm-d" format="markdown">
+    <topicref href="configuring-llm-d-flow-control.dita" locktitle="yes" navtitle="Configure flow control for Distributed Inference with llm-d" toc="no" type="task"/>
+    <topicref href="llm-d-inference-objective-reference.md" locktitle="yes" navtitle="InferenceObjective custom resource reference" toc="no" type="reference" format="markdown"/>
+    <topicref href="vllm-flow-control-tuning-reference.md" locktitle="yes" navtitle="vLLM parameter configuration for flow control" toc="no" type="reference" format="markdown"/>
+  </topicref>
+</map>

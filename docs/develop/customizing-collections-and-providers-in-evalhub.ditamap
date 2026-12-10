@@ -1,0 +1,27 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<!DOCTYPE map PUBLIC "-//OASIS//DTD DITA Map//EN" "map.dtd">
+<map id="customizing-collections-and-providers-in-evalhub">
+  <title>Customize collections and providers in EvalHub</title>
+  <topicref chunk="to-content" href="header-customizing-collections-and-providers-in-evalhub.md" locktitle="yes" navtitle="Customize collections and providers in EvalHub" format="markdown">
+    <topicref href="customizing-collections-and-providers-in-evalhub.md" locktitle="yes" navtitle="Custom evaluation data, providers, and collections" toc="no" type="concept" format="markdown">
+    </topicref>
+    <topicref href="evalhub-built-in-collections.md" locktitle="yes" navtitle="EvalHub built-in collections" toc="no" type="reference" format="markdown">
+    </topicref>
+    <topicref href="evalhub-create-a-custom-collection.md" locktitle="yes" navtitle="Create a custom collection in EvalHub" toc="no" type="task" format="markdown">
+    </topicref>
+    <topicref href="evalhub-use-custom-data-from-s3.md" locktitle="yes" navtitle="Use custom data from S3 for EvalHub evaluations" toc="no" type="task" format="markdown">
+    </topicref>
+    <topicref href="evalhub-add-a-custom-provider-configmap.md" locktitle="yes" navtitle="Add a custom provider by using a ConfigMap" toc="no" type="task" format="markdown">
+    </topicref>
+    <topicref href="evalhub-add-a-custom-provider-api.md" locktitle="yes" navtitle="Add a custom provider by using the API" toc="no" type="task" format="markdown">
+    </topicref>
+    <topicref href="evalhub-configure-provider-gpu-resources.md" type="task" format="markdown">
+    </topicref>
+    <topicref href="evalhub-add-a-collection-configmap.md" locktitle="yes" navtitle="Add a collection by using a ConfigMap" toc="no" type="task" format="markdown">
+    </topicref>
+    <topicref href="evalhub-provide-evaluation-test-data-from-pvc.md" toc="no" type="task" format="markdown">
+    </topicref>
+    <topicref href="evalhub-write-a-custom-evaluation-adapter.md" locktitle="yes" navtitle="Write a custom evaluation adapter by using Python SDK" toc="no" type="task" format="markdown">
+    </topicref>
+  </topicref>
+</map>

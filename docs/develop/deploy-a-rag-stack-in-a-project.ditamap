@@ -1,0 +1,10 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<!DOCTYPE map PUBLIC "-//OASIS//DTD DITA Map//EN" "map.dtd">
+<map id="deploy-a-rag-stack-in-a-project">
+  <title>Deploy a RAG stack in a project</title>
+  <topicref chunk="to-content" href="deploy-a-rag-stack-in-a-project.md" locktitle="yes" navtitle="Deploy a RAG stack in a project" format="markdown">
+    <topicref href="rag-stack-deployment.md" locktitle="yes" navtitle="RAG stack deployment" toc="no" type="concept" format="markdown"/>
+    <topicref href="overview-of-rag.md" locktitle="yes" navtitle="RAG overview" toc="no" type="concept" format="markdown"/>
+    <topicref href="deploying-a-ogxserver-instance.md" locktitle="yes" navtitle="Deploy an OGXServer instance" toc="no" type="task" format="markdown"/>
+  </topicref>
+</map>

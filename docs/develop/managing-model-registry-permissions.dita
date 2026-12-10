@@ -1,0 +1,101 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<!DOCTYPE task PUBLIC "-//OASIS//DTD DITA Task//EN" "task.dtd">
+<task id="managing-model-registry-permissions">
+  <title>Manage model registry permissions</title>
+  <shortdesc>You can manage access to a model registry for individual users and user groups in your organization, and for service accounts in a project.</shortdesc>
+  <taskbody>
+    <prereq>
+      <ul>
+        <li>You have logged in to OpenShift AI as a user with OpenShift AI administrator privileges.</li>
+        <li>An available model registry exists in your deployment.</li>
+        <li>The users and groups that you want to provide access to already exist in OpenShift. For more information, see <xref href="../configure/set-up-user-access-and-identity.md" format="markdown">Managing users and groups</xref>.</li>
+      </ul>
+    </prereq>
+    <context>
+      <note type="note">
+        <p>OpenShift AI creates the <codeph>&lt;model-registry-name&gt;-users</codeph> group automatically for use with model registries. You can add users to this group in OpenShift, or ask the cluster administrator to do so.</p>
+        <p>The model registry operator uses OpenShift Role-Based Access Control (RBAC), and creates various RBAC resources in the <codeph>rhoai-model-registries</codeph> namespace.</p>
+        <p>For each model registry instance, the operator creates a <codeph>registry-users-&lt;model registry instance name&gt;</codeph> role and an OpenShift group called <codeph>&lt;model registry instance name&gt;-users</codeph>. To grant an individual user, service account, or group access to a model registry instance, your cluster administrator must create a role binding to the <codeph>registry-users-&lt;model registry instance name&gt;</codeph> role for the instance.</p>
+        <p>The <codeph>&lt;model registry instance name&gt;-users</codeph> group has a role binding to the <codeph>registry-users-&lt;model registry instance name&gt;</codeph> role. Your cluster administrator can add users to this group to grant them access to the model registry instance without needing to create a role binding for each user.</p>
+        <p>For more information about managing RBAC in OpenShift, see <xref format="html" href="https://docs.redhat.com/en/documentation/openshift_container_platform/4.20/html/authentication_and_authorization/using-rbac" scope="external">Using RBAC to define and apply permissions</xref>.</p>
+      </note>
+    </context>
+    <steps>
+      <step>
+        <cmd>From the OpenShift AI dashboard, click <b>Settings</b> → <b>Model resources and operations</b> → <b>AI registry settings</b>.</cmd>
+      </step>
+      <step>
+        <cmd>Click <b>Manage permissions</b> beside the model registry that you want to manage access for. </cmd>
+        <info>
+          <p>The permissions page for the model registry opens.</p>
+        </info>
+      </step>
+      <step>
+        <cmd>Provide one or more OpenShift groups with access to the project. </cmd>
+        <substeps>
+          <substep>
+            <cmd>On the <b>Users</b> tab, in the <b>Groups</b> section, click <b>Add group</b>.</cmd>
+          </substep>
+          <substep>
+            <cmd>From the <b>Select a group</b> drop-down list, select a group. </cmd>
+            <info>
+              <note type="note">
+                <p>To enable access for all cluster users, add <codeph>system:authenticated</codeph> to the group list.</p>
+              </note>
+            </info>
+          </substep>
+          <substep>
+            <cmd>To confirm your entry, click <b>Confirm</b> (<image href="../images/rhoai-confirm-entry-icon.png" placement="inline">
+                <alt>The Confirm icon</alt></image>).</cmd>
+          </substep>
+          <substep>
+            <cmd>Optional: To add an additional group, click <b>Add group</b> and repeat the process.</cmd>
+          </substep>
+        </substeps>
+      </step>
+      <step>
+        <cmd>Provide one or more users with access to the model registry. </cmd>
+        <substeps>
+          <substep>
+            <cmd>On the <b>Users</b> tab, in the <b>Users</b> section, click <b>Add user</b>.</cmd>
+          </substep>
+          <substep>
+            <cmd>In the <b>Type username</b> field, enter the username of the user to whom you want to provide access.</cmd>
+          </substep>
+          <substep>
+            <cmd>To confirm your entry, click <b>Confirm</b> (<image href="../images/rhoai-confirm-entry-icon.png" id="image_1" placement="inline">
+                <alt>The Confirm icon</alt></image>).</cmd>
+          </substep>
+          <substep>
+            <cmd>Optional: To add an additional user, click <b>Add user</b> and repeat the process.</cmd>
+          </substep>
+        </substeps>
+      </step>
+      <step>
+        <cmd>Provide all service accounts in a project with access to the model registry. </cmd>
+        <substeps>
+          <substep>
+            <cmd>On the <b>Projects</b> tab, in the <b>Projects</b> section, click <b>Add project</b>.</cmd>
+          </substep>
+          <substep>
+            <cmd>In the <b>Select or enter a project</b> field, select or enter the name of the project to which you want to provide access.</cmd>
+          </substep>
+          <substep>
+            <cmd>To confirm your entry, click <b>Confirm</b> (<image href="../images/rhoai-confirm-entry-icon.png" id="image_2" placement="inline">
+                <alt>The Confirm icon</alt></image>).</cmd>
+          </substep>
+          <substep>
+            <cmd>Optional: To add an additional project, click <b>Add project</b> and repeat the process.</cmd>
+          </substep>
+        </substeps>
+      </step>
+    </steps>
+    <result>
+      <ul>
+        <li>Users, groups, and accounts that were granted access to a model registry can register, view, edit, version, deploy, delete, archive, and restore models in that registry.</li>
+        <li>The <b>Users</b> and <b>Groups</b> sections on the <b>Permissions</b> tab show the respective users and groups that you granted access to the model registry.</li>
+        <li>The <b>Projects</b> sections on the <b>Projects</b> tab show the projects that you granted access to the model registry.</li>
+      </ul>
+    </result>
+  </taskbody>
+</task>

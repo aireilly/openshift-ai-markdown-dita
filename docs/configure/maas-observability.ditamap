@@ -1,0 +1,15 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<!DOCTYPE map PUBLIC "-//OASIS//DTD DITA Map//EN" "map.dtd">
+<map id="maas-observability">
+  <title>Monitor MaaS usage by using the observability dashboard</title>
+  <topicmeta>
+    <shortdesc>Monitor Models-as-a-Service usage by using the observability dashboard.</shortdesc>
+  </topicmeta>
+  <topicref chunk="to-content" href="maas-observability.md" locktitle="yes" navtitle="Monitor MaaS usage by using the observability dashboard" format="markdown">
+    <topicref href="maas-observability-overview.md" locktitle="yes" navtitle="Models-as-a-Service usage monitoring" toc="no" type="concept" format="markdown"/>
+    <topicref href="enable-kuadrant-observability-maas.md" locktitle="yes" navtitle="Enable Kuadrant observability for Models-as-a-Service" toc="no" type="task" format="markdown"/>
+    <topicref href="enable-maas-telemetry.md" locktitle="yes" navtitle="Enable telemetry for Models-as-a-Service" toc="no" type="task" format="markdown"/>
+    <topicref href="view-maas-observability-dashboard.md" locktitle="yes" navtitle="View the Models-as-a-Service observability dashboard" toc="no" type="task" format="markdown"/>
+    <topicref href="export-maas-usage-data.md" locktitle="yes" navtitle="Export usage data for cost attribution" toc="no" type="task" format="markdown"/>
+  </topicref>
+</map>

@@ -1,0 +1,76 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<!DOCTYPE task PUBLIC "-//OASIS//DTD DITA Task//EN" "task.dtd">
+<task id="viewing-project-roles-in-dashboard">
+  <title>View and filter project roles in the dashboard</title>
+  <shortdesc>You can view all roles available for a Data Science Project from the <b>Roles</b> tab in the OpenShift AI dashboard.
+The <b>Roles</b> tab provides a consolidated view of custom roles, default OpenShift roles, and cluster-wide roles, with search and filter capabilities for managing access control.</shortdesc>
+  <taskbody>
+    <prereq>
+      <ul>
+        <li>You have logged in to Red Hat OpenShift AI.</li>
+        <li>The <codeph>roleManagement</codeph> feature flag is enabled in the <codeph>OdhDashboardConfig</codeph> custom resource. For more information, see <xref href="enable-role-management-in-dashboard.md#enable-role-management-in-dashboard" format="markdown"/>.</li>
+        <li>You have project administrator privileges or you are the project owner.</li>
+      </ul>
+    </prereq>
+    <steps>
+      <step>
+        <cmd>From the OpenShift AI dashboard, click <b>Projects</b>.
+</cmd>
+        <info>
+          <p>The <b>Projects</b> page opens.</p>
+        </info>
+      </step>
+      <step>
+        <cmd>Click the name of the project for which you want to view roles.
+</cmd>
+        <info>
+          <p>A project details page opens.</p>
+        </info>
+      </step>
+      <step>
+        <cmd>Click the <b>Roles</b> tab.
+</cmd>
+        <info>
+          <p>The <b>Roles</b> page displays a table with the following columns:</p>
+          <div>
+            <ul>
+              <li><b>Role name</b>: The display name of the role.</li>
+              <li><b>Description</b>: A summary of the role’s purpose.</li>
+              <li><b>Labels</b>: Key-value labels applied to the role.</li>
+              <li><b>Type</b>: A badge that indicates the role type:
+<ul><li><b>AI role</b>: A custom role created through the dashboard, identified by the <codeph>opendatahub.io/dashboard: 'true'</codeph> label.</li><li><b>OpenShift default role</b>: A default role such as <codeph>admin</codeph> or <codeph>edit</codeph>.</li><li><b>OpenShift custom role</b>: A custom role created outside of the OpenShift AI dashboard, such as a role created by using the <codeph>oc</codeph> CLI or the OpenShift web console.</li><li><b>Cluster role</b>: A <codeph>ClusterRole</codeph> with cluster-wide scope.</li></ul></li>
+            </ul>
+          </div>
+        </info>
+      </step>
+      <step>
+        <cmd>Optional: Search for a specific role by entering a name, description, or label key or value in the search field.</cmd>
+      </step>
+      <step>
+        <cmd>Optional: Click the role name to view the role’s metadata and rules.</cmd>
+      </step>
+      <step>
+        <cmd>Optional: Use the options menu (⋮) on a role row to perform the following actions:
+</cmd>
+        <info>
+          <div>
+            <ul>
+              <li><b>Edit role</b>: Edit the role’s configuration. This action is available only for namespace-scoped <codeph>Role</codeph> objects.</li>
+              <li><b>Duplicate role</b>: Create a copy of the role with the name set to <b>Copy of &lt;original_name&gt;</b>. This action is available only for namespace-scoped <codeph>Role</codeph> objects.</li>
+              <li><b>Preview YAML</b>: View a read-only YAML representation of the role. You can copy the YAML to your clipboard or download it as a file.</li>
+            </ul>
+          </div>
+          <note type="note">
+            <p>The <b>Edit</b> and <b>Duplicate</b> actions are disabled for <codeph>ClusterRole</codeph> objects.
+To edit a <codeph>ClusterRole</codeph>, use the <codeph>oc</codeph> CLI or the OpenShift web console.</p>
+          </note>
+        </info>
+      </step>
+    </steps>
+    <result>
+      <ul>
+        <li>The <b>Roles</b> tab displays the list of available roles for the project.</li>
+      </ul>
+    </result>
+  </taskbody>
+</task>

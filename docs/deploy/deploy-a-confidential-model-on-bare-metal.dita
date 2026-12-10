@@ -1,0 +1,326 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<!DOCTYPE task PUBLIC "-//OASIS//DTD DITA Task//EN" "task.dtd">
+<task id="proc_deploy_confidential_model_bare_metal">
+  <title>Deploy a confidential model on bare metal</title>
+  <shortdesc>Deploy encrypted large language models on bare metal servers using KServe with Linux Unified Key Setup (LUKS)-encrypted block storage and confidential container support.</shortdesc>
+  <taskbody>
+    <prereq>
+      <ul>
+        <li>You have met all prerequisites for confidential model serving.</li>
+        <li>Your OpenShift cluster runs on supported bare metal hardware with TEE support (Intel TDX or AMD SEV-SNP) and an NVIDIA GPU on the node that will run the model.</li>
+        <li>The <codeph>kata-cc-nvidia-gpu</codeph> RuntimeClass is installed and available on the GPU node.</li>
+        <li>You have followed the official Red Hat documentation to deploy OpenShift Sandboxed Containers and Red Hat build of Trustee for bare metal servers.</li>
+        <li>You have encrypted your model artifacts using JWE Compact Serialization format.</li>
+        <li>You have cluster administrator access to configure KServe and register keys with Trustee.</li>
+      </ul>
+      <note type="important">This procedure describes the supported bare metal configuration for confidential LLM serving, which requires NVIDIA confidential GPU (CGPU) technology and the <codeph>kata-cc-nvidia-gpu</codeph> RuntimeClass. CPU-only confidential serving using <codeph>kata-cc</codeph> is not the supported product path for general availability confidential inference workloads.</note>
+    </prereq>
+    <context>
+      <p>On bare metal, confidential model serving runs the guest virtual machine directly on the host TEE and stores decrypted model weights on a LUKS-encrypted raw block volume. The block device is formatted and encrypted inside the confidential guest after attestation, ensuring the host cannot access the decrypted data.</p>
+      <note type="important">This procedure uses the <codeph>kserve-config-llm-confidential-bare-metal</codeph> preset configuration shipped with KServe in Red Hat OpenShift AI. This preset automatically configures the confidential runtime, service accounts, security context constraints, and disk formatting helpers.</note>
+      <p><b>Secure Mount (LUKS) requirements:</b></p>
+      <p>The bare metal preset uses LUKS encryption for the model storage volume (Secure Mount). This requires:</p>
+      <ul>
+        <li>Guest tools: <codeph>cryptsetup</codeph> and filesystem utilities must be available in the guest image</li>
+        <li>Kata configuration: <codeph>emptydir_mode</codeph> must be set to <codeph>block-encrypted</codeph> for LUKS-backed emptyDir volumes</li>
+        <li>LUKS passphrase: Available via Trustee at the configured <codeph>luksResourceId</codeph></li>
+      </ul>
+      <note type="warning">Setting <codeph>emptydir_mode=shared-fs</codeph> bypasses LUKS encryption and is not suitable for production confidential workloads. Use <codeph>block-encrypted</codeph> mode for secure scratch storage.</note>
+    </context>
+    <steps>
+      <step>
+        <cmd>Configure the LUKS disk passphrase resource ID on the DataScienceCluster.</cmd>
+        <info>
+          <p>The KServe operator reads confidential container settings from the <codeph>DataScienceCluster</codeph> resource and propagates them to the <codeph>Kserve</codeph> resource. Do not edit the <codeph>Kserve</codeph> resource directly.</p>
+        </info>
+        <substeps>
+          <substep>
+            <cmd>Register the LUKS disk passphrase as a secret in Trustee using the same process as the model decryption key.</cmd>
+            <info>
+              <note type="tip">By default, KServe looks for the LUKS passphrase at <codeph>kbs:///default/kserve-luks-password/key</codeph>. You can use a different resource ID if you configure it in the next step.</note>
+            </info>
+          </substep>
+          <substep>
+            <cmd>Patch the <codeph>DataScienceCluster</codeph> resource to set the LUKS resource ID.</cmd>
+            <stepxmp>
+              <codeblock>oc patch dsc default-dsc --type=merge \
+  -p '{"spec":{"components":{"kserve":{"confidentialContainers":{"luksResourceId":"kbs:///default/kserve-luks-password/key"}}}}}'</codeblock>
+              <p>Where <codeph>luksResourceId</codeph> is a reference to the LUKS passphrase key registered in Trustee. This is used when a service does not supply its own disk key.</p>
+            </stepxmp>
+          </substep>
+        </substeps>
+      </step>
+      <step>
+        <cmd>Register the model decryption key with Trustee.</cmd>
+        <substeps>
+          <substep>
+            <cmd>Create a Kubernetes secret containing the model decryption key in the Trustee namespace.</cmd>
+            <stepxmp>
+              <codeblock>oc create secret generic <varname>model-key</varname> \
+  --from-file=key=<varname>modelkey.bin</varname> \
+  -n trustee-operator-system</codeblock>
+            </stepxmp>
+          </substep>
+          <substep>
+            <cmd>Get the name of the <codeph>KbsConfig</codeph> resource.</cmd>
+            <stepxmp>
+              <codeblock>oc get kbsconfig -n trustee-operator-system</codeblock>
+              <p>Note the name of the KbsConfig resource (commonly <codeph>trustee-config-kbs-config</codeph> or similar).</p>
+            </stepxmp>
+          </substep>
+          <substep>
+            <cmd>Register the secret with the Trustee <codeph>KbsConfig</codeph> resource.</cmd>
+            <stepxmp>
+              <codeblock>oc patch kbsconfig <varname>kbsconfig-name</varname> \
+  -n trustee-operator-system \
+  --type=json \
+  -p='[{"op": "add", "path": "/spec/kbsSecretResources/-", "value": "<varname>model-key</varname>"}]'</codeblock>
+              <p>Where <varname>kbsconfig-name</varname> is the name from the previous step.</p>
+            </stepxmp>
+          </substep>
+          <substep>
+            <cmd>Restart the Trustee pods to load the new secret resource.</cmd>
+            <stepxmp>
+              <codeblock>oc delete pod -l app=kbs -n trustee-operator-system</codeblock>
+            </stepxmp>
+          </substep>
+        </substeps>
+      </step>
+      <step>
+        <cmd>Create a raw block PersistentVolumeClaim for the model storage.</cmd>
+        <info>
+          <p>The model disk must be a raw block volume that is LUKS-formatted inside the confidential guest TEE. The host must not perform any filesystem formatting or initialization on the device.</p>
+        </info>
+        <choices>
+          <choice> <b>Option A: Provision through a StorageClass</b>
+            <p>If your cluster has a block-capable StorageClass (such as LVM Storage, Local Storage Operator, or Ceph RBD), create the PVC directly:</p>
+            <codeblock>apiVersion: v1
+kind: PersistentVolumeClaim
+metadata:
+  name: <varname>my-model-disk</varname>
+  namespace: <varname>my-project</varname>
+spec:
+  accessModes:
+  - ReadWriteOncePod
+  volumeMode: Block
+  storageClassName: <varname>lvms-vg1</varname>
+  resources:
+    requests:
+      storage: <varname>500Gi</varname></codeblock>
+            <p>Apply the PVC:</p>
+            <codeblock>oc apply -f pvc.yaml
+oc get pvc <varname>my-model-disk</varname> -n <varname>my-project</varname></codeblock>
+          </choice>
+          <choice> <b>Option B: Use an existing local disk (classless PV/PVC pair)</b>
+            <p>For a directly-attached data disk (such as <codeph>/dev/sdb</codeph>, <codeph>/dev/nvme1n1</codeph>, or another non-OS disk on a specific node), create a local PersistentVolume and a matching PVC:</p>
+            <codeblock>apiVersion: v1
+kind: PersistentVolume
+metadata:
+  name: <varname>my-model-disk-pv</varname>
+spec:
+  capacity:
+    storage: <varname>893Gi</varname>
+  volumeMode: Block
+  accessModes:
+  - ReadWriteOnce
+  persistentVolumeReclaimPolicy: Retain
+  local:
+    path: <varname>/dev/sdb</varname>
+  nodeAffinity:
+    required:
+      nodeSelectorTerms:
+      - matchExpressions:
+        - key: kubernetes.io/hostname
+          operator: In
+          values:
+          - <varname>my-gpu-node</varname>
+---
+apiVersion: v1
+kind: PersistentVolumeClaim
+metadata:
+  name: <varname>my-model-disk</varname>
+  namespace: <varname>my-project</varname>
+spec:
+  accessModes:
+  - ReadWriteOnce
+  volumeMode: Block
+  resources:
+    requests:
+      storage: <varname>893Gi</varname></codeblock>
+            <note type="important">The <codeph>nodeAffinity</codeph> on the PersistentVolume pins the disk to the node that physically has it. Verify that this node also has the GPU and the <codeph>kata-cc-nvidia-gpu</codeph> confidential runtime.</note>
+            <note type="warning">Never use the operating system disk (typically <codeph>/dev/sda</codeph> or <codeph>/dev/nvme0n1</codeph>) for model storage. Use a dedicated data disk to avoid risking the node's operating system.</note>
+          </choice>
+        </choices>
+        <info>
+          <p><b>Sizing considerations:</b></p>
+          <ul>
+            <li>The PVC must be large enough for the decrypted model weights plus headroom for the download. The storage initializer stages the encrypted artifact and decrypts it onto the same filesystem.</li>
+            <li>Supported access modes:
+              <ul>
+                <li><codeph>ReadWriteOnce</codeph> (RWO): Typical for local block PVs. Note that RWO allows multiple pods on the same node to access the volume.</li>
+                <li><codeph>ReadWriteOncePod</codeph> (RWOP): Recommended for CSI block storage (such as Ceph RBD). RWOP restricts access to a single pod. Not all StorageClasses support RWOP—verify your storage provider's capabilities.</li>
+              </ul>
+            </li>
+            <li>The PVC must be dedicated to this one model service. KServe does not check whether another application uses the same disk.</li>
+          </ul>
+        </info>
+      </step>
+      <step>
+        <cmd>Create the <codeph>LLMInferenceService</codeph> with confidential parameters and the block volume.</cmd>
+        <substeps>
+          <substep>
+            <cmd>Get the name of the confidential bare metal preset configuration.</cmd>
+            <stepxmp>
+              <codeblock>oc get llminferenceserviceconfig | grep confidential-bare-metal</codeblock>
+              <p>Note the full name of the preset, which is version-prefixed (for example, <codeph>v3-6-0-kserve-config-llm-confidential-bare-metal</codeph>).</p>
+            </stepxmp>
+          </substep>
+          <substep>
+            <cmd>Create an <codeph>LLMInferenceService</codeph> YAML file that references the preset configuration.</cmd>
+            <stepxmp>
+              <codeblock>apiVersion: serving.kserve.io/v1alpha2
+kind: LLMInferenceService
+metadata:
+  name: <varname>confidential-model</varname>
+  namespace: <varname>my-project</varname>
+  annotations:
+    serving.kserve.io/storageSecretName: <varname>my-model-connection</varname>
+    io.katacontainers.config.hypervisor.default_memory: "<varname>57344</varname>"
+    io.katacontainers.config.hypervisor.default_vcpus: "<varname>8</varname>"
+spec:
+  baseRefs:
+  - name: <varname>preset-name</varname>
+  model:
+    uri: s3://<varname>my-bucket</varname>/<varname>encrypted-model</varname>
+    confidential:
+      enabled: true
+      resourceId: kbs:///default/<varname>model-key</varname>/key
+  template:
+    spec:
+      volumes:
+      - name: luks-block
+        persistentVolumeClaim:
+          claimName: <varname>my-model-disk</varname>
+      containers:
+      - name: main
+        resources:
+          requests:
+            cpu: "<varname>8</varname>"
+            memory: <varname>48Gi</varname>
+          limits:
+            cpu: "<varname>8</varname>"
+            memory: <varname>48Gi</varname>
+  router:
+    route: {}
+    gateway: {}
+    scheduler: {}</codeblock>
+              <p>Where:</p>
+              <ul>
+                <li><codeph>spec.baseRefs.name</codeph> is the full preset name from the previous step (for example, <codeph>v3-6-0-kserve-config-llm-confidential-bare-metal</codeph>). The preset supplies the confidential runtime class, service account, SCC, disk-formatting helpers, and security contexts.</li>
+                <li><codeph>spec.model.confidential.enabled</codeph> activates decryption in the storage initializer.</li>
+                <li><codeph>spec.model.confidential.resourceId</codeph> identifies the KBS resource holding the model artifact's decryption key.</li>
+                <li><codeph>spec.template.volumes</codeph> must contain a volume named exactly <codeph>luks-block</codeph> referencing your PVC. This volume name is how the preset's disk helper finds the device.</li>
+                <li>Kata annotations (<codeph>io.katacontainers.config.hypervisor.*</codeph>) size the guest VM. Guest RAM must cover both the model and VM overhead.</li>
+                <li><codeph>serving.kserve.io/storageSecretName</codeph> supplies credentials for the model URI through the RHOAI connection mechanism.</li>
+              </ul>
+            </stepxmp>
+            <info>
+              <note type="important">Do not set <codeph>runtimeClassName</codeph> yourself. The preset supplies the correct runtime class (<codeph>kata-cc-nvidia-gpu</codeph>).</note>
+            </info>
+          </substep>
+          <substep>
+            <cmd>Apply the <codeph>LLMInferenceService</codeph> resource.</cmd>
+            <stepxmp>
+              <codeblock>oc apply -f llminferenceservice.yaml</codeblock>
+            </stepxmp>
+          </substep>
+        </substeps>
+      </step>
+      <step>
+        <cmd>Monitor the deployment status and verify end-to-end operation.</cmd>
+        <substeps>
+          <substep>
+            <cmd>Check the status of the inference service.</cmd>
+            <stepxmp>
+              <codeblock>oc get llminferenceservice <varname>confidential-model</varname> -n <varname>my-project</varname>
+oc describe llminferenceservice <varname>confidential-model</varname> -n <varname>my-project</varname></codeblock>
+            </stepxmp>
+            <stepresult>Wait for the <codeph>Ready</codeph> condition to be <codeph>True</codeph>. This indicates that all init containers completed successfully and the model server is running.</stepresult>
+          </substep>
+          <substep>
+            <cmd>Verify that the init containers completed successfully.</cmd>
+            <info>
+              <p>The deployment runs the following init containers in sequence:</p>
+              <ol>
+                <li><codeph>format-disk</codeph>: After the guest passes remote attestation, it obtains the LUKS passphrase and initializes the block device.</li>
+                <li><codeph>check-ready</codeph>: Waits until the unlocked filesystem is available.</li>
+                <li><codeph>storage-initializer</codeph>: Downloads the encrypted model artifact and decrypts it onto the LUKS filesystem.</li>
+              </ol>
+            </info>
+            <stepxmp>
+              <codeblock>oc get pods -n <varname>my-project</varname>
+oc logs <varname>pod-name</varname> -n <varname>my-project</varname> -c format-disk
+oc logs <varname>pod-name</varname> -n <varname>my-project</varname> -c storage-initializer</codeblock>
+            </stepxmp>
+            <stepresult>The logs should show successful attestation, key retrieval, disk formatting, and model decryption.</stepresult>
+          </substep>
+          <substep>
+            <cmd>Test the inference endpoint with a sample request.</cmd>
+            <stepxmp>
+              <codeblock>oc get route <varname>confidential-model</varname> -n <varname>my-project</varname>
+curl -X POST https://<varname>route-url</varname>/v1/chat/completions \
+  -H "Content-Type: application/json" \
+  -d '{"messages":[{"role":"user","content":"Test"}]}'</codeblock>
+              <p>Or use the internal service endpoint:</p>
+              <codeblock>oc run test-client --rm -i --restart=Never -n <varname>my-project</varname> \
+  --image=registry.access.redhat.com/ubi9/ubi:latest --command -- \
+  curl -sS http://<varname>confidential-model</varname>.<varname>my-project</varname>.svc.cluster.local/v1/models</codeblock>
+            </stepxmp>
+            <stepresult>A successful response confirms that the confidential model is serving inference requests from the LUKS-encrypted storage.</stepresult>
+          </substep>
+        </substeps>
+        <info>
+          <p><b>Troubleshooting deployment failures:</b></p>
+          <ul>
+            <li>If <codeph>Ready=False</codeph>, check pod events: <codeph>oc describe pod <varname>pod-name</varname> -n <varname>my-project</varname></codeph></li>
+            <li>Check all container logs: <codeph>oc logs <varname>pod-name</varname> -n <varname>my-project</varname> --all-containers</codeph></li>
+            <li>Common failures:
+              <ul>
+                <li>Attestation errors: Verify KBS connectivity and attestation policies</li>
+                <li>LUKS key mismatch: Existing encrypted disk requires the original passphrase</li>
+                <li>Guest disk space errors: Runtime image too large for guest rootfs (see runtime image constraints)</li>
+                <li>GPU not available: Verify GPU Operator CC mode and <codeph>kata-cc-nvidia-gpu</codeph> RuntimeClass</li>
+              </ul>
+            </li>
+          </ul>
+        </info>
+      </step>
+    </steps>
+    <result>
+      <p>Your confidential model is now deployed on bare metal with LUKS-encrypted storage. Model weights are decrypted only inside the confidential guest TEE and stored on an encrypted block volume. The host operating system cannot access the decrypted model data.</p>
+    </result>
+    <postreq>
+      <p><b>Optional: Using a different disk key for a specific service</b></p>
+      <p>By default, every service uses the installation-wide <codeph>luksResourceId</codeph> configured on the DataScienceCluster. To give a single model its own disk key, set the <codeph>LUKS_RESOURCE_ID</codeph> environment variable on the preset's <codeph>format-disk</codeph> init container:</p>
+      <codeblock>spec:
+  template:
+    initContainers:
+    - name: format-disk
+      env:
+      - name: LUKS_RESOURCE_ID
+        value: kbs:///customer/<varname>model-disk</varname>/key</codeblock>
+      <p>This overrides the installation default for this specific service. Each model can use a separate disk and key.</p>
+      <note type="important">An existing LUKS disk still requires the key it was originally encrypted with. Changing the reference does not re-key the disk.</note>
+      <p><b>Operational notes and limitations:</b></p>
+      <ul>
+        <li>Model storage must use S3-compatible object storage with <codeph>s3://</codeph> URIs. The <codeph>oci://</codeph> and <codeph>pvc://</codeph> storage URI schemes are not supported when <codeph>confidential.enabled: true</codeph>.</li>
+        <li>Model encryption must use JWE Compact Serialization with <codeph>A256GCM</codeph> content encryption.</li>
+        <li>The deployment uses the <codeph>Recreate</codeph> strategy. A replacement stops the old model pod before the new one starts.</li>
+        <li>Extra replicas, worker pods, prefill/decode splits, LoRA adapters, and configured KV-cache offloading are not supported with this preset.</li>
+        <li>Deleting the <codeph>LLMInferenceService</codeph> leaves the customer-owned PersistentVolume and PersistentVolumeClaim untouched. You decide whether to reuse, recover, or delete them.</li>
+        <li>Do not move or wipe the disk while a pod might still be writing to it.</li>
+        <li>The confidential bare metal preset configures security contexts appropriate for the LUKS formatting helpers. Do not override <codeph>runAsUser</codeph> settings unless your specific runtime image requires non-root execution and you have verified compatibility with the preset's init containers.</li>
+      </ul>
+    </postreq>
+  </taskbody>
+</task>

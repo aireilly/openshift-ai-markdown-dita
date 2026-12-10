@@ -1,0 +1,11 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<!DOCTYPE map PUBLIC "-//OASIS//DTD DITA Map//EN" "map.dtd">
+<map id="scheduler-configuration">
+  <title>Configure the inference scheduler</title>
+  <topicref chunk="to-content" href="scheduler-configuration.md" locktitle="yes" navtitle="Configure the inference scheduler" format="markdown">
+    <topicref href="understanding-scheduler-configuration.dita" locktitle="yes" navtitle="Scheduler configuration for LLM inference services" toc="no" type="concept"/>
+    <topicref href="llm-d-endpoint-picker-architecture.md" locktitle="yes" navtitle="Endpoint Picker architecture" toc="no" type="concept" format="markdown"/>
+    <topicref href="configuring-scheduler-inline.dita" locktitle="yes" navtitle="Configure scheduler inline in LLMInferenceService" toc="no" type="task"/>
+    <topicref href="configuring-scheduler-configmap.md" locktitle="yes" navtitle="Configure scheduler using ConfigMap references" toc="no" type="task" format="markdown"/>
+  </topicref>
+</map>

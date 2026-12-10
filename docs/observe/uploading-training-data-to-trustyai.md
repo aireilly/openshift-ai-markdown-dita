@@ -1,0 +1,48 @@
+---
+$schema: urn:oasis:names:tc:dita:xsd:task.xsd
+---
+
+# Upload training data to TrustyAI {#uploading-training-data-to-trustyai}
+
+Upload training data to use with TrustyAI for bias monitoring or data drift detection.
+
+## Prerequisites
+
+-   Your cluster administrator added you as a user to the OpenShift cluster and has installed the TrustyAI service for the project that contains the deployed models.
+-   You have model training data to upload.
+-   You authenticated the TrustyAI service as described in [Authenticating the TrustyAI service](authenticating-trustyai-service.md).
+
+## Procedure
+
+1.  Set the `TRUSTY_ROUTE` variable to the external route for the TrustyAI service in your project:
+
+    ```
+    TRUSTY_ROUTE=https://$(oc get route/trustyai-service --template={{.spec.host}})
+    ```
+
+2.  Send the training data to the `/data/upload` endpoint:
+
+    ```
+    curl -sk $TRUSTY_ROUTE/data/upload  \
+      --header 'Authorization: Bearer ${TOKEN}' \
+      --header 'Content-Type: application/json' \
+      -d @data/training_data.json
+    ```
+
+    The following message is displayed if the upload was successful: `1000 datapoints successfully added to gaussian-credit-model data`.
+
+
+## Verification
+
+-   Verify that TrustyAI has received the data via the `/info` endpoint by inputting this query:
+
+    ```
+    curl -H 'Authorization: Bearer ${TOKEN}' \
+        $TRUSTY_ROUTE/info | jq ".[0].data"
+    ```
+
+    The output returns a json file containing the following information for the model:
+
+    -   The names, data types, and positions of fields in the input and output.
+    -   The observed values that these fields take. This value is usually `null` because there are too many unique feature values to enumerate.
+    -   The total number of input-output pairs observed. It should be `1000`.

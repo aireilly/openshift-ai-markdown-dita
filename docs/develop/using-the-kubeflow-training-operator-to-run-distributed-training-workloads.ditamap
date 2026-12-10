@@ -1,0 +1,13 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<!DOCTYPE map PUBLIC "-//OASIS//DTD DITA Map//EN" "map.dtd">
+<map id="using-the-kubeflow-training-operator-to-run-distributed-training-workloads">
+  <title>Run distributed training with the Training Operator</title>
+  <topicref chunk="to-content" href="using-the-kubeflow-training-operator-to-run-distributed-training-workloads.md" locktitle="yes" navtitle="Run distributed training with the Training Operator" format="markdown">
+    <topicref href="creating-a-kfto-pytorch-training-script-configmap-resource.md" locktitle="yes" navtitle="Create a Training Operator PyTorch training script ConfigMap resource" toc="no" type="task" format="markdown"/>
+    <topicref href="creating-a-kfto-pytorchjob-resource.md" locktitle="yes" navtitle="Create a Training Operator PyTorchJob resource" toc="no" type="task" format="markdown"/>
+    <topicref href="creating-a-kfto-pytorchjob-resource-by-using-the-cli.md" locktitle="yes" navtitle="Create a Training Operator PyTorchJob resource by using the CLI" toc="no" type="task" format="markdown"/>
+    <mapref format="ditamap" href="example-kfto-pytorch-training-scripts.ditamap" toc="no" type="map"/>
+    <topicref href="ref-example-dockerfile-for-a-kfto-pytorch-training-script.md" locktitle="yes" navtitle="Example Dockerfile for a Training Operator PyTorch training script" toc="no" type="reference" format="markdown"/>
+    <topicref href="ref-example-kfto-pytorchjob-resource-for-multi-node-training.md" locktitle="yes" navtitle="Example Training Operator PyTorchJob resource for multi-node training" toc="no" type="reference" format="markdown"/>
+  </topicref>
+</map>

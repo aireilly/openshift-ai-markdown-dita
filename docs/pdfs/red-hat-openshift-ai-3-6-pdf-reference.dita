@@ -1,0 +1,78 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<!DOCTYPE reference PUBLIC "-//OASIS//DTD DITA Reference//EN" "reference.dtd">
+<reference id="red-hat-openshift-ai-3-6-pdf-reference">
+  <title>Red Hat OpenShift AI 3.6 PDF Reference</title>
+  <shortdesc>A listing of all available PDF documentation for Red Hat OpenShift AI 3.6.</shortdesc>
+  <refbody>
+    <table colsep="1" frame="all" id="table_rhoai_pdfs" pgwide="1" rowsep="1">
+      <tgroup cols="2">
+        <colspec colname="col1"/>
+        <colspec colname="col2"/>
+        <thead>
+          <row>
+            <entry>Guide</entry>
+            <entry>PDF Link</entry>
+          </row>
+        </thead>
+        <tbody>
+          <row>
+            <entry>What's new</entry>
+            <entry><xref format="html" href="https://your-s3-bucket-link/rhoai-whats-new-3-6-pdf.pdf" scope="external">Red Hat OpenShift AI What's new</xref></entry>
+          </row>
+          <row>
+            <entry>Discover</entry>
+            <entry><xref format="html" href="https://your-s3-bucket-link/rhoai-discover-3-6-pdf.pdf" scope="external">Red Hat OpenShift AI Discover</xref></entry>
+          </row>
+          <row>
+            <entry>Get started</entry>
+            <entry><xref format="html" href="https://your-s3-bucket-link/rhoai-get-started-3-6-pdf.pdf" scope="external">Red Hat OpenShift AI Get started</xref></entry>
+          </row>
+          <row>
+            <entry>Install</entry>
+            <entry><xref format="html" href="https://your-s3-bucket-link/rhoai-install-3-6-pdf.pdf" scope="external">Red Hat OpenShift AI Install</xref></entry>
+          </row>
+          <row>
+            <entry>Upgrade</entry>
+            <entry><xref format="html" href="https://your-s3-bucket-link/rhoai-upgrade-3-6-pdf.pdf" scope="external">Red Hat OpenShift AI Upgrade</xref></entry>
+          </row>
+          <row>
+            <entry>Migrate</entry>
+            <entry><xref format="html" href="https://your-s3-bucket-link/rhoai-migrate-3-6-pdf.pdf" scope="external">Red Hat OpenShift AI Migrate</xref></entry>
+          </row>
+          <row>
+            <entry>Deploy</entry>
+            <entry><xref format="html" href="https://your-s3-bucket-link/rhoai-deploy-3-6-pdf.pdf" scope="external">Red Hat OpenShift AI Deploy</xref></entry>
+          </row>
+          <row>
+            <entry>Administer</entry>
+            <entry><xref format="html" href="https://your-s3-bucket-link/rhoai-administer-3-6-pdf.pdf" scope="external">Red Hat OpenShift AI Administer</xref></entry>
+          </row>
+          <row>
+            <entry>Develop</entry>
+            <entry><xref format="html" href="https://your-s3-bucket-link/rhoai-develop-3-6-pdf.pdf" scope="external">Red Hat OpenShift AI Develop</xref></entry>
+          </row>
+          <row>
+            <entry>Configure</entry>
+            <entry><xref format="html" href="https://your-s3-bucket-link/rhoai-configure-3-6-pdf.pdf" scope="external">Red Hat OpenShift AI Configure</xref></entry>
+          </row>
+          <row>
+            <entry>Secure</entry>
+            <entry><xref format="html" href="https://your-s3-bucket-link/rhoai-secure-3-6-pdf.pdf" scope="external">Red Hat OpenShift AI Secure</xref></entry>
+          </row>
+          <row>
+            <entry>Observe</entry>
+            <entry><xref format="html" href="https://your-s3-bucket-link/rhoai-observe-3-6-pdf.pdf" scope="external">Red Hat OpenShift AI Observe</xref></entry>
+          </row>
+          <row>
+            <entry>Optimize</entry>
+            <entry><xref format="html" href="https://your-s3-bucket-link/rhoai-optimize-3-6-pdf.pdf" scope="external">Red Hat OpenShift AI Optimize</xref></entry>
+          </row>
+          <row>
+            <entry>Reference</entry>
+            <entry><xref format="html" href="https://your-s3-bucket-link/rhoai-reference-3-6-pdf.pdf" scope="external">Red Hat OpenShift AI Reference</xref></entry>
+          </row>
+        </tbody>
+      </tgroup>
+    </table>
+  </refbody>
+</reference>

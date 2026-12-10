@@ -1,0 +1,72 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<!DOCTYPE task PUBLIC "-//OASIS//DTD DITA Task//EN" "task.dtd">
+<task id="editing-a-model-registry">
+  <title>Edit a model registry</title>
+  <shortdesc>You can edit the details of existing model registries, such as the model registry name, description, and database connection details.</shortdesc>
+  <taskbody>
+    <prereq>
+      <ul>
+        <li>You have logged in to OpenShift AI as a user with OpenShift AI administrator privileges.</li>
+        <li>The model registry component is enabled in your OpenShift AI deployment. For more information, see <xref href="enabling-the-model-registry-component.md#enabling-the-model-registry-component" format="markdown">Enabling the model registry component</xref>.</li>
+        <li>Your OpenShift AI deployment contains at least one model registry.</li>
+      </ul>
+    </prereq>
+    <steps>
+      <step>
+        <cmd>From the OpenShift AI dashboard, click <b>Settings</b> → <b>Model resources and operations</b> → <b>Model registry settings</b>.</cmd>
+      </step>
+      <step>
+        <cmd>Click the action menu (<b>⋮</b>) beside the model registry that you want to edit, and then click <b>Edit model registry</b>.
+</cmd>
+        <info>
+          <p>The <b>Edit model registry</b> dialog opens.</p>
+        </info>
+      </step>
+      <step>
+        <cmd>Optional: In the <b>Name</b> field, edit the name of the model registry.</cmd>
+      </step>
+      <step>
+        <cmd>Optional: In the <b>Description</b> field, edit the description of the model registry.</cmd>
+      </step>
+      <step>
+        <cmd>Optional: In the <b>Database</b> section, click one of the following options to select where your model data is stored:
+</cmd>
+        <info>
+          <ul>
+            <li><b>Default database (non-production)</b>: Use the PostgreSQL database that is enabled by default on your OpenShift cluster.
+<note type="note"><p>The default database is designed for evaluation, development, and testing purposes only. This database is not supported by Red Hat for production use cases.</p></note></li>
+            <li><b>External database</b>: Connect an external MySQL or PostgreSQL database designed for production use cases.</li>
+          </ul>
+        </info>
+      </step>
+      <step>
+        <cmd>If you selected <b>External database</b>, edit the details for the external database where your model data is stored:
+</cmd>
+        <info>
+          <ul>
+            <li><b>Database type</b>: Select <b>MySQL</b> or <b>PostgreSQL</b> from the list.</li>
+            <li><b>Host</b>: Enter the database hostname, depending on where the database is running:
+<ol><li>In the <codeph>rhoai-model-registries</codeph> namespace, enter only the hostname for the database.</li><li>In a different namespace from <codeph>rhoai-model-registries</codeph>, enter the database hostname details in <codeph>&lt;hostname&gt;.&lt;namespace&gt;.svc.cluster.local</codeph> format.</li></ol></li>
+            <li><b>Port</b>: Enter the port number for the database. The default port for MySQL is <codeph>3306</codeph>. The default port for PostgreSQL is <codeph>5432</codeph>.</li>
+            <li><b>Username</b>: Enter the default user name that is connected to the database.</li>
+            <li><b>Password</b>: Enter the password for the default user account.</li>
+            <li><b>Database</b>: Enter the database name.</li>
+            <li>Optional: <b>Add CA certificate to secure database connection</b>: Select this option to use a certificate with your database connection and specify one of the following options.
+<note type="important"><p>If your external database is configured to enforce Transport Layer Security (TLS), you must add a Certificate Authority (CA) certificate.</p></note><ol><li>Click <b>Use cluster-wide CA bundle</b> to use the <codeph>ca-bundle.crt</codeph> bundle in the <codeph>odh-trusted-ca-bundle</codeph> ConfigMap.</li><li>Click <b>Use Red Hat OpenShift AI CA bundle</b> to use the <codeph>odh-ca-bundle.crt</codeph> bundle in the <codeph>odh-trusted-ca-bundle</codeph> ConfigMap.</li><li>Click <b>Choose from existing certificates</b> to select an existing certificate. You can select the key of any ConfigMap or secret in the <codeph>rhoai-model-registries</codeph> namespace.
+<ol><li>From the <b>Resource</b> list, select a ConfigMap or secret.</li><li>From the <b>Key</b> list, select a key.</li></ol></li><li>Click <b>Upload new certificate</b> to upload a new certificate as a ConfigMap.
+<ol><li>Drag and drop the PEM file for your certificate into the <b>Certificate</b> field, or click <b>Upload</b> to select a file from your local machine’s file system.
+<note type="note"><p>Uploading a certificate creates the <codeph>db-credential</codeph> ConfigMap with the <codeph>ca.crt</codeph> key.</p><p>To upload a certificate as a secret, you must create a secret in the OpenShift <codeph>rhoai-model-registries</codeph> namespace, and then select it as an existing certificate when you create your model registry.</p><p>For more information about creating secrets, see <xref format="html" href="https://docs.redhat.com/en/documentation/openshift_container_platform/4.20/html/nodes/working-with-pods#nodes-pods-secrets" scope="external">Providing sensitive data to pods by using secrets</xref> in the OpenShift Container Platform documentation.</p></note></li></ol></li></ol></li>
+          </ul>
+        </info>
+      </step>
+      <step>
+        <cmd>Click <b>Update</b>.</cmd>
+      </step>
+    </steps>
+    <result>
+      <ul>
+        <li>The model registry is displayed with updated details on the <b>Model registry settings</b> page.</li>
+      </ul>
+    </result>
+  </taskbody>
+</task>

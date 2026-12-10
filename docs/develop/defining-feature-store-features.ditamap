@@ -1,0 +1,15 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<!DOCTYPE map PUBLIC "-//OASIS//DTD DITA Map//EN" "map.dtd">
+<map id="defining-feature-store-features">
+  <title>Define machine learning features</title>
+  <topicref chunk="to-content" href="defining-feature-store-features.md" locktitle="yes" navtitle="Define features" format="markdown">
+    <topicref href="understanding-feature-store-data-types.md" locktitle="yes" navtitle="Feature Store data types" toc="no" type="concept" format="markdown">
+    </topicref>
+    <topicref href="feature-store-data-type-reference.md" locktitle="yes" navtitle="Feature Store data type reference" toc="no" type="reference" format="markdown">
+    </topicref>
+    <topicref href="setting-up-your-working-environment.md" type="task" format="markdown">
+    </topicref>
+    <topicref href="about-feature-definitions.md" type="concept" format="markdown">
+    </topicref>
+  </topicref>
+</map>

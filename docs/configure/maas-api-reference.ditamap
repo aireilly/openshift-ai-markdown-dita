@@ -1,0 +1,11 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<!DOCTYPE map PUBLIC "-//OASIS//DTD DITA Map//EN" "map.dtd">
+<map id="maas-api-reference">
+  <title>Models-as-a-Service API endpoints reference</title>
+  <topicmeta>
+    <shortdesc>Reference the API endpoints available for Models-as-a-Service.</shortdesc>
+  </topicmeta>
+  <topicref chunk="to-content" href="maas-api-reference.md" locktitle="yes" navtitle="Models-as-a-Service API endpoints reference" format="markdown">
+    <topicref href="maas-api-endpoints-reference.md" locktitle="yes" navtitle="MaaS API endpoints reference" toc="no" type="reference" format="markdown"/>
+  </topicref>
+</map>

@@ -1,0 +1,8 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<!DOCTYPE map PUBLIC "-//OASIS//DTD DITA Map//EN" "map.dtd">
+<map id="manage-limited-support-runtimes_rhoai-admin">
+  <title>Add tested and verified serving runtimes</title>
+  <topicref chunk="to-content" href="manage-limited-support-runtimes.md" locktitle="yes" navtitle="Add tested and verified serving runtimes" format="markdown">
+    <topicref href="adding-a-tested-and-verified-runtime.md" locktitle="yes" navtitle="Add a tested and verified runtime" toc="no" type="task" format="markdown"/>
+  </topicref>
+</map>

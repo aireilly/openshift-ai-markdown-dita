@@ -1,0 +1,15 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<!DOCTYPE map PUBLIC "-//OASIS//DTD DITA Map//EN" "map.dtd">
+<map id="deploying-the-nemo-guardrails-service-with-an-llm">
+  <title>Deploy the NeMo Guardrails service with an LLM</title>
+  <topicref chunk="to-content" href="deploying-the-nemo-guardrails-service-with-an-llm.md" locktitle="yes" navtitle="Deploy the NeMo Guardrails service with an LLM" format="markdown">
+    <mapref format="ditamap" href="configure-nemo-guardrails-authentication.ditamap" toc="no" type="map">
+    </mapref>
+    <topicref href="configuring-nemo-guardrails-basic-deployment.md" locktitle="yes" navtitle="Configure a basic NeMo Guardrails deployment" toc="no" type="task" format="markdown">
+    </topicref>
+    <topicref format="markdown" href="deploy-nemo-guardrails-without-an-external-route.md" type="task">
+    </topicref>
+    <topicref href="nemo-guardrails-custom-resource-configuration-reference.md" locktitle="yes" navtitle="NeMo Guardrails custom resource configuration reference" toc="no" type="reference" format="markdown">
+    </topicref>
+  </topicref>
+</map>

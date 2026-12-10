@@ -1,0 +1,85 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<!DOCTYPE task PUBLIC "-//OASIS//DTD DITA Task//EN" "task.dtd">
+<task id="adding-a-custom-model-serving-runtime">
+  <title>Add a custom model-serving runtime</title>
+  <shortdesc>Add custom model-serving runtimes to support model frameworks and formats that are not available in preinstalled runtimes, enabling you to deploy models that require specialized serving infrastructure.</shortdesc>
+  <taskbody>
+    <prereq>
+      <ul>
+        <li>You have logged in to OpenShift AI as a user with OpenShift AI administrator privileges.</li>
+        <li>You have built your custom runtime and added the image to a container image repository such as <xref format="html" href="https://quay.io" scope="external">Quay</xref>.</li>
+      </ul>
+    </prereq>
+    <context>
+      <note type="important">Custom runtimes are user-created resources and are distinct from limited-support runtimes. Custom runtimes receive no Red Hat support coverage, while limited-support runtimes (such as vLLM fast builds) are Red Hat-built with a defined 1-month support window. For information about enabling limited-support runtimes, see <xref href="enabling-unsupported-serving-runtimes-dashboard.md#enabling-unsupported-serving-runtimes-dashboard" format="markdown">Enabling limited-support serving runtimes via Dashboard</xref>.</note>
+      <note type="note">Red Hat does not provide support for custom runtimes. You are responsible for ensuring that you are licensed to use any custom runtimes that you add, and for correctly configuring and maintaining them.</note>
+    </context>
+    <steps>
+      <step>
+        <cmd>From the OpenShift AI dashboard, click <b>Settings</b> → <b>Model resources and operations</b> → <b>Serving runtimes</b>.
+</cmd>
+        <info>
+          <p>The <b>Serving runtimes</b> page opens and shows the model-serving runtimes that are already installed and enabled.</p>
+        </info>
+      </step>
+      <step>
+        <cmd>To add a custom runtime, choose one of the following options:
+</cmd>
+        <info>
+          <ul>
+            <li>To start with an existing runtime (for example,
+<b>vLLM NVIDIA GPU ServingRuntime for KServe</b>), click the action menu (⋮) next to the existing runtime and then click <b>Duplicate</b>.</li>
+            <li>To add a new custom runtime, click <b>Add serving runtime</b>.</li>
+          </ul>
+        </info>
+      </step>
+      <step>
+        <cmd>In the <b>Select the model serving platforms this runtime supports</b> list, select <b>Single-model serving platform</b>.</cmd>
+      </step>
+      <step>
+        <cmd>In the <b>Select the API protocol this runtime supports</b> list, select <b>REST</b> or <b>gRPC</b>.</cmd>
+      </step>
+      <step>
+        <cmd>Optional: If you started a new runtime (rather than duplicating an existing one), add your code by choosing one of the following options:
+</cmd>
+        <info>
+          <div>
+            <ul>
+              <li>
+                <b>Upload a YAML file</b>
+                <ol>
+                  <li>Click <b>Upload files</b>.</li>
+                  <li>In the file browser, select a YAML file on your computer.
+<p>The embedded YAML editor opens and shows the contents of the file that you uploaded.</p></li>
+                </ol>
+              </li>
+              <li>
+                <b>Enter YAML code directly in the editor</b>
+                <ol>
+                  <li>Click <b>Start from scratch</b>.</li>
+                  <li>Enter or paste YAML code directly in the embedded editor.</li>
+                </ol>
+              </li>
+            </ul>
+          </div>
+          <note type="note">In many cases, creating a custom runtime will require adding new or custom parameters to the <codeph>env</codeph> section of the <codeph>ServingRuntime</codeph> specification.</note>
+        </info>
+      </step>
+      <step>
+        <cmd>Click <b>Add</b>.
+</cmd>
+        <info>
+          <p>The <b>Serving runtimes</b> page opens and shows the updated list of runtimes that are installed. Observe that the custom runtime that you added is automatically enabled. The API protocol that you specified when creating the runtime is shown.</p>
+        </info>
+      </step>
+      <step>
+        <cmd>Optional: To edit your custom runtime, click the action menu (⋮) and select <b>Edit</b>.</cmd>
+      </step>
+    </steps>
+    <result>
+      <ul>
+        <li>The custom model-serving runtime that you added is shown in an enabled state on the <b>Serving runtimes</b> page.</li>
+      </ul>
+    </result>
+  </taskbody>
+</task>

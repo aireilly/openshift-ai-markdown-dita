@@ -1,0 +1,12 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<!DOCTYPE map PUBLIC "-//OASIS//DTD DITA Map//EN" "map.dtd">
+<map id="managing-maas-cli-api">
+  <title>Manage MaaS by using the CLI and API</title>
+  <topicmeta>
+    <shortdesc>Manage Models-as-a-Service resources by using the command line interface and API.</shortdesc>
+  </topicmeta>
+  <topicref chunk="to-content" href="managing-maas-cli-api.md" locktitle="yes" navtitle="Manage MaaS by using the CLI and API" format="markdown">
+    <topicref href="access-maas-api.md" locktitle="yes" navtitle="Models-as-a-Service API" toc="no" type="concept" format="markdown"/>
+    <topicref href="manage-maas-resources-overview.md" locktitle="yes" navtitle="MaaS custom resource workflow" toc="no" type="concept" format="markdown"/>
+  </topicref>
+</map>

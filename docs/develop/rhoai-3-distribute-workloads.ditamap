@@ -1,0 +1,35 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<!DOCTYPE map PUBLIC "-//OASIS//DTD DITA Map//EN" "map.dtd">
+<map id="distribute-workloads">
+  <title>Distribute workloads</title>
+  <topicref href="header-rhoai-3-distribute-workloads.md" locktitle="yes" navtitle="Distribute workloads" type="concept" format="markdown">
+    <mapref format="ditamap" href="preparing-the-distributed-training-environment.ditamap" type="map">
+    </mapref>
+    <mapref format="ditamap" href="managing-custom-training-images.ditamap" type="map">
+    </mapref>
+    <mapref format="ditamap" href="configuring-roce-networking-for-distributed-llm-deployments.ditamap" type="map">
+    </mapref>
+    <mapref format="ditamap" href="configuring-model-checkpointing-for-distributed-training-with-kubeflow-trainerv2.ditamap" type="map">
+    </mapref>
+    <mapref format="ditamap" href="running-ray-based-distributed-workloads.ditamap" type="map">
+    </mapref>
+    <mapref format="ditamap" href="running-ray-workloads-from-notebooks.ditamap" type="map">
+    </mapref>
+    <mapref format="ditamap" href="running-kfto-based-distributed-training-workloads.ditamap" type="map">
+    </mapref>
+    <mapref format="ditamap" href="running-kubeflow-trainerv2.ditamap" type="map">
+    </mapref>
+    <mapref format="ditamap" href="mpi-trainjobs-in-kubeflow-trainer-v2.ditamap" type="map">
+    </mapref>
+    <mapref format="ditamap" href="running-mpi-trainjobs.ditamap" type="map">
+    </mapref>
+    <mapref format="ditamap" href="troubleshooting-and-benchmarking-mpi-trainjobs.ditamap" type="map">
+    </mapref>
+    <mapref format="ditamap" href="best-practices-for-s3-checkpointing.ditamap" type="map">
+    </mapref>
+    <mapref format="ditamap" href="monitoring-distributed-workloads.ditamap" type="map">
+    </mapref>
+    <mapref format="ditamap" href="troubleshooting-distributed-workloads.ditamap" type="map">
+    </mapref>
+  </topicref>
+</map>

@@ -1,0 +1,11 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<!DOCTYPE map PUBLIC "-//OASIS//DTD DITA Map//EN" "map.dtd">
+<map id="managing-distributed-workloads">
+  <title>Manage distributed workloads</title>
+  <topicref chunk="to-content" href="managing-distributed-workloads.md" locktitle="yes" navtitle="Manage distributed workloads" format="markdown">
+    <topicref href="configuring-quota-management-for-distributed-workloads.md" locktitle="yes" navtitle="Configure quota management for distributed workloads" toc="no" type="task" format="markdown"/>
+    <topicref href="ref-example-kueue-resource-configurations.md" locktitle="yes" navtitle="Example Kueue resource configurations for distributed workloads" toc="no" type="reference" format="markdown"/>
+    <topicref href="configuring-a-cluster-for-rdma.md" locktitle="yes" navtitle="Configure a cluster for RDMA" toc="no" type="task" format="markdown"/>
+    <topicref href="troubleshooting-common-problems-with-distributed-workloads-for-administrators.md" locktitle="yes" navtitle="Troubleshooting reference: Distributed workloads for administrators" toc="no" type="reference" format="markdown"/>
+  </topicref>
+</map>

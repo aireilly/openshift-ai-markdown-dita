@@ -1,0 +1,275 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<!DOCTYPE reference PUBLIC "-//OASIS//DTD DITA Reference//EN" "reference.dtd">
+<reference id="supported-tool-calling-parameters-for-llmd">
+  <title>Supported tool calling parameters for Distributed Inference with llm-d</title>
+  <shortdesc>Use these Chat Completions API tool calling parameters with models served through Distributed Inference with llm-d. The stack preserves them in request and response paths and passes them through the Gateway, Endpoint Picker, and vLLM layers.</shortdesc>
+  <refbody>
+    <section id="request-parameters-tool-calling">
+      <title>Tool calling request parameters</title>
+      <p>The following request parameters pass through the Distributed Inference with llm-d stack to the vLLM runtime. The <codeph>response_format</codeph> parameter is a general Chat Completions parameter, not specific to tool calling, but is included here because it is commonly used alongside tool definitions in agentic workflows.</p>
+      <table id="table_1">
+        <title>Tool calling request parameters</title>
+        <tgroup cols="3">
+          <colspec colname="col_1" colwidth="25*"/>
+          <colspec colname="col_2" colwidth="25*"/>
+          <colspec colname="col_3" colwidth="50*"/>
+          <thead>
+            <row>
+              <entry>Parameter</entry>
+              <entry>Type</entry>
+              <entry>Description</entry>
+            </row>
+          </thead>
+          <tbody>
+            <row>
+              <entry>
+                <p> <codeph>tools</codeph> </p>
+              </entry>
+              <entry>
+                <p>Array of objects</p>
+              </entry>
+              <entry>
+                <p>Function definitions that the model can call. Each tool object contains a <codeph>type</codeph> field set to <codeph>function</codeph> and a <codeph>function</codeph> object with <codeph>name</codeph>, <codeph>description</codeph>, and <codeph>parameters</codeph> fields. The <codeph>parameters</codeph> field uses JSON Schema to define the function’s input arguments.</p>
+              </entry>
+            </row>
+            <row>
+              <entry>
+                <p> <codeph>tools[].function.strict</codeph> </p>
+              </entry>
+              <entry>
+                <p>Boolean</p>
+              </entry>
+              <entry>
+                <p>Requests strict tool-argument enforcement for this function. For <codeph>tool_choice="auto"</codeph>, whether vLLM constrains generated arguments to the function schema depends on the deployed vLLM version, parser, backend, and strictness settings. Confirm that the runtime configuration supports the enforcement your application requires. Strict automatic tool calling can be disabled globally on the vLLM runtime by setting <codeph>VLLM_ENFORCE_STRICT_TOOL_CALLING=false</codeph>.</p>
+              </entry>
+            </row>
+            <row>
+              <entry>
+                <p> <codeph>tool_choice</codeph> </p>
+              </entry>
+              <entry>
+                <p>String or object</p>
+              </entry>
+              <entry>
+                <p>Controls whether the model can generate tool calls and, when applicable, which tools it can select. Supported values are <codeph>auto</codeph>, <codeph>required</codeph>, and <codeph>none</codeph>. You can also specify a particular function by using <codeph>{"type": "function", "function": {"name": "&lt;function_name&gt;"}}</codeph>. If <codeph>tools</codeph> is specified and <codeph>tool_choice</codeph> is omitted, vLLM defaults to <codeph>auto</codeph>.</p>
+              </entry>
+            </row>
+            <row>
+              <entry>
+                <p> <codeph>parallel_tool_calls</codeph> </p>
+              </entry>
+              <entry>
+                <p>Boolean</p>
+              </entry>
+              <entry>
+                <p>Controls whether a response can contain multiple tool calls. The default is <codeph>true</codeph>, which allows vLLM to return more than one tool call when the model and tool-calling format support it. Setting the parameter to <codeph>false</codeph> limits the response to zero or one tool call.</p>
+              </entry>
+            </row>
+            <row>
+              <entry>
+                <p> <codeph>response_format</codeph> </p>
+              </entry>
+              <entry>
+                <p>Object</p>
+              </entry>
+              <entry>
+                <p>Specifies the output format for the model response. You can use <codeph>{"type": "json_object"}</codeph> for JSON mode or <codeph>{"type": "json_schema", "json_schema": {…​}}</codeph> for JSON Schema constrained decoding. This parameter applies to all responses, including responses that contain tool calls. This parameter does not validate tool arguments. Whether the vLLM runtime enforces tool argument schemas depends on the JSON Schema in the tool definition, the selected <codeph>tool_choice</codeph> mode, and the deployed runtime support and settings.</p>
+              </entry>
+            </row>
+          </tbody>
+        </tgroup>
+      </table>
+    </section>
+    <section id="tool-choice-behavior">
+      <title>Tool choice behavior in vLLM</title>
+      <p>The behavior varies by mode, and some modes require specific vLLM runtime flags. When a request includes <codeph>tools</codeph> but omits <codeph>tool_choice</codeph>, vLLM defaults to <codeph>auto</codeph>. This means that any deployment serving tool calling requests requires <codeph>--enable-auto-tool-choice</codeph> and a compatible <codeph>--tool-call-parser</codeph> unless every request explicitly sets <codeph>tool_choice</codeph> to <codeph>required</codeph>, a named function, or <codeph>none</codeph>. For an overview of how these modes differ, see <xref format="dita" href="tool-calling-through-llmd.dita">Tool calling through Distributed Inference with llm-d</xref>.</p>
+      <table id="table_2">
+        <title>Tool choice behavior</title>
+        <tgroup cols="4">
+          <colspec colname="col_1" colwidth="14.2857*"/>
+          <colspec colname="col_2" colwidth="28.5714*"/>
+          <colspec colname="col_3" colwidth="28.5714*"/>
+          <colspec colname="col_4" colwidth="28.5715*"/>
+          <thead>
+            <row>
+              <entry> <codeph>tool_choice</codeph> </entry>
+              <entry>Tool selection</entry>
+              <entry>Schema enforcement</entry>
+              <entry>Runtime requirements</entry>
+            </row>
+          </thead>
+          <tbody>
+            <row>
+              <entry>
+                <p> <codeph>auto</codeph> </p>
+              </entry>
+              <entry>
+                <p>The model decides whether to return normal content or generate one or more calls to the available tools.</p>
+              </entry>
+              <entry>
+                <p>By default, generation is unconstrained and the configured tool-call parser extracts tool calls from the generated output. If a tool specifies <codeph>strict: true</codeph>, vLLM can constrain generation to the tool schema when supported by the deployed vLLM version, parser, backend, and strictness settings. Confirm that the runtime configuration provides the argument-schema enforcement your application requires.</p>
+              </entry>
+              <entry>
+                <p>Requires the vLLM runtime to be started with <codeph>--enable-auto-tool-choice</codeph> and a compatible <codeph>--tool-call-parser</codeph>.</p>
+              </entry>
+            </row>
+            <row>
+              <entry>
+                <p> <codeph>required</codeph> </p>
+              </entry>
+              <entry>
+                <p>The model must generate one or more tool calls and selects from the tools supplied in the request.</p>
+              </entry>
+              <entry>
+                <p>vLLM uses guided decoding to constrain tool-call generation from the supplied schemas. Whether generated arguments are enforced against those schemas depends on the deployed vLLM version, parser, backend, and strictness settings.</p>
+              </entry>
+              <entry>
+                <p>Supported by default. <codeph>--enable-auto-tool-choice</codeph> is not required.</p>
+              </entry>
+            </row>
+            <row>
+              <entry>
+                <p>Named function</p>
+              </entry>
+              <entry>
+                <p>The request specifies the function that the model must call by using <codeph>{"type": "function", "function": {"name": "&lt;function_name&gt;"}}</codeph>.</p>
+              </entry>
+              <entry>
+                <p>vLLM uses guided decoding to constrain generation to the selected function. Whether generated arguments are enforced against its parameter schema depends on the deployed vLLM version, parser, backend, and strictness settings.</p>
+              </entry>
+              <entry>
+                <p>Supported by default. <codeph>--enable-auto-tool-choice</codeph> is not required.</p>
+              </entry>
+            </row>
+            <row>
+              <entry>
+                <p> <codeph>none</codeph> </p>
+              </entry>
+              <entry>
+                <p>The model does not generate tool calls and returns normal response content.</p>
+              </entry>
+              <entry>
+                <p>Not applicable.</p>
+              </entry>
+              <entry>
+                <p>Supported by default. By default, vLLM still provides the tool definitions to the chat template. You can start vLLM with <codeph>--exclude-tools-when-tool-choice-none</codeph> to omit them when this mode is used.</p>
+              </entry>
+            </row>
+          </tbody>
+        </tgroup>
+      </table>
+      <p>Use <codeph>required</codeph> or a named function when the model must generate a tool call. Confirm that the deployed runtime supports the argument-schema enforcement your application requires.</p>
+    </section>
+    <section id="response-objects-tool-calling">
+      <title>Tool calling response objects</title>
+      <p>The following response objects pass through the Distributed Inference with llm-d stack from the vLLM runtime to the client.</p>
+      <table id="table_3">
+        <title>Tool calling response objects</title>
+        <tgroup cols="3">
+          <colspec colname="col_1" colwidth="25*"/>
+          <colspec colname="col_2" colwidth="25*"/>
+          <colspec colname="col_3" colwidth="50*"/>
+          <thead>
+            <row>
+              <entry>Object</entry>
+              <entry>Type</entry>
+              <entry>Description</entry>
+            </row>
+          </thead>
+          <tbody>
+            <row>
+              <entry>
+                <p> <codeph>tool_calls</codeph> </p>
+              </entry>
+              <entry>
+                <p>Array of objects</p>
+              </entry>
+              <entry>
+                <p>An array of tool call objects in the response <codeph>choices[].message.tool_calls</codeph> field. Each object contains <codeph>id</codeph> with a unique identifier, <codeph>type</codeph> set to <codeph>function</codeph>, and a <codeph>function</codeph> object with <codeph>name</codeph> and <codeph>arguments</codeph> fields. The <codeph>arguments</codeph> field contains a JSON string of the function arguments generated by the model.</p>
+              </entry>
+            </row>
+            <row>
+              <entry>
+                <p><codeph>tool_calls</codeph> streaming deltas</p>
+              </entry>
+              <entry>
+                <p>Array of objects</p>
+              </entry>
+              <entry>
+                <p>In streaming responses, tool call data arrives incrementally in <codeph>choices[].delta.tool_calls</codeph>. Each delta contains an <codeph>index</codeph> field that identifies which tool call the chunk belongs to and a <codeph>function</codeph> object with partial <codeph>arguments</codeph> data. Each tool call includes an index that identifies the call to which the delta belongs. Function arguments can be split across multiple deltas, so clients must concatenate the arguments values for each index before parsing the completed JSON value.</p>
+              </entry>
+            </row>
+          </tbody>
+        </tgroup>
+      </table>
+      <note type="note">
+        <p>When a request includes multiple tools, the <codeph>tool_calls</codeph> array in the response might not contain all of them. The number of tool calls returned depends on the model, the tool-call parser, and the prompt. Some models generate tool calls one at a time across multiple conversation turns rather than returning all calls in a single response. If you expect multiple tool calls but receive fewer, verify that the model and <codeph>--tool-call-parser</codeph> support parallel tool calling for your use case.</p>
+      </note>
+      <p>For Messages API requests, the tool-calling loop uses <codeph>tool_use</codeph> and <codeph>tool_result</codeph> content blocks. For instructions, see <xref format="dita" href="complete-a-tool-calling-loop-through-the-messages-api.dita">Complete a tool-calling loop</xref>.</p>
+      <p>These parameters are specific to what the Distributed Inference with llm-d serving stack preserves in transit. The vLLM runtime handles the following aspects of tool calling:</p>
+      <ul id="ul_1">
+        <li>Model-specific tool calling support and generation quality</li>
+        <li>Chat template processing of tool definitions and tool-call history</li>
+        <li>Tool call parser selection and model-specific output parsing</li>
+        <li><codeph>tool_choice</codeph> behavior</li>
+        <li>Parallel tool call response handling</li>
+        <li>Structured output enforcement for required, named, and strict automatic tool calls, subject to the deployed vLLM version, parser, backend, and strictness settings</li>
+      </ul>
+    </section>
+    <section id="messages-api-tool-calling-structures">
+      <title>Messages API tool-calling structures</title>
+      <p>The Red Hat OpenShift AI 3.6 serving layers preserve Messages API fields across the Gateway, Endpoint Picker, HTTP tokenizer client at <codeph>/render</codeph>, routing sidecar, and vLLM layers. The legacy UDS tokenizer path is not supported.</p>
+      <table frame="all" id="table_4">
+        <title>Messages API tool-calling fields</title>
+        <tgroup cols="3">
+          <colspec colname="col1"/>
+          <colspec colname="col2"/>
+          <colspec colname="col3"/>
+          <thead>
+            <row>
+              <entry>Field</entry>
+              <entry>Type</entry>
+              <entry>Description</entry>
+            </row>
+          </thead>
+          <tbody>
+            <row>
+              <entry><codeph>tools</codeph></entry>
+              <entry>Array of objects</entry>
+              <entry>Tool definitions with a name, description, and <codeph>input_schema</codeph> that defines the tool input.</entry>
+            </row>
+            <row>
+              <entry><codeph>tool_choice</codeph></entry>
+              <entry>Object</entry>
+              <entry>Controls whether the model selects a tool. The object shape is specific to the Messages API.</entry>
+            </row>
+            <row>
+              <entry><codeph>tool_use</codeph></entry>
+              <entry>Content block</entry>
+              <entry>Identifies the tool invocation and contains the JSON input for the tool.</entry>
+            </row>
+            <row>
+              <entry><codeph>tool_result</codeph></entry>
+              <entry>Content block</entry>
+              <entry>Returns the result of tool execution to the model in a follow-up request.</entry>
+            </row>
+            <row>
+              <entry>Streaming tool-call events</entry>
+              <entry>API-specific events</entry>
+              <entry>Preserve event order and assemble partial tool input before parsing the completed JSON value.</entry>
+            </row>
+          </tbody>
+        </tgroup>
+      </table>
+    </section>
+  </refbody>
+  <related-links>
+    <link format="dita" href="tool-calling-through-llmd.dita">
+    </link>
+    <link format="dita" href="configuring-tool-calling-for-llmd.dita">
+    </link>
+    <link format="html" href="https://docs.vllm.ai/en/v0.24.0/features/tool_calling.html#automatic-function-calling" scope="external">
+      <linktext>vLLM tool calling documentation</linktext>
+    </link>
+  </related-links>
+</reference>

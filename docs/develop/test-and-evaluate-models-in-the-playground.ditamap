@@ -1,0 +1,11 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<!DOCTYPE map PUBLIC "-//OASIS//DTD DITA Map//EN" "map.dtd">
+<map id="test-and-evaluate-models-in-the-playground">
+  <title>Compare models and test MCP servers</title>
+  <topicref chunk="to-content" href="test-and-evaluate-models-in-the-playground.md" locktitle="yes" navtitle="Compare models and test MCP servers" format="markdown">
+    <topicref href="how-model-experimentation-accelerates-model-selection.md" locktitle="yes" navtitle="How model experimentation accelerates model selection" toc="no" type="concept" format="markdown">
+    </topicref>
+    <topicref href="testing-with-model-control-protocol-servers.md" toc="no" type="task" format="markdown">
+    </topicref>
+  </topicref>
+</map>

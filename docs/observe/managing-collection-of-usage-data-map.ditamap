@@ -1,0 +1,14 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<!DOCTYPE map PUBLIC "-//OASIS//DTD DITA Map//EN" "map.dtd">
+<map id="managing-collection-of-usage-data-map">
+  <title>Manage the collection of usage data</title>
+  <topicref chunk="to-content" href="managing-collection-of-usage-data.md" format="markdown">
+    <topicref href="manage-openshift-ai-usage-data-collection.md" toc="no" type="concept" format="markdown">
+      <topicref href="usage-data-collection-notice-for-openshift-ai.md" toc="no" type="reference" format="markdown"/>
+      <topicref href="enabling-usage-data-collection.md" toc="no" type="task" format="markdown"/>
+      <topicref href="disabling-usage-data-collection.md" toc="no" type="task" format="markdown"/>
+      <topicref href="disabling-usage-data-collection-cli.md" toc="no" type="task" format="markdown"/>
+      <topicref href="hiding-usage-data-collection-ui.md" toc="no" type="task" format="markdown"/>
+    </topicref>
+  </topicref>
+</map>

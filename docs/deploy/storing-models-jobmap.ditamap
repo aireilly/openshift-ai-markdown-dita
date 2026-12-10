@@ -1,0 +1,10 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<!DOCTYPE map PUBLIC "-//OASIS//DTD DITA Map//EN" "map.dtd">
+<map id="storing-models_rhoai-user">
+  <title>Store models</title>
+  <topicref chunk="to-content" href="storing-models.md" locktitle="yes" navtitle="Store models" format="markdown">
+    <topicref href="using-oci-containers-for-model-storage.md" locktitle="yes" navtitle="OCI-based model storage" toc="no" type="concept" format="markdown"/>
+    <topicref href="storing-a-model-in-oci-image.md" locktitle="yes" navtitle="Store a model in an OCI image" toc="no" type="task" format="markdown"/>
+    <topicref href="uploading-model-files-to-pvc.dita" locktitle="yes" navtitle="Upload model files to a Persistent Volume Claim" toc="no" type="task"/>
+  </topicref>
+</map>

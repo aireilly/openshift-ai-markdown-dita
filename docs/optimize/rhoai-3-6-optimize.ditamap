@@ -1,0 +1,15 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<!DOCTYPE map PUBLIC "-//OASIS//DTD DITA Map//EN" "map.dtd">
+<map id="rhoai-3-6-optimize">
+  <title>Optimize</title>
+  <topichead navtitle="Optimize">
+    <mapref format="ditamap" href="rhoai-3-scale-model-serving.ditamap" type="map">
+    </mapref>
+    <mapref format="ditamap" href="rhoai-3-optimize-model-performance.ditamap" type="map">
+    </mapref>
+    <mapref format="ditamap" href="rhoai-3-optimize-inference-performance.ditamap" type="map">
+    </mapref>
+    <mapref format="ditamap" href="configure-memory-optimization-for-distributed-inference-with-llm-d.ditamap">
+    </mapref>
+  </topichead>
+</map>

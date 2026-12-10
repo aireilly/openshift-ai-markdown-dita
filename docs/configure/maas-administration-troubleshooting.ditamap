@@ -1,0 +1,11 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<!DOCTYPE map PUBLIC "-//OASIS//DTD DITA Map//EN" "map.dtd">
+<map id="maas-administration-troubleshooting_deploy-and-manage-maas">
+  <title>Troubleshoot MaaS administration</title>
+  <topicmeta>
+    <shortdesc>Troubleshoot Models-as-a-Service administration issues.</shortdesc>
+  </topicmeta>
+  <topicref chunk="to-content" href="maas-administration-troubleshooting.md" locktitle="yes" navtitle="Troubleshoot MaaS administration" format="markdown">
+    <topicref href="maas-admin-troubleshooting-ref.md" locktitle="yes" navtitle="MaaS administration troubleshooting reference" toc="no" type="reference" format="markdown"/>
+  </topicref>
+</map>

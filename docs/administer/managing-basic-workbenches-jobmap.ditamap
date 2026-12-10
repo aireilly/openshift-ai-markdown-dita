@@ -1,0 +1,14 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<!DOCTYPE map PUBLIC "-//OASIS//DTD DITA Map//EN" "map.dtd">
+<map id="managing-basic-workbenches_notebook-mgmt">
+  <title>Manage basic workbenches</title>
+  <topicref chunk="to-content" href="managing-basic-workbenches.md" locktitle="yes" navtitle="Manage basic workbenches" format="markdown">
+    <topicref href="accessing-the-administration-interface-for-basic-workbenches.md" locktitle="yes" navtitle="Access the administration interface for basic workbenches" toc="no" type="task" format="markdown"/>
+    <topicref href="starting-basic-workbenches-owned-by-other-users.md" locktitle="yes" navtitle="Start basic workbenches owned by other users" toc="no" type="task" format="markdown"/>
+    <topicref href="accessing-basic-workbenches-owned-by-other-users.md" locktitle="yes" navtitle="Access basic workbenches owned by other users" toc="no" type="task" format="markdown"/>
+    <topicref href="stopping-basic-workbenches-owned-by-other-users.dita" locktitle="yes" navtitle="Stop basic workbenches owned by other users" toc="no" type="task"/>
+    <topicref href="stopping-idle-workbenches.md" locktitle="yes" navtitle="Stop idle workbenches" toc="no" type="task" format="markdown"/>
+    <topicref href="workbench-pod-tolerations-hardware-profiles.md" locktitle="yes" navtitle="Workbench pod tolerations" toc="no" type="concept" format="markdown"/>
+    <topicref href="troubleshooting-common-problems-in-workbenches-for-administrators.md" locktitle="yes" navtitle="Troubleshooting reference: Workbenches for administrators" toc="no" type="reference" format="markdown"/>
+  </topicref>
+</map>

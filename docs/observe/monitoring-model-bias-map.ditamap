@@ -1,0 +1,19 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<!DOCTYPE map PUBLIC "-//OASIS//DTD DITA Map//EN" "map.dtd">
+<map id="monitoring-model-bias_bias-monitoring-map">
+  <title>Monitor model bias</title>
+  <topicref chunk="to-content" href="monitoring-model-bias.md" format="markdown">
+    <topicref href="monitor-deployed-models-for-bias.md" toc="no" type="concept" format="markdown">
+      <topicref href="using-bias-metrics.md" toc="no" type="reference" format="markdown">
+      </topicref>
+      <mapref format="ditamap" href="creating-a-bias-metric-map.ditamap" toc="no" type="map">
+      </mapref>
+      <topicref href="duplicating-a-bias-metric.md" toc="no" type="task" format="markdown">
+      </topicref>
+      <topicref href="viewing-bias-metrics.md" toc="no" type="task" format="markdown">
+      </topicref>
+      <mapref format="ditamap" href="deleting-a-bias-metric-map.ditamap" toc="no" type="map">
+      </mapref>
+    </topicref>
+  </topicref>
+</map>

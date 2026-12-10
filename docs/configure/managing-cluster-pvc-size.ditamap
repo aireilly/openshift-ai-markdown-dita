@@ -1,0 +1,9 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<!DOCTYPE map PUBLIC "-//OASIS//DTD DITA Map//EN" "map.dtd">
+<map id="managing-cluster-pvc-size">
+  <title>Configure cluster PVC size</title>
+  <topicref chunk="to-content" href="managing-cluster-pvc-size.md" locktitle="yes" navtitle="Configure cluster PVC size" format="markdown">
+    <topicref href="configuring-the-default-pvc-size-for-your-cluster.md" locktitle="yes" navtitle="Configure the default PVC size for your cluster" toc="no" type="task" format="markdown"/>
+    <topicref href="restoring-the-default-pvc-size-for-your-cluster.md" locktitle="yes" navtitle="Restore the default PVC size for your cluster" toc="no" type="task" format="markdown"/>
+  </topicref>
+</map>

@@ -1,0 +1,11 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<!DOCTYPE map PUBLIC "-//OASIS//DTD DITA Map//EN" "map.dtd">
+<map id="enable-maas">
+  <title>Enable MaaS</title>
+  <topicref chunk="to-content" href="assembly-enable-mass.md" locktitle="yes" navtitle="Enable MaaS" format="markdown">
+    <topicref href="maas-configuration.md" locktitle="yes" navtitle="MaaS configuration" toc="no" type="reference" format="markdown">
+      <topicref href="maas-dashboard-configuration.md" locktitle="yes" navtitle="Dashboard configuration for Models-as-a-Service" toc="no" type="reference" format="markdown"/>
+      <topicref href="maas-observability-configuration.md" locktitle="yes" navtitle="Observability configuration for Models-as-a-Service" toc="no" type="reference" format="markdown"/>
+    </topicref>
+  </topicref>
+</map>

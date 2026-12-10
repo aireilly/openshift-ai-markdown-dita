@@ -1,0 +1,10 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<!DOCTYPE map PUBLIC "-//OASIS//DTD DITA Map//EN" "map.dtd">
+<map id="optimizing-feature-serving">
+  <title>Optimize feature serving and access</title>
+  <topicref chunk="to-content" href="optimizing-feature-serving.md" locktitle="yes" navtitle="Optimize feature serving" format="markdown">
+    <topicref href="feature-store-request-lifecycle.md" locktitle="yes" navtitle="Feature Store request lifecycle" toc="no" type="concept" format="markdown"/>
+    <topicref href="on-demand-feature-view-optimization-in-feature-store.md" locktitle="yes" navtitle="On-demand feature view optimization in Feature Store" toc="no" type="concept" format="markdown"/>
+    <topicref href="client-access-patterns-for-feature-store.md" locktitle="yes" navtitle="Client access patterns for Feature Store" toc="no" type="reference" format="markdown"/>
+  </topicref>
+</map>

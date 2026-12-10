@@ -1,0 +1,16 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<!DOCTYPE map PUBLIC "-//OASIS//DTD DITA Map//EN" "map.dtd">
+<map id="GUID-221f212d-d50c-4d31-9be1-0e1940333a6b">
+  <!-- Use a map to build the structure of your HTML output. -->
+  <title>Configure memory optimization for Distributed Inference with llm-d</title>
+  <topicref format="markdown" href="configure-memory-optimization-for-distributed-inference-with-llm-d.md">
+    <topicref format="dita" href="hierarchical-kv-cache-tiering.dita">
+    </topicref>
+    <topicref format="dita" href="configure-hierarchical-kv-cache-tiering.dita">
+    </topicref>
+    <topicref format="dita" href="kv-cache-evictor-security.dita">
+    </topicref>
+    <topicref format="dita" href="evaluate-hierarchical-kv-cache-tiering.dita">
+    </topicref>
+  </topicref>
+</map>

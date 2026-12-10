@@ -1,0 +1,14 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<!DOCTYPE map PUBLIC "-//OASIS//DTD DITA Map//EN" "map.dtd">
+<map id="best-practices-for-s3-checkpointing">
+  <title>Best practices for S3 checkpointing</title>
+  <topicref chunk="to-content" href="best-practices-for-s3-checkpointing.md" locktitle="yes" navtitle="Best practices for S3 checkpointing" format="markdown">
+    <topicref href="gpu-distribution-guidelines-for-training-jobs.md" locktitle="yes" navtitle="GPU distribution guidelines for training jobs" toc="no" type="reference" format="markdown"/>
+    <topicref href="understanding-local-storage-requirements.md" locktitle="yes" navtitle="Local storage requirements" toc="no" type="reference" format="markdown"/>
+    <topicref href="storage-requirements-for-training-workloads.md" locktitle="yes" navtitle="Storage requirements for training workloads" toc="no" type="reference" format="markdown"/>
+    <topicref href="checkpoint-consolidation-peaks.md" locktitle="yes" navtitle="Checkpoint consolidation peaks" toc="no" type="reference" format="markdown"/>
+    <topicref href="periodic-checkpoint-configuration.md" locktitle="yes" navtitle="Periodic checkpoint configuration" toc="no" type="reference" format="markdown"/>
+    <topicref href="monitoring-storage-during-training.md" locktitle="yes" navtitle="Storage monitoring during training" toc="no" type="reference" format="markdown"/>
+    <topicref href="storage-characteristics-of-training-strategies.md" locktitle="yes" navtitle="Storage characteristics of training strategies" toc="no" type="reference" format="markdown"/>
+  </topicref>
+</map>

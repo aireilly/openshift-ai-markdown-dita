@@ -1,0 +1,10 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<!DOCTYPE map PUBLIC "-//OASIS//DTD DITA Map//EN" "map.dtd">
+<map id="using-the-kubeflow-sdk-to-run-distributed-training-workloads">
+  <title>Run distributed training with the Training Operator SDK</title>
+  <topicref chunk="to-content" href="using-the-kfto-sdk-to-run-distributed-training-workloads.md" locktitle="yes" navtitle="Run distributed training with the Training Operator SDK" format="markdown">
+    <topicref href="configuring-a-training-job-by-using-the-kfto-sdk.md" locktitle="yes" navtitle="Configure a training job by using the Training Operator SDK" toc="no" type="task" format="markdown"/>
+    <topicref href="running-a-training-job-by-using-the-kfto-sdk.md" locktitle="yes" navtitle="Run a training job by using the Training Operator SDK" toc="no" type="task" format="markdown"/>
+    <topicref href="ref-trainingclient-api-job-related-methods.md" locktitle="yes" navtitle="TrainingClient API: Job-related methods" toc="no" type="reference" format="markdown"/>
+  </topicref>
+</map>

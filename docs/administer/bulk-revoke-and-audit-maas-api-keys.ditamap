@@ -1,0 +1,19 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<!DOCTYPE map PUBLIC "-//OASIS//DTD DITA Map//EN" "map.dtd">
+<map id="GUID-3c030cb6-9cd1-4028-bd8d-7750524d9d94">
+  <!-- Use a map to build the structure of your HTML output. -->
+  <title>Bulk revoke and audit MaaS API keys</title>
+  <topicmeta>
+    <shortdesc>Revoke and audit API keys for Models-as-a-Service (MaaS) users and subscriptions.</shortdesc>
+  </topicmeta>
+  <topicref href="manage-api-key-lifecycles-for-models-as-a-service.md" type="concept" format="markdown">
+    <topicref href="revoke-api-keys-by-username.dita" type="task">
+    </topicref>
+    <topicref href="revoke-api-keys-by-subscription.md" type="task" format="markdown">
+    </topicref>
+    <topicref href="view-api-key-audit-logs.md" type="task" format="markdown">
+    </topicref>
+    <topicref href="bulk-api-key-revocation-endpoint-reference.md" type="reference" format="markdown">
+    </topicref>
+  </topicref>
+</map>

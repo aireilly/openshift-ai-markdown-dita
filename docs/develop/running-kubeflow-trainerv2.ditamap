@@ -1,0 +1,11 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<!DOCTYPE map PUBLIC "-//OASIS//DTD DITA Map//EN" "map.dtd">
+<map id="running-kubeflow-trainerv2">
+  <title>Run Kubeflow Trainer v2-based distributed training workloads</title>
+  <topicref href="running-kubeflow-trainerv2.md" locktitle="yes" navtitle="Run Kubeflow Trainer v2-based distributed training workloads" format="markdown">
+    <mapref format="ditamap" href="training-runtimes.ditamap" type="map"/>
+    <mapref format="ditamap" href="running-trainerv2-distributed-training-workloads.ditamap" type="map"/>
+    <mapref format="ditamap" href="fine-tuning-with-trainerv2.ditamap" type="map"/>
+    <mapref format="ditamap" href="trainerv2-examples.ditamap" type="map"/>
+  </topicref>
+</map>

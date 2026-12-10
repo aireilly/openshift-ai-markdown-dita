@@ -1,0 +1,12 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<!DOCTYPE map PUBLIC "-//OASIS//DTD DITA Map//EN" "map.dtd">
+<map id="vllm-configuration_vllm-configuration">
+  <title>Configure vLLM runtime arguments</title>
+  <topicref chunk="to-content" href="vllm-configuration.md" locktitle="yes" navtitle="Configure vLLM runtime arguments" format="markdown">
+    <topicref href="../develop/streamline-production-model-deployment.md" locktitle="yes" navtitle="Streamline production model deployment" toc="no" type="concept" format="markdown"/>
+    <topicref href="inference-performance-metrics.md" locktitle="yes" navtitle="Inference performance metrics" toc="no" type="concept" format="markdown"/>
+    <topicref href="vllm-arguments-reference.md" locktitle="yes" navtitle="vLLM arguments reference" toc="no" type="reference" format="markdown">
+      <topicref href="configuring-vllm-args-llm-d.md" locktitle="yes" navtitle="Configure vLLM arguments for llm-d deployments" toc="no" type="task" format="markdown"/>
+    </topicref>
+  </topicref>
+</map>

@@ -1,0 +1,250 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<!DOCTYPE reference PUBLIC "-//OASIS//DTD DITA Reference//EN" "reference.dtd">
+<reference id="sparkapplication-cr-status-reference">
+  <title>SparkApplication CR status states</title>
+  <shortdesc>You can monitor the progress of batch materialization by checking the <codeph>SparkApplication</codeph> CR status.
+The Kubeflow Spark Operator manages the <codeph>SparkApplication</codeph> lifecycle and reports the current state in the CR’s <codeph>status.applicationState.state</codeph> field.</shortdesc>
+  <refbody>
+    <section>
+      <table>
+        <title>SparkApplication CR status states</title>
+        <tgroup cols="3">
+          <colspec colname="col_1" colwidth="33.3333*"/>
+          <colspec colname="col_2" colwidth="33.3333*"/>
+          <colspec colname="col_3" colwidth="33.3334*"/>
+          <thead>
+            <row>
+              <entry>State</entry>
+              <entry>Feast job status</entry>
+              <entry>Description</entry>
+            </row>
+          </thead>
+          <tbody>
+            <row>
+              <entry>
+                <p>
+                  <codeph>NEW</codeph>
+                </p>
+              </entry>
+              <entry>
+                <p>Waiting</p>
+              </entry>
+              <entry>
+                <p>The <codeph>SparkApplication</codeph> CR was created and the Spark Operator has not yet picked it up.</p>
+              </entry>
+            </row>
+            <row>
+              <entry>
+                <p>
+                  <codeph>SUBMITTED</codeph>
+                </p>
+              </entry>
+              <entry>
+                <p>Waiting</p>
+              </entry>
+              <entry>
+                <p>The Spark Operator accepted the CR and the driver pod is pending scheduling.</p>
+              </entry>
+            </row>
+            <row>
+              <entry>
+                <p>
+                  <codeph>RUNNING</codeph>
+                </p>
+              </entry>
+              <entry>
+                <p>Running</p>
+              </entry>
+              <entry>
+                <p>The driver pod is running and actively executing materialization.</p>
+              </entry>
+            </row>
+            <row>
+              <entry>
+                <p>
+                  <codeph>SUCCEEDING</codeph>
+                </p>
+              </entry>
+              <entry>
+                <p>Running</p>
+              </entry>
+              <entry>
+                <p>The driver pod finished successfully and the CR is transitioning to <codeph>COMPLETED</codeph>.</p>
+              </entry>
+            </row>
+            <row>
+              <entry>
+                <p>
+                  <codeph>COMPLETED</codeph>
+                </p>
+              </entry>
+              <entry>
+                <p>Succeeded</p>
+              </entry>
+              <entry>
+                <p>Materialization completed successfully and the driver wrote feature data to the online store.</p>
+              </entry>
+            </row>
+            <row>
+              <entry>
+                <p>
+                  <codeph>FAILING</codeph>
+                </p>
+              </entry>
+              <entry>
+                <p>Running</p>
+              </entry>
+              <entry>
+                <p>The driver pod or an executor failed and the CR is transitioning to <codeph>FAILED</codeph>.</p>
+              </entry>
+            </row>
+            <row>
+              <entry>
+                <p>
+                  <codeph>FAILED</codeph>
+                </p>
+              </entry>
+              <entry>
+                <p>Error</p>
+              </entry>
+              <entry>
+                <p>The <codeph>SparkApplication</codeph> failed. Check the driver pod logs for error details.</p>
+              </entry>
+            </row>
+            <row>
+              <entry>
+                <p>
+                  <codeph>SUBMISSION_FAILED</codeph>
+                </p>
+              </entry>
+              <entry>
+                <p>Error</p>
+              </entry>
+              <entry>
+                <p>The Spark Operator could not create the driver pod. This typically indicates a configuration error in the <codeph>SparkApplication</codeph> CR.</p>
+              </entry>
+            </row>
+            <row>
+              <entry>
+                <p>
+                  <codeph>PENDING_RERUN</codeph>
+                </p>
+              </entry>
+              <entry>
+                <p>Waiting</p>
+              </entry>
+              <entry>
+                <p>The <codeph>SparkApplication</codeph> is awaiting a restart when the <codeph>restart_policy</codeph> is set to <codeph>OnFailure</codeph>.</p>
+              </entry>
+            </row>
+            <row>
+              <entry>
+                <p>
+                  <codeph>INVALIDATING</codeph>
+                </p>
+              </entry>
+              <entry>
+                <p>Waiting</p>
+              </entry>
+              <entry>
+                <p>The Spark Operator is invalidating the <codeph>SparkApplication</codeph> CR.</p>
+              </entry>
+            </row>
+            <row>
+              <entry>
+                <p>
+                  <codeph>SUSPENDED</codeph>
+                </p>
+              </entry>
+              <entry>
+                <p>Waiting</p>
+              </entry>
+              <entry>
+                <p>Kueue suspended the workload. The <codeph>SparkApplication</codeph> is in the queue and resumes when resources are available.</p>
+              </entry>
+            </row>
+            <row>
+              <entry>
+                <p>
+                  <codeph>SUSPENDING</codeph>
+                </p>
+              </entry>
+              <entry>
+                <p>Waiting</p>
+              </entry>
+              <entry>
+                <p>The <codeph>SparkApplication</codeph> is transitioning to <codeph>SUSPENDED</codeph> status.</p>
+              </entry>
+            </row>
+            <row>
+              <entry>
+                <p>
+                  <codeph>RESUMING</codeph>
+                </p>
+              </entry>
+              <entry>
+                <p>Waiting</p>
+              </entry>
+              <entry>
+                <p>Kueue is resuming the workload after suspension.</p>
+              </entry>
+            </row>
+            <row>
+              <entry>
+                <p>
+                  <codeph>UNKNOWN</codeph>
+                </p>
+              </entry>
+              <entry>
+                <p>Waiting</p>
+              </entry>
+              <entry>
+                <p>The Spark Operator cannot determine the current state. This is typically a transient condition.</p>
+              </entry>
+            </row>
+          </tbody>
+        </tgroup>
+      </table>
+      <p id="_status_transitions" outputclass="title sect1">
+        <b>Status transitions</b>
+      </p>
+      <p>The following transitions represent the typical lifecycle of a <codeph>SparkApplication</codeph> during materialization.</p>
+      <dl>
+        <dlentry>
+          <dt>Successful materialization</dt>
+          <dd><codeph>NEW</codeph> → <codeph>SUBMITTED</codeph> → <codeph>RUNNING</codeph> → <codeph>SUCCEEDING</codeph> → <codeph>COMPLETED</codeph></dd>
+        </dlentry>
+        <dlentry>
+          <dt>Failed materialization</dt>
+          <dd><codeph>NEW</codeph> → <codeph>SUBMITTED</codeph> → <codeph>RUNNING</codeph> → <codeph>FAILING</codeph> → <codeph>FAILED</codeph></dd>
+        </dlentry>
+        <dlentry>
+          <dt>Submission failure</dt>
+          <dd><codeph>NEW</codeph> → <codeph>SUBMISSION_FAILED</codeph></dd>
+        </dlentry>
+        <dlentry>
+          <dt>Kueue-managed workload</dt>
+          <dd><codeph>NEW</codeph> → <codeph>SUSPENDED</codeph> → <codeph>RESUMING</codeph> → <codeph>SUBMITTED</codeph> → <codeph>RUNNING</codeph> → <codeph>COMPLETED</codeph></dd>
+        </dlentry>
+      </dl>
+      <p id="_commands_for_checking_cr_status" outputclass="title sect1">
+        <b>Commands for checking CR status</b>
+      </p>
+      <dl>
+        <dlentry>
+          <dt>View the status of all <codeph>SparkApplication</codeph> CRs in the namespace</dt>
+          <dd>
+            <codeblock outputclass="language-terminal">$ oc get sparkapplication -n <i>&lt;spark_namespace&gt;</i> -o wide</codeblock>
+          </dd>
+        </dlentry>
+        <dlentry>
+          <dt>View detailed status information for a specific <codeph>SparkApplication</codeph></dt>
+          <dd>
+            <codeblock outputclass="language-terminal">$ oc describe sparkapplication <i>&lt;sparkapplication_name&gt;</i> -n <i>&lt;spark_namespace&gt;</i></codeblock>
+            <p>The <codeph>Status</codeph> section of the output has the <codeph>Application State</codeph>, driver pod information, and executor pod status.</p>
+          </dd>
+        </dlentry>
+      </dl>
+    </section>
+  </refbody>
+</reference>

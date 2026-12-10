@@ -1,0 +1,9 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<!DOCTYPE map PUBLIC "-//OASIS//DTD DITA Map//EN" "map.dtd">
+<map id="rhoai-3-6-deploy">
+  <title>Deploy</title>
+  <topichead navtitle="Deploy">
+    <mapref format="ditamap" href="rhoai-3-deploy-and-serve-models-jobmap.ditamap" type="map">
+    </mapref>
+  </topichead>
+</map>

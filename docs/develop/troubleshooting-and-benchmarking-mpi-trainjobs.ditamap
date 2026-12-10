@@ -1,0 +1,9 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<!DOCTYPE map PUBLIC "-//OASIS//DTD DITA Map//EN" "map.dtd">
+<map id="troubleshooting-and-benchmarking-mpi-trainjobs">
+  <title>Troubleshoot and benchmark MPI TrainJobs</title>
+  <topicref chunk="to-content" href="troubleshooting-and-benchmarking-mpi-trainjobs.md" locktitle="yes" navtitle="Troubleshoot and benchmark MPI TrainJobs" format="markdown">
+    <topicref href="mpi-trainjob-startup-issues.md" locktitle="yes" navtitle="Troubleshoot MPI TrainJob startup issues" toc="no" type="reference" format="markdown"/>
+    <topicref href="benchmarking-cluster-performance-for-mpi-workloads.md" locktitle="yes" navtitle="Benchmark cluster performance for MPI workloads" toc="no" type="task" format="markdown"/>
+  </topicref>
+</map>

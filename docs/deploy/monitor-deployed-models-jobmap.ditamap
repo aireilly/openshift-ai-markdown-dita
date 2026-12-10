@@ -1,0 +1,9 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<!DOCTYPE map PUBLIC "-//OASIS//DTD DITA Map//EN" "map.dtd">
+<map id="monitor-deployed-models">
+  <title>Monitor deployed models</title>
+  <topicref chunk="to-content" href="monitor-deployed-models.md" locktitle="yes" navtitle="Monitor deployed models" format="markdown">
+    <topicref href="viewing-performance-metrics-for-deployed-model.md" locktitle="yes" navtitle="View performance metrics for a deployed model" toc="no" type="task" format="markdown"/>
+    <topicref href="viewing-metrics-for-the-model-serving-platform.md" locktitle="yes" navtitle="View model-serving runtime metrics for the model serving platform" toc="no" type="task" format="markdown"/>
+  </topicref>
+</map>

@@ -1,0 +1,11 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<!DOCTYPE map PUBLIC "-//OASIS//DTD DITA Map//EN" "map.dtd">
+<map id="rhoai-3-6-get-started">
+  <title>Get started</title>
+  <topichead navtitle="Get Started">
+    <mapref format="ditamap" href="rhoai-3-learn-openshift-ai-through-a-fraud-detection-example-jobmap.ditamap" type="map">
+    </mapref>
+    <mapref format="ditamap" href="rhoai-3-learn-openshift-ai-through-a-hospital-helpdesk-example-jobmap.ditamap" type="map">
+    </mapref>
+  </topichead>
+</map>

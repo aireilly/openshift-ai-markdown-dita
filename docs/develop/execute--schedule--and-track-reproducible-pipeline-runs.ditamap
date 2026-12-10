@@ -1,0 +1,16 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<!DOCTYPE map PUBLIC "-//OASIS//DTD DITA Map//EN" "map.dtd">
+<map id="GUID-86b88cc7-4d5b-4822-8b1c-6231fb5f1c20">
+  <!-- Use a map to build the structure of your HTML output. -->
+  <title>Execute, schedule, and track reproducible pipeline runs</title>
+  <topicref chunk="to-content" href="execute--schedule--and-track-reproducible-pipeline-runs.md" type="concept" format="markdown">
+    <mapref format="ditamap" href="pipeline-run-storage-and-workspaces.ditamap" type="map">
+    </mapref>
+    <mapref format="ditamap" href="managing-active-pipeline-runs.ditamap" type="map">
+    </mapref>
+    <mapref format="ditamap" href="scheduling-pipeline-runs.ditamap" type="map">
+    </mapref>
+    <mapref format="ditamap" href="viewing-and-archiving-pipeline-runs.ditamap" type="map">
+    </mapref>
+  </topicref>
+</map>

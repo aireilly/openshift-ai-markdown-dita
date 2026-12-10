@@ -1,0 +1,12 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<!DOCTYPE map PUBLIC "-//OASIS//DTD DITA Map//EN" "map.dtd">
+<map id="feature-store-integration-with-workbenches">
+  <title>Connect Feature Store to workbenches</title>
+  <topicref chunk="to-content" href="feature-store-integration-with-workbenches.md" locktitle="yes" navtitle="Connect to workbenches" format="markdown">
+    <topicref href="bidirectional-visibility-feature-store-workbenches.md" locktitle="yes" navtitle="Bidirectional visibility between Feature Store and workbench views" toc="no" type="concept" format="markdown"/>
+    <topicref href="connecting-a-workbench-to-a-feature-store.md" locktitle="yes" navtitle="Connect a workbench to a Feature Store instance" toc="no" type="task" format="markdown"/>
+    <topicref href="viewing-connected-workbenches-from-feature-store.md" locktitle="yes" navtitle="View connected workbenches from the Feature Store details page" toc="no" type="task" format="markdown"/>
+    <topicref href="verifying-access-control-to-feature-store-instances.md" locktitle="yes" navtitle="Assign and revoke permissions for Feature Store instances" toc="no" type="task" format="markdown"/>
+    <topicref href="reference-feature-store-configuration-details.md" locktitle="yes" navtitle="Feature Store configuration reference" toc="no" type="reference" format="markdown"/>
+  </topicref>
+</map>

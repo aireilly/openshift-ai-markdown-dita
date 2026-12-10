@@ -1,0 +1,15 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<!DOCTYPE map PUBLIC "-//OASIS//DTD DITA Map//EN" "map.dtd">
+<map id="rhoai-3-6-install">
+  <title>Install</title>
+  <topichead navtitle="Install">
+    <mapref format="ditamap" href="rhoai-3-install-and-deploy-openshift-ai-in-connected-environments-map.ditamap" type="map">
+    </mapref>
+    <mapref format="ditamap" href="rhoai-3-install-and-deploy-openshift-ai-in-disconnected-environments-map.ditamap" type="map">
+    </mapref>
+    <mapref format="ditamap" href="../deploy/deploy-multimodal-models.ditamap">
+    </mapref>
+    <mapref format="ditamap" href="install-and-enable-openshell.ditamap" type="map">
+    </mapref>
+  </topichead>
+</map>

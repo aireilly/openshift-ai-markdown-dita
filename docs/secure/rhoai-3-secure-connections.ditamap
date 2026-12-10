@@ -1,0 +1,12 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<!DOCTYPE map PUBLIC "-//OASIS//DTD DITA Map//EN" "map.dtd">
+<map id="secure-connections">
+  <title>Secure OpenShift AI connections and communications with certificates</title>
+  <topicref href="header-rhoai-3-secure-connections.md" locktitle="yes" navtitle="Secure OpenShift AI connections and communications with certificates" type="concept" format="markdown">
+    <mapref format="ditamap" href="configure-certificate-trust.ditamap" type="map">
+    </mapref>
+    <mapref format="ditamap" href="configure-certificates-for-components.ditamap" type="map">
+    </mapref>
+    <topicref href="securing-otlp-endpoints-with-tls.md" type="concept" format="markdown"/>
+  </topicref>
+</map>

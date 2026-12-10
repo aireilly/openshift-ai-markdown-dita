@@ -1,0 +1,41 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<!DOCTYPE map PUBLIC "-//OASIS//DTD DITA Map//EN" "map.dtd">
+<map id="install-open-shift-ai-on-open-shift-container-platform-map">
+  <title>Install OpenShift AI on OpenShift Container Platform</title>
+  <topicref href="rhoai-3-install-and-deploy-openshift-ai-in-connected-environments.md" format="markdown">
+    <topicref href="understanding-update-channels.md" type="concept" format="markdown">
+    </topicref>
+    <topicref href="installing-and-deploying-openshift-ai.md" type="concept" format="markdown">
+      <topicref href="requirements-for-openshift-ai-self-managed.md" type="reference" format="markdown">
+      </topicref>
+      <topicref href="cluster-requirements-for-openshift-ai-self-managed.md" type="reference" format="markdown">
+      </topicref>
+      <topicref href="component-requirements-for-openshift-ai-self-managed.md" type="reference" format="markdown">
+      </topicref>
+      <topicref href="configuring-custom-namespaces.md" type="task" format="markdown">
+      </topicref>
+      <topicref href="operator-installation-considerations-for-connected-environments.md" type="reference" format="markdown">
+      </topicref>
+      <mapref format="ditamap" href="installing-the-openshift-ai-operator-map.ditamap" type="map">
+      </mapref>
+      <mapref format="ditamap" href="installing-and-managing-openshift-ai-components-map.ditamap" type="map">
+      </mapref>
+    </topicref>
+    <topicref href="configuring-pipelines-with-your-own-argo-workflows-instance.md" type="task" format="markdown">
+    </topicref>
+    <topicref href="installing-the-distributed-workloads-components.md" type="task" format="markdown">
+    </topicref>
+    <topicref href="accessing-the-dashboard.md" type="task" format="markdown">
+    </topicref>
+    <topicref href="enable-additional-capabilities-with-openshift-ai.md" type="concept" format="markdown">
+    </topicref>
+    <topicref href="enabling-accelerators.md" type="task" format="markdown">
+      <topicref href="about-gpu-time-slicing.md" type="concept" format="markdown">
+      </topicref>
+    </topicref>
+    <topicref href="troubleshooting-common-installation-problems.md" type="reference" format="markdown">
+    </topicref>
+    <mapref format="ditamap" href="uninstalling-openshift-ai-self-managed-map.ditamap" type="map">
+    </mapref>
+  </topicref>
+</map>

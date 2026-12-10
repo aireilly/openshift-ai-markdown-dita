@@ -1,0 +1,62 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<!DOCTYPE task PUBLIC "-//OASIS//DTD DITA Task//EN" "task.dtd">
+<task id="using-the-cluster-server-and-token-to-authenticate">
+  <title>Use the cluster server and token to authenticate</title>
+  <shortdesc>To interact with the OpenShift cluster, you must authenticate to the OpenShift API by specifying the cluster server and token. You can find these values from the OpenShift Console.</shortdesc>
+  <taskbody>
+    <prereq>
+      <ul>
+        <li>You can access the OpenShift Console.</li>
+      </ul>
+    </prereq>
+    <steps>
+      <step>
+        <cmd>Log in to the OpenShift Console. </cmd>
+        <info>
+          <p>In the OpenShift AI top navigation bar, click the application launcher icon (<image href="../images/osd-app-launcher.png" id="image_1" placement="inline">
+              <alt>The application launcher</alt></image>) and then click <b>OpenShift Console</b>.</p>
+        </info>
+      </step>
+      <step>
+        <cmd>In the upper-right corner of the OpenShift Console, click your user name and click <b>Copy login command</b>.</cmd>
+      </step>
+      <step>
+        <cmd>In the new tab that opens, log in as the user whose credentials you want to use.</cmd>
+      </step>
+      <step>
+        <cmd>Click <b>Display Token</b>.</cmd>
+      </step>
+      <step>
+        <cmd>In the <b>Log in with this token</b> section, find the required values as follows: </cmd>
+        <info>
+          <ul>
+            <li>The <codeph>token</codeph> value is the text after the <codeph>--token=</codeph> prefix.</li>
+            <li>The <codeph>server</codeph> value is the text after the <codeph>--server=</codeph> prefix.</li>
+          </ul>
+          <note type="note">
+            <p>The <codeph>token</codeph> and <codeph>server</codeph> values are security credentials, treat them with care.</p>
+            <ul>
+              <li>Do not save the token and server details in a notebook file.</li>
+              <li>Do not store the token and server details in Git.</li>
+            </ul>
+            <p>The token expires after 24 hours.</p>
+          </note>
+        </info>
+      </step>
+      <step>
+        <cmd>You can use the token and server details to authenticate in various ways, as shown in the following examples: </cmd>
+        <info>
+          <ul>
+            <li>You can specify the values in a notebook cell:
+              <codeblock>api_server = "<i>&lt;server&gt;</i>"
+token = "<i>&lt;token&gt;</i>"</codeblock>
+            </li>
+            <li>You can log in to the OpenShift CLI (<codeph>oc</codeph>) by copying the entire <b>Log in with this token</b> command and pasting the command in a terminal window.
+              <codeblock>$ oc login --token=<i>&lt;token&gt;</i> --server=<i>&lt;server&gt;</i></codeblock>
+            </li>
+          </ul>
+        </info>
+      </step>
+    </steps>
+  </taskbody>
+</task>

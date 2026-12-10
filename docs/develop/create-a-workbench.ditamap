@@ -1,0 +1,25 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<!DOCTYPE map PUBLIC "-//OASIS//DTD DITA Map//EN" "map.dtd">
+<map id="create-a-workbench">
+  <title>Create a workbench</title>
+  <topicref chunk="to-content" href="create-a-workbench.md" locktitle="yes" navtitle="Create a workbench" format="markdown">
+    <topicref href="about-workbench-images.md" locktitle="yes" navtitle="Workbench images" toc="no" type="concept" format="markdown">
+      <topicref href="default-workbench-images.dita" toc="no" type="reference">
+      </topicref>
+    </topicref>
+    <topicref href="configure-environment-variables.dita" toc="no" type="concept">
+    </topicref>
+    <topicref href="referencing-existing-secrets-in-workbenches.dita" toc="no" type="reference">
+    </topicref>
+    <topicref href="creating-a-workbench-select-ide.md" locktitle="yes" navtitle="Create a workbench and select an IDE" toc="no" type="concept" format="markdown">
+    </topicref>
+    <topicref href="create-workbench-jupyter-cpu.md" toc="no" type="task" format="markdown">
+    </topicref>
+    <topicref href="create-workbench-code-server-cpu.md" toc="no" type="task" format="markdown">
+    </topicref>
+    <topicref href="starting-a-workbench.dita" toc="no" type="task">
+    </topicref>
+    <topicref href="accessing-your-workbench-ide.md" locktitle="yes" navtitle="Access your workbench IDE" toc="no" type="task" format="markdown">
+    </topicref>
+  </topicref>
+</map>

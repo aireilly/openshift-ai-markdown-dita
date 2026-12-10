@@ -1,0 +1,10 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<!DOCTYPE map PUBLIC "-//OASIS//DTD DITA Map//EN" "map.dtd">
+<map id="example-kfto-pytorch-training-scripts">
+  <title>Example Training Operator PyTorch training scripts</title>
+  <topicref chunk="to-content" href="example-kfto-pytorch-training-scripts.md" locktitle="yes" navtitle="Example Training Operator PyTorch training scripts" format="markdown">
+    <topicref href="ref-example-kfto-pytorch-training-script-nccl.md" locktitle="yes" navtitle="Example Training Operator PyTorch training script: NCCL" toc="no" type="reference" format="markdown"/>
+    <topicref href="ref-example-kfto-pytorch-training-script-ddp.md" locktitle="yes" navtitle="Example Training Operator PyTorch training script: DDP" toc="no" type="reference" format="markdown"/>
+    <topicref href="ref-example-kfto-pytorch-training-script-fsdp.md" locktitle="yes" navtitle="Example Training Operator PyTorch training script: FSDP" toc="no" type="reference" format="markdown"/>
+  </topicref>
+</map>

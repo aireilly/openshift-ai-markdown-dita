@@ -1,0 +1,44 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<!DOCTYPE reference PUBLIC "-//OASIS//DTD DITA Reference//EN" "reference.dtd">
+<reference id="kv-cache-evictor-security">
+  <title>KV cache evictor security</title>
+  <shortdesc>KServe applies hardened security settings to the cache evictor that it creates for a PVC-backed filesystem tier. You do not configure these settings, and you must not relax them.</shortdesc>
+  <refbody>
+    <section id="section_defaults">
+      <title>Defaults that KServe applies</title>
+      <p>For a PVC-backed filesystem tier, KServe creates the cache evictor and applies the following settings:</p>
+      <ul id="ul_defaults">
+        <li>
+          <p>The evictor runs as a non-root user.</p>
+        </li>
+        <li>
+          <p>All Linux capabilities are dropped, and privilege escalation is disabled.</p>
+        </li>
+        <li>
+          <p>No API credentials or service account token are mounted for the evictor to use.</p>
+        </li>
+      </ul>
+      <p>When KServe runs the evictor as a sidecar container in the inference pod, the evictor inherits the pod security context. When KServe runs the evictor as a separate Deployment, the evictor pod adds the following settings:</p>
+      <ul id="ul_standalone">
+        <li>
+          <p>The <codeph>RuntimeDefault</codeph> seccomp profile.</p>
+        </li>
+        <li>
+          <p>A dedicated service account.</p>
+        </li>
+        <li>
+          <p>A deny-all network policy. The evictor needs file system access to the claim, not network access.</p>
+        </li>
+      </ul>
+    </section>
+    <section id="section_constraints">
+      <title>What not to change</title>
+      <p>Do not override the evictor image or its settings, and do not relax the network policy that KServe generates. KServe restores the generated resources, so a change that you make is not preserved. Customizations of the evictor are not supported.</p>
+      <p>If you publish storage events from a custom evictor, add a narrow allow policy for the subscriber. Do not relax the generated deny-all policy to permit that traffic.</p>
+    </section>
+    <section id="section_related">
+      <title>Related information</title>
+      <p>The evictor deletes cache files, so a PVC-backed tier must use a writable claim. For the storage options and the evictor form that each option uses, see <xref href="hierarchical-kv-cache-tiering.dita">Hierarchical KV cache tiering for Distributed Inference with llm-d</xref>. To confirm that the evictor is running, see <xref href="evaluate-hierarchical-kv-cache-tiering.dita">Verify that the filesystem tier is used</xref>.</p>
+    </section>
+  </refbody>
+</reference>

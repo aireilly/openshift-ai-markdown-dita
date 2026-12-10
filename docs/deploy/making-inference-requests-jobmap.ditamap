@@ -1,0 +1,14 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<!DOCTYPE map PUBLIC "-//OASIS//DTD DITA Map//EN" "map.dtd">
+<map id="making-inference-requests_rhoai-user">
+  <title>Make inference requests to deployed models</title>
+  <topicref chunk="to-content" href="making-inference-requests.md" locktitle="yes" navtitle="Make inference requests to deployed models" format="markdown">
+    <topicref href="integrating-with-a-model-endpoint.md" locktitle="yes" navtitle="Model endpoint integration" toc="no" type="concept" format="markdown"/>
+    <topicref href="accessing-authentication-token-for-deployed-model.md" locktitle="yes" navtitle="Access the authentication token for a deployed model" toc="no" type="task" format="markdown"/>
+    <topicref href="accessing-inference-endpoint-for-model.md" locktitle="yes" navtitle="Access the inference endpoint for a deployed model" toc="no" type="task" format="markdown"/>
+    <topicref href="making-inference-requests-to-models-deployed-on-model-server.md" locktitle="yes" navtitle="Inference requests to deployed models" toc="no" type="concept" format="markdown"/>
+    <mapref format="ditamap" href="llmd-anthropic-messages-api.ditamap" type="map">
+    </mapref>
+    <topicref href="inference-endpoints.md" locktitle="yes" navtitle="Inference endpoints" toc="no" type="reference" format="markdown"/>
+  </topicref>
+</map>

@@ -1,0 +1,111 @@
+---
+$schema: urn:oasis:names:tc:dita:xsd:task.xsd
+---
+
+# View file citation annotations in Responses API output {#viewing-file-citation-annotations-in-responses-api-output}
+
+When you query ingested content by using the `file_search` tool with the Responses API, OGX returns OpenAI-compatible `file_citation` annotations. These annotations identify the source files used during retrieval.
+
+## Prerequisites
+
+-   You have deployed a OGX server.
+-   You have configured at least one inference model.
+-   You have created a vector store and ingested content into it.
+-   You can successfully execute a RAG query by using the `file_search` tool, as described in [Querying ingested content in a Llama model](querying-ingested-content-in-a-llama-model.md).
+-   You have access to a client environment, such as a Jupyter notebook or an OpenAI SDK client, that is correctly configured to send authenticated requests to the OGX server.
+
+!!! note
+    This procedure requires that content has already been ingested into a vector store. If no content is available, RAG queries return empty or non-contextual responses.
+
+## Procedure
+
+1.  In a Jupyter notebook cell or other configured client environment, run a RAG query by using the `file_search` tool.
+
+    ```python
+    response = client.responses.create(
+        model=model_id,
+        input=query,
+        instructions=system_instructions,
+        tools=[
+            {
+                "type": "file_search",
+                "vector_store_ids": [vector_store_id],
+            }
+        ],
+    )
+    ```
+
+2.  Inspect the full response object rather than only the `output_text` property.
+
+    ```python
+    response.output
+    ```
+
+3.  Access the `annotations` array.
+
+    ```python
+    annotations = response.output[0].content[0].annotations
+    print(annotations)
+    ```
+
+4.  Review the `file_citation` annotation fields.
+
+    Example output:
+
+    ```json
+    [
+      {
+        "type": "file_citation",
+        "file_id": "file-57610eaac6364459bfefae60377837b7",
+        "filename": "redbankfinancial_about.pdf",
+        "index": 139
+      }
+    ]
+    ```
+
+    Each `file_citation` annotation includes the following fields:
+
+    -   `file_id`: The identifier of the retrieved file.
+    -   `filename`: The name of the source file.
+    -   `index`: The index of the cited file in the list of files.
+
+        Multiple annotations can reference the same index position.
+
+        **Optional: Using the OpenAI-compatible HTTP endpoint**
+
+        If you use raw HTTP requests or an OpenAI SDK, send requests to the following endpoint:
+
+        `/v1/responses`
+
+        Ensure that your base URL includes the `/v1` path suffix, as described in [OpenAI compatibility for RAG APIs in OGX](openai-compatibility-for-rag-apis-in-ogx.md).
+
+        !!! note
+            The accuracy and consistency of citation annotations depend on the capabilities of the underlying language model. Smaller or less capable models might produce less precise attributions, even when retrieval is functioning correctly. If citation results are incomplete or inconsistent, verify the model configuration and consider using a larger or more capable model.
+
+        **Optional: Using the OpenAI-compatible endpoint**
+
+        When you use an OpenAI SDK, configure the client `base_url` to include the `/v1` path suffix. The SDK automatically appends the appropriate endpoint path, such as `/responses`.
+
+        For example:
+
+        [`http://ogx-service:8321/v1`](http://ogx-service:8321/v1)
+
+        When you send raw HTTP requests, include both the `/v1` path suffix and the `/responses` endpoint in the full request URL.
+
+        For example:
+
+        [`http://ogx-service:8321/v1/responses`](http://ogx-service:8321/v1/responses)
+
+        Ensure that `/v1` is included only once in the base URL. Do not append `/v1` multiple times.
+
+        For more information, see [OpenAI compatibility for RAG APIs in OGX](openai-compatibility-for-rag-apis-in-ogx.md).
+
+        !!! note
+            The accuracy and consistency of citation annotations depend on the capabilities of the underlying language model. Smaller or less capable models might produce less precise attributions, even when retrieval is functioning correctly. If citation results are incomplete or inconsistent, verify the model configuration and consider using a larger or more capable model.
+
+
+## Verification
+
+-   The response includes an `annotations` array under `output[].content[]`.
+-   Each annotation has `"type": "file_citation"`.
+-   The `file_id` and `filename` correspond to files stored in the specified vector store.

@@ -1,0 +1,9 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<!DOCTYPE map PUBLIC "-//OASIS//DTD DITA Map//EN" "map.dtd">
+<map id="ingest-and-query-rag-content">
+  <title>Ingest and query RAG content</title>
+  <topicref chunk="to-content" href="ingest-and-query-rag-content.md" locktitle="yes" navtitle="Ingest and query RAG content" format="markdown">
+    <topicref href="ingesting-content-into-a-llama-model.md" locktitle="yes" navtitle="Ingest content into a Llama model" toc="no" type="task" format="markdown"/>
+    <topicref href="querying-ingested-content-in-a-llama-model.md" locktitle="yes" navtitle="Query ingested content in a Llama model" toc="no" type="task" format="markdown"/>
+  </topicref>
+</map>

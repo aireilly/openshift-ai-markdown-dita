@@ -1,0 +1,10 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<!DOCTYPE map PUBLIC "-//OASIS//DTD DITA Map//EN" "map.dtd">
+<map id="mpi-trainjobs-in-kubeflow-trainer-v2">
+  <title>MPI TrainJobs in Kubeflow Trainer v2</title>
+  <topicref chunk="to-content" href="mpi-trainjobs-in-kubeflow-trainer-v2.md" locktitle="yes" navtitle="MPI TrainJobs in Kubeflow Trainer v2" format="markdown">
+    <topicref href="overview-of-mpi-trainjobs.md" locktitle="yes" navtitle="Overview of MPI TrainJobs in Kubeflow Trainer v2" toc="no" type="concept" format="markdown"/>
+    <topicref href="openmpi-clustertrainingruntimes.md" locktitle="yes" navtitle="The openmpi-cuda and openmpi-cpu ClusterTrainingRuntimes" toc="no" type="reference" format="markdown"/>
+    <topicref href="mpi-training-images.md" locktitle="yes" navtitle="MPI training images" toc="no" type="reference" format="markdown"/>
+  </topicref>
+</map>

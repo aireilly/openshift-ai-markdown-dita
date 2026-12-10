@@ -1,0 +1,41 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<!DOCTYPE map PUBLIC "-//OASIS//DTD DITA Map//EN" "map.dtd">
+<map id="learn-openshift-ai-through-a-hospital-helpdesk-example">
+  <title>Learn OpenShift AI through a hospital helpdesk example</title>
+  <topicref href="learn-openshift-ai-through-a-hospital-helpdesk-example.md" locktitle="yes" navtitle="Learn OpenShift AI through a hospital helpdesk example" format="markdown">
+    <topicref chunk="to-content" href="t-hhd-set-up-your-project.md" locktitle="yes" navtitle="Set up your project" format="markdown">
+      <topicref href="t-hhd-creating-a-project.md" locktitle="yes" navtitle="Create a project" toc="no" type="task" format="markdown"/>
+      <topicref href="t-hhd-connecting-to-your-data.md" locktitle="yes" navtitle="Connect to your data" toc="no" type="concept" format="markdown">
+        <topicref href="t-hhd-running-a-script-to-install-storage.md" locktitle="yes" navtitle="Install local object storage with a script" toc="no" type="task" format="markdown"/>
+        <topicref href="t-hhd-creating-connections-to-storage.md" locktitle="yes" navtitle="(Optional) Create connections to your own S3-compatible object storage" toc="no" type="task" format="markdown"/>
+      </topicref>
+      <topicref href="t-hhd-enabling-ai-pipelines.md" locktitle="yes" navtitle="(Optional) Enable AI pipelines" toc="no" type="task" format="markdown"/>
+      <topicref href="t-hhd-giving-project-permissions.md" locktitle="yes" navtitle="Give project permissions" toc="no" type="task" format="markdown"/>
+    </topicref>
+    <topicref chunk="to-content" href="t-hhd-get-your-first-model-running.md" locktitle="yes" navtitle="Get your first model running" format="markdown">
+      <topicref href="t-hhd-deploying-a-model-from-the-catalog.dita" locktitle="yes" navtitle="Deploy a model from the model catalog" toc="no" type="task"/>
+      <topicref href="t-hhd-chatting-in-the-playground.md" locktitle="yes" navtitle="Chat with your model in the playground" toc="no" type="task" format="markdown"/>
+      <topicref href="t-hhd-customizing-responses-with-prompts.md" locktitle="yes" navtitle="Customize model responses with prompts" toc="no" type="task" format="markdown"/>
+    </topicref>
+    <topicref chunk="to-content" href="t-hhd-work-with-the-model-in-code.md" locktitle="yes" navtitle="Work with the model in code" format="markdown">
+      <topicref href="t-hhd-exporting-playground-code.md" locktitle="yes" navtitle="Export your playground code" toc="no" type="task" format="markdown"/>
+      <topicref href="t-hhd-creating-a-workbench.md" locktitle="yes" navtitle="Create a workbench" toc="no" type="task" format="markdown"/>
+      <topicref href="t-hhd-importing-files-into-jupyter.md" locktitle="yes" navtitle="Import the tutorial files into the JupyterLab environment" toc="no" type="task" format="markdown"/>
+      <topicref href="t-hhd-running-code-in-a-notebook.md" locktitle="yes" navtitle="Run code in a notebook" toc="no" type="task" format="markdown"/>
+      <topicref href="t-hhd-running-the-playground-code.md" locktitle="yes" navtitle="Run the playground code" toc="no" type="task" format="markdown"/>
+    </topicref>
+    <topicref chunk="to-content" href="t-hhd-observability-and-tracing.md" locktitle="yes" navtitle="Observability and tracing" format="markdown">
+      <topicref href="t-hhd-monitoring-model-metrics.md" locktitle="yes" navtitle="Monitor your model with metrics" toc="no" type="task" format="markdown"/>
+      <topicref href="t-hhd-tracing-with-mlflow.md" locktitle="yes" navtitle="Set up tracing with MLflow" toc="no" type="task" format="markdown"/>
+    </topicref>
+    <topicref chunk="to-content" href="t-hhd-rag.md" locktitle="yes" navtitle="RAG" format="markdown">
+      <topicref href="t-hhd-trying-rag-in-the-playground.md" locktitle="yes" navtitle="Try RAG in the playground" toc="no" type="task" format="markdown"/>
+      <topicref href="t-hhd-ingesting-documents-with-a-pipeline.md" locktitle="yes" navtitle="Ingest documents with a pipeline" toc="no" type="task" format="markdown"/>
+      <topicref href="t-hhd-adding-rag-to-your-code.md" locktitle="yes" navtitle="Add RAG to your code" toc="no" type="task" format="markdown"/>
+    </topicref>
+    <topicref chunk="to-content" href="t-hhd-tools-and-agents.md" locktitle="yes" navtitle="Tools and agents" format="markdown">
+      <topicref href="t-hhd-deploying-an-mcp-server.md" locktitle="yes" navtitle="Deploy an MCP server" toc="no" type="task" format="markdown"/>
+      <topicref href="t-hhd-building-an-agentic-workflow.md" locktitle="yes" navtitle="Build an agentic workflow" toc="no" type="task" format="markdown"/>
+    </topicref>
+  </topicref>
+</map>

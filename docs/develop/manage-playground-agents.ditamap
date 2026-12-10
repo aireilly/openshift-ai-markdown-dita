@@ -1,0 +1,11 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<!DOCTYPE map PUBLIC "-//OASIS//DTD DITA Map//EN" "map.dtd">
+<map id="manage-playground-agents">
+  <title>Manage playground agents</title>
+  <topicref chunk="to-content" href="manage-playground-agents.md" locktitle="yes" navtitle="Manage playground agents" format="markdown">
+    <topicref href="saved-agents-in-the-gen-ai-playground.md" locktitle="yes" navtitle="Saved agents in the gen AI playground" toc="no" type="concept" format="markdown"/>
+    <topicref href="save-a-playground-agent.md" locktitle="yes" navtitle="Save a playground agent" toc="no" type="task" format="markdown"/>
+    <topicref href="load-a-saved-agent-into-the-playground.md" locktitle="yes" navtitle="Load a saved agent into the playground" toc="no" type="task" format="markdown"/>
+    <topicref href="manage-saved-agents-in-the-gen-ai-playground.md" locktitle="yes" navtitle="Manage saved agents in the gen AI playground" toc="no" type="task" format="markdown"/>
+  </topicref>
+</map>

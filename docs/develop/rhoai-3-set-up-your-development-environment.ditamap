@@ -1,0 +1,33 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<!DOCTYPE map PUBLIC "-//OASIS//DTD DITA Map//EN" "map.dtd">
+<map id="set-up-your-development-environment">
+  <title>Set up your development environment</title>
+  <topicref href="header-rhoai-3-set-up-your-development-environment.md" locktitle="yes" navtitle="Set up your development environment" type="concept" format="markdown">
+    <mapref format="ditamap" href="log-in-and-create-a-project.ditamap" type="map">
+    </mapref>
+    <mapref format="ditamap" href="managing-your-data-science-projects.ditamap" type="map">
+    </mapref>
+    <mapref format="ditamap" href="configuring-cluster-storage.ditamap" type="map">
+    </mapref>
+    <mapref format="ditamap" href="using-connections.ditamap" type="map">
+    </mapref>
+    <mapref format="ditamap" href="create-a-workbench.ditamap" type="map">
+    </mapref>
+    <mapref format="ditamap" href="creating-and-importing-jupyter-notebooks.ditamap" type="map">
+    </mapref>
+    <mapref format="ditamap" href="collaborating-on-jupyter-notebooks-by-using-git.ditamap" type="map">
+    </mapref>
+    <mapref format="ditamap" href="managing-python-packages.ditamap" type="map">
+    </mapref>
+    <mapref format="ditamap" href="creating-code-server-workbenches.ditamap" type="map">
+    </mapref>
+    <mapref format="ditamap" href="collaborating-on-workbenches-in-code-server-by-using-git.ditamap" type="map">
+    </mapref>
+    <mapref format="ditamap" href="managing-python-packages-in-code-server.ditamap" type="map">
+    </mapref>
+    <mapref format="ditamap" href="using-basic-workbenches.ditamap" type="map">
+    </mapref>
+    <mapref format="ditamap" href="manage-and-troubleshoot-workbenches.ditamap" type="map">
+    </mapref>
+  </topicref>
+</map>

@@ -1,0 +1,10 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<!DOCTYPE map PUBLIC "-//OASIS//DTD DITA Map//EN" "map.dtd">
+<map id="observe-playground-responses">
+  <title>Observe playground responses</title>
+  <topicref chunk="to-content" href="observe-playground-responses.md" locktitle="yes" navtitle="Observe playground responses" format="markdown">
+    <topicref href="how-tracing-works-in-the-playground.md" locktitle="yes" navtitle="How tracing works in the playground" toc="no" type="concept" format="markdown"/>
+    <topicref href="analyzing-traces-for-playground-responses.md" locktitle="yes" navtitle="Analyze traces for playground responses" toc="no" type="task" format="markdown"/>
+    <topicref href="inline-chat-metrics.md" locktitle="yes" navtitle="Inline chat metrics" toc="no" type="reference" format="markdown"/>
+  </topicref>
+</map>

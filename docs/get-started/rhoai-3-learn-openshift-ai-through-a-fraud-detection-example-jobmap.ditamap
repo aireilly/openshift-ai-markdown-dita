@@ -1,0 +1,79 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<!DOCTYPE map PUBLIC "-//OASIS//DTD DITA Map//EN" "map.dtd">
+<map id="learn-openshift-ai-through-a-fraud-detection-example">
+  <title>Learn OpenShift AI through a fraud detection example</title>
+  <topicref href="learn-openshift-ai-through-a-fraud-detection-example.md" locktitle="yes" navtitle="Learn OpenShift AI through a fraud detection example" format="markdown">
+    <topicref chunk="to-content" href="t-fdt-set-up-a-project.md" locktitle="yes" navtitle="Set up a project" format="markdown">
+      <topicref href="t-fdt-navigating-to-the-dashboard.md" locktitle="yes" navtitle="Navigate to the OpenShift AI dashboard" toc="no" type="task" format="markdown">
+      </topicref>
+      <topicref href="t-fdt-setting-up-your-project.md" locktitle="yes" navtitle="Create your project" toc="no" type="task" format="markdown">
+      </topicref>
+    </topicref>
+    <topicref chunk="to-content" href="t-fdt-configure-storage-credentials.md" locktitle="yes" navtitle="Configure storage credentials and connections" format="markdown">
+      <topicref href="t-fdt-storing-data-with-connections.md" locktitle="yes" navtitle="Configure storage credentials" toc="no" type="concept" format="markdown">
+        <topicref href="t-fdt-running-a-script-to-install-storage.md" locktitle="yes" navtitle="Run an automated script for local object storage" toc="no" type="task" format="markdown">
+        </topicref>
+        <topicref href="t-fdt-creating-connections-to-storage.md" locktitle="yes" navtitle="(Optional) Create connections to your own S3-compatible object storage" toc="no" type="task" format="markdown">
+        </topicref>
+      </topicref>
+    </topicref>
+    <topicref chunk="to-content" href="t-fdt-configure-optional-components.md" locktitle="yes" navtitle="Configure optional components" format="markdown">
+      <topicref href="t-fdt-enabling-ai-pipelines.md" locktitle="yes" navtitle="(Optional) Enable AI pipelines" toc="no" type="task" format="markdown">
+      </topicref>
+      <topicref href="t-fdt-setting-up-kueue-resources.md" locktitle="yes" navtitle="(Optional) Set up Kueue resources" toc="no" type="task" format="markdown">
+      </topicref>
+    </topicref>
+    <topicref chunk="to-content" href="t-fdt-workbenches.md" locktitle="yes" navtitle="Create a workbench and use notebooks" format="markdown">
+      <topicref href="t-fdt-creating-a-workbench.md" locktitle="yes" navtitle="Create a workbench" toc="no" type="task" format="markdown">
+      </topicref>
+      <topicref href="t-fdt-importing-files-into-jupyter.md" locktitle="yes" navtitle="Import tutorial files" toc="no" type="task" format="markdown">
+      </topicref>
+      <topicref href="t-fdt-running-code-in-a-notebook.md" locktitle="yes" navtitle="Run code in a notebook" toc="no" type="task" format="markdown">
+      </topicref>
+      <topicref href="t-fdt-training-a-model.md" locktitle="yes" navtitle="Train the fraud detection model" toc="no" type="task" format="markdown">
+      </topicref>
+    </topicref>
+    <topicref chunk="to-content" href="t-fdt-model-serving.md" locktitle="yes" navtitle="Deploy and test a model" format="markdown">
+      <topicref href="t-fdt-preparing-the-model-for-deployment.md" locktitle="yes" navtitle="Prepare the model for deployment" toc="no" type="task" format="markdown">
+      </topicref>
+      <topicref href="t-fdt-deploying-the-model.md" locktitle="yes" navtitle="Deploy the model" toc="no" type="task" format="markdown">
+      </topicref>
+      <topicref href="t-fdt-testing-the-model-api.md" locktitle="yes" navtitle="Test the model API" toc="no" type="task" format="markdown">
+      </topicref>
+    </topicref>
+    <topicref chunk="to-content" href="t-fdt-pipelines.md" locktitle="yes" navtitle="Implement AI pipelines" format="markdown">
+      <topicref href="t-fdt-automating-workflows-with-pipelines.md" locktitle="yes" navtitle="Pipeline automation" toc="no" type="concept" format="markdown">
+        <topicref href="t-fdt-creating-a-pipeline.md" locktitle="yes" navtitle="Create a pipeline" toc="no" type="task" format="markdown">
+        </topicref>
+        <topicref href="t-fdt-adding-nodes-to-your-pipeline.md" locktitle="yes" navtitle="Add nodes to your pipeline" toc="no" type="task" format="markdown">
+        </topicref>
+        <topicref href="t-fdt-specifying-the-training-file-as-a-dependency.md" locktitle="yes" navtitle="Specify the training file as a dependency" toc="no" type="task" format="markdown">
+        </topicref>
+        <topicref href="t-fdt-creating-and-storing-the-onnx-output-file.md" locktitle="yes" navtitle="Creating output files" toc="no" type="task" format="markdown">
+        </topicref>
+        <topicref href="t-fdt-configuring-the-connection-to-storage.dita" locktitle="yes" navtitle="Configure storage connections" toc="no" type="task">
+        </topicref>
+        <topicref href="t-fdt-running-your-pipeline.md" locktitle="yes" navtitle="Run your pipeline" toc="no" type="task" format="markdown">
+        </topicref>
+      </topicref>
+      <topicref href="t-fdt-running-a-pipeline-generated-from-python-code.md" locktitle="yes" navtitle="Run a pipeline generated from Python code" toc="no" type="task" format="markdown">
+      </topicref>
+    </topicref>
+    <topicref chunk="to-content" href="t-fdt-distributed-workloads.md" locktitle="yes" navtitle="Run a distributed workload" format="markdown">
+      <topicref href="t-fdt-distributing-training-jobs.md" locktitle="yes" navtitle="Distributed training options" toc="no" type="concept" format="markdown">
+        <topicref href="t-fdt-distributing-training-jobs-with-ray.md" locktitle="yes" navtitle="Distribute training with Ray" toc="no" type="concept" format="markdown">
+        </topicref>
+        <topicref href="t-fdt-distributing-training-jobs-with-kfto.md" locktitle="yes" navtitle="Distribute training with the Training Operator" toc="no" type="concept" format="markdown">
+        </topicref>
+      </topicref>
+    </topicref>
+    <topicref chunk="to-content" href="t-fdt-ml-features.md" locktitle="yes" navtitle="Use machine learning features" format="markdown">
+      <topicref href="t-fdt-implementing-a-feature-store.md" locktitle="yes" navtitle="Understand Feature Store concepts" toc="no" type="concept" format="markdown">
+      </topicref>
+      <topicref href="t-fdt-setting-up-a-local-feature-store.md" locktitle="yes" navtitle="Set up a local feature store" toc="no" type="task" format="markdown">
+      </topicref>
+      <topicref href="t-fdt-conclusion.md" locktitle="yes" navtitle="Conclusion" toc="no" type="concept" format="markdown">
+      </topicref>
+    </topicref>
+  </topicref>
+</map>

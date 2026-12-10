@@ -1,0 +1,23 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<!DOCTYPE map PUBLIC "-//OASIS//DTD DITA Map//EN" "map.dtd">
+<map id="generate-evaluation-data-for-tool-calling">
+  <title>Generate evaluation data for tool calling</title>
+  <topicref chunk="to-content" href="generate-evaluation-data-for-tool-calling.md" type="concept" format="markdown">
+    <topicref href="mcp-evaluation-benchmark-pipeline-overview.md" toc="no" type="concept" format="markdown">
+    </topicref>
+    <topicref href="safety-considerations-for-mcp-tool-exploration.md" toc="no" type="concept" format="markdown">
+    </topicref>
+    <topicref href="mcp-server-credential-handling-reference.md" toc="no" type="reference" format="markdown">
+    </topicref>
+    <topicref href="mcp-evaluation-pipeline-configuration-reference.md" toc="no" type="reference" format="markdown">
+    </topicref>
+    <topicref href="generate-evaluation-data-from-mcp-servers.md" toc="no" type="task" format="markdown">
+    </topicref>
+    <topicref href="configure-quality-validation-for-evaluation-data.md" toc="no" type="task" format="markdown">
+    </topicref>
+    <topicref href="mcp-evaluation-output-format-and-scoring-reference.md" toc="no" type="reference" format="markdown">
+    </topicref>
+    <topicref href="mcp-evaluation-framework-compatibility.md" toc="no" type="concept" format="markdown">
+    </topicref>
+  </topicref>
+</map>

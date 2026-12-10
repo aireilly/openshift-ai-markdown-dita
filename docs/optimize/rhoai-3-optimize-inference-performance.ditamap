@@ -1,0 +1,19 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<!DOCTYPE map PUBLIC "-//OASIS//DTD DITA Map//EN" "map.dtd">
+<map id="rhoai-3-optimize-inference-performance">
+  <title>Optimize inference performance</title>
+  <topicref href="header-rhoai-3-optimize-inference-performance.md" locktitle="yes" navtitle="Optimize inference performance" type="concept" format="markdown">
+    <mapref format="ditamap" href="rhoai-3-vllm-inference-tuning.ditamap" type="map">
+    </mapref>
+    <mapref format="ditamap" href="training-a-custom-draft-model-for-speculative-decoding.ditamap" type="map">
+    </mapref>
+    <mapref format="ditamap" href="rhoai-3-batch-inference.ditamap" type="map">
+    </mapref>
+    <mapref format="ditamap" href="rhoai-3-configure-scheduler.ditamap" type="map">
+    </mapref>
+    <mapref format="ditamap" href="advanced-inference-settings.ditamap" type="map">
+    </mapref>
+    <mapref format="ditamap" href="rhoai-3-tool-calling-for-llmd.ditamap" type="map">
+    </mapref>
+  </topicref>
+</map>

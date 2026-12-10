@@ -1,0 +1,52 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<!DOCTYPE task PUBLIC "-//OASIS//DTD DITA Task//EN" "task.dtd">
+<task id="explore-the-data-processing-examples">
+  <title>Explore the data processing examples</title>
+  <shortdesc>Docling is the Python library that you use to prepare unstructured data (like PDFs and images) for consumption by large language models. To get started with data processing with Docling, explore the provided examples.</shortdesc>
+  <taskbody>
+    <prereq>
+      <ul>
+        <li>Install the data processing library as described in <xref href="set-up-your-working-environment.md#set-up-your-working-environment" format="markdown">Set up your working environment</xref>.</li>
+      </ul>
+    </prereq>
+    <steps>
+      <step>
+        <cmd>To access the data processing examples, use one of the following methods to clone the <xref format="html" href="https://github.com/opendatahub-io/data-processing.git" scope="external">data processing Git repository</xref>:
+</cmd>
+        <info>
+          <ul>
+            <li>To clone the <xref format="html" href="https://github.com/opendatahub-io/data-processing.git" scope="external">https://github.com/opendatahub-io/data-processing.git</xref> repository from JupyterLab, follow the steps in <xref href="clone-an-example-git-repository.md#clone-an-example-git-repository" format="markdown">Clone an example Git repository</xref> and specify the <codeph>stable</codeph> branch.</li>
+            <li>To create a local clone of the repository, run the following command:
+<codeblock outputclass="language-bash">git clone https://github.com/opendatahub-io/data-processing -b stable</codeblock></li>
+          </ul>
+        </info>
+      </step>
+      <step>
+        <cmd>Go to the <xref format="html" href="https://github.com/opendatahub-io/data-processing/tree/main/notebooks" scope="external"><codeph>notebooks</codeph></xref> directory to learn how to use Docling for the following tasks:
+</cmd>
+        <info>
+          <p>
+            <xref format="html" href="https://github.com/opendatahub-io/data-processing/tree/main/notebooks/use-cases" scope="external">
+              <b>Use cases</b>
+            </xref>
+          </p>
+          <ul>
+            <li>Convert - Change unstructured documents (PDF files) to structured format (Markdown), with and without vision-language model (VLM)</li>
+            <li>Chunk - Split documents into smaller, semantically meaningful pieces</li>
+            <li>Extract information - Use template formats to extract specific data fields from documents like invoices.</li>
+            <li>Select subsets - Reduce the size of your dataset. The algorithm analyzes an input dataset and reduces it in size, while ensuring data diversity and coverage.</li>
+          </ul>
+          <p><xref format="html" href="https://github.com/opendatahub-io/data-processing/tree/main/notebooks/tutorials" scope="external"><b>Tutorials</b></xref> - An example notebook that provides a complete, end-to-end workflow for preparing a dataset of documents for a RAG (Retrieval-Augmented Generation) system.</p>
+        </info>
+      </step>
+    </steps>
+  </taskbody>
+  <related-links>
+    <link format="html" href="https://docling-project.github.io/docling/" scope="external">
+      <linktext>Docling community project</linktext>
+    </link>
+    <link format="html" href="https://github.com/docling-project/docling" scope="external">
+      <linktext>Docling project source code on GitHub</linktext>
+    </link>
+  </related-links>
+</task>

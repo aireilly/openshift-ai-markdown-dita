@@ -1,0 +1,25 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<!DOCTYPE map PUBLIC "-//OASIS//DTD DITA Map//EN" "map.dtd">
+<map id="assembly-llmd-deployment-patterns">
+  <title>Distributed Inference with llm-d deployment patterns</title>
+  <topicref chunk="to-content" href="assembly-llmd-deployment-patterns.md" type="concept" format="markdown">
+    <topicref href="llm-deployment-topology-patterns.md" toc="no" type="concept" format="markdown">
+    </topicref>
+    <topicref href="llmd-llminferenceservice-single-gpu.md" toc="no" type="reference" format="markdown">
+    </topicref>
+    <topicref href="llmd-llminferenceservice-multi-pool.md" toc="no" type="reference" format="markdown">
+    </topicref>
+    <topicref href="llmd-llminferenceservice-cache-aware.md" toc="no" type="reference" format="markdown">
+    </topicref>
+    <topicref href="multimodal-cache-routing-reference.dita" toc="no" type="reference">
+    </topicref>
+    <topicref href="llmd-llminferenceservice-flow-control.md" toc="no" type="reference" format="markdown">
+    </topicref>
+    <topicref href="llmd-llminferenceservice-flow-control-tokens.md" toc="no" type="reference" format="markdown">
+    </topicref>
+    <topicref href="llmd-llminferenceservice-lora.md" toc="no" type="reference" format="markdown">
+    </topicref>
+    <topicref href="llmd-llminferenceservice-prefill-decode.md" toc="no" type="reference" format="markdown">
+    </topicref>
+  </topicref>
+</map>

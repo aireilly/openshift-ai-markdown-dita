@@ -1,0 +1,10 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<!DOCTYPE map PUBLIC "-//OASIS//DTD DITA Map//EN" "map.dtd">
+<map id="running-ray-workloads-from-notebooks">
+  <title>Run Ray workloads from Jupyter notebooks</title>
+  <topicref chunk="to-content" href="running-ray-workloads-from-notebooks.md" locktitle="yes" navtitle="Run Ray workloads from Jupyter notebooks" format="markdown">
+    <topicref href="downloading-the-demo-jupyter-notebooks-from-the-codeflare-sdk.md" locktitle="yes" navtitle="Download the demo Jupyter notebooks from the CodeFlare SDK" toc="no" type="task" format="markdown"/>
+    <topicref href="running-the-demo-jupyter-notebooks-from-the-codeflare-sdk.md" locktitle="yes" navtitle="Run the demo Jupyter notebooks from the CodeFlare SDK" toc="no" type="task" format="markdown"/>
+    <topicref href="managing-ray-clusters-from-within-a-jupyter-notebook.md" locktitle="yes" navtitle="Manage Ray clusters from within a Jupyter notebook" toc="no" type="task" format="markdown"/>
+  </topicref>
+</map>

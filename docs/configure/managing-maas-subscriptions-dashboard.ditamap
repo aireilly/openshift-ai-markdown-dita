@@ -1,0 +1,12 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<!DOCTYPE map PUBLIC "-//OASIS//DTD DITA Map//EN" "map.dtd">
+<map id="managing-maas-subscriptions-dashboard">
+  <title>Manage MaaS subscriptions and access</title>
+  <topicref chunk="to-content" href="managing-maas-subscriptions-dashboard.md" locktitle="yes" navtitle="Manage MaaS subscriptions and access" format="markdown">
+    <topicref href="maas-subscriptions.md" locktitle="yes" navtitle="Models-as-a-Service subscriptions" toc="no" type="concept" format="markdown"/>
+    <topicref href="view-maas-subscriptions.md" locktitle="yes" navtitle="Monitor MaaS subscriptions" toc="no" type="task" format="markdown"/>
+    <topicref href="create-maas-subscription.md" locktitle="yes" navtitle="Create a subscription for Models-as-a-Service" toc="no" type="task" format="markdown"/>
+    <topicref href="edit-maas-subscription.md" locktitle="yes" navtitle="Edit a subscription" toc="no" type="task" format="markdown"/>
+    <topicref href="delete-maas-subscription.md" locktitle="yes" navtitle="Delete a subscription" toc="no" type="task" format="markdown"/>
+  </topicref>
+</map>

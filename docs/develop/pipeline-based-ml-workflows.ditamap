@@ -1,0 +1,19 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<!DOCTYPE map PUBLIC "-//OASIS//DTD DITA Map//EN" "map.dtd">
+<map id="pipeline-based-ml-workflows">
+  <title><b>Standardize and automate ML workflows with pipelines</b></title>
+  <topicref href="pipeline-based-ml-workflows.md" locktitle="yes" navtitle="Standardize and automate ML workflows with pipelines" format="markdown">
+    <mapref format="ditamap" href="configuring-pipeline-servers.ditamap" type="map">
+    </mapref>
+    <mapref format="ditamap" href="define-a-deployable-pipeline-structure.ditamap" type="map">
+    </mapref>
+    <topicref href="migrating-pipelines-from-database-to-kubernetes-api.md" type="task" format="markdown">
+    </topicref>
+    <topicref href="importing-a-pipeline.md" type="task" format="markdown">
+    </topicref>
+    <mapref format="ditamap" href="managing-pipelines-and-versions.ditamap" type="map">
+    </mapref>
+    <mapref format="ditamap" href="configuring-pipeline-caching.ditamap" type="map">
+    </mapref>
+  </topicref>
+</map>

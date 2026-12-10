@@ -1,0 +1,13 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<!DOCTYPE map PUBLIC "-//OASIS//DTD DITA Map//EN" "map.dtd">
+<map id="extending-platform-observability_extending-platform-observability-map">
+  <title>Integrate external monitoring tools and alerts</title>
+  <topicref chunk="to-content" href="extending-platform-observability.md" format="markdown">
+    <topicref href="extend-platform-observability.md" toc="no" type="concept" format="markdown">
+      <topicref href="exporting-metrics-to-external-observability-tools.dita" toc="no" type="task"/>
+      <topicref href="exporting-telemetry-dynatrace-datadog.md" toc="no" type="task" format="markdown"/>
+      <topicref href="viewing-traces-in-external-tracing-platforms.md" toc="no" type="task" format="markdown"/>
+      <topicref href="accessing-built-in-alerts.md" toc="no" type="task" format="markdown"/>
+    </topicref>
+  </topicref>
+</map>

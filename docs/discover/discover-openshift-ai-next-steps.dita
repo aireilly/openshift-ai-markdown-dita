@@ -1,0 +1,30 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<!DOCTYPE concept PUBLIC "-//OASIS//DTD DITA Concept//EN" "concept.dtd">
+<concept id="GUID-71bd1fc2-f502-48f0-8bbe-f087e2686b25">
+  <title>Next steps</title>
+  <shortdesc>Learn more about Red Hat OpenShift AI with options such as a 60-day trial, a developer's sandbox, and guided tutorial examples.</shortdesc>
+  <conbody>
+    <ul id="ul_1">
+      <li>Start a 60-day trial or learn more about the product at the Red Hat OpenShift AI product page.</li>
+      <li>To experiment with OpenShift AI without installing it, use the Red Hat Developer Sandbox.</li>
+      <li>For guided exploration of OpenShift AI capabilities, try the hospital helpdesk example for GenAI applications and the fraud detection example for predictive AI applications.</li>
+    </ul>
+  </conbody>
+  <related-links>
+    <link format="html" href="https://www.redhat.com/en/products/ai/openshift-ai" scope="external">
+      <linktext>Red Hat OpenShift AI product page</linktext>
+    </link>
+    <link format="html" href="https://www.redhat.com/en/technologies/cloud-computing/openshift/openshift-ai/trial" scope="external">
+      <linktext>Try Red Hat OpenShift AI 60-day trial</linktext>
+    </link>
+    <link format="html" href="https://www.redhat.com/en/technologies/cloud-computing/openshift/openshift-ai/dev-sandbox/trial" scope="external">
+      <linktext>Red Hat Developer Sandbox</linktext>
+    </link>
+    <link format="markdown" href="../get-started/learn-openshift-ai-through-a-hospital-helpdesk-example.md" scope="local">
+      <linktext>Learn OpenShift AI through a hospital helpdesk example (GenAI)</linktext>
+    </link>
+    <link format="markdown" href="../get-started/learn-openshift-ai-through-a-fraud-detection-example.md" scope="local">
+      <linktext>Learn OpenShift AI through a fraud detection example (predictive AI)</linktext>
+    </link>
+  </related-links>
+</concept>

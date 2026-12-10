@@ -1,0 +1,18 @@
+---
+$schema: urn:oasis:names:tc:dita:xsd:concept.xsd
+---
+
+# Tools and agents {#t-hhd-tools-and-agents}
+
+You have already used a tool in this tutorial. In the RAG section, the model called the `file_search` tool on its own. That autonomous tool use is what makes it agentic RAG rather than traditional RAG.
+
+In RAG, the model called that tool through OGX, which handles the tool-calling loop for you and works well for simpler agents.
+
+In this chapter, you add a second tool, an IT ticketing system, and connect it by using **LangGraph**, a framework that runs the tool-calling loop in your own code.
+
+For more on how OGX works with tools and when to use each framework, see [Your agent, your rules: A deep dive into the Responses API with Llama Stack](https://developers.redhat.com/articles/2025/08/20/your-agent-your-rules-deep-dive-responses-api-llama-stack).
+
+!!! note
+    OGX was previously called Llama Stack, so you might see the names used interchangeably.
+
+To start, deploy a small MCP server that contains your ticketing tools: [Deploy an MCP server](t-hhd-deploying-an-mcp-server.md).

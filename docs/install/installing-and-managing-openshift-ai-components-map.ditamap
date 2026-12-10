@@ -1,0 +1,11 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<!DOCTYPE map PUBLIC "-//OASIS//DTD DITA Map//EN" "map.dtd">
+<map id="installing-and-managing-openshift-ai-components-map">
+  <title>Install and manage Red Hat OpenShift AI components</title>
+  <topicref href="installing-and-managing-openshift-ai-components.md" format="markdown">
+    <mapref format="ditamap" href="installing-openshift-ai-components-using-cli-map.ditamap" type="map"/>
+    <topicref href="installing-openshift-ai-components-using-web-console.md" type="task" format="markdown"/>
+    <topicref href="updating-installation-status-of-openshift-ai-components-using-web-console.md" type="task" format="markdown"/>
+    <topicref href="viewing-installed-components.md" type="task" format="markdown"/>
+  </topicref>
+</map>

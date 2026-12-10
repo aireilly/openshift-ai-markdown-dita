@@ -1,0 +1,12 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<!DOCTYPE map PUBLIC "-//OASIS//DTD DITA Map//EN" "map.dtd">
+<map id="build-a-rag-application">
+  <title>Build a RAG application</title>
+  <topicref href="rhoai-3-build-a-rag-application.md" locktitle="yes" navtitle="Build a RAG application" format="markdown">
+    <mapref format="ditamap" href="deploy-a-rag-stack-in-a-project.ditamap" type="map"/>
+    <mapref format="ditamap" href="ingest-and-query-rag-content.ditamap" type="map"/>
+    <mapref format="ditamap" href="prepare-documents-for-rag.ditamap" type="map"/>
+    <mapref format="ditamap" href="configure-external-storage-for-rag.ditamap" type="map"/>
+    <mapref format="ditamap" href="use-external-storage-for-rag.ditamap" type="map"/>
+  </topicref>
+</map>

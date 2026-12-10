@@ -1,0 +1,9 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<!DOCTYPE map PUBLIC "-//OASIS//DTD DITA Map//EN" "map.dtd">
+<map id="uninstalling-openshift-ai-self-managed-map">
+  <title>Uninstall Red Hat OpenShift AI</title>
+  <topicref href="uninstalling-openshift-ai-self-managed.md" format="markdown">
+    <topicref href="understanding-the-uninstallation-process.md" type="concept" format="markdown"/>
+    <topicref href="uninstalling-openshift-ai-self-managed-using-cli.md" type="task" format="markdown"/>
+  </topicref>
+</map>

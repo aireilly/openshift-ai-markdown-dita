@@ -1,0 +1,25 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<!DOCTYPE map PUBLIC "-//OASIS//DTD DITA Map//EN" "map.dtd">
+<map id="ensure-ai-safety-with-guardrails">
+  <title>Ensure AI safety with guardrails</title>
+  <topicref href="header-rhoai-3-ensure-ai-safety-with-guardrails.md" locktitle="yes" navtitle="Ensure AI safety with guardrails" type="concept" format="markdown">
+    <topicref href="nemo-guardrails-standalone-quickstart.md" locktitle="yes" navtitle="NeMo Guardrails standalone quick start" type="task" format="markdown">
+    </topicref>
+    <mapref format="ditamap" href="deploying-the-nemo-guardrails-service-with-an-llm.ditamap" type="map">
+    </mapref>
+    <mapref format="ditamap" href="configuring-custom-nemo-guardrails.ditamap" type="map">
+    </mapref>
+    <mapref format="ditamap" href="configuring-model-based-nemo-guardrails.ditamap" type="map">
+    </mapref>
+    <mapref format="ditamap" href="nemo-guardrails-mcp-gateway-integration.ditamap" type="map">
+    </mapref>
+    <topicref href="checking-content-against-guardrails-without-generating-responses.dita" locktitle="yes" navtitle="Check content against guardrails without generating responses" type="task">
+    </topicref>
+    <mapref format="ditamap" href="nemo-guardrails-performance-monitoring.ditamap" type="map">
+    </mapref>
+    <mapref format="ditamap" href="nemo-guardrails-library-flows.ditamap" type="map">
+    </mapref>
+    <mapref format="ditamap" href="migrating-from-fms-to-nemo-guardrails.ditamap" type="map">
+    </mapref>
+  </topicref>
+</map>

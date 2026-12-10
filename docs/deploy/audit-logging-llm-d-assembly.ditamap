@@ -1,0 +1,17 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<!DOCTYPE map PUBLIC "-//OASIS//DTD DITA Map//EN" "map.dtd">
+<map id="enable-audit-logging-for-distributed-inference">
+  <title>Enable audit logging for distributed inference with llm-d</title>
+
+  <topicref chunk="to-content" href="audit-logging-llm-d-concept.md" type="concept" format="markdown">
+    <topicmeta>
+      <navtitle>How audit logging works for llm-d</navtitle>
+    </topicmeta>
+    <topicref href="configure-authorino-audit-logging.dita" toc="no" type="task"/>
+    <topicref href="create-telemetrypolicy-audit-fields.dita" toc="no" type="task"/>
+    <topicref href="authorino-cr-logging-parameters.md" toc="no" type="reference" format="markdown"/>
+    <topicref href="audit-logging-field-truncation.md" toc="no" type="concept" format="markdown"/>
+    <topicref href="audit-log-field-reference.dita" toc="no" type="reference"/>
+    <topicref href="audit-logging-scope-limitations.md" toc="no" type="concept" format="markdown"/>
+  </topicref>
+</map>

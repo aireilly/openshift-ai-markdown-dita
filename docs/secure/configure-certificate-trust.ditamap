@@ -1,0 +1,11 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<!DOCTYPE map PUBLIC "-//OASIS//DTD DITA Map//EN" "map.dtd">
+<map id="configure-certificate-trust">
+  <title>Configure certificate trust for OpenShift AI</title>
+  <topicref chunk="to-content" href="configure-certificate-trust.md" locktitle="yes" navtitle="Configure certificate trust for OpenShift AI" format="markdown">
+    <topicref href="adding-certificates-to-a-cluster-ca-bundle.md" locktitle="yes" navtitle="Establish cluster-wide trust for a certificate" toc="no" type="task" format="markdown"/>
+    <topicref href="adding-certificates-to-a-custom-ca-bundle.md" locktitle="yes" navtitle="Establish component-specific trust for a certificate" toc="no" type="task" format="markdown"/>
+    <topicref href="managing-certificates-without-the-operator.md" locktitle="yes" navtitle="Independently manage trusted CA bundles" toc="no" type="task" format="markdown"/>
+    <mapref format="ditamap" href="removing-the-ca-bundle.ditamap" toc="no" type="map"/>
+  </topicref>
+</map>

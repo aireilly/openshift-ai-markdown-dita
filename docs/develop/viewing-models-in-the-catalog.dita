@@ -1,0 +1,103 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<!DOCTYPE task PUBLIC "-//OASIS//DTD DITA Task//EN" "task.dtd">
+<task id="viewing-models-in-the-catalog">
+  <title>Discover models in the model catalog</title>
+  <shortdesc>You can discover and evaluate the available gen AI models in the model catalog to find the best fit for your use cases. You can select from available model categories, search by text, and filter by labels.</shortdesc>
+  <taskbody>
+    <prereq>
+      <ul>
+        <li>You are logged in to the Red Hat OpenShift AI dashboard.</li>
+        <li>The model registry component is enabled in your OpenShift AI deployment. For more information, see <xref href="enabling-the-model-registry-component.md#enabling-the-model-registry-component" format="markdown">Enabling the model registry component</xref>.</li>
+      </ul>
+    </prereq>
+    <context>
+      <p>For validated models, you can view performance benchmark data for specific hardware configurations and safety and security evaluation results to evaluate and compare options for deployment.</p>
+    </context>
+    <steps>
+      <step>
+        <cmd>From the OpenShift AI dashboard, click <b>AI hub</b> → <b>Models</b> → <b>Catalog</b>.
+</cmd>
+        <info>
+          <p>The <b>Catalog</b> page displays a high-level view of available models, including the model category, name, description, and labels such as task, license, and provider. You can also view performance benchmark data for third-party validated models.</p>
+        </info>
+      </step>
+      <step>
+        <cmd>In the menu bar, select from the available model categories:
+</cmd>
+        <info>
+          <ul>
+            <li><b>All models</b>: All models available in the model catalog.</li>
+            <li><b>Red Hat AI models</b>: Models provided and supported by Red Hat.</li>
+            <li><b>Red Hat AI validated models</b>: Third-party models benchmarked by Red Hat for performance and quality by using open-source evaluation datasets.</li>
+            <li><b>Other models</b>: Custom third-party and community models configured by your administrator that do not have any catalog source labels. This category is only displayed if there are catalog sources without labels.
+<p>Otherwise, custom models with labels configured by your administrator are displayed in a category with the same name as the label set for the custom catalog source.</p></li>
+          </ul>
+          <note type="note">
+            <p>On the <codeph>s390x</codeph> architecture, only the <codeph>granite-3.3-8b-instruct</codeph> model is supported. Its model card is available from the <b>All models</b> category in the menu bar of the model catalog.</p>
+          </note>
+        </info>
+      </step>
+      <step>
+        <cmd>Use the search bar to find a model in the catalog. Enter text to search by model name, description, or provider.</cmd>
+      </step>
+      <step>
+        <cmd>Use the filter menu to search and select filters by the following labels:
+</cmd>
+        <info>
+          <ul>
+            <li><b>Task</b>: For example, <codeph>Text-generation</codeph>.</li>
+            <li><b>Provider</b>: For example, <codeph>Meta</codeph>.</li>
+            <li><b>License</b>: For example, <codeph>Apache 2.0</codeph>.</li>
+            <li><b>Language</b>: For example, <codeph>Japanese</codeph>.</li>
+            <li><b>Tensor type</b>: For example, <codeph>BF16</codeph>.</li>
+          </ul>
+        </info>
+      </step>
+      <step>
+        <cmd>Click the name of a model to view the model details page. This page displays the model description and the <b>Model card</b> information supplied by the model provider. This includes details such as the model’s intended use and potential limitations, training parameters and datasets, and evaluation results.
+</cmd>
+        <info>
+          <p>The <b>Model details</b> section on the right side of the page shows key model properties. For validated models, the <b>Model details</b> section includes the following infrastructure fields:</p>
+          <ul>
+            <li><b>Minimum vRAM</b>: The minimum GPU memory, in GiB, required to load and serve this model.</li>
+            <li><b>Container size</b>: The size of the model container image in GiB.</li>
+          </ul>
+        </info>
+      </step>
+      <step>
+        <cmd>For validated models, click the <b>Performance insights</b> tab to compare performance metrics for specific hardware configurations and identify the most suitable options for deployment.
+</cmd>
+        <info>
+          <p>You can filter the performance data by the following options:</p>
+          <ul>
+            <li><b>Workload type</b>: Select a workload type to view performance for different input and output token lengths, for example, <codeph>Chatbot</codeph>.</li>
+            <li><b>Latency</b>: Set your maximum acceptable latency. Hardware configurations with response times above this value are not displayed. You can select a specific metric in the list:
+<ul><li><codeph>E2E</codeph> (end-to-end request latency): The time taken from submitting the request to receiving the final response.</li><li><codeph>TTFT</codeph> (time to first token): The time that the user must wait before seeing output from the model.</li><li><codeph>TPS</codeph> (tokens per second): The total number of tokens that are output per second.</li><li><codeph>ITL</codeph> (inter-token latency): The average time taken between consecutive tokens.
+<p>You can also select a percentile value, for example, <codeph>P90</codeph>.</p><p>Use the slider to set the maximum acceptable latency value in milliseconds, and click <b>Apply filter</b>.</p></li></ul></li>
+            <li><b>Max RPS</b>: Set your target traffic load in requests per second. The catalog uses this value to calculate the recommended number of replicas for reliable performance at the specified load.
+<p>Use the slider to set the target requests per second value, and click <b>Apply filter</b>.</p></li>
+            <li><b>Hardware</b>: Select one or more hardware types from the list, for example, <codeph>H200</codeph>.
+<p>You can click <b>Clear all filters</b> to reset your filters and try again.</p><p>The <b>Performance insights</b> table also displays the following columns for each hardware configuration:</p></li>
+            <li><b>Cold start load time</b>: The time, in seconds, that vLLM takes to load the model weights into GPU memory for this hardware configuration. This does not include the time to pull the container image or download model weights.</li>
+            <li><b>Runtime command</b>: The vLLM command used during benchmark validation for this hardware configuration. Click <b>View</b> in this column to open a popover displaying the command in copyable format.
+<p>For background on what each metric measures, see <xref href="about-model-catalog-operational-metrics.md#about-model-catalog-operational-metrics" format="markdown">Operational model metrics in the model catalog</xref>.</p></li>
+          </ul>
+        </info>
+      </step>
+      <step>
+        <cmd>For models with safety and security evaluation data, click the <b>Safety and security insights</b> tab to view pre-computed evaluation results for the model, including evaluation scores across benchmarks for risk vectors such as prompt injection, jailbreak resistance, and harmful content generation.</cmd>
+      </step>
+      <step>
+        <cmd>For categories with more than 10 models, you can click <b>Load more models</b> to scroll and view additional models available in the catalog. Repeat this step until all models are loaded.</cmd>
+      </step>
+    </steps>
+    <result>
+      <ul>
+        <li>For all models, you can view the information about a selected model on the model details page.</li>
+        <li>When you click a model name, the model details page displays the model name heading, the <b>Model card</b> content section, and the <b>Model details</b> sidebar.</li>
+        <li>For validated models, you can view the benchmark information about a selected model on the <b>Performance Insights</b> tab.</li>
+        <li>For models with safety and security evaluation data, you can view evaluation results on the <b>Safety and security insights</b> tab.</li>
+      </ul>
+    </result>
+  </taskbody>
+</task>

@@ -1,0 +1,21 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<!DOCTYPE map PUBLIC "-//OASIS//DTD DITA Map//EN" "map.dtd">
+<map id="enabling-the-observability-stack-and-metrics_enabling-the-observability-stack-and-metrics-map">
+  <title>Enable platform observability components</title>
+  <topicref chunk="to-content" href="enabling-the-observability-stack-and-metrics.md" format="markdown">
+    <topicref href="install-observability-dependencies-with-helm.md" toc="no" type="task" format="markdown">
+    </topicref>
+    <topicref href="enable-platform-observability-and-workload-metrics.md" toc="no" type="concept" format="markdown">
+      <topicref href="enabling-the-observability-stack.md" toc="no" type="task" format="markdown">
+      </topicref>
+      <topicref href="enabling-observability-dashboard-ui.md" toc="no" type="task" format="markdown">
+      </topicref>
+      <topicref href="collecting-metrics-from-user-workloads.md" toc="no" type="task" format="markdown">
+      </topicref>
+      <topicref href="migrating-uwm-to-monitoring-stack.md" toc="no" type="task" format="markdown">
+      </topicref>
+      <topicref href="monitoring-custom-resource-reference.md" toc="no" type="reference" format="markdown">
+      </topicref>
+    </topicref>
+  </topicref>
+</map>

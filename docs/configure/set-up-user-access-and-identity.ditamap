@@ -1,0 +1,24 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<!DOCTYPE map PUBLIC "-//OASIS//DTD DITA Map//EN" "map.dtd">
+<map id="set-up-user-access-and-identity">
+  <title>Set up user access and identity</title>
+  <topicref chunk="to-content" href="set-up-user-access-and-identity.md" locktitle="yes" navtitle="Set up user access and identity" format="markdown">
+    <topicref href="overview-of-user-types-and-permissions.md" locktitle="yes" navtitle="User types and permissions" toc="no" type="concept" format="markdown"/>
+    <topicref href="selecting-admin-and-user-groups.md" locktitle="yes" navtitle="Select admin and user groups" toc="no" type="task" format="markdown"/>
+    <topicref href="viewing-data-science-users.md" locktitle="yes" navtitle="View OpenShift AI users" toc="no" type="task" format="markdown"/>
+    <topicref href="adding-users-to-user-groups.md" locktitle="yes" navtitle="Add users to OpenShift AI user groups" toc="no" type="task" format="markdown"/>
+    <topicref href="configuring-external-oidc-provider-overview.md" locktitle="yes" navtitle="Configure an external OIDC identity provider" toc="no" type="concept" format="markdown">
+      <topicref href="about-centralized-auth-oidc.md" locktitle="yes" navtitle="Centralized authentication service for external OIDC providers" toc="no" type="concept" format="markdown"/>
+      <topicref href="configuring-oidc-auth-gateway-api.md" locktitle="yes" navtitle="Configure OIDC for the centralized authentication service" toc="no" type="task" format="markdown"/>
+      <topicref href="configuring-service-token-auth-gateway-api.md" locktitle="yes" navtitle="Configure service token auth for the gateway API" toc="no" type="task" format="markdown"/>
+      <topicref href="configuring-custom-ca-certs-oidc.md" locktitle="yes" navtitle="Configure custom CA certificates for OIDC" toc="no" type="task" format="markdown"/>
+      <topicref href="troubleshooting-common-problems-gateway-api.md" locktitle="yes" navtitle="Troubleshooting reference: The central authentication service" toc="no" type="reference" format="markdown"/>
+    </topicref>
+    <topicref href="about-deleting-users-and-resources.md" locktitle="yes" navtitle="Remove user access and clean up resources" toc="no" type="concept" format="markdown">
+      <topicref href="../administer/stopping-basic-workbenches-owned-by-other-users.dita" locktitle="yes" navtitle="Stop basic workbenches owned by other users" toc="no" type="task"/>
+      <topicref href="revoking-user-access-to-basic-workbenches.md" locktitle="yes" navtitle="Revoke user access to basic workbenches" toc="no" type="task" format="markdown"/>
+      <topicref href="../administer/backing-up-storage-data.md" locktitle="yes" navtitle="Backing up storage data" toc="no" type="concept" format="markdown"/>
+      <topicref href="cleaning-up-after-deleting-users.md" locktitle="yes" navtitle="Clean up after deleting users" toc="no" type="task" format="markdown"/>
+    </topicref>
+  </topicref>
+</map>

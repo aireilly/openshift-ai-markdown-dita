@@ -1,0 +1,10 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<!DOCTYPE map PUBLIC "-//OASIS//DTD DITA Map//EN" "map.dtd">
+<map id="GUID-8e265536-8a36-4389-b35e-4b9d63a4eb2d">
+  <!-- Use a map to build the structure of your HTML output. -->
+  <title>Deploy OGX with Praxis </title>
+  <topicref href="con-ogx-on-praxis.md" type="concept" format="markdown">
+    <topicref href="deploy-ogx-with-praxis.dita" type="task">
+    </topicref>
+  </topicref>
+</map>

@@ -1,0 +1,11 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<!DOCTYPE map PUBLIC "-//OASIS//DTD DITA Map//EN" "map.dtd">
+<map id="collaborating-on-workbenches-in-code-server-by-using-git">
+  <title>Collaborate on workbenches in code-server by using Git</title>
+  <topicref chunk="to-content" href="collaborating-on-workbenches-in-code-server-by-using-git.md" locktitle="yes" navtitle="Collaborate in code-server by using Git" format="markdown">
+    <topicref href="uploading-an-existing-notebook-file-from-a-git-repository-using-code-server.dita" locktitle="yes" navtitle="Upload an existing notebook file from a Git repository by using code-server" toc="no" type="task"/>
+    <topicref href="uploading-an-existing-notebook-file-to-code-server-from-a-git-repository-using-cli.md" locktitle="yes" navtitle="Upload an existing notebook file to code-server from a Git repository by using the CLI" toc="no" type="task" format="markdown"/>
+    <topicref href="updating-your-project-in-code-server-with-changes-from-a-remote-git-repository.md" locktitle="yes" navtitle="Update your project in code-server with changes from a remote Git repository" toc="no" type="task" format="markdown"/>
+    <topicref href="pushing-project-changes-in-code-server-to-a-git-repository.md" locktitle="yes" navtitle="Push project changes in code-server to a Git repository" toc="no" type="task" format="markdown"/>
+  </topicref>
+</map>

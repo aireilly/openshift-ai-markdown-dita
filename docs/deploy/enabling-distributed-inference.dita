@@ -1,0 +1,69 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<!DOCTYPE task PUBLIC "-//OASIS//DTD DITA Task//EN" "task.dtd">
+<task id="enabling-distributed-inference">
+  <title>Enable Distributed Inference with llm-d</title>
+  <shortdesc>This procedure describes how to create a custom resource (CR) for an <codeph>LLMInferenceService</codeph> resource. You replace the default <codeph>InferenceService</codeph> with the <codeph>LLMInferenceService</codeph>.</shortdesc>
+  <taskbody>
+    <prereq>
+      <ul>
+        <li>You have enabled the model serving platform.</li>
+        <li>You have access to an OpenShift cluster running version 4.19.9 or later.</li>
+        <li>OpenShift Service Mesh v2 is not installed in the cluster.</li>
+        <li>Verify that you have a <codeph>GatewayClass</codeph> and a <codeph>Gateway</codeph> named <codeph>openshift-ai-inference</codeph> in the <codeph>openshift-ingress</codeph> namespace as described in <xref format="html" href="https://docs.redhat.com/en/documentation/openshift_container_platform/4.21/html/ingress_and_load_balancing/configuring-ingress-cluster-traffic#ingress-gateway-api" scope="external">Gateway API with OpenShift Container Platform networking</xref>.
+<note type="important"><p>Review the <xref format="html" href="https://docs.redhat.com/en/documentation/openshift_container_platform/latest/html/ingress_and_load_balancing/configuring-ingress-cluster-traffic#nw-ingress-gateway-api-deployment_ingress-gateway-api" scope="external">Gateway API deployment topologies</xref>. Only use shared Gateways across trusted namespaces.</p></note></li>
+        <li>If you are running OpenShift on a bare-metal cluster, your cluster administrator has an external entry point for the <codeph>openshift-ai-inference</codeph> Gateway service.
+<note type="note"><p>By default, the Inference Gateway uses type: <codeph>LoadBalancer</codeph>. If the cluster does not already include support for <codeph>LoadBalancer</codeph> services, you can use the OpenShift option described in <xref format="html" href="https://docs.redhat.com/en/documentation/openshift_container_platform/latest/html/ingress_and_load_balancing/load-balancing-with-metallb" scope="external">Load balancing with MetalLB</xref>.</p></note></li>
+        <li><b>Optional</b>: Your cluster administrator has installed the <codeph>LeaderWorkerSet</codeph> Operator in OpenShift. This is an optional dependency because it is only a requirement for inference deployments where a single server has any from of parallelism (tensor, pipeline, data) that is more than 8 accelerators and so is classified as <b>multi-node</b>. For more information, see the <xref format="html" href="https://docs.redhat.com/en/documentation/openshift_container_platform/latest/html/ai_workloads/leader-worker-set-operator" scope="external">Leader Worker Set Operator documentation</xref>.</li>
+        <li>You have enabled authentication as described in <i>Configuring authentication for Distributed Inference with llm-d</i>.</li>
+      </ul>
+    </prereq>
+    <steps>
+      <step>
+        <cmd>Log in to the OpenShift console as a developer.</cmd>
+      </step>
+      <step>
+        <cmd>Create the <codeph>LLMInferenceService</codeph> CR with the following information:
+</cmd>
+        <info>
+          <div>
+            <codeblock>apiVersion: serving.kserve.io/v1alpha1
+kind: LLMInferenceService
+metadata:
+  name: sample-llm-inference-service
+spec:
+  replicas: 2
+  model:
+    uri: hf://RedHatAI/Qwen3-8B-FP8-dynamic
+    name: RedHatAI/Qwen3-8B-FP8-dynamic
+  router:
+    route: {}
+    gateway: {}
+    scheduler: {}
+    template:
+      containers:
+      - name: main
+        resources:
+          limits:
+            cpu: '4'
+            memory: 32Gi
+            nvidia.com/gpu: "1"
+          requests:
+            cpu: '2'
+            memory: 16Gi
+            nvidia.com/gpu: "1"</codeblock>
+            <p>Customize the following parameters in the <codeph>spec</codeph> section of the inference service:</p>
+            <ul>
+              <li><codeph>replicas</codeph> - Specify the number of replicas.</li>
+              <li><codeph>model</codeph> - Specify the URI to the model based on how the model is stored (<codeph>uri</codeph>) and the model name to use in chat completion requests (<codeph>name</codeph>).
+<ul><li>S3 bucket:  <codeph>s3://&lt;bucket-name&gt;/&lt;object-key&gt;</codeph></li><li>Persistent volume claim (PVC): <codeph>pvc://&lt;claim-name&gt;/&lt;pvc-path&gt;</codeph></li><li>OCI container image: <codeph>oci://&lt;registry_host&gt;/&lt;org_or_username&gt;/&lt;repository_name&gt;&lt;tag_or_digest&gt;</codeph></li><li>HuggingFace: <codeph>hf://&lt;model&gt;/&lt;optional-hash&gt;</codeph></li></ul></li>
+              <li><codeph>router</codeph> - Provide an HTTPRoute and gateway, or leave blank to automatically create one.</li>
+            </ul>
+          </div>
+        </info>
+      </step>
+      <step>
+        <cmd>Save the file.</cmd>
+      </step>
+    </steps>
+  </taskbody>
+</task>

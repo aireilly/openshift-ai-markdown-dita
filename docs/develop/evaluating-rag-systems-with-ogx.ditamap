@@ -1,0 +1,10 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<!DOCTYPE map PUBLIC "-//OASIS//DTD DITA Map//EN" "map.dtd">
+<map id="evaluating-rag-systems-with-ogx">
+  <title>Evaluate retrieval and generation quality</title>
+  <topicref chunk="to-content" href="evaluating-rag-systems-with-ogx.md" locktitle="yes" navtitle="Evaluate retrieval and generation quality" format="markdown">
+    <topicref href="understanding-rag-evaluation-providers.md" locktitle="yes" navtitle="RAG evaluation providers" toc="no" type="concept" format="markdown"/>
+    <topicref href="about-ogx-search-types.md" locktitle="yes" navtitle="OGX search types" toc="no" type="reference" format="markdown"/>
+    <topicref href="using-ragas-with-ogx.md" locktitle="yes" navtitle="Using Ragas with OGX" toc="no" type="concept" format="markdown"/>
+  </topicref>
+</map>

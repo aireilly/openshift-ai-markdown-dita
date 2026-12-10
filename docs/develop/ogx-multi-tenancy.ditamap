@@ -1,0 +1,21 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<!DOCTYPE map PUBLIC "-//OASIS//DTD DITA Map//EN" "map.dtd">
+<map id="ogx-multi-tenancy">
+  <title>Deploy OGX for multi-tenancy</title>
+  <topicref chunk="to-content" href="ogx-multi-tenancy.md" locktitle="yes" navtitle="Deploy OGX for multi-tenancy" format="markdown">
+    <topicref href="configure-single-server-multi-tenancy.md" navtitle="Configure single-server multi-tenancy" toc="no" format="markdown">
+      <topicref href="overview-of-ogx-multi-tenancy.md" locktitle="yes" navtitle="OGX multi-tenancy" toc="no" type="concept" format="markdown">
+      </topicref>
+      <topicref href="ogx-single-server-multi-tenant.dita" locktitle="yes" navtitle="Create a single-server multi-tenant environment" toc="no" type="task">
+      </topicref>
+    </topicref>
+    <topicref href="configure-multi-server-multi-tenancy.md" locktitle="yes" navtitle="Configure multi-server multi-tenancy" toc="no" format="markdown">
+      <topicref href="ogx-multi-server-multi-tenant.md" locktitle="yes" navtitle="Create a multi-server multi-tenant environment" toc="no" type="task" format="markdown">
+      </topicref>
+    </topicref>
+    <topicref href="use-ogx-apis-as-a-tenant-user.md" locktitle="yes" navtitle="Use OGX APIs as a tenant user" toc="no" format="markdown">
+      <topicref href="using-api-ogx-user.dita" locktitle="yes" navtitle="Use APIs as a tenant user" toc="no" type="task">
+      </topicref>
+    </topicref>
+  </topicref>
+</map>

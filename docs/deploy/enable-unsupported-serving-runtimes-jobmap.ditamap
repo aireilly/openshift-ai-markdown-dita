@@ -1,0 +1,10 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<!DOCTYPE map PUBLIC "-//OASIS//DTD DITA Map//EN" "map.dtd">
+<map id="enable-unsupported-serving-runtimes_rhoai-admin">
+  <title>Enable unsupported serving runtimes</title>
+  <topicref chunk="to-content" href="enable-unsupported-serving-runtimes.md" locktitle="yes" navtitle="Enable unsupported serving runtimes" format="markdown">
+    <topicref href="unsupported-runtime-state.md" locktitle="yes" navtitle="Limited-support runtime state and backward compatibility" toc="no" type="concept" format="markdown"/>
+    <topicref href="enabling-unsupported-serving-runtimes-dashboard.md" locktitle="yes" navtitle="Enable limited-support serving runtimes from the Dashboard" toc="no" type="task" format="markdown"/>
+    <topicref href="enabling-unsupported-serving-runtimes-gitops.md" locktitle="yes" navtitle="Enable limited-support serving runtimes using GitOps" toc="no" type="task" format="markdown"/>
+  </topicref>
+</map>

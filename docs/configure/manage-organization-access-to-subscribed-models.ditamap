@@ -1,0 +1,56 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<!DOCTYPE map PUBLIC "-//OASIS//DTD DITA Map//EN" "map.dtd">
+<map id="manage-organization-access-to-subscribed-models">
+  <title>Manage organization access to subscribed models</title>
+  <topicmeta>
+    <shortdesc>Govern which people in your organization can use subscribed models, review
+      organization usage across every site that serves it, and resolve access problems within your
+      boundary.</shortdesc>
+  </topicmeta>
+  <topicref format="dita" href="manage-organization-access-to-subscribed-models.dita">
+    <topicref format="markdown" href="organization-access-and-responsibilities.md">
+    </topicref>
+    <topicref format="markdown" href="review-organization-subscriptions-groups-and-members.md">
+    </topicref>
+    <topicref format="markdown" href="update-organization-group-membership.md" navtitle="Update organization group membership">
+    </topicref>
+    <topicref format="markdown" href="revoke-user-api-keys-after-group-access-changes.md">
+    </topicref>
+    <topicref format="markdown" href="how-ai-grid-usage-data-is-collected.md">
+      <topicref format="markdown" href="review-ai-grid-usage-data.md">
+      </topicref>
+    </topicref>
+    <topicref format="markdown" href="look-up-ai-grid-organization-access-boundaries-and-limits.md">
+    </topicref>
+    <topicref format="markdown" href="resolve-organization-access-problems.md">
+      <topicref format="markdown" href="check-organization-access-and-credentials.md">
+      </topicref>
+      <topicref href="when-to-contact-your-provider.md" format="markdown">
+      </topicref>
+    </topicref>
+  </topicref>
+</map><!-- Rewrite notes
+
+     REORDER ONLY. No href is added, removed, or changed; all GUIDs are preserved so AEM resolves
+     exactly as before. No topic is merged or deleted.
+
+     Moves:
+       1. GUID-24843638 (Review and revoke user API-key access) promoted from a child of
+          Update organization group membership to its own nav entry, directly after it.
+       2. Usage pair (GUID-f0277dd2 -> GUID-357db6d6) moved after the grant sequence, so an
+          observation task no longer interrupts two grant tasks.
+       3. Organization access boundaries and limits (GUID-48d4907c) moved ahead of the
+          troubleshooting submap, because the troubleshooting root asks "who can fix it".
+
+     Removed locktitle="yes" and the stale navtitle "Organization access troubleshooting" from the
+     troubleshoot mapref. The submap is titled Resolve organization access problems and the nav
+     should follow it.
+
+     Map shortdesc rewritten. The old one was a tour of three UI screens; the new one states the
+     job, and "across every site that serves it" is the only grid claim the nav level needs.
+
+     Map title unchanged. See 12-decisions.md item 3.
+
+     No navtitles added. The five direct topics already have task titles that work in nav, and
+     adding navtitle overrides would re-introduce the drift this pass is removing.
+-->

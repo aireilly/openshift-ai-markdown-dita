@@ -1,0 +1,19 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<!DOCTYPE map PUBLIC "-//OASIS//DTD DITA Map//EN" "map.dtd">
+<map id="monitoring-data-drift_drift-monitoring-map">
+  <title>Monitor data drift</title>
+  <topicref chunk="to-content" href="monitoring-data-drift.md" format="markdown">
+    <topicref href="monitor-data-drift-in-deployed-models.md" toc="no" type="concept" format="markdown">
+      <mapref format="ditamap" href="creating-a-drift-metric-map.ditamap" toc="no" type="map">
+      </mapref>
+      <topicref href="viewing-drift-metrics.md" toc="no" type="task" format="markdown">
+      </topicref>
+      <topicref href="deleting-a-drift-metric-by-using-cli.md" toc="no" type="task" format="markdown">
+      </topicref>
+      <topicref href="using-drift-metrics.md" toc="no" type="reference" format="markdown">
+      </topicref>
+      <topicref href="using-a-drift-metric-in-a-credit-card-scenario.md" toc="no" type="task" format="markdown">
+      </topicref>
+    </topicref>
+  </topicref>
+</map>

@@ -1,0 +1,17 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<!DOCTYPE map PUBLIC "-//OASIS//DTD DITA Map//EN" "map.dtd">
+<map id="managing-active-pipeline-runs">
+  <title>Manage active pipeline runs</title>
+  <topicref chunk="to-content" href="managing-active-pipeline-runs.md" locktitle="yes" navtitle="Manage active runs" format="markdown">
+    <topicref href="overview-of-pipeline-runs.md" toc="no" type="concept" format="markdown">
+    </topicref>
+    <topicref href="executing-a-pipeline-run.md" toc="no" type="task" format="markdown">
+    </topicref>
+    <topicref href="viewing-active-pipeline-runs.md" toc="no" type="task" format="markdown">
+    </topicref>
+    <topicref href="stopping-an-active-pipeline-run.md" toc="no" type="task" format="markdown">
+    </topicref>
+    <topicref href="duplicating-an-active-pipeline-run.md" toc="no" type="task" format="markdown">
+    </topicref>
+  </topicref>
+</map>

@@ -1,0 +1,20 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<!DOCTYPE map PUBLIC "-//OASIS//DTD DITA Map//EN" "map.dtd">
+<map id="GUID-e8a48d2f-d5e3-490a-8c14-35483644ce4f">
+  <title>Deploy multimodal models with Red Hat OpenShift AI</title>
+  <topicmeta>
+    <shortdesc>Deploy validated multimodal models on Red Hat OpenShift AI by using the vLLM-Omni ServingRuntime template.</shortdesc>
+  </topicmeta>
+  <topicref format="markdown" href="deploy-multimodal-models-with-red-hat-openshift-ai.md">
+    <topicref format="markdown" href="rhoai-multimodal-model-serving-overview.md">
+    </topicref>
+    <topicref format="markdown" href="rhoai-multimodal-model-serving-prerequisites.md">
+    </topicref>
+    <topicref format="markdown" href="rhoai-deploy-vllm-omni.md">
+    </topicref>
+    <topicref format="markdown" href="rhoai-send-inference-requests-to-multimodal-models.md">
+    </topicref>
+    <topicref format="markdown" href="rhoai-tested-multimodal-model-configurations.md">
+    </topicref>
+  </topicref>
+</map>

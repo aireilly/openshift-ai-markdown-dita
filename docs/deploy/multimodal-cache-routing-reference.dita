@@ -1,0 +1,84 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<!DOCTYPE reference PUBLIC "-//OASIS//DTD DITA Reference//EN" "reference.dtd">
+<reference id="multimodal-cache-routing-overview"><title>LLMInferenceService CR for multimodal-aware prefix cache routing</title><shortdesc>This <codeph>LLMInferenceService</codeph> custom resource (CR) enables prefix cache-aware routing, including multimodal-aware prefix cache routing, to route requests with similar prompt prefixes—including shared images, audio, or video—to replicas holding matching KV cache entries, reducing TTFT latency.</shortdesc><refbody><section id="how-prefix-cache-aware-routing-works"><title>How prefix cache-aware routing works</title><p>The CR configures the following components:</p><ul><li>Two or more replicas serving the same model.</li><li>An inline <codeph>EndpointPickerConfig</codeph> with a <codeph>token-producer</codeph> and the scheduling plugins <codeph>precise-prefix-cache-producer</codeph>, <codeph>prefix-cache-scorer</codeph>, <codeph>queue-scorer</codeph>, and <codeph>kv-cache-utilization-scorer</codeph>.</li><li>A scheduling profile that weights prefix cache scoring higher than queue and KV cache utilization scoring.</li><li>vLLM arguments that enable prefix caching with SHA-256 CBOR hashing and KV cache event publishing over ZMQ.</li></ul><note type="note"><p>Replace the <codeph>spec.model.uri</codeph> and <codeph>spec.model.name</codeph> values with your model. Update the <codeph>kv-events-config</codeph> topic string in <codeph>VLLM_ADDITIONAL_ARGS</codeph> to match your model name. Adjust the CPU, memory, and GPU resource limits to match your model's requirements and available infrastructure.</p></note><p>Prefix cache-aware routing LLMInferenceService CR:</p><codeblock outputclass="language-yaml">apiVersion: serving.kserve.io/v1alpha2
+kind: LLMInferenceService
+metadata:
+  name: cache-aware
+spec:
+  model:
+    uri: hf://Qwen/Qwen3-0.6B
+    name: Qwen/Qwen3-0.6B
+  replicas: 2
+  router:
+    scheduler:
+      template:
+        imagePullSecrets:
+        - name: rhai-pull-secret
+        containers:
+        - name: main
+      config:
+        inline:
+          apiVersion: llm-d.ai/v1
+          kind: EndpointPickerConfig
+          plugins:
+            - type: token-producer
+            - type: precise-prefix-cache-producer
+              parameters:
+                tokenProcessorConfig:
+                  blockSizeTokens: 16
+                kvEventsConfig:
+                  zmqEndpoint: "tcp://*:5557"
+                  discoverPods: false
+                indexerConfig:
+                  kvBlockIndexConfig:
+                    enableMetrics: true
+                    metricsLoggingInterval: 60000000000
+            - type: prefix-cache-scorer
+              parameters:
+                prefixMatchInfoProducerName: precise-prefix-cache-producer
+            - type: queue-scorer
+            - type: kv-cache-utilization-scorer
+          schedulingProfiles:
+            - name: default
+              plugins:
+                - pluginRef: queue-scorer
+                  weight: 2
+                - pluginRef: kv-cache-utilization-scorer
+                  weight: 2
+                - pluginRef: prefix-cache-scorer
+                  weight: 3
+    route: {}
+    gateway: {}
+  template:
+    imagePullSecrets:
+    - name: rhai-pull-secret
+    containers:
+      - name: main
+        env:
+          - name: VLLM_ADDITIONAL_ARGS
+            value: "--prefix-caching-hash-algo sha256_cbor --block-size 16 --kv-events-config '{\"enable_kv_cache_events\":true,\"publisher\":\"zmq\",\"endpoint\":\"tcp://{{ ChildName .ObjectMeta.Name `-epp-service` }}:5557\",\"topic\":\"kv@${POD_IP}@Qwen/Qwen3-0.6B\"}'"
+          - name: POD_IP
+            valueFrom:
+              fieldRef:
+                apiVersion: v1
+                fieldPath: status.podIP
+          - name: PYTHONHASHSEED
+            value: "42"
+        resources:
+          limits:
+            cpu: '4'
+            memory: 32Gi
+            nvidia.com/gpu: "1"
+          requests:
+            cpu: '2'
+            memory: 16Gi
+            nvidia.com/gpu: "1"
+        livenessProbe:
+          httpGet:
+            path: /health
+            port: 8000
+            scheme: HTTPS
+          initialDelaySeconds: 120
+          periodSeconds: 30
+          timeoutSeconds: 30
+          failureThreshold: 5</codeblock><p>where:</p><ul><li><codeph>spec.replicas</codeph>: Specifies the number of model server replicas. Prefix cache-aware routing requires at least 2 replicas to demonstrate routing benefits.</li><li><codeph>spec.router.scheduler.config.inline</codeph>: Specifies an inline <codeph>EndpointPickerConfig</codeph> resource that configures the EPP scheduling plugins and profiles.</li><li><codeph>token-producer</codeph>: Tokenizes requests, including multimodal features. Declare <codeph>token-producer</codeph> without parameters; the controller injects the tokenizer Service URL and model name. Set both only when using your own tokenizer.</li><li><codeph>precise-prefix-cache-producer</codeph>: Specifies the plugin that tracks KV cache block state across replicas by consuming cache events published by vLLM over ZMQ.</li><li><codeph>prefix-cache-scorer</codeph>: Specifies the plugin that scores replicas based on how much of the request's prompt prefix is already cached in each replica's KV cache.</li><li><codeph>schedulingProfiles</codeph>: Specifies the scoring weights for each plugin. In this example, <codeph>prefix-cache-scorer</codeph> has a weight of 3, while <codeph>queue-scorer</codeph> and <codeph>kv-cache-utilization-scorer</codeph> each have a weight of 2.</li><li><codeph>VLLM_ADDITIONAL_ARGS</codeph>: Specifies additional vLLM command-line arguments. The <codeph>--prefix-caching-hash-algo</codeph>, <codeph>--block-size</codeph>, and <codeph>--kv-events-config</codeph> flags enable prefix caching and KV cache event publishing.</li><li><codeph>PYTHONHASHSEED</codeph>: Specifies a fixed Python hash seed to ensure consistent prefix hashing across replicas.</li></ul><p>To apply this configuration and verify that the service is running, follow the procedure in <xref href="../optimize/configuring-scheduler-inline.dita" id="G_PEER_1" scope="peer">Configure scheduler inline in LLMInferenceService</xref>: create or edit the <codeph>LLMInferenceService</codeph> YAML with the <codeph>router.scheduler.config.inline</codeph> section shown above, apply it with <codeph>oc apply</codeph>, and wait for the service to reach the <codeph>Ready</codeph> state.</p></section><section id="multimodal-content-technology-preview"><title>Multimodal content (Technology Preview)</title><p>No separate plugin, parameter, or CR field is required to route multimodal content: the same <codeph>precise-prefix-cache-producer</codeph> and <codeph>prefix-cache-scorer</codeph> plugins shown above already extend to images, audio, and video once your vLLM backend supports it. The producer computes block keys for multimodal content the same way vLLM does, using the vLLM render backend to obtain the same token expansions vLLM uses to compute its own KV-cache block hashes, so a cache hit the EPP predicts matches a cache hit vLLM actually has. The scorer ranks endpoints using the matched block count from the combined text-and-multimodal block index. A multimodal item that spans many blocks contributes one matched block per block, so it can dominate the match ratio; the scorer does not apply a separate multimodal match term. Multimodal match attribution is recorded for metrics and traces.</p><note type="important"><p>Technology Preview</p><p>Multimodal-aware prefix cache routing is a Technology Preview feature. Technology Preview features are not supported with Red Hat production service level agreements (SLAs) and might not be functionally complete. Red Hat does not recommend using Technology Preview features in production. For more information, see <xref format="html" href="https://access.redhat.com/support/offerings/techpreview" scope="external">Technology Preview Features Support Scope</xref>.</p></note><p>Use cases for repeated multimodal content include:</p><ul><li><b>Financial document processing</b>: Applications that repeatedly reference the same template images, forms, or letterhead across many inference requests.</li><li><b>Medical imaging</b>: Workloads that use standard scan formats or reference images across a large volume of diagnostic requests.</li><li><b>Video analysis</b>: Applications that analyze common frames or reference clips repeated across requests.</li></ul><p>Known limitations of this Technology Preview:</p><ul><li>Requires an llm-d router and a vLLM backend that both support this extension, including vLLM render-backend token expansion for the modalities you use. Image support is confirmed; audio and video depend on the vLLM render backend providing the same token-expansion parity.</li><li>vLLM hashes multimodal content to compute cache keys using the <codeph>VLLM_MM_HASHER_ALGORITHM</codeph> environment variable, which defaults to <codeph>blake3</codeph>. This default is not FIPS 140-3 compliant. For FIPS-compliant deployments, set <codeph>VLLM_MM_HASHER_ALGORITHM</codeph> to <codeph>sha256</codeph> or <codeph>sha512</codeph> on the model-serving pods.</li><li>Per-modality predicted hit rates are available through the <codeph>modality</codeph> label. Per-modality delivered rates and adoption telemetry are planned as a follow-on and are not part of this Technology Preview, because the delivered <codeph>llm_d_epp_request_cached_tokens</codeph>/<codeph>llm_d_epp_request_input_tokens</codeph> pair has no <codeph>modality</codeph> label.</li></ul></section><section id="mixed-fleets"><title>Mixed fleets</title><p>A fleet can mix pods that have already cached a given piece of multimodal content with pods that have not, or pods serving text-only traffic, without separate configuration or pod labeling. The precise prefix-cache producer records matched multimodal blocks for every candidate pod the same way, whether or not that pod has processed multimodal content. A pod that has not cached a piece of multimodal content, including a text-only pod, simply records a zero count for it, which is equivalent to holding no multimodal cache affinity for that request: the pod competes for the request on its text cache affinity and load alone. Multimodal requests preferentially route to pods that hold the matching blocks when such pods are available and not overloaded; a multimodal request can still route elsewhere when no such pod is available or cache-optimal, and it is served without the cache benefit. Text-only requests route and score normally on every pod in the fleet.</p><p>The KV event pipeline that reports cache state to the scheduler uses optional fields to carry multimodal block information, so a pod that does not populate those fields behaves as it did before multimodal-aware routing was introduced.</p></section><section id="load-balancing-and-scorer-weights"><title>Load balancing and scorer weights</title><p>The scheduler balances cache affinity, for both text and multimodal content, against pod load using the same <codeph>prefix-cache-scorer</codeph> and <codeph>queue-scorer</codeph> weights shown in the CR example above; multimodal-aware routing does not add a separate scorer to tune. Increasing <codeph>prefix-cache-scorer</codeph>'s weight relative to <codeph>queue-scorer</codeph> and <codeph>kv-cache-utilization-scorer</codeph> prioritizes cache affinity over even load distribution, at the risk of concentrating load on cache-optimal pods; increasing the load-based scorer weights does the opposite. Because a multimodal block match is weighted by KV footprint, a workload with significant multimodal content repetition is more sensitive to this weight than an equivalent text-only workload. Changing these weights affects both text and multimodal cache hit rates and load distribution together, so verify the effect with test traffic before applying a change broadly.</p><p>Expect the multimodal cache hit rate to decrease under high load compared to a lightly loaded fleet: this is expected scheduler behavior as it balances cache affinity against pod load, not a malfunction. When sizing a fleet for a multimodal workload with significant content repetition, a larger fleet lowers average queue depth and sustains a higher cache hit rate, while a smaller fleet trades cache hit rate for cost.</p></section><section id="request-body-size-for-inline-multimodal-content"><title>Request body size for inline multimodal content</title><p>Inline base64-encoded media, such as images submitted as data URLs, increases request body size by about 33% over the original binary size. Without a sufficient body-size limit on the Envoy filter chain in front of the llm-d data plane, large inline images are rejected with an HTTP 413 (Request Entity Too Large) error before they reach the model. Calculate the required limit as the largest expected media size multiplied by 1.33, plus a buffer for message overhead; for example, a 10 MB image requires approximately 15.3 MB (15,300,000 bytes) with a 2 MB buffer. This body-size limit is Envoy's Buffer HTTP filter field (<codeph>max_request_bytes</codeph>), applied by the Gateway or EnvoyFilter resource in front of llm-d, not configuration owned by the <codeph>llm-d-router</codeph> component itself; confirm which resource in your deployment applies it. Alternatively, use URL-referenced media instead of inline base64 to avoid the body-size limit, where your environment allows outbound fetches.</p></section></refbody></reference>

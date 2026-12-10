@@ -1,0 +1,9 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<!DOCTYPE map PUBLIC "-//OASIS//DTD DITA Map//EN" "map.dtd">
+<map id="installing-the-openshift-ai-operator-map">
+  <title>Install the Red Hat OpenShift AI Operator</title>
+  <topicref chunk="to-content" href="installing-the-openshift-ai-operator.md" format="markdown">
+    <topicref href="installing-the-openshift-ai-operator-using-cli.md" toc="no" type="task" format="markdown"/>
+    <topicref href="installing-the-openshift-ai-operator-using-web-console.md" toc="no" type="task" format="markdown"/>
+  </topicref>
+</map>

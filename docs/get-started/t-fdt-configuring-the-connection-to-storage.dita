@@ -1,0 +1,108 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<!DOCTYPE task PUBLIC "-//OASIS//DTD DITA Task//EN" "task.dtd">
+<task id="t-fdt-configuring-the-connection-to-storage">
+  <title>Configure storage connections</title>
+  <shortdesc>In node 2, the notebook uploads the model to the S3 storage bucket. You must set the S3 storage bucket keys by using the secret created by the <codeph>My Storage</codeph> connection that you set up in <xref href="t-fdt-storing-data-with-connections.md#t-fdt-storing-data-with-connections" format="markdown">Configure storage credentials</xref>.</shortdesc>
+  <taskbody>
+    <prereq>
+      <ul>
+        <li>You created the <codeph>My Storage</codeph> connection, as described in <xref href="t-fdt-storing-data-with-connections.md#t-fdt-storing-data-with-connections" format="markdown">Configure storage credentials</xref>.</li>
+        <li>You set the <codeph>models/fraud/1/model.onnx</codeph> file as the output file for both nodes in your pipeline, as described in
+<xref href="t-fdt-creating-and-storing-the-onnx-output-file.md#t-fdt-creating-and-storing-the-onnx-output-file" format="markdown">Creating output files</xref>.</li>
+      </ul>
+    </prereq>
+    <context>
+      <p>You can use this secret in your pipeline nodes without having to save the information in your pipeline code. This is important, for example, if you want to save your pipelines - without any secret keys - to source control.</p>
+      <p>The name of the secret is <codeph>my-storage</codeph>.</p>
+      <note type="note">
+        <p>If you named your connection something other than <codeph>My Storage</codeph>, you can obtain the secret name in the OpenShift AI dashboard by hovering over the help (?) icon in the <b>Connections</b> tab.</p>
+        <image href="../images/t-fdt-dsp-dc-secret-name.png" placement="break" width="400">
+          <alt>My Storage Secret Name</alt>
+        </image>
+      </note>
+      <p>The <codeph>my-storage</codeph> secret includes the following fields:</p>
+      <ul>
+        <li>
+          <codeph>AWS_ACCESS_KEY_ID</codeph>
+        </li>
+        <li>
+          <codeph>AWS_DEFAULT_REGION</codeph>
+        </li>
+        <li>
+          <codeph>AWS_S3_BUCKET</codeph>
+        </li>
+        <li>
+          <codeph>AWS_S3_ENDPOINT</codeph>
+        </li>
+        <li>
+          <codeph>AWS_SECRET_ACCESS_KEY</codeph>
+        </li>
+      </ul>
+      <p>You must set the secret name and key for each of these fields.</p>
+    </context>
+    <steps>
+      <step>
+        <cmd>Remove any pre-filled environment variables.
+</cmd>
+        <substeps>
+          <substep>
+            <cmd>Select node 2, and then select the <b>Node Properties</b> tab.
+</cmd>
+            <info>
+              <p>Under <b>Additional Properties</b>, note that some environment variables have been pre-filled. The pipeline editor inferred that you need them from the notebook code.</p>
+              <p>Because you do not want to save the value in your pipelines, remove all of these environment variables.</p>
+            </info>
+          </substep>
+          <substep>
+            <cmd>Click <b>Remove</b> for each of the pre-filled environment variables.
+<image href="../images/t-fdt-wb-pipeline-node-remove-env-var.png" placement="break"><alt>Remove Env Var</alt></image></cmd>
+          </substep>
+        </substeps>
+      </step>
+      <step>
+        <cmd>Add the S3 bucket and keys by using the Kubernetes secret.
+</cmd>
+        <substeps>
+          <substep>
+            <cmd>Under <b>Kubernetes Secrets</b>, click <b>Add</b>.
+<image href="../images/t-fdt-wb-pipeline-add-kube-secret.png" placement="break"><alt>Add Kubernetes Secret</alt></image></cmd>
+          </substep>
+          <substep>
+            <cmd>Enter the following values and then click <b>Add</b>.
+</cmd>
+            <info>
+              <ul>
+                <li><b>Environment Variable</b>: <codeph>AWS_ACCESS_KEY_ID</codeph><ul><li><b>Secret Name</b>: <codeph>my-storage</codeph></li><li><b>Secret Key</b>: <codeph>AWS_ACCESS_KEY_ID</codeph><image href="../images/t-fdt-wb-pipeline-kube-secret-form.png" placement="break" width="400"><alt>Secret Form</alt></image></li></ul></li>
+              </ul>
+            </info>
+          </substep>
+        </substeps>
+      </step>
+      <step>
+        <cmd>Repeat Step 2 for each of the following Kubernetes secrets:
+</cmd>
+        <info>
+          <ul>
+            <li><b>Environment Variable</b>: <codeph>AWS_SECRET_ACCESS_KEY</codeph><ul><li><b>Secret Name</b>: <codeph>my-storage</codeph></li><li><b>Secret Key</b>: <codeph>AWS_SECRET_ACCESS_KEY</codeph></li></ul></li>
+            <li><b>Environment Variable</b>: <codeph>AWS_S3_ENDPOINT</codeph><ul><li><b>Secret Name</b>: <codeph>my-storage</codeph></li><li><b>Secret Key</b>: <codeph>AWS_S3_ENDPOINT</codeph></li></ul></li>
+            <li><b>Environment Variable</b>: <codeph>AWS_DEFAULT_REGION</codeph><ul><li><b>Secret Name</b>: <codeph>my-storage</codeph></li><li><b>Secret Key</b>: <codeph>AWS_DEFAULT_REGION</codeph></li></ul></li>
+            <li><b>Environment Variable</b>: <codeph>AWS_S3_BUCKET</codeph><ul><li><b>Secret Name</b>: <codeph>my-storage</codeph></li><li><b>Secret Key</b>: <codeph>AWS_S3_BUCKET</codeph></li></ul></li>
+          </ul>
+        </info>
+      </step>
+      <step>
+        <cmd>Select <b>File</b> → <b>Save Pipeline As</b> to save and rename the pipeline. For example, rename it to <codeph>My Train Save.pipeline</codeph>.</cmd>
+      </step>
+    </steps>
+    <result>
+      <ul>
+        <li>In the <b>Node Properties</b> tab for node 2, the <b>Kubernetes Secrets</b> section lists all five environment variables configured with the <codeph>my-storage</codeph> secret.</li>
+      </ul>
+    </result>
+    <postreq>
+      <p>
+        <xref href="t-fdt-running-your-pipeline.md#t-fdt-running-your-pipeline" format="markdown">Run your pipeline</xref>
+      </p>
+    </postreq>
+  </taskbody>
+</task>

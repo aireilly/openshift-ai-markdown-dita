@@ -1,0 +1,14 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<!DOCTYPE map PUBLIC "-//OASIS//DTD DITA Map//EN" "map.dtd">
+<map id="administer-manage-platform-operations">
+  <title>Manage platform operations</title>
+  <topicref href="rhoai-3-administer-manage-platform-operations.md" locktitle="yes" navtitle="Manage platform operations" format="markdown">
+    <mapref format="ditamap" href="managing-applications-that-show-in-the-dashboard-jobmap.ditamap" type="map"/>
+    <mapref format="ditamap" href="customizing-component-deployment-resources-jobmap.ditamap" type="map"/>
+    <mapref format="ditamap" href="managing-basic-workbenches-jobmap.ditamap" type="map"/>
+    <mapref format="ditamap" href="managing-workloads-with-kueue-jobmap.ditamap" type="map"/>
+    <mapref format="ditamap" href="managing-distributed-workloads-jobmap.ditamap" type="map"/>
+    <mapref format="ditamap" href="allocate-resources-jobmap.ditamap" type="map"/>
+    <mapref format="ditamap" href="backing-up-data-jobmap.ditamap" type="map"/>
+  </topicref>
+</map>

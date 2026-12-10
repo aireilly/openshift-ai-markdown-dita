@@ -1,0 +1,60 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<!DOCTYPE reference PUBLIC "-//OASIS//DTD DITA Reference//EN" "reference.dtd">
+<reference id="GUID-a2da484a-344f-4441-98bd-ca90dcb2d928">
+  <title>Anthropic Messages API troubleshooting for Distributed Inference with llm-d</title>
+  <shortdesc>Use the failing layer to diagnose Anthropic Messages API requests on a Distributed Inference with llm-d deployment.</shortdesc>
+  <refbody>
+    <section id="messages-api-troubleshooting-overview">
+      <p>Start with the request path and test each layer in order: client, HTTPRoute, Distributed Inference with llm-d gateway, EPP, routing sidecar, vLLM, model chat template, and response stream.</p>
+      <p>First record whether the deployment runs on Red Hat OpenShift AI, Red Hat AI Inference on OpenShift, or Red Hat AI Inference on managed Kubernetes. The authentication policy, gateway address, CLI commands, monitoring resources, and route path can differ by environment.</p>
+    </section>
+    <section id="messages-api-symptoms">
+      <title>Common symptoms</title>
+      <dl>
+        <dlentry>
+          <dt>The client cannot construct or send the request</dt>
+          <dd>Confirm the base URL ends with <codeph>/v1/messages</codeph>, the <codeph>Authorization</codeph> and <codeph>Content-Type</codeph> headers are present, the request uses the selected stream mode, and the client can parse the response mode qualified by the support matrix.</dd>
+        </dlentry>
+        <dlentry>
+          <dt>404 Not Found</dt>
+          <dd>Confirm that the client uses <codeph>/v1/messages</codeph>, the HTTPRoute exposes that path, and the selected gateway forwards the request to the Distributed Inference with llm-d deployment.</dd>
+        </dlentry>
+        <dlentry>
+          <dt>401 Unauthorized</dt>
+          <dd>Confirm that the credential is present, unexpired, and authorized for the inference service. Test the route with an intentionally missing credential only in a controlled environment to distinguish authentication from routing errors.</dd>
+          <dd>On Red Hat OpenShift AI, check the Red Hat Connectivity Link configuration and the <codeph>security.opendatahub.io/enable-auth</codeph> annotation.</dd>
+        </dlentry>
+        <dlentry>
+          <dt>400 Bad Request</dt>
+          <dd>Inspect the request for Anthropic Messages API fields. Do not send an OpenAI Chat Completions body to the native Messages API endpoint.</dd>
+        </dlentry>
+        <dlentry>
+          <dt>The model returns text instead of a tool-use block</dt>
+          <dd>Verify the model chat template, vLLM tool-call parser, tool definitions, and tool-choice configuration. Confirm that the selected model appears in the supported matrix.</dd>
+        </dlentry>
+        <dlentry>
+          <dt>Streaming stops early or contains malformed events</dt>
+          <dd>Repeat the request with <codeph>stream</codeph> set to <codeph>false</codeph>. If the non-streaming request succeeds, inspect the HTTPRoute, gateway, sidecar, and client handling of the event sequence qualified for the selected product build.</dd>
+        </dlentry>
+        <dlentry>
+          <dt>Requests fail only with a disaggregated deployment</dt>
+          <dd>Check EPP request parsing, prefill and decode routing, sidecar logs, and the HTTPRoute target. Compare the same request against an aggregated deployment when that topology is available.</dd>
+        </dlentry>
+        <dlentry>
+          <dt>The request works on one product build but not another</dt>
+          <dd>Compare the Red Hat OpenShift AI and Red Hat AI Inference image identifiers, vLLM version, router and EPP versions, model, chat template, tokenizer path, HTTPRoute, and authentication policy. Do not attribute the difference to the API protocol until the component provenance is identical or the differing component is identified.</dd>
+        </dlentry>
+        <dlentry>
+          <dt>Repeated prompts do not use the expected prefix cache</dt>
+          <dd>Only for a matrix-qualified build, compare the rendered prompt and cache key for both requests. Confirm the model tokenizer path and record the product release limitation before treating cache behavior as supported.</dd>
+        </dlentry>
+      </dl>
+    </section>
+    <section id="messages-api-diagnostics">
+      <title>Collect diagnostics</title>
+      <p>Record the product and platform, endpoint path, HTTP status, request mode, model name, topology, vLLM image, Distributed Inference router and EPP images, gateway and HTTPRoute names, authentication policy, and the first failing component.</p>
+      <p>On Red Hat OpenShift AI, check the <codeph>LLMInferenceService</codeph> status and the Red Hat Connectivity Link authentication configuration.</p>
+      <p>Do not include bearer tokens or complete prompt content in a support bundle.</p>
+    </section>
+  </refbody>
+</reference>

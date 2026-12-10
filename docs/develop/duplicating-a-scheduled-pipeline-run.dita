@@ -1,0 +1,109 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<!DOCTYPE task PUBLIC "-//OASIS//DTD DITA Task//EN" "task.dtd">
+<task id="duplicating-a-scheduled-pipeline-run">
+  <title>Duplicate a scheduled pipeline run</title>
+  <shortdesc>To make it easier to schedule runs to execute as part of your pipeline experiment, you can duplicate existing scheduled runs.</shortdesc>
+  <taskbody>
+    <prereq>
+      <ul>
+        <li>You have logged in to Red Hat OpenShift AI.</li>
+        <li>You have previously created a project that is available and contains a configured pipeline server.</li>
+        <li>You have imported a pipeline to an active pipeline server.</li>
+        <li>A scheduled run is available to duplicate on the <b>Schedules</b> tab on the <b>Runs</b> page.</li>
+      </ul>
+    </prereq>
+    <steps>
+      <step>
+        <cmd>To go to the <b>Schedules</b> tab for a run, perform one of the following sets of actions:
+</cmd>
+        <info>
+          <div>
+            <ul>
+              <li>
+                <b>To select a run from an experiment</b>
+                <ol>
+                  <li>From the OpenShift AI dashboard, click <b>Develop &amp; train</b> → <b>Experiments</b>.</li>
+                  <li>On the <b>Experiments</b> page, from the <b>Project</b> drop-down list, select the project that contains the pipeline experiment for the run that you want to duplicate.</li>
+                  <li>From the list of pipeline experiments, click the experiment that contains the run that you want to duplicate.</li>
+                  <li>Click the <b>Schedules</b> tab.</li>
+                </ol>
+              </li>
+              <li>
+                <b>To select any run</b>
+                <ol>
+                  <li>From the OpenShift AI dashboard, click <b>Develop &amp; train</b> → <b>Pipelines</b> → <b>Runs</b>.</li>
+                  <li>On the <b>Runs</b> page, from the <b>Project</b> drop-down list, select the project that contains the run that you want to schedule.</li>
+                  <li>Click the <b>Schedules</b> tab.</li>
+                </ol>
+              </li>
+            </ul>
+          </div>
+        </info>
+      </step>
+      <step>
+        <cmd>Click the action menu (<b>⋮</b>) beside the run that you want to duplicate, and then click <b>Duplicate</b>.</cmd>
+      </step>
+      <step>
+        <cmd>On the <b>Duplicate schedule</b> page, configure the duplicate run:
+</cmd>
+        <substeps>
+          <substep>
+            <cmd>From the <b>Experiment</b> list, select a pipeline experiment to contain the duplicate run. Alternatively, to create a new pipeline experiment, click <b>Create new experiment</b>, and then complete the relevant fields in the <b>Create experiment</b> dialog.</cmd>
+          </substep>
+          <substep>
+            <cmd>In the <b>Name</b> field, enter a name for the duplicate run.</cmd>
+          </substep>
+          <substep>
+            <cmd>In the <b>Description</b> field, enter a description for the duplicate run.</cmd>
+          </substep>
+          <substep>
+            <cmd>From the <b>Trigger type</b> list, select one of the following options:
+</cmd>
+            <info>
+              <ul>
+                <li>Select <b>Periodic</b> to specify an execution frequency. In the <b>Run every</b> field, enter a number, and select an execution frequency from the list.</li>
+                <li>Select <b>Cron</b> to specify the execution schedule in <codeph>cron</codeph> format in the <b>Cron string</b> field. This creates a cron job to execute the run. Click the <b>Copy</b> button (<image href="../images/osd-copy.png" placement="inline"><alt>osd copy</alt></image>) to copy the cron job schedule to the clipboard. The field furthest to the left represents seconds. For more information about scheduling tasks using the supported <codeph>cron</codeph> format, see <xref format="html" href="https://pkg.go.dev/github.com/robfig/cron#hdr-CRON_Expression_Format" scope="external">Cron Expression Format</xref>.</li>
+              </ul>
+            </info>
+          </substep>
+          <substep>
+            <cmd>For <b>Maximum concurrent runs</b>, specify the number of runs that can execute concurrently, from a range of one to ten.</cmd>
+          </substep>
+          <substep>
+            <cmd>For <b>Start date</b>, specify a start date for the duplicate run. Select a start date using the calendar, and the start time from the list of times.</cmd>
+          </substep>
+          <substep>
+            <cmd>For <b>End date</b>, specify an end date for the duplicate run. Select an end date using the calendar, and the end time from the list of times.</cmd>
+          </substep>
+          <substep>
+            <cmd>For <b>Catch up</b>, enable or disable catch up runs. You can use catch up runs to ensure your pipeline runs do not permanently fall behind schedule when they are paused. For example, if you re-enable a paused recurring run, the run scheduler backfills each missed run interval.</cmd>
+          </substep>
+          <substep>
+            <cmd>From the <b>Pipeline</b> list, select the pipeline that you want to create a duplicate run for. Alternatively, to create a new pipeline, click <b>Create new pipeline</b>, and then complete the relevant fields in the <b>Import pipeline</b> dialog.</cmd>
+          </substep>
+          <substep>
+            <cmd>For <b>Pipeline version</b>, select one of the following options:
+</cmd>
+            <info>
+              <ul>
+                <li>Select <b>Always use the latest pipeline version</b> so that each recurring run automatically uses the most recent pipeline version.</li>
+                <li>Select <b>Use fixed version</b>, then select a specific pipeline version for all recurring runs. Alternatively, to upload a new version, click <b>Upload new version</b>, and then complete the relevant fields in the <b>Upload new version</b> dialog.</li>
+              </ul>
+            </info>
+          </substep>
+          <substep>
+            <cmd>Configure input parameters for the run by selecting parameters from the list.</cmd>
+          </substep>
+          <substep>
+            <cmd>Click <b>Schedule run</b>.</cmd>
+          </substep>
+        </substeps>
+      </step>
+    </steps>
+    <result>
+      <ul>
+        <li>The pipeline run that you duplicated is displayed on the <b>Schedules</b> tab on the <b>Runs</b> page for the pipeline experiment.</li>
+      </ul>
+    </result>
+  </taskbody>
+</task>

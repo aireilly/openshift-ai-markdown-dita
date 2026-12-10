@@ -1,0 +1,10 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<!DOCTYPE map PUBLIC "-//OASIS//DTD DITA Map//EN" "map.dtd">
+<map id="batch-inference-overview_batch-inference-overview">
+  <title>Batch inference overview</title>
+  <topicref chunk="to-content" href="batch-inference-overview.md" locktitle="yes" navtitle="Batch inference overview" format="markdown">
+    <topicref href="llmd-batch-inference-overview.md" locktitle="yes" navtitle="Batch inference for Distributed Inference with llm-d" toc="no" type="concept" format="markdown"/>
+    <topicref href="batch-inference-architecture-overview.md" locktitle="yes" navtitle="Batch inference installation architecture" type="concept" format="markdown"/>
+    <topicref href="batch-inference-transport-variants.md" locktitle="yes" navtitle="Choosing an async transport for batch inference" type="concept" format="markdown"/>
+  </topicref>
+</map>

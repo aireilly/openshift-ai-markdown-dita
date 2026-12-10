@@ -1,0 +1,10 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<!DOCTYPE map PUBLIC "-//OASIS//DTD DITA Map//EN" "map.dtd">
+<map id="managing-custom-training-images">
+  <title>Select a base training image</title>
+  <topicref chunk="to-content" href="managing-custom-training-images.md" locktitle="yes" navtitle="Select a base training image" format="markdown">
+    <topicref href="about-base-training-images.md" locktitle="yes" navtitle="Available base training images" toc="no" type="concept" format="markdown"/>
+    <topicref href="creating-a-custom-training-image.md" locktitle="yes" navtitle="Create a custom training image" toc="no" type="task" format="markdown"/>
+    <topicref href="pushing-an-image-to-the-integrated-openshift-image-registry.md" locktitle="yes" navtitle="Make your custom training image available to others" toc="no" type="task" format="markdown"/>
+  </topicref>
+</map>

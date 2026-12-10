@@ -1,0 +1,32 @@
+---
+$schema: urn:oasis:names:tc:dita:xsd:task.xsd
+---
+
+# Test the model API {#t-fdt-testing-the-model-api}
+
+After you deploy the model, you can test its API endpoints.
+
+## Procedure
+
+1.  In the OpenShift AI dashboard, navigate to the project details page and click the **Deployments** tab.
+
+2.  Take note of the model’s Inference endpoint URL. You need this information when you test the model API.
+
+    If the **Inference endpoint** field has an **Internal endpoint details** link, click the link to open a text box that shows the URL details, and then take note of the **restUrl** value.
+
+    ![Model inference endpoint](../images/t-fdt-ds-project-model-inference-endpoint.png)
+
+    **NOTE:** When you test the model API from inside a workbench, you might need to edit the endpoint to specify `8888` for the port, depending on the configuration of your RHOAI installation. For example:
+
+    [`http://fraud-predictor.fraud-detection.svc.cluster.local:8888`](http://fraud-predictor.fraud-detection.svc.cluster.local:8888)
+
+3.  Return to the JupyterLab environment and try out your new endpoint.
+
+    Follow the directions in `3_rest_requests.ipynb` to try a REST API call.
+
+
+## Next steps
+
+\(Optional\) [Understand pipeline automation](t-fdt-automating-workflows-with-pipelines.md)
+
+\(Optional\) [Run a pipeline generated from Python code](t-fdt-running-a-pipeline-generated-from-python-code.md)

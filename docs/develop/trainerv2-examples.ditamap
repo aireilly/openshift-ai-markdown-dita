@@ -1,0 +1,8 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<!DOCTYPE map PUBLIC "-//OASIS//DTD DITA Map//EN" "map.dtd">
+<map id="trainerv2-examples">
+  <title>Trainer v2 examples</title>
+  <topicref chunk="to-content" href="trainerv2-examples.md" locktitle="yes" navtitle="Trainer v2 examples" format="markdown">
+    <topicref href="example-kubeflow-trainer-trainjob-resources.md" locktitle="yes" navtitle="Example Kubeflow Trainer TrainJob resources" toc="no" type="concept" format="markdown"/>
+  </topicref>
+</map>

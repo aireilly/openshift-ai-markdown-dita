@@ -1,0 +1,290 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<!DOCTYPE reference PUBLIC "-//OASIS//DTD DITA Reference//EN" "reference.dtd">
+<reference id="default-workbench-images">
+  <title>Default workbench images</title>
+  <shortdesc>Red Hat OpenShift AI includes a set of pre-installed workbench images that are ready to use after installation or upgrade.</shortdesc>
+  <refbody>
+    <section id="minimal-images-customization">
+      <title>Minimal images and customization</title>
+      <p>Red Hat OpenShift AI 3.6 introduces two minimal workbench images designed for flexibility and customization.
+      These images contain only essential tools and libraries, allowing you to install the specific packages your project requires.</p>
+      <p>If the preinstalled packages that are provided in workbench images are not sufficient for your use case, you have the following options:</p>
+      <ul>
+        <li>Install additional libraries after launching a workbench using pip or uv.
+        This option is good for quick exploration and prototyping.
+        However, your changes are not persistent when the workbench restarts.</li>
+        <li>Create a custom image that includes the additional libraries or packages.
+        For more information, see <i>Creating custom workbench images</i>.</li>
+      </ul>
+      <note type="important">
+        <p>Each workbench image denoted with (Technology Preview) in this table is a Technology Preview feature only.
+        Technology Preview features are not supported with Red Hat production service level agreements (SLAs) and might not be functionally complete.
+        Red Hat does not recommend using them in production.
+        These features provide early access to upcoming product features, enabling customers to test functionality and provide feedback during the development process.</p>
+        <p>For more information about the support scope of Red Hat Technology Preview features, see <xref format="html" href="https://access.redhat.com/support/offerings/techpreview/" scope="external">Technology Preview Features Support Scope</xref>.</p>
+      </note>
+      <note>
+        <p>Images marked as <b>Deprecated</b> in this table no longer receive security patches or bug fixes and will be removed from the UI in Red Hat OpenShift AI 3.7.
+        Existing workbenches using deprecated images continue to run, but new workbench creation will be blocked in version 3.7.
+        For migration guidance, see <i>Migrate from deprecated workbench images</i>.</p>
+      </note>
+    </section>
+    <section id="workbench-image-table">
+      <table>
+        <title>Default workbench images</title>
+        <tgroup cols="3">
+          <colspec colname="col_1" colwidth="20*"/>
+          <colspec colname="col_2" colwidth="70*"/>
+          <colspec colname="col_3" colwidth="10*"/>
+          <thead>
+            <row>
+              <entry>Image name</entry>
+              <entry>Description</entry>
+              <entry>Status</entry>
+            </row>
+          </thead>
+          <tbody>
+            <row>
+              <entry>
+                <p>Jupyter CPU universal</p>
+              </entry>
+              <entry>
+                <p>A minimal dual-mode image that serves as both an interactive JupyterLab workbench and an Elyra pipeline runtime.
+                This image includes JupyterLab, Elyra, Kale, and the full JupyterLab extension set, but contains no data science framework libraries.
+                You can install only the packages your project requires using pip or uv at runtime, or build a custom image with pre-installed packages.
+                Available on all four CPU architectures: x86_64, aarch64, ppc64le, and s390x.</p>
+              </entry>
+              <entry>
+                <p><b>Supported</b></p>
+              </entry>
+            </row>
+            <row>
+              <entry>
+                <p>Code Server CPU</p>
+              </entry>
+              <entry>
+                <p>A minimal VS Code-based development environment with Python 3.12, terminal tooling, and no data science packages.
+                This image provides a browser-based Visual Studio Code interface with the Python and Jupyter extensions pre-installed.
+                You can customize the environment by installing additional Python packages at runtime or building a custom image.
+                Elyra-based pipelines are not available with Code Server CPU.
+                Available on all four CPU architectures: x86_64, aarch64, ppc64le, and s390x.</p>
+              </entry>
+              <entry>
+                <p><b>Supported</b></p>
+              </entry>
+            </row>
+            <row>
+              <entry>
+                <p>CUDA</p>
+              </entry>
+              <entry>
+                <p>If you are working with compute-intensive data science models that require GPU support, use the Compute Unified Device Architecture (CUDA) workbench image to gain access to the NVIDIA CUDA Toolkit.
+                Using this toolkit, you can optimize your work by using GPU-accelerated libraries and optimization tools.</p>
+              </entry>
+              <entry>
+                <p><b>Supported</b></p>
+              </entry>
+            </row>
+            <row>
+              <entry>
+                <p>Standard Data Science</p>
+              </entry>
+              <entry>
+                <p>Use the Standard Data Science workbench image for models that do not require TensorFlow or PyTorch.
+                This image contains commonly-used libraries to assist you in developing your machine learning models.</p>
+              </entry>
+              <entry>
+                <p><b>Supported</b></p>
+              </entry>
+            </row>
+            <row>
+              <entry>
+                <p>TensorFlow</p>
+              </entry>
+              <entry>
+                <p>TensorFlow is an open source platform for machine learning.
+                With TensorFlow, you can build, train, and deploy your machine learning models.
+                TensorFlow includes advanced data visualization features, such as computational graph visualizations.
+                You can also monitor and track the progress of your models.</p>
+              </entry>
+              <entry>
+                <p><b>Supported</b></p>
+              </entry>
+            </row>
+            <row>
+              <entry>
+                <p>PyTorch</p>
+              </entry>
+              <entry>
+                <p>PyTorch is an open source machine learning library optimized for deep learning.
+                If you are working with computer vision or natural language processing models, use the Pytorch workbench image.</p>
+              </entry>
+              <entry>
+                <p><b>Supported</b></p>
+              </entry>
+            </row>
+            <row>
+              <entry>
+                <p>Minimal Python</p>
+              </entry>
+              <entry>
+                <p>If you do not require advanced machine learning features, or additional resources for compute-intensive data science work, you can use the Minimal Python image to develop your models.</p>
+              </entry>
+              <entry>
+                <p><b>Supported</b></p>
+              </entry>
+            </row>
+            <row>
+              <entry>
+                <p>TrustyAI</p>
+              </entry>
+              <entry>
+                <p>Use the TrustyAI workbench image to enhance your data science work with model explainability, tracing, accountability, and runtime monitoring.
+                See the <i>TrustyAI Explainability repository</i> for example Jupyter notebooks.</p>
+              </entry>
+              <entry>
+                <p><b>Deprecated</b></p>
+              </entry>
+            </row>
+            <row>
+              <entry>
+                <p>ROCm</p>
+              </entry>
+              <entry>
+                <p>Use the ROCm workbench image to run AI and machine learning workloads on AMD GPUs in OpenShift AI.
+                It includes ROCm libraries and tools optimized for high-performance GPU acceleration, supporting custom AI workflows and data processing tasks.
+                Use this image integrating additional frameworks or dependencies tailored to your specific AI development needs.</p>
+              </entry>
+              <entry>
+                <p><b>Supported</b></p>
+              </entry>
+            </row>
+            <row>
+              <entry>
+                <p>ROCm-PyTorch</p>
+              </entry>
+              <entry>
+                <p>Use the ROCm-PyTorch workbench image to run PyTorch workloads on AMD GPUs in OpenShift AI.
+                It includes ROCm-accelerated PyTorch libraries, enabling efficient deep learning training, inference, and experimentation.
+                This image is designed for data scientists working with PyTorch-based workflows, offering integration with GPU scheduling.</p>
+              </entry>
+              <entry>
+                <p><b>Deprecated</b></p>
+              </entry>
+            </row>
+            <row>
+              <entry>
+                <p>ROCm-TensorFlow</p>
+              </entry>
+              <entry>
+                <p>Use the ROCm-TensorFlow workbench image to run TensorFlow workloads on AMD GPUs in OpenShift AI.
+                It includes ROCm-accelerated TensorFlow libraries to support high-performance deep learning model training and inference.
+                This image simplifies TensorFlow development on AMD GPUs and integrates with OpenShift AI for resource scaling and management.</p>
+              </entry>
+              <entry>
+                <p><b>Deprecated</b></p>
+              </entry>
+            </row>
+            <row>
+              <entry>
+                <p>Runtime PyTorch ROCm</p>
+              </entry>
+              <entry>
+                <p>Runtime image for PyTorch workloads on AMD GPUs.
+                This image is designed for pipeline runtime use with ROCm-accelerated PyTorch.</p>
+              </entry>
+              <entry>
+                <p><b>Deprecated</b></p>
+              </entry>
+            </row>
+            <row>
+              <entry>
+                <p>Runtime TensorFlow ROCm</p>
+              </entry>
+              <entry>
+                <p>Runtime image for TensorFlow workloads on AMD GPUs.
+                This image is designed for pipeline runtime use with ROCm-accelerated TensorFlow.</p>
+              </entry>
+              <entry>
+                <p><b>Deprecated</b></p>
+              </entry>
+            </row>
+            <row>
+              <entry>
+                <p>RStudio Server (Technology Preview)</p>
+              </entry>
+              <entry>
+                <p>Use the RStudio Server workbench image to access the RStudio IDE, an integrated development environment for R, a programming language for statistical computing and graphics.
+                For more information, see <i>the RStudio Server site</i>.</p>
+                <p>To use the <b>RStudio Server</b> workbench image, you must first build it by creating a secret and triggering the BuildConfig, and then enable it in the OpenShift AI UI by editing the <codeph>rstudio-rhel9</codeph> image stream.
+                For more information, see <i>Building the RStudio Server workbench images</i>.</p>
+                <note type="important">
+                  <p><b>Disclaimer:</b>
+Red Hat supports managing workbenches in OpenShift AI.
+However, Red Hat does not provide support for the RStudio software.
+RStudio Server is available through <i>the RStudio website</i> and is subject to RStudio licensing terms.
+Review the licensing terms before you use this sample workbench.</p>
+                </note>
+              </entry>
+              <entry>
+                <p><b>Supported</b></p>
+              </entry>
+            </row>
+            <row>
+              <entry>
+                <p>CUDA - RStudio Server (Technology Preview)</p>
+              </entry>
+              <entry>
+                <p>Use the CUDA - RStudio Server workbench image to access the RStudio IDE and NVIDIA CUDA Toolkit.
+                RStudio is an integrated development environment for R, a programming language for statistical computing and graphics.
+                With the NVIDIA CUDA toolkit, you can optimize your work using GPU-accelerated libraries and optimization tools.
+                For more information, see <i>the RStudio Server site</i>.</p>
+                <p>To use the <b>CUDA - RStudio Server</b> workbench image, you must first build it by creating a secret and triggering the BuildConfig, and then enable it in the OpenShift AI UI by editing the <codeph>cuda-rstudio-rhel9</codeph> image stream.
+                For more information, see <i>Building the RStudio Server workbench images</i>.</p>
+                <note type="important">
+                  <p><b>Disclaimer:</b>
+Red Hat supports managing workbenches in OpenShift AI.
+However, Red Hat does not provide support for the RStudio software.
+RStudio Server is available through <i>the RStudio website</i> and is subject to RStudio licensing terms.
+Review the licensing terms before you use this sample workbench.</p>
+                  <p>The <b>CUDA - RStudio Server</b> workbench image contains NVIDIA CUDA technology.
+CUDA licensing information is available at <i>the NVIDIA CUDA documentation site</i>.
+Review the licensing terms before you use this sample workbench.</p>
+                </note>
+              </entry>
+              <entry>
+                <p><b>Supported</b></p>
+              </entry>
+            </row>
+          </tbody>
+        </tgroup>
+      </table>
+    </section>
+  </refbody>
+  <related-links>
+    <link href="../configure/creating-custom-workbench-images-overview.md" format="markdown">
+      <linktext>Creating custom workbench images</linktext>
+    </link>
+    <link href="migrate-from-deprecated-images.md" format="markdown">
+      <linktext>Migrate from deprecated workbench images</linktext>
+    </link>
+    <link format="html" href="https://access.redhat.com/support/offerings/techpreview/" scope="external">
+      <linktext>Technology Preview Features Support Scope</linktext>
+    </link>
+    <link format="html" href="https://github.com/trustyai-explainability/trustyai-explainability-python-examples" scope="external">
+      <linktext>TrustyAI Explainability repository</linktext>
+    </link>
+    <link format="html" href="https://posit.co/products/open-source/rstudio-server/" scope="external">
+      <linktext>RStudio Server site</linktext>
+    </link>
+    <link format="html" href="https://rstudio.org/" scope="external">
+      <linktext>RStudio website</linktext>
+    </link>
+    <link format="html" href="https://docs.nvidia.com/cuda/" scope="external">
+      <linktext>NVIDIA CUDA documentation</linktext>
+    </link>
+    <link href="creating-a-workbench-select-ide.md" format="markdown">
+      <linktext>Create a workbench and select an IDE</linktext>
+    </link>
+  </related-links>
+</reference>

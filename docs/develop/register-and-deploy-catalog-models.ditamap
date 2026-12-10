@@ -1,0 +1,9 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<!DOCTYPE map PUBLIC "-//OASIS//DTD DITA Map//EN" "map.dtd">
+<map id="register-and-deploy-catalog-models_register-and-deploy-catalog-models">
+  <title>Register and deploy models from the model catalog</title>
+  <topicref chunk="to-content" href="register-and-deploy-catalog-models.md" locktitle="yes" navtitle="Register and deploy models from the model catalog" format="markdown">
+    <topicref href="registering-a-model-from-the-model-catalog.md" locktitle="yes" navtitle="Register a model from the model catalog" toc="no" type="task" format="markdown"/>
+    <topicref href="deploying-a-model-from-the-model-catalog.dita" locktitle="yes" navtitle="Deploy a model from the model catalog" toc="no" type="task"/>
+  </topicref>
+</map>

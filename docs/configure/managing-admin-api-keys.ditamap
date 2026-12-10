@@ -1,0 +1,14 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<!DOCTYPE map PUBLIC "-//OASIS//DTD DITA Map//EN" "map.dtd">
+<map id="managing-admin-api-keys">
+  <title>Manage API keys for users</title>
+  <topicmeta>
+    <shortdesc>Manage user API keys for authenticating with Models-as-a-Service.</shortdesc>
+  </topicmeta>
+  <topicref chunk="to-content" href="managing-admin-api-keys.md" locktitle="yes" navtitle="Manage API keys for users" format="markdown">
+    <topicref href="view-admin-api-keys.md" locktitle="yes" navtitle="View API keys" toc="no" type="task" format="markdown"/>
+    <topicref href="create-admin-api-key.md" locktitle="yes" navtitle="Create an API key for a user" toc="no" type="task" format="markdown"/>
+    <topicref href="revoke-admin-api-key.md" locktitle="yes" navtitle="Revoke user API keys" toc="no" type="task" format="markdown"/>
+    <topicref href="configure-api-key-expiration-limit.md" locktitle="yes" navtitle="Configure the API key expiration limit" toc="no" type="task" format="markdown"/>
+  </topicref>
+</map>

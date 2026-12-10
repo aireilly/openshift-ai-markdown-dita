@@ -1,0 +1,12 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<!DOCTYPE map PUBLIC "-//OASIS//DTD DITA Map//EN" "map.dtd">
+<map id="test-multimodal-models-in-the-playground">
+  <title>Test multimodal models in the playground</title>
+  <topicref chunk="to-content" href="test-multimodal-models-in-the-playground.md" locktitle="yes" navtitle="Test multimodal models in the playground" format="markdown">
+    <topicref href="testing-baseline-model-responses.md" locktitle="yes" navtitle="Test model responses" toc="no" type="task" format="markdown"/>
+    <topicref href="how-multimodal-input-extends-model-evaluation.md" locktitle="yes" navtitle="How multimodal input extends model evaluation" toc="no" type="concept" format="markdown"/>
+    <topicref href="sending-an-image-to-a-vision-model-in-the-playground.md" locktitle="yes" navtitle="Send an image to a vision model in the playground" toc="no" type="task" format="markdown"/>
+    <topicref href="adding-document-context-to-a-playground-session.md" locktitle="yes" navtitle="Add document context to a playground session" toc="no" type="task" format="markdown"/>
+    <topicref href="uploading-audio-for-transcription-in-the-playground.md" locktitle="yes" navtitle="Upload audio for transcription in the playground" toc="no" type="task" format="markdown"/>
+  </topicref>
+</map>

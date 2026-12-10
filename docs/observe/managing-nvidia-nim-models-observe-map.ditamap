@@ -1,0 +1,14 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<!DOCTYPE map PUBLIC "-//OASIS//DTD DITA Map//EN" "map.dtd">
+<map id="managing-nvidia-nim-models-observe_managing-nvidia-nim-models-observe-map">
+  <title>Manage and monitor NVIDIA NIM models</title>
+  <topicref chunk="to-content" href="managing-nvidia-nim-models-observe.md" locktitle="yes" navtitle="Manage NVIDIA NIM models" format="markdown">
+    <topicref href="choose-nvidia-nim-models-for-deployment.md" toc="no" type="concept" format="markdown">
+      <topicref href="customizing-model-selection-options.md" toc="no" type="task" format="markdown"/>
+    </topicref>
+    <topicref href="enable-metrics-for-an-existing-nvidia-nim-deployment.md" toc="no" type="concept" format="markdown">
+      <topicref href="enabling-nim-graph-generation-for-existing-deployment.md" toc="no" type="task" format="markdown"/>
+      <topicref href="enabling-nim-metrics-collection-for-existing-deployment.md" toc="no" type="task" format="markdown"/>
+    </topicref>
+  </topicref>
+</map>

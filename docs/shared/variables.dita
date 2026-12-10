@@ -1,0 +1,11 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<!DOCTYPE topic PUBLIC "-//OASIS//DTD DITA Topic//EN" "topic.dtd">
+<topic id="variables">
+  <title>Shared variables</title>
+  <shortdesc>Reusable values for the OpenShift AI 3.6 documentation. Topics conref these values. Do not add this topic to the navigation.</shortdesc>
+  <body>
+    <p>
+      <ph id="product-version">3.6</ph>
+    </p>
+  </body>
+</topic>

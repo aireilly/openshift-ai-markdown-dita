@@ -1,0 +1,142 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<!DOCTYPE task PUBLIC "-//OASIS//DTD DITA Task//EN" "task.dtd">
+<task id="verify-multi-tenant-maas-deployment">
+  <title>Verify a multitenant MaaS deployment</title>
+  <shortdesc>After you provision a MaaS tenant, you can verify that the controller bootstrapped all required resources and that tenant isolation is working correctly.</shortdesc>
+  <taskbody>
+    <prereq>
+      <ul id="ul_1">
+        <li>You have provisioned at least one additional <codeph>AITenant</codeph> and it shows a <codeph>Ready</codeph> status.</li>
+        <li>You have access to OpenShift CLI (<codeph>oc</codeph>).</li>
+        <li>You have cluster administrator privileges for the OpenShift cluster.</li>
+      </ul>
+    </prereq>
+    <context id="context_1">
+      <note type="important">MaaS multi-tenancy is a Technology Preview feature only. Technology Preview features are not supported with Red Hat production service level agreements (SLAs) and might not be functionally complete. Red Hat does not recommend using them in production. These features provide early access to upcoming product features, enabling customers to test functionality and provide feedback during the development process.
+        <p>For more information about the support scope of Red Hat Technology Preview features, see the <xref format="html" href="https://access.redhat.com/support/offerings/techpreview/" scope="external">Technology Preview Features Support Scope</xref>.</p>
+      </note>
+      <p>Use this procedure to verify a multitenant MaaS deployment, including tenant readiness, gateway access, model listing, authentication, and tenant isolation.</p>
+      <p>MaaS reports standardized health status for each tenant and aggregates those health signals into platform-level status. These status signals complement the checks in this procedure: they do not provide component-level probes, alerting, automated remediation, or tenant drill-down.</p>
+    </context>
+    <steps>
+      <step>
+        <cmd>Set environment variables for the tenant you want to verify: </cmd>
+        <info>
+          <codeblock outputclass="language-terminal">$ TENANT_NAME="&lt;tenant_name&gt;"
+$ TENANT_NS="ai-tenant-${TENANT_NAME}"</codeblock>
+        </info>
+      </step>
+      <step>
+        <cmd>Check the <codeph>AITenant</codeph> status and conditions: </cmd>
+        <info>
+          <codeblock outputclass="language-terminal">$ oc get aitenant ${TENANT_NAME} -n ai-tenants</codeblock>
+          <p>The <codeph>READY</codeph> column shows <codeph>True</codeph>. If the status is not <codeph>True</codeph>, inspect the conditions for details:</p>
+          <codeblock outputclass="language-terminal">$ oc get aitenant ${TENANT_NAME} -n ai-tenants \
+  -o jsonpath='{.status.conditions}' | jq .</codeblock>
+        </info>
+      </step>
+      <step>
+        <cmd>Check the aggregate MaaS health status: </cmd>
+        <info>
+          <codeblock outputclass="language-terminal">$ oc get maasconfig default -o jsonpath='{.status.conditions}' | jq .</codeblock>
+          <p>The <codeph>TenantsHealthy</codeph> condition summarizes the health of all MaaS tenants. A <codeph>True</codeph> status indicates that all tenants are healthy. A <codeph>False</codeph> status indicates that one or more tenants are unhealthy.</p>
+        </info>
+      </step>
+      <step>
+        <cmd>Verify that the tenant namespace exists with the expected labels: </cmd>
+        <info>
+          <codeblock outputclass="language-terminal">$ oc get namespace ${TENANT_NS} -o jsonpath='{.metadata.labels}' | jq .</codeblock>
+          <p>The output includes:</p>
+          <ul id="ul_2">
+            <li> <codeph>ai-gateway.opendatahub.io/tenant: &lt;tenant_name&gt;</codeph> </li>
+            <li> <codeph>maas.opendatahub.io/managed-by-aitenant: "true"</codeph> </li>
+          </ul>
+        </info>
+      </step>
+      <step>
+        <cmd>Confirm that the <codeph>MaasTenantConfig</codeph> CR exists in the tenant namespace: </cmd>
+        <info>
+          <codeblock outputclass="language-terminal">$ oc get maastenantconfig default-tenant -n ${TENANT_NS}</codeblock>
+        </info>
+      </step>
+      <step>
+        <cmd>Verify that the per-tenant <codeph>maas-api</codeph> deployment is running and ready: </cmd>
+        <info>
+          <codeblock outputclass="language-terminal">$ oc get deployment maas-api-${TENANT_NAME} -n &lt;infrastructure_namespace&gt;</codeblock>
+          <p>where:</p>
+          <dl>
+            <dlentry>
+              <dt> <codeph>&lt;infrastructure_namespace&gt;</codeph> </dt>
+              <dd>
+                <p>Specifies the infrastructure namespace where the <codeph>maas-api</codeph> deployment runs. The default is <codeph>redhat-ai-gateway-infra</codeph> for OpenShift AI.</p>
+                <p>The <codeph>READY</codeph> column shows <codeph>1/1</codeph>.</p>
+              </dd>
+            </dlentry>
+          </dl>
+        </info>
+      </step>
+      <step>
+        <cmd>Retrieve the gateway name and hostname for the tenant: </cmd>
+        <info>
+          <codeblock outputclass="language-terminal">$ GATEWAY_NAME=$(oc get aitenant ${TENANT_NAME} -n ai-tenants \
+  -o jsonpath='{.spec.gateway.name}')
+$ GATEWAY_HOST=$(oc get gateway ${GATEWAY_NAME} -n openshift-ingress \
+  -o jsonpath='{.spec.listeners[0].hostname}')</codeblock>
+          <p>If <codeph>GATEWAY_HOST</codeph> is empty, retrieve the hostname from the <codeph>Route</codeph> instead:</p>
+          <codeblock outputclass="language-terminal">$ GATEWAY_HOST=$(oc get route -n openshift-ingress \
+  -l gateway.networking.k8s.io/gateway-name=${GATEWAY_NAME} \
+  -o jsonpath='{.items[0].spec.host}')</codeblock>
+        </info>
+      </step>
+      <step>
+        <cmd>Test model listing through the tenant gateway endpoint: </cmd>
+        <info>
+          <codeblock outputclass="language-terminal">$ TOKEN=$(oc whoami -t)
+$ curl -sSk "https://${GATEWAY_HOST}/v1/models" \
+  -H "Authorization: Bearer ${TOKEN}" \
+  -H "Content-Type: application/json" | jq .</codeblock>
+          <p>A successful response returns <codeph>HTTP 200</codeph> with the models configured for this tenant.</p>
+        </info>
+      </step>
+      <step>
+        <cmd>Test that unauthenticated requests are rejected: </cmd>
+        <info>
+          <codeblock outputclass="language-terminal">$ curl -sSk -o /dev/null -w "%{http_code}\n" \
+  "https://${GATEWAY_HOST}/v1/models"</codeblock>
+          <p>The expected response depends on your Authorino gateway configuration. Typical codes include <codeph>401</codeph>, which indicates an authentication requirement, or <codeph>403</codeph>, which indicates denied access.</p>
+        </info>
+      </step>
+      <step>
+        <cmd>Test tenant isolation by using one tenant’s API key against another tenant’s gateway: </cmd>
+        <info>
+          <codeblock outputclass="language-terminal">$ DEFAULT_HOST=$(oc get gateway maas-default-gateway -n openshift-ingress \
+  -o jsonpath='{.spec.listeners[0].hostname}')
+$ curl -sSk -o /dev/null -w "%{http_code}\n" \
+  -H "Authorization: Bearer &lt;tenant_api_key&gt;" \
+  "https://${DEFAULT_HOST}/v1/models"</codeblock>
+          <p>where:</p>
+          <dl>
+            <dlentry>
+              <dt> <codeph>&lt;tenant_api_key&gt;</codeph> </dt>
+              <dd>
+                <p>Specifies an API key created in the additional tenant. To generate an API key, see <xref href="../develop/generate-temporary-api-key.md#generate-temporary-api-key" format="markdown">Generate a temporary API key</xref> or <xref href="manage-api-keys-using-api.md#manage-api-keys-using-api" format="markdown">Manage API keys using the Models-as-a-Service API</xref>.</p>
+                <p>The expected response code is <codeph>404</codeph>, confirming that cross-tenant access is blocked. The <codeph>404</codeph> response prevents information disclosure about models in other tenants.</p>
+              </dd>
+            </dlentry>
+          </dl>
+        </info>
+      </step>
+    </steps>
+    <tasktroubleshooting>
+      <p>If the <codeph>AITenant</codeph> is stuck in <codeph>Pending</codeph> status, check the following common causes:</p>
+      <ul id="ul_3">
+        <li><b>Gateway not found or not Programmed</b>: Verify that the Gateway exists in the <codeph>openshift-ingress</codeph> namespace and shows <codeph>PROGRAMMED: True</codeph>.</li>
+        <li><b>Webhook rejection</b>: The <codeph>AITenant</codeph> must be created in the <codeph>ai-tenants</codeph> namespace. Creating it in any other namespace is rejected by the admission webhook.</li>
+        <li><b>Gateway uniqueness violation</b>: Each <codeph>AITenant</codeph> must reference a unique Gateway. The webhook rejects creation if the Gateway is already claimed by another <codeph>AITenant</codeph>.</li>
+        <li><b>Database secret missing</b>: Verify that the <codeph>maas-db-config</codeph> secret exists in the infrastructure namespace.</li>
+        <li><b>Authorino not deployed</b>: Verify that Red Hat Connectivity Link is installed and the <codeph>Kuadrant</codeph> custom resource is ready.</li>
+      </ul>
+      <p>If <codeph>MaaSSubscription</codeph> or <codeph>MaaSAuthPolicy</codeph> creation is rejected, verify that the <codeph>MaasTenantConfig</codeph> CR exists in the target namespace. The admission webhook requires a <codeph>MaasTenantConfig</codeph> CR before these resources can be created.</p>
+    </tasktroubleshooting>
+  </taskbody>
+</task>

@@ -1,0 +1,21 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<!DOCTYPE map PUBLIC "-//OASIS//DTD DITA Map//EN" "map.dtd">
+<map id="managing-workloads-with-kueue">
+  <title>Manage workloads at scale</title>
+  <topicref chunk="to-content" href="managing-workloads-with-kueue.md" locktitle="yes" navtitle="Manage workloads at scale" format="markdown">
+    <topicref href="overview-of-managing-workloads-with-kueue.md" locktitle="yes" navtitle="Kueue workload management" type="concept" format="markdown">
+      <topicref href="kueue-workflow.md" locktitle="yes" navtitle="Kueue workflow" toc="no" type="concept" format="markdown">
+      </topicref>
+    </topicref>
+    <topicref href="configuring-workload-management-with-kueue.md" locktitle="yes" navtitle="Configure workload management with Kueue" type="task" format="markdown">
+      <topicref href="enabling-kueue-in-the-dashboard.md" locktitle="yes" navtitle="Enable Kueue in the dashboard" toc="no" type="task" format="markdown">
+      </topicref>
+      <topicref href="managing-queues-outside-the-operator.dita" locktitle="yes" navtitle="Manage ClusterQueues and LocalQueues outside the Operator" toc="no" type="task">
+      </topicref>
+    </topicref>
+    <topicref href="troubleshooting-common-problems-with-kueue.md" locktitle="yes" navtitle="Troubleshooting reference: Kueue" type="reference" format="markdown">
+    </topicref>
+    <topicref href="migrating-to-the-rhbok-operator.md" locktitle="yes" navtitle="Migrate to the Red Hat build of Kueue Operator" type="task" format="markdown">
+    </topicref>
+  </topicref>
+</map>

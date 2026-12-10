@@ -1,0 +1,18 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<!DOCTYPE map PUBLIC "-//OASIS//DTD DITA Map//EN" "map.dtd">
+<map id="advanced-inference-settings_advanced-inference-settings">
+  <title>Configure advanced inference settings</title>
+  <topicref chunk="to-content" href="advanced-inference-settings.md" locktitle="yes" navtitle="Configure advanced inference settings" format="markdown">
+    <topicref href="llmd-graceful-shutdown-overview.md" locktitle="yes" navtitle="Graceful shutdown for inference workloads" toc="no" type="concept" format="markdown">
+      <topicref href="llmd-customizing-graceful-shutdown-timeout.md" locktitle="yes" navtitle="Customize the graceful shutdown timeout for Distributed Inference with llm-d deployments" toc="no" type="task" format="markdown"/>
+    </topicref>
+    <topicref href="../_shared/ai-inference/3/3-6/install/llmd-pd-rolling-upgrades.md" locktitle="yes" navtitle="Prefill-decode rolling upgrades" toc="no" type="concept" format="markdown">
+      <topicref href="../_shared/ai-inference/3/3-6/install/llmd-pd-rolling-update-settings.md" locktitle="yes" navtitle="Prefill-decode rolling update settings" toc="no" type="reference" format="markdown"/>
+      <topicref href="../_shared/ai-inference/3/3-6/install/llmd-configuring-pd-revision-aware-routing.md" locktitle="yes" navtitle="Configure revision-aware routing for prefill-decode rolling upgrades" toc="no" type="task" format="markdown"/>
+      <topicref href="../_shared/ai-inference/3/3-6/install/llmd-performing-pd-rolling-upgrade.md" locktitle="yes" navtitle="Perform a rolling upgrade of a prefill-decode deployment" toc="no" type="task" format="markdown"/>
+      <topicref href="../_shared/ai-inference/3/3-6/install/llmd-troubleshooting-pd-rolling-upgrades.md" locktitle="yes" navtitle="Troubleshoot prefill-decode rolling upgrades" toc="no" type="task" format="markdown"/>
+    </topicref>
+    <topicref href="llmd-nixlconnector-kv-transfer-reference.md" locktitle="yes" navtitle="NixlConnector KV cache transfer parameters" toc="no" type="reference" format="markdown"/>
+    <topicref href="../develop/optimizing-roce-performance-for-llm-deployments.md" locktitle="yes" navtitle="RoCE performance optimization for LLM deployments" toc="no" type="reference" format="markdown"/>
+  </topicref>
+</map>

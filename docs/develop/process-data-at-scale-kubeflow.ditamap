@@ -1,0 +1,12 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<!DOCTYPE map PUBLIC "-//OASIS//DTD DITA Map//EN" "map.dtd">
+<map id="process-data-at-scale-kubeflow">
+  <title>Process data at scale with Kubeflow Spark</title>
+  <topicref chunk="to-content" href="process-data-at-scale-kubeflow.md" locktitle="yes" navtitle="Process data at scale" format="markdown">
+    <topicref href="overview-kubeflow-operator.md" locktitle="yes" navtitle="Kubeflow Spark Operator architecture and capabilities" toc="no" type="concept" format="markdown"/>
+    <topicref href="activate-the-ks-operator.md" locktitle="yes" navtitle="Activate the Kubeflow Spark Operator" toc="no" type="task" format="markdown"/>
+    <topicref href="using-the-ks-operator.md" locktitle="yes" navtitle="Use the Kubeflow Spark Operator" toc="no" type="task" format="markdown"/>
+    <topicref href="creating-kubeflow-spark-namespace.md" locktitle="yes" navtitle="Use the Spark Operator in a custom namespace" toc="no" type="task" format="markdown"/>
+    <topicref href="sparkconnect-cr-and-infrastructure-reference.md" locktitle="yes" navtitle="SparkConnect custom resource and infrastructure reference" toc="no" type="reference" format="markdown"/>
+  </topicref>
+</map>

@@ -1,0 +1,58 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<!DOCTYPE task PUBLIC "-//OASIS//DTD DITA Task//EN" "task.dtd">
+<task id="GUID-67f891a7-3344-4d64-8eb6-256f6b1e8cc7">
+  <title>Verify that the filesystem tier is used</title>
+  <shortdesc>Send requests with long shared prefixes and confirm that cache blocks are written to the filesystem tier and read from it.</shortdesc>
+  <taskbody>
+    <prereq>
+      <ul id="ul_1">
+        <li>
+          <p>Hierarchical KV cache tiering is enabled for the workload, with a filesystem secondary tier.</p>
+        </li>
+        <li>
+          <p>You can send requests to the inference service and run commands in the inference container.</p>
+        </li>
+      </ul>
+    </prereq>
+    <context>
+      <p>The filesystem tier is used only after the CPU tier is full. Cached blocks are written to the filesystem only when the GPU cache and the CPU tier cannot hold the workload, so a request that fits in GPU memory never reaches the filesystem tier. To reach the filesystem tier with a smaller test workload, configure a small CPU tier, for example <codeph>cpu: "1Gi"</codeph>, and a small maximum context length.</p>
+    </context>
+    <steps>
+      <step>
+        <cmd>Read the GPU KV cache capacity from the inference container log.</cmd>
+        <info>
+          <codeblock>oc logs &lt;pod&gt; -c main | grep "GPU KV cache size"</codeblock>
+          <p>The log reports the number of tokens that the GPU cache holds, for example <codeph>GPU KV cache size: 120,832 tokens</codeph>. Blocks are offloaded only beyond that capacity.</p>
+        </info>
+      </step>
+      <step>
+        <cmd>Send a request whose prompt is longer than the GPU KV cache capacity, and confirm that it completes successfully.</cmd>
+      </step>
+      <step>
+        <cmd>Send additional concurrent requests with different long prefixes until the CPU tier is also full.</cmd>
+        <info>
+          <p>The requests must use different prefixes so that they consume new cache blocks instead of reusing existing ones. When the CPU tier is full, the connector starts to write blocks to the filesystem tier.</p>
+        </info>
+      </step>
+      <step>
+        <cmd>Confirm that cache blocks are written to the filesystem tier.</cmd>
+        <info>
+          <codeblock>oc exec &lt;pod&gt; -c main -- sh -c "find /mnt/kv-cache-0 -name '*.bin' | head"</codeblock>
+          <p>Cache blocks are stored as <codeph>.bin</codeph> files. For a PVC-backed filesystem tier, the cache is under <codeph>/mnt/kv-cache-0/kv/model-cache/models</codeph>. This check does not depend on metric names or labels, which vary by build.</p>
+        </info>
+      </step>
+      <step>
+        <cmd>Send the request from step 2 again and confirm that the shared prefix is served from the filesystem tier.</cmd>
+        <info>
+          <p>A cache read from the filesystem tier avoids recomputing the prefix. If the service logs or metrics report a filesystem-tier read or a prefix cache hit for the request, the lower tier is in use.</p>
+        </info>
+      </step>
+    </steps>
+    <result>
+      <p>Blocks appear as <codeph>.bin</codeph> files on the filesystem tier, and a repeated shared prefix is served from that tier instead of being recomputed.</p>
+    </result>
+    <postreq>
+      <p>If no files appear on the filesystem tier, the workload did not fill the CPU tier. Increase the number of concurrent requests or reduce the CPU tier size, and repeat the procedure. If files appear but are deleted shortly afterwards, the cache evictor is reclaiming space because the volume is reaching its cleanup threshold.</p>
+    </postreq>
+  </taskbody>
+</task>

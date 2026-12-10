@@ -1,0 +1,11 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<!DOCTYPE map PUBLIC "-//OASIS//DTD DITA Map//EN" "map.dtd">
+<map id="create-and-run-lmeval-jobs">
+  <title>Create and run LM-Eval evaluation jobs</title>
+  <topicref chunk="to-content" href="create-and-run-lmeval-jobs.md" locktitle="yes" navtitle="Create and run LM-Eval evaluation jobs" format="markdown">
+    <topicref href="lmeval-evaluation-job.md" locktitle="yes" navtitle="LM-Eval evaluation job" toc="no" type="reference" format="markdown"/>
+    <topicref href="lmeval-evaluation-job-properties.md" locktitle="yes" navtitle="LM-Eval evaluation job properties" toc="no" type="reference" format="markdown"/>
+    <topicref href="performing-model-evaluations-in-the-dashboard.md" locktitle="yes" navtitle="Perform model evaluations in the dashboard" toc="no" type="task" format="markdown"/>
+    <topicref href="lmeval-metrics.md" locktitle="yes" navtitle="LM-Eval metrics" toc="no" type="reference" format="markdown"/>
+  </topicref>
+</map>

@@ -1,0 +1,9 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<!DOCTYPE map PUBLIC "-//OASIS//DTD DITA Map//EN" "map.dtd">
+<map id="creating-a-bias-metric-map">
+  <title>Create a bias metric</title>
+  <topicref href="creating-a-bias-metric.md" format="markdown">
+    <topicref href="creating-a-bias-metric-using-dashboard.md" toc="no" type="task" format="markdown"/>
+    <topicref href="creating-a-bias-metric-using-cli.md" toc="no" type="task" format="markdown"/>
+  </topicref>
+</map>

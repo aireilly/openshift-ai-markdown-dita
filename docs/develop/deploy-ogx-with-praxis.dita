@@ -1,0 +1,97 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<!DOCTYPE task PUBLIC "-//OASIS//DTD DITA Task//EN" "task.dtd">
+<task id="GUID-5e95c948-474b-47ac-a241-a8bfc42cc691">
+  <title>Deploy OGX with Praxis </title>
+  <shortdesc> To enable Praxis you need to configure the <codeph>OGXServer</codeph> custom resource to disable external OGX exposure and restrict internal traffic to your Praxis pods.</shortdesc>
+  <taskbody>
+    <prereq id="prereq_1">
+      <ul id="ul_1">
+        <li>You have installed OpenShift 4.19 or newer.</li>
+        <li>You have logged in to Red Hat OpenShift AI.</li>
+        <li>You have cluster administrator privileges for your OpenShift cluster.</li>
+        <li>You have access to a PostgreSQL version 14 or later instance that is reachable from the OpenShift cluster network.</li>
+        <li>You have PostgreSQL credentials for that instance that allow OGX to create the database and tables.</li>
+        <li>You know the PostgreSQL hostname and database port to use for the <codeph>POSTGRES_HOST</codeph> and <codeph>POSTGRES_PORT</codeph> environment variables.</li>
+        <li>You have installed the OpenShift CLI (<codeph>oc</codeph>) as described in the appropriate documentation for your cluster.</li>
+      </ul>
+    </prereq>
+    <steps id="steps_1">
+      <step>
+        <cmd>Enable Praxis mode on the OGXServer custom resource and identify the Praxis pods allowed to access OGX:</cmd>
+      </step>
+      <stepsection>
+        <p>Example <codeph>ogx-server-with-praxismode.yaml</codeph>:
+          <codeblock outputclass="language-yaml">
+  apiVersion: ogx.io/v1beta1
+  kind: OGXServer
+  metadata:
+    name: my-ogxserver
+  spec:
+    distribution:
+      name: starter
+    praxisMode:
+      enabled: true
+      praxisSelector:
+        namespace: praxis-standalone
+        podSelector:
+          matchLabels:
+            app.kubernetes.io/name: praxis-gateway
+  </codeblock>
+        </p>
+        If <codeph>praxisSelector</codeph> is omitted, the operator defaults to the <codeph>praxis-standalone</codeph> namespace and <codeph>app.kubernetes.io/name: praxis-gateway</codeph> label.
+        <p>Component behaviour in Praxis mode:
+          <ul id="ul_2">
+            <li> <b>Responses and Conversations:</b> Disabled in OGX's generated configuration; served by Praxis instead.</li>
+            <li><b>OGX endpoint:</b> Internal cluster endpoint only. The operator does not create external exposure for OGX.</li>
+            <li><b>Network access:</b> The operator-generated <codeph>NetworkPolicy</codeph> permits Praxis application traffic and operator control-plane traffic. Additional policies or ingress rules can expand access and must be reviewed.</li>
+            <li><b>OGX Authentication:</b> Uses upstream identity headers: <codeph>x-user-id</codeph> and <codeph>x-tenant-id</codeph>.</li>
+            <li><b>Custom overrides:</b><codeph>spec.overrideConfig</codeph> takes precedence over generated configuration and must be checked separately for API enablement, authentication, and tenancy.</li>
+          </ul>
+        </p>
+      </stepsection>
+      <step>
+        <cmd>Praxis and OGX are deployed independently, enabling praxis configures the OGX side but does not install Praxis. Export the target deployment variables by updating the following values to match your existing OGX installation: </cmd>
+        <info>
+          <codeblock>
+export NAMESPACE=praxis-standalone
+export RELEASE=praxis-gateway
+export API_KEY_SECRET=openai
+export API_KEY_SECRET_KEY=OPENAI_API_KEY
+export OGX_NAMESPACE=redhat-ods-applications
+export OGX_SERVICE=ogx-distribution-service
+export OGX_PORT=8321
+</codeblock>
+        </info>
+      </step>
+      <step>
+        <cmd>Create the namespace and backend credential <codeph>Secret</codeph> before deployment. The following example reads the credential without displaying it or writing it to a local file:</cmd>
+        <info>
+          <codeblock>set +x
+read -rsp 'Backend API key: ' OPENAI_API_KEY
+printf '\n'
+oc create namespace "$NAMESPACE" --dry-run=client -o yaml | oc apply -f -
+oc -n "$NAMESPACE" create secret generic "$API_KEY_SECRET" \
+  --from-file="$API_KEY_SECRET_KEY"=&lt;(printf %s "$OPENAI_API_KEY") \
+  --dry-run=client -o yaml | oc apply --server-side -f -
+unset OPENAI_API_KEY
+
+bash ./scripts/deploy.sh</codeblock>
+        </info>
+        <info>The default configuration uses an OpenAI-compatible HTTPS Chat Completions backend. Alternative inference hosts can be selected with INFERENCE_HOST and INFERENCE_PORT; different transports or API paths require an alternate pipeline configuration. Use CONFIG_DIR to select a different configuration directory. The installer deploys Praxis and configures NetworkPolicies for namespace-local access to Praxis and Praxis-to-OGX traffic.</info>
+      </step>
+    </steps>
+    <result id="result_1">
+      <ol id="ol_1">
+        <li>Verify that your Praxis deployment is running with the following commands
+          <codeblock>
+oc -n "$NAMESPACE" rollout status "deployment/$RELEASE"
+oc -n "$NAMESPACE" port-forward "deployment/$RELEASE" 8080:8080</codeblock>
+        </li>
+        <li>Test your<codeph> /v1/conversations</codeph> endpoint:
+          <codeblock>curl -fsS http://127.0.0.1:8080/v1/conversations \
+  -H 'Content-Type: application/json' -d '{}'</codeblock>
+        </li>
+      </ol>
+    </result>
+  </taskbody>
+</task>

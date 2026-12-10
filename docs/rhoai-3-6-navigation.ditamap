@@ -1,0 +1,33 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<!DOCTYPE map PUBLIC "-//OASIS//DTD DITA Map//EN" "map.dtd">
+<map id="rhoai-3-6-navigation">
+  <title>rhoai-3-6-navigation</title>
+  <mapref href="whats-new/rhoai-3-6-whats-new.ditamap">
+  </mapref>
+  <mapref href="discover/rhoai-3-6-discover.ditamap">
+  </mapref>
+  <mapref href="get-started/rhoai-3-6-get-started.ditamap">
+  </mapref>
+  <mapref href="install/rhoai-3-6-install.ditamap">
+  </mapref>
+  <mapref href="configure/rhoai-3-6-configure.ditamap">
+  </mapref>
+  <mapref href="administer/rhoai-3-6-administer.ditamap">
+  </mapref>
+  <mapref href="develop/rhoai-3-6-develop.ditamap">
+  </mapref>
+  <mapref href="deploy/rhoai-3-6-deploy.ditamap">
+  </mapref>
+  <mapref href="secure/rhoai-3-6-secure.ditamap">
+  </mapref>
+  <mapref href="observe/rhoai-3-6-observe.ditamap">
+  </mapref>
+  <mapref href="optimize/rhoai-3-6-optimize.ditamap">
+  </mapref>
+  <mapref href="reference/rhoai-3-6-reference.ditamap">
+  </mapref>
+  <topichead navtitle="Download PDF">
+    <topicref href="pdfs/red-hat-openshift-ai-3-6-pdf-reference.dita">
+    </topicref>
+  </topichead>
+</map>

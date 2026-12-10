@@ -1,0 +1,13 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<!DOCTYPE map PUBLIC "-//OASIS//DTD DITA Map//EN" "map.dtd">
+<map id="lmeval-scenarios">
+  <title>LM-Eval scenarios</title>
+  <topicref chunk="to-content" href="lmeval-scenarios.md" locktitle="yes" navtitle="LM-Eval scenarios" format="markdown">
+    <topicref href="accessing-hugging-face-models-with-an-environment-variable-token.md" locktitle="yes" navtitle="Access Hugging Face models with an environment variable token" toc="no" type="task" format="markdown"/>
+    <topicref href="using-a-custom-unitxt-card.md" locktitle="yes" navtitle="Use a custom Unitxt card" toc="no" type="task" format="markdown"/>
+    <topicref href="using-pvcs-as-storage.md" locktitle="yes" navtitle="Configure PVC storage for LM-Eval results" toc="no" type="task" format="markdown"/>
+    <topicref href="using-a-kserve-inference-service.md" locktitle="yes" navtitle="Use a KServe Inference Service" toc="no" type="task" format="markdown"/>
+    <topicref href="setting-up-lmeval-s3-support.md" locktitle="yes" navtitle="Configure S3 storage for LM-Eval" toc="no" type="task" format="markdown"/>
+    <topicref href="using-llm-as-a-judge-metrics-with-lmeval.md" locktitle="yes" navtitle="Evaluate model quality with LLM-as-a-Judge metrics" toc="no" type="task" format="markdown"/>
+  </topicref>
+</map>

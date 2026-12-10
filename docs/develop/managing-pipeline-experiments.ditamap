@@ -1,0 +1,25 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<!DOCTYPE map PUBLIC "-//OASIS//DTD DITA Map//EN" "map.dtd">
+<map id="managing-pipeline-experiments">
+  <title>Manage and compare machine learning experiments</title>
+  <topicref chunk="to-content" href="managing-pipeline-experiments.md" type="concept" format="markdown">
+    <topicref href="overview-of-pipeline-experiments.md" toc="no" type="concept" format="markdown">
+    </topicref>
+    <topicref href="creating-a-pipeline-experiment.md" toc="no" type="task" format="markdown">
+    </topicref>
+    <topicref href="archiving-a-pipeline-experiment.md" toc="no" type="task" format="markdown">
+    </topicref>
+    <topicref href="deleting-an-archived-pipeline-experiment.md" toc="no" type="task" format="markdown">
+    </topicref>
+    <topicref href="restoring-an-archived-pipeline-experiment.md" toc="no" type="task" format="markdown">
+    </topicref>
+    <topicref href="viewing-pipeline-task-executions.md" toc="no" type="task" format="markdown">
+    </topicref>
+    <topicref href="viewing-pipeline-artifacts.md" toc="no" type="task" format="markdown">
+    </topicref>
+    <topicref href="comparing-runs-in-an-experiment.md" toc="no" type="task" format="markdown">
+    </topicref>
+    <topicref href="comparing-runs-in-different-experiments.md" toc="no" type="task" format="markdown">
+    </topicref>
+  </topicref>
+</map>

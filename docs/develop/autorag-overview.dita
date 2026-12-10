@@ -1,0 +1,80 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<!DOCTYPE concept PUBLIC "-//OASIS//DTD DITA Concept//EN" "concept.dtd">
+<concept id="autorag-overview">
+  <title>Choose a RAG configuration with AutoRAG</title>
+  <shortdesc id="working-with-autorag">Use AutoRAG in Red Hat OpenShift AI to find a retrieval-augmented generation (RAG) configuration that answers questions from your documents. Compare candidate configurations against expected answers, then index your documents and test the configuration you choose.</shortdesc>
+  <conbody>
+    <p>AutoRAG is generally available in OpenShift AI 3.6.</p>
+    <p>An optimization run tests combinations of document chunking, embedding models, retrieval settings, and foundation models. Each configuration is a <i>RAG pattern</i>. Evaluation scores and sample answers help you choose a pattern for your application.</p>
+    <p>Before you start, your administrator or service owner must provide Models-as-a-Service (MaaS) access to foundation and embedding models, S3-compatible object storage, and a Milvus or PGVector database. You select the connections and models when creating a run.</p>
+    <dl id="recreate-autorag-optimization-after-upgrade">
+      <dlentry>
+        <dt>After upgrading from Technology Preview</dt>
+        <dd>AutoRAG 3.6 GA does not support reusing Technology Preview runs, pipeline definitions, or vector-store configurations. After your administrator makes the GA pipelines available, <ph>prepare your connections</ph><ph>evaluation JSON</ph></dd>
+      </dlentry>
+    </dl>
+    <p>To choose and test a pattern:</p>
+    <ol>
+      <li>
+        <ph>Prepare your project and connections</ph>
+      </li>
+      <li>
+        <ph>Prepare source documents</ph>
+        <ph>evaluation questions and expected answers</ph>
+      </li>
+      <li>
+        <ph>Create an optimization run</ph>
+        <ph>compare the resulting patterns</ph>
+      </li>
+      <li>
+        <ph>Index documents for the selected pattern</ph>
+        <ph>ask questions with its inference notebook</ph>
+      </li>
+    </ol>
+    <p>If you need generated application assets, <ph>download the starter kit</ph></p>
+  </conbody>
+  <related-links>
+    <link format="html" href="https://access.redhat.com/articles/rhoai-supported-configs-3.x" scope="external">
+      <linktext>Supported Configurations for 3.x</linktext>
+    </link>
+    <link href="autorag-evaluation-metrics.md#autorag-evaluation-metrics" format="markdown">
+      <linktext>AutoRAG evaluation metrics</linktext>
+    </link>
+    <link href="autorag-configuration-parameters.dita#autorag-configuration-parameters">
+      <linktext>AutoRAG run presets and limits</linktext>
+    </link>
+    <link format="html" href="https://access.redhat.com/support/offerings/techpreview/" scope="external">
+      <linktext>Technology Preview Features Support Scope</linktext>
+    </link>
+    <link href="prepare-autorag-project.md#prepare-autorag-project" format="markdown">
+      <linktext>prepare your connections</linktext>
+    </link>
+    <link href="preparing-test-data-for-autorag.md#preparing-test-data-for-autorag" format="markdown">
+      <linktext>evaluation JSON</linktext>
+    </link>
+    <link href="prepare-autorag-project.md#prepare-autorag-project" format="markdown">
+      <linktext>Prepare your project and connections</linktext>
+    </link>
+    <link href="prepare-autorag-documents.md#prepare-autorag-documents" format="markdown">
+      <linktext>Prepare source documents</linktext>
+    </link>
+    <link href="preparing-test-data-for-autorag.md#preparing-test-data-for-autorag" format="markdown">
+      <linktext>evaluation questions and expected answers</linktext>
+    </link>
+    <link href="creating-autorag-optimization-run.md#creating-autorag-optimization-run" format="markdown">
+      <linktext>Create an optimization run</linktext>
+    </link>
+    <link href="evaluating-autorag-results.md#evaluating-autorag-results" format="markdown">
+      <linktext>compare the resulting patterns</linktext>
+    </link>
+    <link href="index-documents-for-autorag.md#index-documents-for-autorag" format="markdown">
+      <linktext>Index documents for the selected pattern</linktext>
+    </link>
+    <link href="running-rag-pattern.md#running-rag-pattern" format="markdown">
+      <linktext>ask questions with its inference notebook</linktext>
+    </link>
+    <link href="download-autorag-starter-kit.md#download-autorag-starter-kit" format="markdown">
+      <linktext>download the starter kit</linktext>
+    </link>
+  </related-links>
+</concept>

@@ -1,0 +1,12 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<!DOCTYPE map PUBLIC "-//OASIS//DTD DITA Map//EN" "map.dtd">
+<map id="mlflow-workbench-integration">
+  <title>Integrate MLflow with workbenches</title>
+  <topicref chunk="to-content" href="mlflow-workbench-integration.md" type="concept" format="markdown">
+    <topicref href="mlflow-workbench-integration-overview.md" toc="no" type="concept" format="markdown"/>
+    <topicref href="enabling-mlflow-component.md" toc="no" type="task" format="markdown">
+      <topicref href="mlflow-feature-flag-deprecation-notice.md" toc="no" type="reference" format="markdown"/>
+    </topicref>
+    <topicref href="enabling-mlflow-integration-for-workbenches.md" toc="no" type="task" format="markdown"/>
+  </topicref>
+</map>

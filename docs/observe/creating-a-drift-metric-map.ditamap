@@ -1,0 +1,8 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<!DOCTYPE map PUBLIC "-//OASIS//DTD DITA Map//EN" "map.dtd">
+<map id="creating-a-drift-metric-map">
+  <title>Create a drift metric</title>
+  <topicref href="creating-a-drift-metric.md" format="markdown">
+    <topicref href="creating-a-drift-metric-using-cli.md" toc="no" type="task" format="markdown"/>
+  </topicref>
+</map>

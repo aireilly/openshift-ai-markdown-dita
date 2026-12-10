@@ -1,0 +1,9 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<!DOCTYPE map PUBLIC "-//OASIS//DTD DITA Map//EN" "map.dtd">
+<map id="removing-the-ca-bundle">
+  <title>Remove CA bundles to change or restrict CA trust</title>
+  <topicref href="removing-the-ca-bundle.md" locktitle="yes" navtitle="Remove CA bundles to change or restrict CA trust" format="markdown">
+    <topicref href="removing-the-ca-bundle-from-all-namespaces.md" locktitle="yes" navtitle="Remove a CA bundle from all namespaces" toc="no" type="task" format="markdown"/>
+    <topicref href="removing-the-ca-bundle-from-a-single-namespace.md" locktitle="yes" navtitle="Remove a CA bundle from a single namespace" toc="no" type="task" format="markdown"/>
+  </topicref>
+</map>

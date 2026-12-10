@@ -1,0 +1,201 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<!DOCTYPE concept PUBLIC "-//OASIS//DTD DITA Concept//EN" "concept.dtd">
+<concept id="sparkapplication-batch-engine-architecture">
+  <title>SparkApplication batch engine architecture</title>
+  <shortdesc>You can offload batch materialization to user-managed Apache Spark clusters by configuring the SparkApplication batch engine, which runs materialization as distributed Kubernetes Spark jobs.</shortdesc>
+  <conbody>
+    <p>The SparkApplication batch engine uses a two-layer architecture that separates orchestration from execution.
+Understanding this architecture helps you plan your infrastructure requirements and troubleshoot materialization failures.</p>
+    <p id="_how_the_two_layer_architecture_works" outputclass="title sect1">
+      <b>How the two-layer architecture works</b>
+    </p>
+    <p>The SparkApplication batch engine operates across two distinct layers, each with its own configuration and responsibilities.</p>
+    <dl>
+      <dlentry>
+        <dt>Layer 1: Feast server as orchestrator</dt>
+        <dd>When you trigger materialization, the Feast server reads the batch-engine <codeph>ConfigMap</codeph>, builds a driver configuration, and creates a <codeph>SparkApplication</codeph> custom resource (CR) in the target namespace.
+The Feast server does not run any Spark code itself.
+It polls the <codeph>SparkApplication</codeph> CR status until the job reaches a terminal state.</dd>
+      </dlentry>
+      <dlentry>
+        <dt>Layer 2: SparkApplication pod as executor</dt>
+        <dd>The Kubeflow Spark Operator detects the new <codeph>SparkApplication</codeph> CR and schedules a driver pod.
+The driver pod runs the Feast SDK with the in-process Spark compute engine, which uses the active <codeph>SparkSession</codeph> created by <codeph>spark-submit</codeph> for distributed processing.
+The driver reads feature data from the offline store, transforms it through Spark executors, and writes results to the online store.</dd>
+      </dlentry>
+    </dl>
+    <p>This separation prevents an infinite loop: the server uses the <codeph>spark_application</codeph> engine type to create the <codeph>SparkApplication</codeph> CR, while the pod configuration is automatically rewritten to use the <codeph>spark.engine</codeph> type for in-process execution.</p>
+    <p id="_data_flow_during_materialization" outputclass="title sect1">
+      <b>Data flow during materialization</b>
+    </p>
+    <p>During batch materialization, data flows through the following path:</p>
+    <ol>
+      <li>The Feast server receives a materialization request and creates a <codeph>SparkApplication</codeph> CR containing the list of feature views to materialize.</li>
+      <li>The Kubeflow Spark Operator schedules a driver pod with the configured resources.</li>
+      <li>The driver pod initializes the Feast SDK and connects to the SQL or Snowflake registry.</li>
+      <li>For each feature view, the driver reads feature data from the offline store through the Spark compute engine, which distributes reads across executor pods.</li>
+      <li>Spark executors write the transformed feature data to the network-accessible online store, such as Redis or PostgreSQL.</li>
+      <li>The driver updates materialization timestamps in the shared SQL or Snowflake registry.</li>
+      <li>The Feast server observes job completion by polling the <codeph>SparkApplication</codeph> CR status.</li>
+    </ol>
+    <p id="_configuration_model" outputclass="title sect1">
+      <b>Configuration model</b>
+    </p>
+    <p>You configure the SparkApplication batch engine by creating two Kubernetes resources:</p>
+    <dl>
+      <dlentry>
+        <dt>Batch-engine ConfigMap</dt>
+        <dd>A <codeph>ConfigMap</codeph> that specifies the engine <codeph>type</codeph> as <codeph>spark_application</codeph> along with Spark resource settings such as the driver image, executor count, memory allocations, and Spark configuration properties.</dd>
+      </dlentry>
+      <dlentry>
+        <dt><codeph>FeatureStore</codeph> custom resource</dt>
+        <dd>The <codeph>FeatureStore</codeph> CR references the batch-engine <codeph>ConfigMap</codeph> through the <codeph>spec.batchEngine.configMapRef</codeph> field.
+When the Feast Operator reconciles the <codeph>FeatureStore</codeph> CR, it reads the <codeph>ConfigMap</codeph> and applies the configuration to the Feast server.</dd>
+      </dlentry>
+    </dl>
+    <p>The Feast Operator automatically creates the required RBAC resources for the SparkApplication batch engine, including a <codeph>batch-driver</codeph><codeph>ServiceAccount</codeph> and <codeph>RoleBinding</codeph> for driver pods, and a <codeph>batch-engine</codeph><codeph>Role</codeph> for the Feast server to create <codeph>SparkApplication</codeph> CRs.</p>
+    <p id="_store_and_registry_requirements" outputclass="title sect1">
+      <b>Store and registry requirements</b>
+    </p>
+    <p>The SparkApplication batch engine requires network-accessible stores and a SQL-based or Snowflake-based registry.
+The driver pod runs on a separate node from the Feast server and cannot access file-based storage.</p>
+    <p>The following table lists the supported and unsupported store types.</p>
+    <table>
+      <title>Store and registry compatibility</title>
+      <tgroup cols="3">
+        <colspec colname="col_1" colwidth="33.3333*"/>
+        <colspec colname="col_2" colwidth="33.3333*"/>
+        <colspec colname="col_3" colwidth="33.3334*"/>
+        <thead>
+          <row>
+            <entry>Component</entry>
+            <entry>Supported</entry>
+            <entry>Not supported</entry>
+          </row>
+        </thead>
+        <tbody>
+          <row>
+            <entry>
+              <p>Online store</p>
+            </entry>
+            <entry>
+              <p>Redis, PostgreSQL, Milvus</p>
+            </entry>
+            <entry>
+              <p>SQLite, Faiss</p>
+            </entry>
+          </row>
+          <row>
+            <entry>
+              <p>Offline store</p>
+            </entry>
+            <entry>
+              <p>Spark, Snowflake, BigQuery, Redshift, and other network-accessible offline stores</p>
+            </entry>
+            <entry>
+              <p>DuckDB, File, Dask</p>
+            </entry>
+          </row>
+          <row>
+            <entry>
+              <p>Registry</p>
+            </entry>
+            <entry>
+              <p>SQL with PostgreSQL or MariaDB, Snowflake</p>
+            </entry>
+            <entry>
+              <p>File</p>
+            </entry>
+          </row>
+        </tbody>
+      </tgroup>
+    </table>
+    <p>If you configure a file-based online store, offline store, or registry, the Feast server rejects the configuration at startup with a validation error.</p>
+    <p id="_sparkapplication_batch_engine_compared_to_the_in_process_spark_engine" outputclass="title sect1">
+      <b>SparkApplication batch engine compared to the in-process Spark engine</b>
+    </p>
+    <p>The <codeph>spark_application</codeph> batch engine and the existing <codeph>spark.engine</codeph> in-process engine serve different use cases.</p>
+    <table>
+      <title>Comparison of Spark engine types</title>
+      <tgroup cols="3">
+        <colspec colname="col_1" colwidth="33.3333*"/>
+        <colspec colname="col_2" colwidth="33.3333*"/>
+        <colspec colname="col_3" colwidth="33.3334*"/>
+        <thead>
+          <row>
+            <entry>Aspect</entry>
+            <entry>In-process Spark engine</entry>
+            <entry>SparkApplication batch engine</entry>
+          </row>
+        </thead>
+        <tbody>
+          <row>
+            <entry>
+              <p>Engine type</p>
+            </entry>
+            <entry>
+              <p>
+                <codeph>spark.engine</codeph>
+              </p>
+            </entry>
+            <entry>
+              <p>
+                <codeph>spark_application</codeph>
+              </p>
+            </entry>
+          </row>
+          <row>
+            <entry>
+              <p>Execution model</p>
+            </entry>
+            <entry>
+              <p>Runs Spark within the Feast server process</p>
+            </entry>
+            <entry>
+              <p>Creates a <codeph>SparkApplication</codeph> CR for external Spark clusters</p>
+            </entry>
+          </row>
+          <row>
+            <entry>
+              <p>Resource isolation</p>
+            </entry>
+            <entry>
+              <p>Shares resources with the Feast server</p>
+            </entry>
+            <entry>
+              <p>Runs in a dedicated driver pod with configurable resources</p>
+            </entry>
+          </row>
+          <row>
+            <entry>
+              <p>Parallelism</p>
+            </entry>
+            <entry>
+              <p>Limited by Feast server resources</p>
+            </entry>
+            <entry>
+              <p>Distributed across configurable executor pods</p>
+            </entry>
+          </row>
+          <row>
+            <entry>
+              <p>Infrastructure</p>
+            </entry>
+            <entry>
+              <p>No additional infrastructure required</p>
+            </entry>
+            <entry>
+              <p>Requires the Kubeflow Spark Operator and a custom Spark driver image</p>
+            </entry>
+          </row>
+        </tbody>
+      </tgroup>
+    </table>
+    <p id="_use_case_materializing_embeddings_for_retrieval_augmented_generation" outputclass="title sect1">
+      <b>Use case: materializing embeddings for retrieval-augmented generation</b>
+    </p>
+    <p>You can use the SparkApplication batch engine to materialize document embeddings from an offline store to an online store for retrieval-augmented generation.
+In this workflow, the SparkApplication batch engine materializes pre-computed embeddings stored as feature data in the offline store to a vector-capable online store such as Milvus.
+Your generative AI application then retrieves the materialized embeddings from the online store during inference to augment the language model’s responses with relevant context.</p>
+  </conbody>
+</concept>

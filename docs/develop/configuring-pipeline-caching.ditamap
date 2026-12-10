@@ -1,0 +1,11 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<!DOCTYPE map PUBLIC "-//OASIS//DTD DITA Map//EN" "map.dtd">
+<map id="configuring-pipeline-caching">
+  <title>Control pipeline task caching for performance optimization</title>
+  <topicref chunk="to-content" href="configuring-pipeline-caching.md" locktitle="yes" navtitle="Control pipeline task caching for performance optimization" format="markdown">
+    <topicref href="overview-of-pipelines-caching.md" toc="no" type="concept" format="markdown">
+    </topicref>
+    <topicref href="controlling-caching-in-pipelines.dita" toc="no" type="task">
+    </topicref>
+  </topicref>
+</map>

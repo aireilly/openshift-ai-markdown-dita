@@ -1,0 +1,25 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<!DOCTYPE task PUBLIC "-//OASIS//DTD DITA Task//EN" "task.dtd">
+<task id="viewing-connection-types">
+  <title>View connection types</title>
+  <shortdesc>As an OpenShift AI administrator, you can view the connection types that are available in a project.</shortdesc>
+  <taskbody>
+    <prereq>
+      <ul>
+        <li>You have logged in to OpenShift AI as a user with OpenShift AI administrator privileges.</li>
+      </ul>
+    </prereq>
+    <steps>
+      <step>
+        <cmd>From the OpenShift AI dashboard, click <b>Settings</b> → <b>Environment setup</b> → <b>Connection types</b>. </cmd>
+        <info>
+          <p>The <b>Connection types</b> page opens, displaying the available connection types for the current project.</p>
+        </info>
+      </step>
+      <step>
+        <cmd>Optionally, you can select the Options menu <image href="../images/codeserver-menu-icon.png" id="image_1" placement="inline">
+            <alt>Options menu</alt></image> and then click <b>Preview</b> to see how the connection form associated with the connection type is displayed to your users.</cmd>
+      </step>
+    </steps>
+  </taskbody>
+</task>

@@ -1,0 +1,8 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<!DOCTYPE map PUBLIC "-//OASIS//DTD DITA Map//EN" "map.dtd">
+<map id="configure-external-vector-stores-for-the-playground">
+  <title>Configure external vector stores for the playground</title>
+  <topicref chunk="to-content" href="configure-external-vector-stores-for-the-playground.md" locktitle="yes" navtitle="Configure external vector stores for the playground" format="markdown">
+    <topicref href="configuring-external-vector-stores-for-the-playground.md" locktitle="yes" navtitle="Configure external vector stores for the playground" toc="no" type="task" format="markdown"/>
+  </topicref>
+</map>

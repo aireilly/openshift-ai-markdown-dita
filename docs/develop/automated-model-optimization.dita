@@ -1,0 +1,82 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<!DOCTYPE concept PUBLIC "-//OASIS//DTD DITA Concept//EN" "concept.dtd">
+<concept id="automated-model-optimization">
+  <title>Train and select a prediction model with AutoML</title>
+  <shortdesc id="working-with-automl">Use AutoML in Red Hat OpenShift AI to train and compare models for a prediction task. Evaluate candidate models against your data, then use a selected model in a workbench or deploy it to serve prediction requests.</shortdesc>
+  <conbody>
+    <p>AutoML is generally available in OpenShift AI 3.6.</p>
+    <p>AutoML supports the following prediction tasks:</p>
+    <dl>
+      <dlentry>
+        <dt>Binary classification</dt>
+        <dd>Predict one of two categories, such as approved or denied.</dd>
+      </dlentry>
+      <dlentry>
+        <dt>Multiclass classification</dt>
+        <dd>Predict one of three or more categories, such as a product category.</dd>
+      </dlentry>
+      <dlentry>
+        <dt>Regression</dt>
+        <dd>Predict a numerical value, such as a price or duration.</dd>
+      </dlentry>
+      <dlentry>
+        <dt>Time series forecasting</dt>
+        <dd>Predict future values for one or more time series from timestamped observations.</dd>
+      </dlentry>
+    </dl>
+    <p>AutoML uses AutoGluon to train candidate models. The leaderboard ranks them by your optimization metric; model details help you compare the errors that matter for your task.</p>
+    <p>Start by <ph>preparing your project</ph><ph>training CSV</ph></p>
+    <ul>
+      <li>To evaluate with a split of the training input, <ph>create a run in the AutoML dashboard</ph></li>
+      <li>To evaluate with a separate test CSV, <ph>create the run through AI Pipelines</ph></li>
+    </ul>
+    <p>After the run completes, <ph>evaluate the results</ph></p>
+    <ul>
+      <li>
+        <ph>Run predictions with a selected model in a workbench</ph>
+      </li>
+      <li>
+        <ph>Deploy a selected model and send prediction requests to its endpoint</ph>
+      </li>
+      <li>
+        <ph>Start another training run from an experiment notebook</ph>
+      </li>
+    </ul>
+    <p>MLflow integration is a Technology Preview capability.</p>
+  </conbody>
+  <related-links>
+    <link format="html" href="https://access.redhat.com/articles/rhoai-supported-configs-3.x" scope="external">
+      <linktext>Supported Configurations for 3.x</linktext>
+    </link>
+    <link href="automl-evaluation-metrics.md#automl-evaluation-metrics" format="markdown">
+      <linktext>AutoML metrics and model diagnostics</linktext>
+    </link>
+    <link href="automl-configuration-parameters.md#automl-configuration-parameters" format="markdown">
+      <linktext>AutoML run presets and limits</linktext>
+    </link>
+    <link href="prepare-automl-project.md#prepare-automl-project" format="markdown">
+      <linktext>preparing your project</linktext>
+    </link>
+    <link href="prepare-automl-training-data.md#prepare-automl-training-data" format="markdown">
+      <linktext>training CSV</linktext>
+    </link>
+    <link href="creating-automl-optimization-run.md#creating-automl-optimization-run" format="markdown">
+      <linktext>create a run in the AutoML dashboard</linktext>
+    </link>
+    <link href="configure-automl-test-data-in-ai-pipelines.dita#configure-automl-test-data-in-ai-pipelines">
+      <linktext>create the run through AI Pipelines</linktext>
+    </link>
+    <link href="evaluating-automl-results.md#evaluating-automl-results" format="markdown">
+      <linktext>evaluate the results</linktext>
+    </link>
+    <link href="running-predictions-automl-model.md#running-predictions-automl-model" format="markdown">
+      <linktext>Run predictions with a selected model in a workbench</linktext>
+    </link>
+    <link href="deploying-automl-model.md#deploying-automl-model" format="markdown">
+      <linktext>Deploy a selected model and send prediction requests to its endpoint</linktext>
+    </link>
+    <link href="run-automl-experiment-notebook.md#run-automl-experiment-notebook" format="markdown">
+      <linktext>Start another training run from an experiment notebook</linktext>
+    </link>
+  </related-links>
+</concept>

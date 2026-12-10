@@ -1,0 +1,45 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<!DOCTYPE task PUBLIC "-//OASIS//DTD DITA Task//EN" "task.dtd">
+<task id="reenabling-component-resource-customization">
+  <title>Re-enable component resource customization</title>
+  <shortdesc>You can re-enable customization of component deployment resources after manually disabling it.</shortdesc>
+  <taskbody>
+    <prereq>
+      <ul>
+        <li>You have cluster administrator privileges for your OpenShift cluster.</li>
+      </ul>
+    </prereq>
+    <context>
+      <note type="important">
+        <p>Manually removing or setting the <codeph>opendatahub.io/managed:</codeph> annotation to <codeph>false</codeph> after adding it to the YAML file for a component deployment might cause unexpected cluster issues.</p>
+        <p>To remove the annotation from a deployment, use the following steps to delete the deployment. The controller pod for the deployment will automatically redeploy with the default settings.</p>
+      </note>
+    </context>
+    <steps>
+      <step>
+        <cmd>Log in to the OpenShift console as a cluster administrator.</cmd>
+      </step>
+      <step>
+        <cmd>In the <b>Administrator</b> perspective, click <b>Workloads</b> → <b>Deployments</b>.</cmd>
+      </step>
+      <step>
+        <cmd>From the <b>Project</b> drop-down list, select <codeph>redhat-ods-applications</codeph>.</cmd>
+      </step>
+      <step>
+        <cmd>In the <b>Name</b> column, click the name of the deployment for the component for which you want to remove the annotation.</cmd>
+      </step>
+      <step>
+        <cmd>Click the Options menu <image href="../images/codeserver-menu-icon.png" id="image_1" placement="inline">
+            <alt>Options menu</alt></image>.</cmd>
+      </step>
+      <step>
+        <cmd>Click <b>Delete Deployment</b>.</cmd>
+      </step>
+    </steps>
+    <result>
+      <ul>
+        <li>The controller pod for the deployment automatically redeploys with the default settings.</li>
+      </ul>
+    </result>
+  </taskbody>
+</task>

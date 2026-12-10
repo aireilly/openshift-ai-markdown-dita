@@ -1,0 +1,17 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<!DOCTYPE map PUBLIC "-//OASIS//DTD DITA Map//EN" "map.dtd">
+<map id="GUID-c30eebd1-b4d5-46f5-9a14-e32f1fe0a95c">
+  <title>Manage model registries and model catalog sources</title>
+  <topicref href="manage-model-registries-and-model-catalog-sources.md" locktitle="yes" navtitle="Manage model registries and model catalog sources" format="markdown">
+    <mapref format="ditamap" href="set-up-model-registries.ditamap" type="map">
+    </mapref>
+    <mapref format="ditamap" href="manage-model-registries.ditamap" type="map">
+    </mapref>
+    <mapref format="ditamap" href="control-model-discoverability.ditamap" type="map">
+    </mapref>
+    <mapref format="ditamap" href="manage-model-catalog-sources.ditamap" type="map">
+    </mapref>
+    <mapref format="ditamap" href="configure-model-catalog-sources.ditamap" type="map">
+    </mapref>
+  </topicref>
+</map>

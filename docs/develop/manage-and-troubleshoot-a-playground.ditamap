@@ -1,0 +1,15 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<!DOCTYPE map PUBLIC "-//OASIS//DTD DITA Map//EN" "map.dtd">
+<map id="manage-and-troubleshoot-a-playground">
+  <title>Manage and troubleshoot a playground</title>
+  <topicref chunk="to-content" href="manage-and-troubleshoot-a-playground.md" locktitle="yes" navtitle="Manage and troubleshoot a playground" format="markdown">
+    <topicref href="exporting-your-playground-configuration.md" locktitle="yes" navtitle="Export your playground configuration" toc="no" type="task" format="markdown">
+    </topicref>
+    <topicref href="updating-your-playground-configuration.md" toc="no" type="task" format="markdown">
+    </topicref>
+    <topicref href="deleting-a-playground-from-your-project.md" toc="no" type="task" format="markdown">
+    </topicref>
+    <topicref href="troubleshooting-playground-issues.md" locktitle="yes" navtitle="Troubleshoot playground issues" toc="no" type="reference" format="markdown">
+    </topicref>
+  </topicref>
+</map>

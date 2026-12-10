@@ -1,0 +1,10 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<!DOCTYPE map PUBLIC "-//OASIS//DTD DITA Map//EN" "map.dtd">
+<map id="manage-model-registries_manage-model-registries">
+  <title>Manage model registries</title>
+  <topicref chunk="to-content" href="../develop/manage-model-registries.md" locktitle="yes" navtitle="Manage model registries" format="markdown">
+    <topicref href="../develop/editing-a-model-registry.dita" locktitle="yes" navtitle="Edit a model registry" toc="no" type="task"/>
+    <topicref href="../develop/managing-model-registry-permissions.dita" locktitle="yes" navtitle="Manage model registry permissions" toc="no" type="task"/>
+    <topicref href="../develop/deleting-a-model-registry.md" locktitle="yes" navtitle="Delete a model registry" toc="no" type="task" format="markdown"/>
+  </topicref>
+</map>

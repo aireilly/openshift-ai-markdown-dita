@@ -1,0 +1,14 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<!DOCTYPE map PUBLIC "-//OASIS//DTD DITA Map//EN" "map.dtd">
+<map id="training-runtimes">
+  <title>Use training runtimes to define training job infrastructure</title>
+  <topicref chunk="to-content" href="training-runtimes.md" locktitle="yes" navtitle="Use training runtimes to define training job infrastructure" format="markdown">
+    <topicref href="understanding-and-using-training-runtimes.md" locktitle="yes" navtitle="Training runtimes" toc="no" type="concept" format="markdown">
+      <topicref href="understanding-cluster-training-runtimes.md" locktitle="yes" navtitle="ClusterTrainingRuntime resources" toc="no" type="concept" format="markdown"/>
+      <topicref href="viewing-available-runtimes.md" locktitle="yes" navtitle="View available runtimes" toc="no" type="task" format="markdown"/>
+      <topicref href="cluster-training-runtime-structure.md" locktitle="yes" navtitle="ClusterTrainingRuntime structure" toc="no" type="concept" format="markdown"/>
+      <topicref href="how-runtimeref-connects-a-trainjob-to-a-runtime.md" locktitle="yes" navtitle="How runtimeRef connects a TrainJob to a runtime" toc="no" type="concept" format="markdown"/>
+      <topicref href="creating-a-custom-training-runtime-resource.md" locktitle="yes" navtitle="Custom training runtime configuration" toc="no" type="concept" format="markdown"/>
+    </topicref>
+  </topicref>
+</map>

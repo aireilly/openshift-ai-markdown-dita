@@ -1,0 +1,27 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<!DOCTYPE map PUBLIC "-//OASIS//DTD DITA Map//EN" "map.dtd">
+<map id="feature-store-command-line-interface-reference">
+  <title>Feature Store command line interface reference</title>
+  <topicref chunk="to-content" href="command-line-interface-options-feature-store.md" locktitle="yes" navtitle="CLI reference" format="markdown">
+    <topicref href="ref-global-command-line-options-feature-store.md" locktitle="yes" navtitle="Feature Store global command" toc="no" type="reference" format="markdown">
+    </topicref>
+    <topicref href="ref-table-of-all-command-line-options-feature-store.md" locktitle="yes" navtitle="Feature Store command line interface options" toc="no" type="reference" format="markdown">
+    </topicref>
+    <topicref href="ref-apply-command-feature-store.md" toc="no" type="reference" format="markdown">
+    </topicref>
+    <topicref href="ref-configuration-command-feature-store.md" toc="no" type="reference" format="markdown">
+    </topicref>
+    <topicref href="ref-delete-command-feature-store.md" locktitle="yes" navtitle="Feature Store delete command" toc="no" type="reference" format="markdown">
+    </topicref>
+    <topicref href="ref-entities-list-command-feature-store.md" locktitle="yes" navtitle="Feature Store entities list command" toc="no" type="reference" format="markdown">
+    </topicref>
+    <topicref href="ref-feature-views-command-feature-store.md" locktitle="yes" navtitle="Feature Store feature views command" toc="no" type="reference" format="markdown">
+    </topicref>
+    <topicref href="ref-init-command-feature-store.md" locktitle="yes" navtitle="Feature Store init command" toc="no" type="reference" format="markdown">
+    </topicref>
+    <topicref href="ref-materialize-command-feature-store.md" locktitle="yes" navtitle="Feature Store materialize command" toc="no" type="reference" format="markdown">
+    </topicref>
+    <topicref href="ref-materialize-incremental-command-feature-store.md" locktitle="yes" navtitle="Feature Store materialize-incremental command" toc="no" type="reference" format="markdown">
+    </topicref>
+  </topicref>
+</map>

@@ -1,0 +1,10 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<!DOCTYPE map PUBLIC "-//OASIS//DTD DITA Map//EN" "map.dtd">
+<map id="deploying-models-across-multiple-gpu-nodes_deploying-models-across-multiple-gpu-nodes-map">
+  <title>Deploy large models across GPU nodes</title>
+  <topicref chunk="to-content" href="deploying-models-across-multiple-gpu-nodes.md" locktitle="yes" navtitle="Deploy across multiple GPU nodes" format="markdown">
+    <topicref href="scale-model-serving-across-multiple-gpu-nodes.md" toc="no" type="concept" format="markdown">
+      <topicref href="deploying-models-using-multiple-gpu-nodes.dita" toc="no" type="task"/>
+    </topicref>
+  </topicref>
+</map>

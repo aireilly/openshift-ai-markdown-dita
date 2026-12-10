@@ -1,0 +1,9 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<!DOCTYPE map PUBLIC "-//OASIS//DTD DITA Map//EN" "map.dtd">
+<map id="managing-s3-compatible-object-storage_rhoai-user">
+  <title>Manage S3-compatible object storage</title>
+  <topicref href="managing-s3-compatible-object-storage.md" locktitle="yes" navtitle="Manage S3-compatible object storage" format="markdown">
+    <mapref format="ditamap" href="connecting-to-s3-compatible-storage.ditamap" type="map"/>
+    <mapref format="ditamap" href="managing-s3-buckets-and-files.ditamap" type="map"/>
+  </topicref>
+</map>

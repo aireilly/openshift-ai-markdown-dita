@@ -1,0 +1,10 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<!DOCTYPE map PUBLIC "-//OASIS//DTD DITA Map//EN" "map.dtd">
+<map id="rhoai-3-batch-inference">
+  <title>Batch inference with Distributed Inference with llm-d</title>
+  <topicref href="rhoai-3-batch-inference.md" locktitle="yes" navtitle="Batch inference with Distributed Inference with llm-d" format="markdown">
+    <mapref format="ditamap" href="batch-inference-overview.ditamap" type="map"/>
+    <mapref format="ditamap" href="configure-batch-inference.ditamap" type="map"/>
+    <mapref format="ditamap" href="run-batch-inference-jobs.ditamap" type="map"/>
+  </topicref>
+</map>

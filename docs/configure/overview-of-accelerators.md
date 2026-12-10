@@ -1,0 +1,52 @@
+---
+$schema: urn:oasis:names:tc:dita:xsd:concept.xsd
+---
+
+# Enable accelerator devices {#overview-of-accelerators}
+
+If you work with large data sets, you can use accelerators to optimize the performance of your data science models in OpenShift AI. With accelerators, you can scale your work, reduce latency, and increase productivity. You can use accelerators in OpenShift AI to assist your data scientists in the following tasks:
+
+-   Natural language processing \(NLP\)
+-   Inference
+-   Training deep neural networks
+-   Data cleansing and data processing
+
+You can use the following accelerators with OpenShift AI:
+
+-   NVIDIA graphics processing units \(GPUs\)
+    -   To use compute-heavy workloads in your models, you can enable NVIDIA graphics processing units \(GPUs\) in OpenShift AI.
+    -   To enable NVIDIA GPUs on OpenShift, you must install the NVIDIA GPU Operator.
+-   AMD graphics processing units \(GPUs\)
+    -   Use the AMD GPU Operator to enable AMD GPUs for workloads such as AI/ML training and inference.
+    -   To enable AMD GPUs on OpenShift, you must do the following tasks:
+        -   Install the AMD GPU Operator.
+        -   Follow the instructions for full deployment and driver configuration in the AMD GPU Operator documentation.
+    -   Once installed, the AMD GPU Operator allows you to use the ROCm workbench images to streamline AI/ML workflows on AMD GPUs.
+-   Intel Gaudi AI accelerators
+    -   Intel provides hardware accelerators intended for deep learning workloads.
+    -   Before you can enable Intel Gaudi AI accelerators in OpenShift AI, you must install the necessary dependencies. Also, the version of the Intel Gaudi AI Operator that you install must match the version of the corresponding workbench image in your deployment.
+    -   A workbench image for Intel Gaudi accelerators is not included in OpenShift AI by default. Instead, you must create and configure a custom workbench to enable Intel Gaudi AI support.
+    -   You can enable Intel Gaudi AI accelerators on-premises or with AWS DL1 compute nodes on an AWS instance.
+-   IBM Spyre accelerator
+    -   The IBM Spyre Operator integrates Spyre accelerators directly into OpenShift AI workflows. Before you enable IBM Spyre accelerators in OpenShift AI, you must install the necessary dependencies.
+    -   Ensure you have IBM Spyre accelerators present on one or more cluster nodes.
+    -   Install the IBM Spyre Operator.
+    -   For more information on configuring IBM Spyre accelerators for production-ready deployments, contact IBM support.
+-   Before you can use an accelerator in OpenShift AI, you must enable GPU support in OpenShift AI. This includes installing the Node Feature Discovery Operator and the corresponding GPU Operator. In addition, your OpenShift instance must contain an associated hardware profile. For accelerators that are new to your deployment, you must configure a hardware profile for the accelerator in context. You can create a hardware profile from the **Settings** → **Environment setup** → **Hardware profiles** page on the OpenShift AI dashboard. If your deployment contains existing accelerators that had associated profiles already configured, the profiles are automatically created after you upgrade to the latest version of OpenShift AI.
+
+To identify the accelerators present in your deployment, use the `lspci` utility.
+
+!!! important
+    The presence of accelerators in your deployment, as indicated by the `lspci` utility, does not guarantee that the devices are ready to use. You must ensure that all installation and configuration steps are completed successfully.
+
+## Additional resources
+
+-   [NVIDIA GPU Operator](https://docs.nvidia.com/datacenter/cloud-native/openshift/latest/index.html)
+-   [AMD GPU Operator documentation](https://instinct.docs.amd.com/projects/gpu-operator/en/latest/index.html)
+-   [IBM Spyre Operator catalog entry](https://catalog.redhat.com/en/software/containers/ibm-aiu/spyre-operator/688a1121575e62c686a471d4?architecture=amd64)
+-   [Installing the Node Feature Discovery Operator](https://docs.redhat.com/en/documentation/openshift_container_platform/4.20/html/specialized_hardware_and_driver_enablement/psap-node-feature-discovery-operator#installing-the-node-feature-discovery-operator_psap-node-feature-discovery-operator)
+-   [lspci\(8\) - Linux man page](https://linux.die.net/man/8/lspci)
+-   [Habana, an Intel Company](https://habana.ai/)
+-   [Amazon EC2 DL1 Instances](https://aws.amazon.com/ec2/instance-types/dl1/)
+-   [AMD ROCm documentation](https://rocm.docs.amd.com/en/latest/)
+-   [AMD GPU Operator on GitHub](https://github.com/ROCm/gpu-operator)

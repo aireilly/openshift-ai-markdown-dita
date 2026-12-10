@@ -1,0 +1,9 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<!DOCTYPE map PUBLIC "-//OASIS//DTD DITA Map//EN" "map.dtd">
+<map id="model-caching-reference-and-troubleshooting_rhoai-admin">
+  <title>Model caching reference and troubleshooting</title>
+  <topicref chunk="to-content" href="model-caching-reference-and-troubleshooting.md" locktitle="yes" navtitle="Model caching reference and troubleshooting" format="markdown">
+    <topicref href="model-cache-configuration-parameters.md" locktitle="yes" navtitle="Model cache configuration parameters" toc="no" type="reference" format="markdown"/>
+    <topicref href="troubleshooting-model-caching.md" locktitle="yes" navtitle="Troubleshoot model caching errors" toc="no" type="reference" format="markdown"/>
+  </topicref>
+</map>

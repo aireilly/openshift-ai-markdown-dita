@@ -1,0 +1,19 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<!DOCTYPE map PUBLIC "-//OASIS//DTD DITA Map//EN" "map.dtd">
+<map id="distributed-tracing-llmd-map">
+  <title>Configure distributed tracing for Distributed Inference with llm-d deployments</title>
+  <topicref chunk="to-content" href="distributed-tracing-llmd.md" format="markdown">
+    <topicref href="trace-requests-across-llmd-deployments.md" toc="no" type="concept" format="markdown">
+      <topicref href="distributed-tracing-architecture-llmd.md" toc="no" type="concept" format="markdown"/>
+      <topicref href="installing-distributed-tracing-prerequisites.md" toc="no" type="task" format="markdown"/>
+      <topicref href="deploying-tempo-for-llmd-tracing.md" toc="no" type="task" format="markdown"/>
+      <topicref href="enabling-distributed-tracing-llminferenceservice.md" toc="no" type="task" format="markdown"/>
+      <topicref href="configuring-llmd-exporters-trust-collector.md" toc="no" type="task" format="markdown"/>
+      <topicref href="distributed-tracing-sampling-strategies.md" toc="no" type="concept" format="markdown"/>
+      <topicref href="configuring-distributed-tracing-sampling.md" toc="no" type="task" format="markdown"/>
+      <topicref href="verifying-distributed-tracing-llmd.md" toc="no" type="task" format="markdown"/>
+      <topicref href="troubleshooting-distributed-tracing-llmd.md" toc="no" type="reference" format="markdown"/>
+      <topicref href="distributed-tracing-sampling-parameters.md" toc="no" type="reference" format="markdown"/>
+    </topicref>
+  </topicref>
+</map>

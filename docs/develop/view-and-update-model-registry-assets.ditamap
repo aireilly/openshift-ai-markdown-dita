@@ -1,0 +1,11 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<!DOCTYPE map PUBLIC "-//OASIS//DTD DITA Map//EN" "map.dtd">
+<map id="view-and-update-model-registry-assets_view-and-update-model-registry-assets">
+  <title>View and update model registry assets</title>
+  <topicref chunk="to-content" href="view-and-update-model-registry-assets.md" locktitle="yes" navtitle="View and update model registry assets" format="markdown">
+    <topicref href="viewing-registered-models.md" locktitle="yes" navtitle="View registered models" toc="no" type="task" format="markdown"/>
+    <topicref href="viewing-registered-model-versions.md" locktitle="yes" navtitle="View registered model versions" toc="no" type="task" format="markdown"/>
+    <topicref href="editing-model-metadata-in-a-model-registry.md" locktitle="yes" navtitle="Edit model metadata in a model registry" toc="no" type="task" format="markdown"/>
+    <topicref href="editing-model-version-metadata-in-a-model-registry.md" locktitle="yes" navtitle="Edit model version metadata in a model registry" toc="no" type="task" format="markdown"/>
+  </topicref>
+</map>

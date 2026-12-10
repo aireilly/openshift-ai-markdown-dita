@@ -1,0 +1,33 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<!DOCTYPE map PUBLIC "-//OASIS//DTD DITA Map//EN" "map.dtd">
+<map id="use-the-gen-ai-playground">
+  <title>Build agentic applications by using the Gen AI playground</title>
+  <topicref href="rhoai-3-use-the-gen-ai-playground.md" locktitle="yes" navtitle="Use the gen AI playground" format="markdown">
+    <mapref format="ditamap" href="set-up-a-playground.ditamap" type="map">
+    </mapref>
+    <mapref format="ditamap" href="configure-playground-requirements-and-assets.ditamap" type="map">
+    </mapref>
+    <mapref format="ditamap" href="configure-playground-endpoints.ditamap" type="map">
+    </mapref>
+    <mapref format="ditamap" href="test-and-evaluate-models-in-the-playground.ditamap" type="map">
+    </mapref>
+    <mapref format="ditamap" href="test-multimodal-models-in-the-playground.ditamap" type="map">
+    </mapref>
+    <mapref format="ditamap" href="configure-playground-rag.ditamap" type="map">
+    </mapref>
+    <mapref format="ditamap" href="configure-external-vector-stores-for-the-playground.ditamap" type="map">
+    </mapref>
+    <mapref format="ditamap" href="configure-playground-postgresql-for-rag.ditamap" type="map">
+    </mapref>
+    <mapref format="ditamap" href="evaluate-playground-safety.ditamap" type="map">
+    </mapref>
+    <mapref format="ditamap" href="observe-playground-responses.ditamap" type="map">
+    </mapref>
+    <mapref format="ditamap" href="manage-playground-prompts.ditamap" type="map">
+    </mapref>
+    <mapref format="ditamap" href="manage-playground-agents.ditamap" type="map">
+    </mapref>
+    <mapref format="ditamap" href="manage-and-troubleshoot-a-playground.ditamap" type="map">
+    </mapref>
+  </topicref>
+</map>

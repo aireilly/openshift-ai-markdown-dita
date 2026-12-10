@@ -1,0 +1,52 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<!DOCTYPE reference PUBLIC "-//OASIS//DTD DITA Reference//EN" "reference.dtd">
+<reference id="audit-log-field-reference"><title>Audit log field reference for llm-d</title><titlealts/><shortdesc>Audit records for <codeph>LLMInferenceService</codeph> workloads follow the OCSF API Activity schema and can include custom fields defined by TelemetryPolicy.</shortdesc><refbody><section id="audit-record-schema"><title>Audit record schema</title><p>Audit records for <codeph>LLMInferenceService</codeph> workloads are structured JSON documents that follow the Open Cybersecurity Schema Framework (OCSF) API Activity schema. Each record reflects the authorization decision itself: the timestamp, the request ID, whether the request was authorized, and the response outcome (OK, UNAUTHENTICATED, or PERMISSION_DENIED). The records also carry the authenticated client identity, the request metadata, and the workload identification, mapped to the API Activity fields.</p><p>For the complete schema and field definitions, see the OCSF API Activity schema documentation in Related links.</p><draft-comment>Replace the illustrative example below with a real sample record from the SMEs before publication, and confirm which API Activity fields the llm-d event populates.</draft-comment></section><section id="custom-telemetrypolicy-fields"><title>Custom TelemetryPolicy fields</title><p>Additional fields appear in the audit records only when a TelemetryPolicy defines them. Custom fields only appear in logs when all three conditions are met:</p><ol><li>The Authorino CR has <codeph>enableLoggingFields: true</codeph></li><li>The TelemetryPolicy defines the custom fields. A TelemetryPolicy covers whatever its <codeph>targetRef</codeph> names; a policy that targets the inference Gateway covers every <codeph>LLMInferenceService</codeph> exposed through it</li><li>The TelemetryPolicy status is both <codeph>Accepted</codeph> and <codeph>Enforced</codeph></li></ol><table><tgroup cols="4"><colspec colname="col1" colnum="1"/><colspec colname="col2" colnum="2"/><colspec colname="col3" colnum="3"/><colspec colname="col4" colnum="4"/><thead><row><entry colname="col1">Field</entry><entry colname="col2">Type</entry><entry colname="col3">Description</entry><entry colname="col4">Example</entry></row></thead><tbody><row><entry colname="col1"><codeph>custom.client_identity</codeph></entry><entry colname="col2">string</entry><entry colname="col3">Client identity extracted from authentication context</entry><entry colname="col4"><codeph>user@example.com</codeph>, <codeph>system:serviceaccount:namespace:sa-name</codeph></entry></row><row><entry colname="col1"><codeph>custom.request_method</codeph></entry><entry colname="col2">string</entry><entry colname="col3">HTTP method (duplicates base field for compliance query convenience)</entry><entry colname="col4"><codeph>POST</codeph></entry></row><row><entry colname="col1"><codeph>custom.request_path</codeph></entry><entry colname="col2">string</entry><entry colname="col3">Request path (duplicates base field for compliance query convenience)</entry><entry colname="col4"><codeph>/v1/models/granite-3.1-8b-instruct/chat/completions</codeph></entry></row><row><entry colname="col1"><codeph>custom.client_anonymous</codeph></entry><entry colname="col2">boolean</entry><entry colname="col3">True if request has no authentication, false if authenticated</entry><entry colname="col4"><codeph>true</codeph>, <codeph>false</codeph></entry></row></tbody></tgroup></table><note type="note"><p>The <codeph>custom.request_method</codeph> and <codeph>custom.request_path</codeph> fields duplicate information from base fields but are included for compliance query convenience.</p></note><note type="important"><p>Request-header fields can expose credentials, and optional <codeph>request.*</codeph> values need guards such as <codeph>has(...)</codeph> in the field expressions. The out-of-the-box OCSF profile uses a fixed set of fields and excludes arbitrary headers, query strings, and payloads.</p></note></section><section id="field-presence-conditions"><title>Field presence conditions</title><dl><dlentry><dt>Schema fields</dt><dd><p>Present in audit records as defined by the OCSF API Activity schema.</p></dd></dlentry><dlentry><dt>Authenticated client identity</dt><dd><p>Present when the request is authenticated. Absent for anonymous requests.</p></dd></dlentry><dlentry><dt><codeph>custom.*</codeph> fields</dt><dd><p>Only present when TelemetryPolicy logging fields are configured AND Authorino CR <codeph>enableLoggingFields: true</codeph>.</p></dd></dlentry><dlentry><dt><codeph>custom.client_anonymous</codeph></dt><dd><p>Present with the value <codeph>true</codeph> on anonymous requests, which carry no client identity.</p></dd></dlentry></dl></section><section id="field-value-constraints"><title>Field value constraints</title><p>Custom field values are subject to truncation based on the <codeph>loggingFieldsMaxValueBytes</codeph> parameter in the Authorino CR:</p><ul><li>Default: 1024 bytes per field</li><li>Setting to <codeph>0</codeph> disables truncation</li><li>Truncated values end with <codeph>...(truncated)</codeph></li></ul><p>Compliance teams should verify field length distribution to detect potential truncation that may lose distinguishing identity information.</p></section><section id="example-record"><title>Example record</title><draft-comment>Illustrative example; the exact field names of the llm-d OCSF event are pending SME confirmation. Replace with a real sample record before publication.</draft-comment><codeblock outputclass="language-json">{
+  "activity_id": 1,
+  "activity_name": "Access",
+  "actor": {
+    "user": {
+      "name": "developer@example.com"
+    }
+  },
+  "api": {
+    "operation": "POST",
+    "request": {
+      "uid": "8f14e45f-ea9f-4b3c-a1d2-7c9b1e4f5a6b"
+    }
+  },
+  "http_request": {
+    "http_method": "POST",
+    "url": {
+      "path": "/v1/models/granite-3.1-8b-instruct/chat/completions"
+    }
+  },
+  "http_response": {
+    "code": 200
+  },
+  "metadata": {
+    "product": {
+      "name": "Red Hat OpenShift AI"
+    },
+    "version": "1.9.0"
+  },
+  "resources": [
+    {
+      "name": "granite-3.1-8b-instruct",
+      "namespace": "ml-inference",
+      "type": "LLMInferenceService"
+    }
+  ],
+  "severity_id": 1,
+  "src_endpoint": {
+    "ip": "10.0.0.15"
+  },
+  "time": 1762450562123,
+  "time_dt": "2026-11-06T14:56:02.123Z",
+  "type_uid": 600301,
+  "custom": {
+    "client_identity": "developer@example.com",
+    "request_method": "POST",
+    "request_path": "/v1/models/granite-3.1-8b-instruct/chat/completions",
+    "client_anonymous": false
+  }
+}</codeblock></section></refbody><related-links><link format="html" href="https://schema.ocsf.io/classes/api_activity" scope="external"><linktext>OCSF API Activity schema (class 6003)</linktext></link><link href="configure-authorino-audit-logging.dita#configure-authorino-to-enable-custom-audit-logging-fields"><linktext>Configure Authorino to enable custom audit logging fields</linktext></link><link href="create-telemetrypolicy-audit-fields.dita#create-telemetrypolicy-for-audit-logging"><linktext>Create a TelemetryPolicy for audit logging</linktext></link></related-links></reference>

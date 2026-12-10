@@ -1,0 +1,10 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<!DOCTYPE map PUBLIC "-//OASIS//DTD DITA Map//EN" "map.dtd">
+<map id="select-and-use-automl-model">
+  <title>Select and use an AutoML model</title>
+  <topicref chunk="to-content" href="select-and-use-automl-model.md" locktitle="yes" navtitle="Select and use an AutoML model" format="markdown">
+    <topicref href="evaluating-automl-results.md" locktitle="yes" navtitle="Evaluate AutoML results" toc="no" type="task" format="markdown"/>
+    <topicref href="running-predictions-automl-model.md" locktitle="yes" navtitle="Run predictions with an AutoML model" toc="no" type="task" format="markdown"/>
+    <topicref href="deploying-automl-model.md" locktitle="yes" navtitle="Deploy an AutoML model for inference" toc="no" type="task" format="markdown"/>
+  </topicref>
+</map>

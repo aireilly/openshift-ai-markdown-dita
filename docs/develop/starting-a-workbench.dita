@@ -1,0 +1,55 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<!DOCTYPE task PUBLIC "-//OASIS//DTD DITA Task//EN" "task.dtd">
+<task id="starting-a-workbench">
+  <title>Start a workbench</title>
+  <shortdesc>You can manually start a project’s workbench from the <b>Workbenches</b> tab on the project details page. By default, workbenches start immediately after you create them.</shortdesc>
+  <taskbody>
+    <prereq>
+      <ul>
+        <li>You have logged in to Red Hat OpenShift AI.</li>
+        <li>You have created a project that contains a workbench.</li>
+      </ul>
+    </prereq>
+    <steps>
+      <step>
+        <cmd>From the OpenShift AI dashboard, click <b>Projects</b>. </cmd>
+        <info>
+          <p>The <b>Projects</b> page opens.</p>
+        </info>
+      </step>
+      <step>
+        <cmd>Click the name of the project whose workbench you want to start. </cmd>
+        <info>
+          <p>A project details page opens.</p>
+        </info>
+      </step>
+      <step>
+        <cmd>Click the <b>Workbenches</b> tab.</cmd>
+      </step>
+      <step>
+        <cmd>In the <b>Status</b> column for the workbench that you want to start, click <b>Start</b>. </cmd>
+        <info>
+          <p>The <b>Status</b> column changes from <b>Stopped</b> to <b>Starting</b> when the workbench server is starting, and then to <b>Ready</b> when the workbench has successfully started.</p>
+          <p>In projects where Kueue manages workload scheduling, the <b>Status</b> column can show scheduling states such as <b>Queued</b>, <b>Starting</b>, or other Kueue-derived states before transitioning to <b>Ready</b>. For more information, see <xref href="#viewing-workbench-scheduling-status">View workbench scheduling status</xref>. </p>
+          <p>Optional: Click the open icon (<image href="../images/open.png" id="image_1" placement="inline">
+              <alt>The open icon</alt></image>) to open the IDE in a new window.</p>
+        </info>
+      </step>
+    </steps>
+    <result>
+      <ul>
+        <li>The workbench that you started is displayed on the <b>Workbenches</b> tab for the project, with the status of <b>Ready</b>.
+          <p>In projects where Kueue manages workload scheduling, the workbench might display a scheduling state such as <b>Queued</b> or <b>Starting</b> before reaching a status of <b>Ready</b>.</p>
+        </li>
+      </ul>
+    </result>
+  </taskbody>
+  <related-links>
+    <link href="#viewing-workbench-scheduling-status">
+      <linktext>View workbench scheduling status</linktext>
+    </link>
+    <link href="#kueue-workbench-status-reference">
+      <linktext>Kueue workbench scheduling states reference</linktext>
+    </link>
+  </related-links>
+</task>

@@ -1,0 +1,9 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<!DOCTYPE map PUBLIC "-//OASIS//DTD DITA Map//EN" "map.dtd">
+<map id="deploy-models-alternative-methods_rhoai-user">
+  <title>Deploy models using alternative runtimes</title>
+  <topicref chunk="to-content" href="deploy-models-alternative-methods.md" locktitle="yes" navtitle="Deploy models using alternative runtimes" format="markdown">
+    <topicref href="deploying-models-using-mlserver-runtime.md" locktitle="yes" navtitle="Deploy models by using the MLServer runtime" toc="no" type="task" format="markdown"/>
+    <topicref href="deploying-model-stored-in-oci-image-cli.md" locktitle="yes" navtitle="Deploy a model from an OCI image by using the CLI" toc="no" type="task" format="markdown"/>
+  </topicref>
+</map>

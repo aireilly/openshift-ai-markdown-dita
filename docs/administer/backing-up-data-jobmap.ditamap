@@ -1,0 +1,9 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<!DOCTYPE map PUBLIC "-//OASIS//DTD DITA Map//EN" "map.dtd">
+<map id="backing-up-data_data-mgmt">
+  <title>Back up data</title>
+  <topicref chunk="to-content" href="backing-up-data.md" locktitle="yes" navtitle="Back up data" format="markdown">
+    <topicref href="backing-up-storage-data.md" locktitle="yes" navtitle="Backing up storage data" toc="no" type="concept" format="markdown"/>
+    <topicref href="backing-up-your-cluster.md" locktitle="yes" navtitle="Cluster backup" toc="no" type="concept" format="markdown"/>
+  </topicref>
+</map>

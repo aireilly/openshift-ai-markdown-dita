@@ -1,0 +1,27 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<!DOCTYPE map PUBLIC "-//OASIS//DTD DITA Map//EN" "map.dtd">
+<map id="set-up-hardware-profiles-and-accelerators">
+  <title>Set up hardware profiles and accelerators</title>
+  <topicref chunk="to-content" href="header-set-up-hardware-profiles-and-accelerators.md" locktitle="yes" navtitle="Set up hardware profiles and accelerators" format="markdown">
+    <topicref href="set-up-hardware-profiles-and-accelerators.md" locktitle="yes" navtitle="Hardware profiles and accelerators" toc="no" type="concept" format="markdown"/>
+    <topicref href="overview-of-accelerators.md" locktitle="yes" navtitle="Enable accelerator devices" toc="no" type="concept" format="markdown"/>
+    <topicref href="enabling-nvidia-gpus.md" locktitle="yes" navtitle="Enable NVIDIA GPUs" toc="no" type="task" format="markdown"/>
+    <topicref href="intel-gaudi-ai-accelerator-integration.md" locktitle="yes" navtitle="Intel Gaudi AI accelerator integration" toc="no" type="concept" format="markdown">
+      <topicref href="enabling-intel-gaudi-ai-accelerators.md" locktitle="yes" navtitle="Enable Intel Gaudi AI accelerators" toc="no" type="task" format="markdown"/>
+    </topicref>
+    <topicref href="amd-gpu-integration.md" locktitle="yes" navtitle="AMD GPU integration" toc="no" type="concept" format="markdown">
+      <topicref href="verifying-amd-gpu-availability-on-your-cluster.md" locktitle="yes" navtitle="Verify AMD GPU availability on your cluster" toc="no" type="task" format="markdown"/>
+      <topicref href="enabling-amd-gpus.md" locktitle="yes" navtitle="Enable AMD GPUs" toc="no" type="task" format="markdown"/>
+    </topicref>
+    <topicref href="ibm-spyre-integration.md" locktitle="yes" navtitle="IBM Spyre integration" toc="no" type="concept" format="markdown">
+      <topicref href="enabling-ibm-spyre.md" locktitle="yes" navtitle="Enable IBM Spyre" toc="no" type="task" format="markdown"/>
+    </topicref>
+    <topicref href="configure-recommended-accelerators.md" locktitle="yes" navtitle="Configure recommended accelerators for images and runtimes" toc="no" type="concept" format="markdown">
+      <topicref href="configuring-a-recommended-accelerator-for-workbench-images.md" locktitle="yes" navtitle="Configure a recommended accelerator for workbench images" toc="no" type="task" format="markdown"/>
+      <topicref href="configuring-a-recommended-accelerator-for-serving-runtimes.md" locktitle="yes" navtitle="Configure a recommended accelerator for serving runtimes" toc="no" type="task" format="markdown"/>
+    </topicref>
+    <topicref href="about-gpu-time-slicing.md" locktitle="yes" navtitle="Enable GPU time slicing" toc="no" type="concept" format="markdown">
+      <topicref href="enabling-gpu-time-slicing.md" locktitle="yes" navtitle="Configure GPU time slicing" toc="no" type="task" format="markdown"/>
+    </topicref>
+  </topicref>
+</map>

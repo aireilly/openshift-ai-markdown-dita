@@ -1,0 +1,10 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<!DOCTYPE map PUBLIC "-//OASIS//DTD DITA Map//EN" "map.dtd">
+<map id="rhoai-3-configure-scheduler">
+  <title>Configure request routing for Distributed Inference with llm-d</title>
+  <topicref href="rhoai-3-configure-scheduler.md" locktitle="yes" navtitle="Configure request routing for Distributed Inference with llm-d" format="markdown">
+    <mapref format="ditamap" href="scheduler-configuration.ditamap" type="map"/>
+    <mapref format="ditamap" href="scheduler-plugins-and-caching.ditamap" type="map"/>
+    <mapref format="ditamap" href="scheduler-operations.ditamap" type="map"/>
+  </topicref>
+</map>

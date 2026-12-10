@@ -1,0 +1,9 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<!DOCTYPE map PUBLIC "-//OASIS//DTD DITA Map//EN" "map.dtd">
+<map id="running-ray-based-distributed-workloads">
+  <title>Run Ray-based distributed workloads</title>
+  <topicref chunk="to-content" href="running-ray-based-distributed-workloads.md" locktitle="yes" navtitle="Run Ray-based distributed workloads" format="markdown">
+    <topicref href="running-distributed-data-science-workloads-from-ai-pipelines.md" locktitle="yes" navtitle="Run distributed data science workloads from AI pipelines" toc="no" type="task" format="markdown"/>
+    <topicref href="running-distributed-data-science-workloads-disconnected-env.md" locktitle="yes" navtitle="Run distributed data science workloads in a disconnected environment" toc="no" type="task" format="markdown"/>
+  </topicref>
+</map>

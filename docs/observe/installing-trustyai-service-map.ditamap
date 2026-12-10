@@ -1,0 +1,8 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<!DOCTYPE map PUBLIC "-//OASIS//DTD DITA Map//EN" "map.dtd">
+<map id="installing-trustyai-service-map">
+  <title>Install the TrustyAI service for a project</title>
+  <topicref href="installing-trustyai-service.md" format="markdown">
+    <topicref href="installing-trustyai-service-using-cli.md" toc="no" type="task" format="markdown"/>
+  </topicref>
+</map>

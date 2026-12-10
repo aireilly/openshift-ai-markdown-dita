@@ -1,0 +1,86 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<!DOCTYPE reference PUBLIC "-//OASIS//DTD DITA Reference//EN" "reference.dtd">
+<reference id="GUID-b4f02068-ea26-49cf-a05c-32d23ba35684">
+  <title>Anthropic Messages API support matrix for llm-d</title>
+  <shortdesc>Use the support matrix to confirm which product build, model, topology, and feature combinations are validated for Anthropic Messages API requests.</shortdesc>
+  <refbody>
+    <section id="messages-api-validation-overview">
+      <p>The native Messages API contract applies to a specific Red Hat OpenShift AI platform build, Red Hat AI Inference product build, vLLM version, router and EPP version, model, and Distributed Inference topology. Do not infer support from a successful request through the MaaS passthrough path.</p>
+      <p>The matrix reflects functional validation of the Red Hat OpenShift AI 3.6 and Red Hat AI Inference 3.6 builds across aggregated and disaggregated topologies, non-streaming and streaming requests, and Anthropic content blocks. Entries apply only to the build, model, topology, and configuration that were validated.</p>
+      <p>Deployment environments differ. OpenShift authentication through Red Hat Connectivity Link, Red Hat AI Inference on OpenShift, and Red Hat AI Inference on managed Kubernetes do not share the same route, credential, or monitoring procedure by default.</p>
+      <table colsep="1" frame="all" id="messages-api-support-matrix" rowsep="1">
+        <title>Messages API support matrix</title>
+        <tgroup cols="3">
+          <colspec colname="feature" colwidth="2*"/>
+          <colspec colname="configuration" colwidth="3*"/>
+          <colspec colname="support" colwidth="4*"/>
+          <thead>
+            <row>
+              <entry>Feature</entry>
+              <entry>Configuration</entry>
+              <entry>Availability and limitations</entry>
+            </row>
+          </thead>
+          <tbody>
+            <row>
+              <entry><codeph>/v1/messages</codeph> endpoint</entry>
+              <entry>Product images, component versions, model, topology</entry>
+              <entry>The native endpoint is enabled and routed by the KServe HTTPRoute.</entry>
+            </row>
+            <row>
+              <entry>Non-streaming requests</entry>
+              <entry>Product images, component versions, model</entry>
+              <entry>The selected model runtime performs Anthropic request and response conversion.</entry>
+            </row>
+            <row>
+              <entry>SSE streaming</entry>
+              <entry>Product images, component versions, model, topology</entry>
+              <entry>The gateway, routing sidecar, Endpoint Picker (EPP), and vLLM preserve the event sequence for the selected topology.</entry>
+            </row>
+            <row>
+              <entry>Tool use</entry>
+              <entry>Model, chat template, parser, product images</entry>
+              <entry>The model chat template and vLLM parser support the requested tool format. Model-dependent.</entry>
+            </row>
+            <row>
+              <entry>Tool results</entry>
+              <entry>Model, chat template, parser, product images</entry>
+              <entry>The selected runtime preserves tool-result content blocks. Model-dependent.</entry>
+            </row>
+            <row>
+              <entry>Extended thinking</entry>
+              <entry>Model, chat template, tokenizer path, product images</entry>
+              <entry>The model and runtime support Anthropic thinking blocks and the corresponding tokenizer path. Model-dependent.</entry>
+            </row>
+            <row>
+              <entry>Aggregated, disaggregated, and multi-node topologies</entry>
+              <entry>Topology, HTTPRoute, EPP, sidecar, product images</entry>
+              <entry>The HTTPRoute, EPP parser, routing sidecar, and model runtime are validated for the topology.</entry>
+            </row>
+            <row>
+              <entry>Prefix-cache behavior</entry>
+              <entry>Model, tokenizer path, topology, product images</entry>
+              <entry>Cache-key and render behavior are confirmed for the model and request content. Precise prefix-cache routing with tool use or extended thinking has known constraints.</entry>
+            </row>
+            <row>
+              <entry>Authentication</entry>
+              <entry>Product, platform, HTTPRoute, Gateway, credential policy</entry>
+              <entry>The configured credential reaches the inference service and the request is authorized. An unauthenticated test route does not demonstrate production authentication.</entry>
+            </row>
+            <row>
+              <entry>Monitoring</entry>
+              <entry>Platform, Prometheus implementation, vLLM and EPP endpoints</entry>
+              <entry>EPP per-API-surface metrics and traces are available. vLLM per-API-surface <codeph>api_surface</codeph> metrics are not available in 3.6.</entry>
+            </row>
+            <row>
+              <entry>Anthropic SDK and framework connectivity</entry>
+              <entry>Named SDK or framework and product-build endpoint</entry>
+              <entry>API-level compatibility is validated. SDKs and frameworks are not certified.</entry>
+            </row>
+          </tbody>
+        </tgroup>
+      </table>
+      <note type="important">API-level validation does not certify an Anthropic SDK or framework. Do not infer support for a model, topology, or feature that this matrix does not list.</note>
+    </section>
+  </refbody>
+</reference>
