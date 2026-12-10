@@ -35,6 +35,8 @@
   {{ super() }}
   {% if home_page %}
     <link rel="stylesheet" href="{{ 'assets/stylesheets/category-cards.css' | url }}">
+  {% else %}
+    <link rel="stylesheet" href="{{ 'assets/stylesheets/related-links.css' | url }}">
   {% endif %}
 {% endblock %}
 

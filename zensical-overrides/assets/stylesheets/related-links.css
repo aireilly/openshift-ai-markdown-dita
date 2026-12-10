@@ -1,0 +1,9 @@
+/* The generated related-links heading already uses block layout. */
+.md-typeset nav.related-links div.linklist > strong + br {
+    display: none;
+}
+
+.md-typeset nav.related-links div.linklist > strong + ul,
+.md-typeset nav.related-links div.linklist > strong + br + ul {
+    margin-block-start: 0;
+}
