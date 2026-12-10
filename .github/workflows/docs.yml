@@ -48,9 +48,9 @@ jobs:
           dita install https://github.com/aireilly/com.redhat.zensical/releases/download/0.8.2/com.redhat.zensical.zip
       - name: Build the Zensical site
         run: |
-          dita -i docs/rhoai-3-6-navigation.ditamap -f zensical -o out/zensical \
-            -Dzensical.config=zensical.toml -Dzensical.directory-urls=no
+          bash scripts/build-site.sh
           test -s out/zensical/site/index.html
+          grep -Fq 'class="card" href=' out/zensical/site/index.html
       - name: Package the DITA map and topics
         run: bash scripts/package-dita.sh
       - name: Upload the Zensical site

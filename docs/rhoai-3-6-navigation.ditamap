@@ -1,7 +1,7 @@
 <?xml version='1.0' encoding='UTF-8'?>
 <!DOCTYPE map PUBLIC "-//OASIS//DTD DITA Map//EN" "map.dtd">
 <map id="rhoai-3-6-navigation">
-  <title>rhoai-3-6-navigation</title>
+  <title>Red Hat OpenShift AI 3.6</title>
   <mapref href="whats-new/rhoai-3-6-whats-new.ditamap">
   </mapref>
   <mapref href="discover/rhoai-3-6-discover.ditamap">

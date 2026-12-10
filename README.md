@@ -16,15 +16,14 @@ $ dita install https://github.com/aireilly/org.lwdita/releases/download/v7.1.0/o
 $ dita install https://github.com/aireilly/com.redhat.zensical/releases/download/0.8.2/com.redhat.zensical.zip
 ```
 
-Build the site from the root map. The plug-in adds the map navigation to the generated configuration.
+Build the site from the root map. The home page template renders a card for each top-level navigation category and links it to the category's first published topic.
 
 ```bash
-$ dita -i docs/rhoai-3-6-navigation.ditamap -f zensical -o out/zensical \
-    -Dzensical.config=zensical.toml -Dzensical.directory-urls=no
+$ bash scripts/build-site.sh
 $ python -m http.server 8000 --directory out/zensical/site
 ```
 
-Open <http://localhost:8000> to preview the site. Set `-Dzensical.stage=sources` to inspect the generated `out/zensical/zensical.toml` and `out/zensical/docs/` before rendering the HTML. [Zensical plug-in guide](https://github.com/aireilly/com.redhat.zensical/tree/0.8.2/docs)
+Open <http://localhost:8000> to preview the site. Pass `-Dzensical.stage=sources` to `scripts/build-site.sh` to inspect the generated `out/zensical/zensical.toml` and `out/zensical/docs/` before rendering the HTML. [Zensical plug-in guide](https://github.com/aireilly/com.redhat.zensical/tree/0.8.2/docs)
 
 ## Package DITA
 

@@ -1,0 +1,37 @@
+{% extends "base.html" %}
+
+{% set home_page = page and page.url == "index.html" %}
+
+{% macro category_card(category, entry) %}
+  {% if entry.children %}
+    {{ category_card(category, entry.children | first) }}
+  {% elif entry.url %}
+    <a class="card" href="{{ entry.url | url }}">
+      <strong>{{ category.title }}</strong><br>
+      <small>{{ entry.title }}</small>
+    </a>
+  {% endif %}
+{% endmacro %}
+
+{% block htmltitle %}
+  {% if home_page %}
+    <title>{{ config.site_name }}</title>
+  {% else %}
+    {{ super() }}
+  {% endif %}
+{% endblock %}
+
+{% block content %}
+  {% if home_page %}
+    <h1>{{ config.site_name }}</h1>
+    <nav class="grid" aria-label="Documentation categories">
+      {% for category in nav.items %}
+        {% if category.children %}
+          {{ category_card(category, category.children | first) }}
+        {% endif %}
+      {% endfor %}
+    </nav>
+  {% else %}
+    {{ super() }}
+  {% endif %}
+{% endblock %}
