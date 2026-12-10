@@ -45,6 +45,17 @@ Extract `out/rhoai-3-6-dita.zip` and open `rhoai-3-6-navigation.ditamap` at the 
 - Use the checked-in XML maps for navigation, key definitions, relationship tables, and chunking. For a standalone Markdown map, use the map schema, one H1, and nested lists. Table and sequence support depends on the map reader. [Markdown map formats](https://github.com/aireilly/mdita-lsp#mdita-map-format)
 - Run the build and package commands after editing. The Zensical build exercises map preprocessing and the package validates the XML after parsing. For editor diagnostics, use `mdita-lsp` with its default Markdown DITA profile for `.md` files. [Language server](https://github.com/aireilly/mdita-lsp) · [VS Code](https://github.com/aireilly/lsp-mdita-vscode) · [Sublime Text](https://github.com/aireilly/LSP-mdita)
 
+## Tools and plugins
+
+- The `org.lwdita` fork converts Markdown DITA to XML for the build and converts existing DITA XML to Markdown for authoring. [Markdown DITA plug-in](https://github.com/aireilly/org.lwdita/tree/v7.1.0#readme)
+- The `com.redhat.zensical` plug-in builds a Zensical site from a DITA map and generates the site navigation from the map hierarchy. [Zensical plug-in](https://github.com/aireilly/com.redhat.zensical/tree/0.8.2#readme)
+- `mdita-lsp` checks topic structure and references while you edit, and provides completions and navigation. [Language server](https://github.com/aireilly/mdita-lsp) · [VS Code extension](https://github.com/aireilly/lsp-mdita-vscode) · [Sublime Text package](https://github.com/aireilly/LSP-mdita)
+- The `mdita-write` skill provides authoring examples and a script that converts Markdown DITA to XML and validates the result. [Authoring skill](https://gitlab.cee.redhat.com/documentation-red-hat-openshift-data-science-documentation/rhai-docs-agentic-workspace/-/tree/main/.agents/skills/mdita-write)
+- `aemg` pulls content from Adobe Experience Manager (AEM) Guides for local work. The `mdita-aem` prototype demonstrates editing AEM topics as Markdown and converting them back to XML using a mock repository. [AEM Guides CLI](https://gitlab.cee.redhat.com/aireilly/aem-guides-cli) · [AEM editing prototype](https://gitlab.cee.redhat.com/aireilly/mdita-aem#conversion-pipeline)
+- This repository's scripts build the site and assemble the validated DITA ZIP. The packaging stylesheet updates map references to point to the generated XML topics, and the Zensical overrides add home page cards and style related links. [Build and packaging scripts](scripts/) · [Zensical overrides](zensical-overrides/)
+
+Earlier experiments cover Markdown DITA schema profiles, publishing DITA from upstream Markdown, and extended authoring syntax. [Markdown DITA demo](https://github.com/aireilly/markdown-dita-test) · [Upstream Markdown publishing](https://github.com/aireilly/upstream-md-dita) · [Extended Markdown DITA plug-in](https://github.com/aireilly/redhat.mdita.extended)
+
 ## GitHub Actions
 
 In the GitHub repository, open **Settings > Pages** and set **Source** to **GitHub Actions**.

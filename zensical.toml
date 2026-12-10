@@ -1,5 +1,6 @@
 [project]
 site_name = "Red Hat OpenShift AI 3.6"
+repo_url = "https://github.com/aireilly/openshift-ai-markdown-dita"
 docs_dir = "docs"
 site_dir = "site"
 use_directory_urls = false
