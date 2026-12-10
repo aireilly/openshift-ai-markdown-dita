@@ -13,7 +13,7 @@ $ python3 -m venv .venv
 $ source .venv/bin/activate
 $ python -m pip install -r requirements.txt
 $ dita install https://github.com/aireilly/org.lwdita/releases/download/v7.1.0/org.lwdita-7.1.0.zip --force
-$ dita install https://github.com/aireilly/com.redhat.zensical/releases/download/0.8.2/com.redhat.zensical.zip
+$ dita install https://github.com/aireilly/com.redhat.zensical/releases/download/0.8.3/com.redhat.zensical.zip
 ```
 
 Build the site from the root map. The home page template renders a card for each top-level navigation category and links it to the category's first published topic. Set card icons and descriptions in the `project.extra.category_cards` table in `zensical.toml`.
@@ -23,7 +23,7 @@ $ bash scripts/build-site.sh
 $ python -m http.server 8000 --directory out/zensical/site
 ```
 
-Open <http://localhost:8000> to preview the site. Pass `-Dzensical.stage=sources` to `scripts/build-site.sh` to inspect the generated `out/zensical/zensical.toml` and `out/zensical/docs/` before rendering the HTML. [Zensical plug-in guide](https://github.com/aireilly/com.redhat.zensical/tree/0.8.2/docs)
+Open <http://localhost:8000> to preview the site. Pass `-Dzensical.stage=sources` to `scripts/build-site.sh` to inspect the generated `out/zensical/zensical.toml` and `out/zensical/docs/` before rendering the HTML. [Zensical plug-in guide](https://github.com/aireilly/com.redhat.zensical/tree/0.8.3/docs)
 
 ## Package DITA
 
@@ -48,7 +48,7 @@ Extract `out/rhoai-3-6-dita.zip` and open `rhoai-3-6-navigation.ditamap` at the 
 ## Tools and plugins
 
 - The `org.lwdita` fork converts Markdown DITA to XML for the build and converts existing DITA XML to Markdown for authoring. [Markdown DITA plug-in](https://github.com/aireilly/org.lwdita/tree/v7.1.0#readme)
-- The `com.redhat.zensical` plug-in builds a Zensical site from a DITA map and generates the site navigation from the map hierarchy. [Zensical plug-in](https://github.com/aireilly/com.redhat.zensical/tree/0.8.2#readme)
+- The `com.redhat.zensical` plug-in builds a Zensical site from a DITA map and generates the site navigation from the map hierarchy. [Zensical plug-in](https://github.com/aireilly/com.redhat.zensical/tree/0.8.3#readme)
 - `mdita-lsp` checks topic structure and references while you edit, and provides completions and navigation. [Language server](https://github.com/aireilly/mdita-lsp) · [VS Code extension](https://github.com/aireilly/lsp-mdita-vscode) · [Sublime Text package](https://github.com/aireilly/LSP-mdita)
 - This repository's scripts build the site and assemble the validated DITA ZIP. The packaging stylesheet updates map references to point to the generated XML topics, and the Zensical overrides add home page cards and style related links. [Build and packaging scripts](scripts/) · [Zensical overrides](zensical-overrides/)
 

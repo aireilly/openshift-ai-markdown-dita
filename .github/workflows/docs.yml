@@ -45,7 +45,7 @@ jobs:
       - name: Install the Markdown DITA and Zensical plug-ins
         run: |
           dita install https://github.com/aireilly/org.lwdita/releases/download/v7.1.0/org.lwdita-7.1.0.zip --force
-          dita install https://github.com/aireilly/com.redhat.zensical/releases/download/0.8.2/com.redhat.zensical.zip
+          dita install https://github.com/aireilly/com.redhat.zensical/releases/download/0.8.3/com.redhat.zensical.zip
       - name: Build the Zensical site
         run: |
           bash scripts/build-site.sh
